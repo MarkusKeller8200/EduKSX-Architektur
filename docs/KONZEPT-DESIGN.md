@@ -113,6 +113,9 @@ Intranet (#83), nicht rückwirkend.
   Seiten (Detail, Konto, Anmeldung, Formulare) bleiben bei Breit und Voll auf 1152 px; Wahl nur im Browser gespeichert;
   ohne EduKSX-Plattform lauffähig. Weniger Stufen oder andere Breiten nur mit Entscheid in EduKSX-UI
   (KONZEPT-TOKENS 4.3).
+- **Farbschema verbindlich (DS16, EduKSX-UI #71):** Hell / Dunkel / Wie System (DS8), gespeichert nur in
+  `localStorage`, kein Cookie; Skript gegen Aufblitzen aus `@eduksx/ui`; PDFs immer hell. Zugänge für Externe haben
+  dieselben Umschalter für Ansicht und Farbschema wie alle anderen (KONZEPT-TOKENS 4.4).
 - **Symbole (DS10, Idee EduKSX-UI #20):** Bediensymbole aus Lucide (ISC), Modul-Icons aus dem EduKSX-Set; Symbol-Knöpfe
   immer mit `aria-label`, gleichlautendem Tooltip und bei Umschaltern `aria-pressed`; jede Option eines Umschalters
   mit eigenem Symbol; Warnung, Fehler und Erfolg immer mit Symbol und Text. Feste Zuordnungen und Grössen regelt
@@ -150,6 +153,7 @@ Intranet (#83), nicht rückwirkend.
 | DS13 | GUI-Tester (Idee EduKSX-UI #21) | Testseite von EduKSX-UI wird zum GUI-Tester ausgebaut: Erscheinungsbild, Themes in der Vorschau, je Baustein Beispiele, Versionen und Status, Überarbeitung, Wünsche (Regeln aus dem Intranet übernommen, nicht verlinkt) | BESCHLOSSEN 22.11.2026 |
 | DS14 | Eigenes CSS für eingebettete Inhalte bei Dritten | Ausnahme zu DS4 nur für die Codex-Einbettung auf Gemeinde-Homepages; CSS geprüft, im Baustein gekapselt, Kontrastprüfung warnt; Verantwortung bei der Gemeinde ([Codex](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) CX4) | BESCHLOSSEN 26.11.2026 |
 | DS15 | Seitenbreite (Ansicht) für alle Module (EduKSX-UI #70, Vorschlag Registry AD19) | Konzept von EduKSX-Glossary verbindlich: vier Stufen Mobil / Darstellungsoptimiert (Vorgabe) / Breit / Voll, darstellungsoptimierte Seiten bleiben schmal, nur `localStorage`, ohne Plattform; Einzelheiten EduKSX-UI KONZEPT-TOKENS 4.3 | BESCHLOSSEN 06.12.2026 |
+| DS16 | Farbschema-Speicherung und Zugänge für Externe (EduKSX-UI #71, Vorschlag Registry AD20/AD21) | Weg der Registry verbindlich: nur `localStorage`, kein Cookie, Skript gegen Aufblitzen, PDFs immer hell; Externe ohne Einschränkung (Ansicht und Farbschema umschaltbar); Glossary stellt um | BESCHLOSSEN 06.12.2026 |
 
 ## 9. Verlauf
 
@@ -158,3 +162,4 @@ Intranet (#83), nicht rückwirkend.
   Marke links oben nach KONZEPT-MARKE M3 (DS4-Abschnitt in §5).
 - 26.11.2026: DS14 Ausnahme für die Codex-Einbettung (#119).
 - 06.12.2026: DS15 Seitenbreite nach Glossary verbindlich für alle Module (EduKSX-UI #70; Registry passt AD19 an).
+- 06.12.2026: DS16 Farbschema nur `localStorage`, Externe ohne Einschränkung (EduKSX-UI #71; Glossary entfernt Cookie, Registry AD20).
