@@ -154,6 +154,7 @@ Intranet (#83), nicht rückwirkend.
 | DS14 | Eigenes CSS für eingebettete Inhalte bei Dritten | Ausnahme zu DS4 nur für die Codex-Einbettung auf Gemeinde-Homepages; CSS geprüft, im Baustein gekapselt, Kontrastprüfung warnt; Verantwortung bei der Gemeinde ([Codex](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) CX4) | BESCHLOSSEN 26.11.2026 |
 | DS15 | Seitenbreite (Ansicht) für alle Module (EduKSX-UI #70, Vorschlag Registry AD19) | Konzept von EduKSX-Glossary verbindlich: vier Stufen Mobil / Darstellungsoptimiert (Vorgabe) / Breit / Voll, darstellungsoptimierte Seiten bleiben schmal, nur `localStorage`, ohne Plattform; Einzelheiten EduKSX-UI KONZEPT-TOKENS 4.3 | BESCHLOSSEN 06.12.2026 |
 | DS16 | Farbschema-Speicherung und Zugänge für Externe (EduKSX-UI #71, Vorschlag Registry AD20/AD21) | Weg der Registry verbindlich: nur `localStorage` mit gleichem Speicher in allen Modulen (`eduksx:ansicht`, `eduksx:farbschema`, EduKSX-UI #72), kein Cookie, Skript gegen Aufblitzen, PDFs immer hell; Externe ohne Einschränkung (Ansicht und Farbschema umschaltbar); Glossary stellt um | BESCHLOSSEN 06.12.2026 |
+| DS17 | Kleinzahlregel in Statistiken (EduKSX-UI #73, Vorschlag Registry U33) | Pflicht für jedes Modul, das in Statistiken Personen zählt: Baustein `StatCount` («< 5» für 1–4, «–» für sekundär unterdrückte Zellen, 0 sichtbar), Schwelle je Modul mit Vorgabe 5, Unterdrückung im Backend, gilt für jede Ausgabe; Einzelheiten EduKSX-UI KONZEPT-BAUSTEINE 2.8 | BESCHLOSSEN 06.12.2026 |
 
 ## 9. Verlauf
 
@@ -163,3 +164,4 @@ Intranet (#83), nicht rückwirkend.
 - 26.11.2026: DS14 Ausnahme für die Codex-Einbettung (#119).
 - 06.12.2026: DS15 Seitenbreite nach Glossary verbindlich für alle Module (EduKSX-UI #70; Registry passt AD19 an).
 - 06.12.2026: DS16 Farbschema nur `localStorage`, Externe ohne Einschränkung (EduKSX-UI #71; Glossary entfernt Cookie, Registry AD20).
+- 06.12.2026: DS17 Kleinzahlregel für Personen-Statistiken (EduKSX-UI #73).
