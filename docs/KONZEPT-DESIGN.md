@@ -69,13 +69,16 @@ immer vor** (WCAG 2.1 AA, eCH-0059).
 
 | Theme | Wer | Regel |
 | --- | --- | --- |
-| **EduKSX (Standard)** | alle | aus `tokens.json`, nicht änderbar ausser im Code |
-| **Hoher Kontrast** | alle | mitgeliefert (DS11), hell und dunkel, wählbar |
-| **Violett** | alle | mitgeliefert (DS11), hell und dunkel, wählbar |
+| **EduKSX - Orange (Standard)** | alle | aus `tokens.json`, nicht änderbar ausser im Code |
+| **EduKSX - Blau** | alle | mitgeliefert (DS11), hell und dunkel, wählbar; Primär hell `#007BB6` (Markenblau `#007EBB` erreicht mit Weiss nur 4,47 : 1) |
+| **EduKSX - Violett** | alle | mitgeliefert (DS11), hell und dunkel, wählbar; Markenfarbe `#7952B3` / `#B59AFF` |
+| **EduKSX - Neutral** | alle | mitgeliefert (DS11), hell und dunkel, wählbar; `#222222` / `#F2F5F8` |
 | **Theme der Organisation** | Admin der Organisation | ganzes Theme (alle bekannten Tokens, hell und dunkel); gespeichert werden nur Abweichungen |
 
-- **Mitgeliefert (DS11, Idee EduKSX-UI #18):** immer EduKSX plus die zwei Alternativen Hoher Kontrast und Violett,
-  definiert in `tokens.json` von EduKSX-UI und dort durch die Kontrastprüfung abgesichert. Weitere Themes legt die
+- **Mitgeliefert (DS11, Idee EduKSX-UI #18, erweitert mit EduKSX-UI #105 am 06.12.2026):** je Farbe der Wortmarke ein
+  Theme, Standard «EduKSX - Orange» plus Blau, Violett und Neutral. Die Wortmarke bleibt in jedem Theme in den CI-Farben.
+  Hoher Kontrast ist kein Theme, sondern der Kontrastmodus (DS19); jedes Theme bringt dafür eigene Werte im eigenen
+  Farbton mit. Definiert in `tokens/themes.json` von EduKSX-UI und dort durch die Kontrastprüfung abgesichert. Weitere Themes legt die
   Organisation an; der Admin der Organisation gibt frei, welche Themes zur Wahl stehen, die Person wählt aus dieser
   Liste.
 - Nur **bekannte Tokens** und nur `#rrggbb` werden gespeichert und ausgegeben (Technik Intranet `Themes::GROUPS`).
@@ -148,7 +151,7 @@ Intranet (#83), nicht rückwirkend.
 | DS8 | Farbschema-Umschalter in allen Modulen (Idee EduKSX-UI #17) | Pflicht, Hell / Dunkel / Wie System mit Symbolen, Baustein `ColorSchemeToggle` | BESCHLOSSEN 22.11.2026 |
 | DS9 | Ansichten und Testumgebung (Idee EduKSX-UI #19) | Desktop-Ansichten Darstellungsoptimiert, Breit, Voll und Vollbild Pflicht; Pflicht-Ansichten zum Prüfen Handy/Tablet hoch und quer plus Desktop | BESCHLOSSEN 22.11.2026 |
 | DS10 | Icon-Konzept (Idee EduKSX-UI #20) | Lucide für Bedienung, EduKSX-Set für Module, Regeln aus Glossary; Einzelheiten KONZEPT-MARKE §6 | BESCHLOSSEN 22.11.2026 |
-| DS11 | Mitgelieferte Themes (Idee EduKSX-UI #18) | EduKSX plus Violett (Hoher Kontrast seit 06.12.2026 als Kontrastmodus, DS19); weitere je Organisation, Auswahl durch die Person aus den vom Org-Admin freigegebenen | BESCHLOSSEN 22.11.2026 |
+| DS11 | Mitgelieferte Themes (Idee EduKSX-UI #18) | Je Wortmarkenfarbe ein Theme: EduKSX - Orange (Standard), - Blau, - Violett, - Neutral (EduKSX-UI #105, 06.12.2026; Hoher Kontrast seit 06.12.2026 als Kontrastmodus, DS19, im Farbton des Themes); weitere je Organisation, Auswahl durch die Person aus den vom Org-Admin freigegebenen | BESCHLOSSEN 22.11.2026 |
 | DS12 | GUI-Profile nach Modul- und Ansichtsart (Idee EduKSX-UI #23) | Regeltabelle im Guideline-Text von EduKSX-UI, ohne eigene Technik | BESCHLOSSEN 22.11.2026 |
 | DS13 | GUI-Tester (Idee EduKSX-UI #21) | Testseite von EduKSX-UI wird zum GUI-Tester ausgebaut: Erscheinungsbild, Themes in der Vorschau, je Baustein Beispiele, Versionen und Status, Überarbeitung, Wünsche (Regeln aus dem Intranet übernommen, nicht verlinkt) | BESCHLOSSEN 22.11.2026 |
 | DS14 | Eigenes CSS für eingebettete Inhalte bei Dritten | Ausnahme zu DS4 nur für die Codex-Einbettung auf Gemeinde-Homepages; CSS geprüft, im Baustein gekapselt, Kontrastprüfung warnt; Verantwortung bei der Gemeinde ([Codex](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) CX4) | BESCHLOSSEN 26.11.2026 |
