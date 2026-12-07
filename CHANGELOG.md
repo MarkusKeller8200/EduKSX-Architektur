@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **DS25 GUI-Prototypen live auf DEV (EduKSX-UI #131, 07.12.2026):** Lebenszyklus je Baustein mit Reiter «Verwendet in», SQLite auf dem eigenen DEV-Server mit Abgleich zu GitHub, alle 41 Bausteine aus dem INTRANET.
 - **Konzept Codex (#119, Entscheide 26.11.2026):** neues `docs/KONZEPT-CODEX.md` mit CX1–CX8 – öffentlich wie Glossary
   (Funktionsliste ZU PRÜFEN), Anmeldung wie Glossary, Einbindung bei Gemeinden per JS-Baustein, iFrame oder API, eigenes
   CSS je Gemeinde nur für die Einbettung (Ausnahme DS14 zu DS4), optionale Mustersystematik mit Zuordnung und
