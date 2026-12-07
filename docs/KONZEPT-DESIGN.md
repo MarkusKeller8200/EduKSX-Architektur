@@ -165,6 +165,7 @@ Intranet (#83), nicht rückwirkend.
 | DS22 | Animationen und Transparenz (EduKSX-UI #107) | Schalter «Animationen reduzieren» (`eduksx:bewegung`, zusätzlich zu `prefers-reduced-motion`) und «Transparenz deaktivieren» (`eduksx:transparenz`), beide über jedem Theme | BESCHLOSSEN 06.12.2026 |
 | DS23 | Suche und Befehle (EduKSX-UI #108) | Baustein `CommandPalette`, **Pflicht in jedem Modul**: `Ctrl/⌘ K` und `/`, Lupe in der Kopfzeile; Treffer liefert das Modul, nur Erlaubtes; gemeinsamer Suchdienst ZU PRÜFEN (Core) | BESCHLOSSEN 06.12.2026 |
 | DS24 | Bedienmuster je Art der Arbeit (EduKSX-UI #109–#111) | Regeln aus GUI-EX in EduKSX-UI `docs/KONZEPT-OBERFLAECHE.md`: Startseite Kacheln **und** Cockpit (ohne festen Dunkel-Stil); Arbeitsfläche optional ab grossem Bildschirm (Breit/Voll); Tabelle/Raster, Dossier mit Tabs (max. 8), Detailspalte und Zeitstrahl als Regeln jetzt, Bausteine erst bei Bedarf eines Moduls (Zeitstrahl mit Planner/Flow) | BESCHLOSSEN 06.12.2026 |
+| DS25 | GUI-Prototypen live auf DEV (EduKSX-UI #131, Ausbau von DS13) | Lebenszyklus je Baustein (Entwicklung → Prüfung → Freigegeben, SemVer je Baustein, eine offene Version, Verlauf) mit Reitern Beispiele, Versionen & Status, Überarbeitung, **Verwendet in**, Wünsche; Arbeitsstand in **SQLite auf dem eigenen DEV-Server**, freigegebener Stand per PR als `stand.json` ins Repo (GitHub Pages und Module lesen nur diesen); Betrieb als Docker-Abbild, von Markus ausgerollt, nie PROD/TEST; alle 41 Bausteine aus dem INTRANET werden übernommen (Meilenstein 0.7.0); Einzelheiten EduKSX-UI KONZEPT-BAUSTEINE §6 | BESCHLOSSEN 07.12.2026 |
 
 ## 9. Verlauf
 
@@ -177,3 +178,4 @@ Intranet (#83), nicht rückwirkend.
 - 06.12.2026: DS17 Kleinzahlregel für Personen-Statistiken (EduKSX-UI #73).
 - 06.12.2026: DS18 Schuljahr einheitlich (EduKSX-UI #74).
 - 06.12.2026: DS20–DS24 Erscheinungsbild und Bedienmuster aus dem Prototyp GUI-EX (EduKSX-UI #107–#111; KONZEPT-OBERFLAECHE E1–E8 im Prototyp damit entschieden).
+- 07.12.2026: DS25 GUI-Prototypen live auf DEV, SQLite mit Abgleich zu GitHub, alle 41 Bausteine aus dem INTRANET (EduKSX-UI #131).
