@@ -6,6 +6,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- KONZEPT-DESIGN: DS31 Seitenleiste aus dem Menü des INTRANET (EduKSX-UI #174).
+
 ### Hinzugefügt
 
 - **DS25 GUI-Prototypen live auf DEV (EduKSX-UI #131, 07.12.2026):** Lebenszyklus je Baustein mit Reiter «Verwendet in», SQLite auf dem eigenen DEV-Server mit Abgleich zu GitHub, alle 41 Bausteine aus dem INTRANET.

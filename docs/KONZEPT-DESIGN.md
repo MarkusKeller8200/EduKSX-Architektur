@@ -103,7 +103,7 @@ Intranet (#83), nicht rückwirkend.
 
 - Breiten: darstellungsoptimiert 1152 px, breit 1536 px, voll; Fliesstext auf Lesebreite (`max-w-prose`) (Glossary
   DEC-023).
-- Kopfzeile auf Website und Administration gleich: Wortmarke, Modulwechsel, Suche, Ansicht, Farbschema, Person.
+- Kopfzeile auf Website und Administration gleich: Wortmarke, Modulwechsel, Suche, Ansicht, Farbschema, Person. Module mit Seitenleiste: Wortmarke, Sprache und Person dürfen in der Seitenleiste stehen (DS31).
 - **Farbschema (DS8, Idee EduKSX-UI #17):** Jedes Modul bietet in der Kopfzeile rechts den Umschalter Hell / Dunkel /
   Wie System mit den Symbolen Sonne, Mond und Sonne-Mond an (Baustein `ColorSchemeToggle`, Hook `useColorScheme`).
   Vorgabe «Wie System», gespeichert je Browser.
@@ -171,6 +171,7 @@ Intranet (#83), nicht rückwirkend.
 | DS28 | Seitenmuster (EduKSX-UI #146–#149, externer Komponentenkatalog) | Ausgewählte Seitenmuster ins UI-Konzept (KONZEPT-OBERFLAECHE): Liste, Detail, Liste mit Detail, Formular, Assistent, Einstellungen, Suchtreffer, Import/Export; ergänzt Startseite und Tabelle aus DS24; eigener Meilenstein 0.8.0 | BESCHLOSSEN 07.12.2026 |
 | DS29 | Umgang mit dem externen Komponentenkatalog (EduKSX-UI #145, #150–#156) | Kein Komplett-Bau: Planner-Bausteine (Kalender, Termine, Zeitstrahl/Ressourcen, Stundenplan) und KI-Bausteine (Unterhaltung, Nachvollziehbarkeit, Datenschutz und Freigabe) vorgezogen in Meilenstein 0.9.0; alles Übrige als Lückenliste (EduKSX-UI `docs/KATALOG-LUECKEN.md`), gebaut erst bei Bedarf eines Moduls; weiterhin ein Paket `@eduksx/ui` (DS3), keine wählbaren Stile (DS20) | BESCHLOSSEN 07.12.2026 |
 | DS30 | Neue Version anzeigen (EduKSX-UI #162) | Alle Module legen beim Bauen `version.json` (Version, Stufe, Build) ab; die geöffnete App fragt sie regelmässig ab und zeigt bei neuer Version das Banner «Neue Version verfügbar» mit «Neu laden» und «Später», **nie automatisch neu laden**; Baustein `NewVersionNotice` in `@eduksx/ui`, Regel EduKSX-UI KONZEPT-BAUSTEINE 2.48 | BESCHLOSSEN 07.12.2026 |
+| DS31 | Seitenleiste aus dem Menü des INTRANET (EduKSX-UI #174) | `SideNav` in zwei Varianten **Fläche** (getönt aus Token, Schrift in Textfarbe) und **Balken**, das Modul wählt; Farben nur aus Tokens; Steuerung «Alle auf-/zuklappen» und «Nur ein Menü offen», Zustand je Browser, höchstens drei Ebenen, Symbolleiste, Breite 200–480 px, überlagernd, Wischen auf dem Handy. Module mit Seitenleiste dürfen **Wortmarke oben und Sprache und Person unten in der Seitenleiste** zeigen (schlankere Kopfzeile) und **zusätzlich eine Version-Box** (Version, Stufe, Commit); `AppFooter` bleibt Pflicht. Regeln EduKSX-UI KONZEPT-BAUSTEINE 2.17a, GUIDELINE §4.1/§4.2 | BESCHLOSSEN 08.12.2026 |
 
 ## 9. Verlauf
 
@@ -186,3 +187,4 @@ Intranet (#83), nicht rückwirkend.
 - 07.12.2026: DS25 GUI-Prototypen live auf DEV, SQLite mit Abgleich zu GitHub, alle 41 Bausteine aus dem INTRANET (EduKSX-UI #131).
 - 07.12.2026: DS26–DS29 aus dem Abgleich mit einem externen Komponentenkatalog: Zustände, Ebenen/Druck/Bildvergleich, Seitenmuster, Planner- und KI-Bausteine vorgezogen, Rest als Lückenliste (EduKSX-UI #141–#156).
 - 07.12.2026: DS30 Neue Version mit «Neu laden» für alle Module (EduKSX-UI #162, PR #165).
+- 08.12.2026: DS31 Seitenleiste aus dem Menü des INTRANET (EduKSX-UI #174).
