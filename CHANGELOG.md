@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Blueprint auf 0.10.0 nachgeführt (#166): Release-Regel (finale Version nur mit leerem Meilenstein «X.Y.Z – …»), neuer Workflow `issue-status` (Status-Label beim Schliessen entfernen, bei offener Testliste wieder öffnen); `docs/GITHUB-ABLAUF.md` auf dem Stand der Vorlage, SECURITY.md mit «Report a vulnerability», `[datenschutz]` gemäss Projektstart und neu `docs/DATENSCHUTZ.md`.
 - KONZEPT-DESIGN: DS35 Lucide-Bediensymbole über `@eduksx/ui`, Nutzung je Modul automatisch erfasst (EduKSX-UI #195).
 - Blueprint auf 0.8.1 nachgeführt: Skripte, Workflows `pruefungen`, `konformitaet`, `codeql-erweitert`, neu `formatieren.py`; `blueprint.toml` mit `ci.umgebung` und `konformitaet.melden` (#159).
 - KONZEPT-DESIGN: DS31 Seitenleiste aus dem Menü des INTRANET (EduKSX-UI #174).

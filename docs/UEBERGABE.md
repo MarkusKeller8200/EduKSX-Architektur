@@ -49,6 +49,13 @@ Issues #71–#80, Grundlage [LUECKENANALYSE-0.4.0.md](LUECKENANALYSE-0.4.0.md). 
 
 ## Sitzungen
 
+### Sitzung 10.12.2026 – Blueprint 0.10.0 (#166)
+
+- Blueprint von 0.8.1 auf 0.10.0: Release-Regel, Workflow `issue-status`, `docs/GITHUB-ABLAUF.md` auf Vorlagenstand,
+  Meldeweg in SECURITY.md, `[datenschutz]` gemäss PROJEKTSTART und neu `docs/DATENSCHUTZ.md` (alle Punkte OFFEN).
+- Vor dem nächsten finalen Release braucht es einen Meilenstein «X.Y.Z – …» ohne offene Issues.
+- Nach dem Merge legt «Einstellungen anwenden» das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären» an.
+
 ### Sitzung 25.11.2026 (00:55–02:00) – Blueprint, Übersichtsseite, Stack (#93, #96, #79)
 
 - Blueprint auf Stand `dbf9372` (#93, PR #94); Secret `BLUEPRINT_ADMIN_TOKEN` gesetzt, Workflow «Einstellungen
