@@ -6,11 +6,19 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- Blueprint auf 0.10.0 nachgeführt (#166): Release-Regel (finale Version nur mit leerem Meilenstein «X.Y.Z – …»), neuer Workflow `issue-status` (Status-Label beim Schliessen entfernen, bei offener Testliste wieder öffnen); `docs/GITHUB-ABLAUF.md` auf dem Stand der Vorlage, SECURITY.md mit «Report a vulnerability», `[datenschutz]` gemäss Projektstart und neu `docs/DATENSCHUTZ.md`; `pruefungen` als Pflichtprüfung vor dem Merge, ungenutzter Block «Deployment» in `blueprint.toml` ausgeschaltet.
+- KONZEPT-DESIGN: DS35 Lucide-Bediensymbole über `@eduksx/ui`, Nutzung je Modul automatisch erfasst (EduKSX-UI #195).
+- Blueprint auf 0.8.1 nachgeführt: Skripte, Workflows `pruefungen`, `konformitaet`, `codeql-erweitert`, neu `formatieren.py`; `blueprint.toml` mit `ci.umgebung` und `konformitaet.melden` (#159).
+- KONZEPT-DESIGN: DS31 Seitenleiste aus dem Menü des INTRANET (EduKSX-UI #174).
+
 ### Hinzugefügt
 
 - **Entwurf Datenmodell Kontakt-Kern (#124):** `docs/datenmodell/kontakt-kern.dbml` (DBML, 31 Tabellen, 16 Enums, Namen nach
   DB-Standard A1), `docs/datenmodell/README.md` (Arbeitsweise mit drawDB), `docs/ENTWURF-DATENMODELL.md` mit Datenarten und
   acht Widersprüchen zu beschlossenen Konzepten samt Richtungsentscheiden vom 28.11.2026 (Issues #126–#130); Vermerk «Datenmodell und Ansichten» in `AGENTS.md`. Status ENTWURF.
+- **DS25 GUI-Prototypen live auf DEV (EduKSX-UI #131, 07.12.2026):** Lebenszyklus je Baustein mit Reiter «Verwendet in», SQLite auf dem eigenen DEV-Server mit Abgleich zu GitHub, alle 41 Bausteine aus dem INTRANET.
 - **Konzept Codex (#119, Entscheide 26.11.2026):** neues `docs/KONZEPT-CODEX.md` mit CX1–CX8 – öffentlich wie Glossary
   (Funktionsliste ZU PRÜFEN), Anmeldung wie Glossary, Einbindung bei Gemeinden per JS-Baustein, iFrame oder API, eigenes
   CSS je Gemeinde nur für die Einbettung (Ausnahme DS14 zu DS4), optionale Mustersystematik mit Zuordnung und

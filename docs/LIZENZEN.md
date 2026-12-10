@@ -1,0 +1,24 @@
+# Lizenzen
+
+Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.py --lizenzen` – nicht von Hand bearbeiten. Die Spalte «Vermarkten» sagt, ob ein vermarktetes bzw. kostenpflichtiges Angebot die Komponente so einsetzen darf (ja, nein, prüfen).
+
+## Dieses Projekt
+
+| Komponente | Verwendung | Lizenz | Vermarkten |
+|---|---|---|---|
+| [EduKSX-Architektur](https://github.com/MarkusKeller8200/eduksx-architektur) | Dieses Projekt | GPL-3.0-or-later (spec/: GPL-3.0-or-later OR MIT) | ❔ offen |
+
+## Im Programm bzw. auf dem Server enthalten
+
+| Komponente | Verwendung | Lizenz | Vermarkten |
+|---|---|---|---|
+| [Inter (Schrift)](https://github.com/rsms/inter) | Schrift der Übersichtsseite site/ (selbst gehostet, aus EduKSX-UI) | OFL-1.1 | ❔ offen |
+| [EduKSX-UI (Tokens und Icons)](https://github.com/MarkusKeller8200/EduKSX-UI) | Farben (tokens.json) und Modul-Icons der Übersichtsseite site/ | MIT | ❔ offen |
+
+## Bau, Tests und Entwicklung (nicht ausgeliefert)
+
+| Komponente | Verwendung | Lizenz | Vermarkten |
+|---|---|---|---|
+| [jsonschema (Python)](https://github.com/python-jsonschema/jsonschema) | Prüfung der Schemas unter spec/ in den Tests (#3) | MIT | ❔ offen |
+
+**Noch zu klären (Vermarkten):** jsonschema (Python), Inter (Schrift), EduKSX-UI (Tokens und Icons)
