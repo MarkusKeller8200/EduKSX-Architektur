@@ -66,14 +66,14 @@ Massgebend sind die Datenklassen nach [KONZEPT-DB-GUIDELINE.md](KONZEPT-DB-GUIDE
 
 Die Felder der heute eingesetzten Schulverwaltung wurden dem Entwurf zugeordnet (227 Exportfelder): 54 liegen im
 Entwurf, 77 sind Angaben von Bezugspersonen (dieselben Tabellen über die Beziehung), 33 sind berechnet, 63 gehören in
-Fachmodule (Schullaufbahn und Statistik, Gesundheit, sonderpädagogische Massnahmen, Konto, Abgleich, Nachrichten,
-Finanzen).
+Fachmodule (Schullaufbahn, Statistik und sonderpädagogische Massnahmen in `registry`, #151; Gesundheit in `healthcare`;
+Konto, Abgleich, Nachrichten, Finanzen).
 
 ## 6. Widersprüche zu beschlossenen Konzepten und Entscheide vom 28.11.2026
 
 Die Projektverantwortliche hat am 28.11.2026 im Chat je Widerspruch die **Richtung** entschieden. Die beschlossenen
-Konzepte sind damit noch **nicht** geändert; dafür gibt es je ein Issue `konzept-anpassung` (Status `triage`,
-Umsetzung erst nach Freigabe).
+Konzepte werden über je ein Issue `konzept-anpassung` geändert. **Übernommen am 10.12.2026:** W2 und W7 (#127, #151), W6
+(#130). Noch nicht übernommen: W1 (#126), W3 (#128), W4 und W5 (#129).
 
 | Nr. | Widerspruch | Entscheid 28.11.2026 | Issue |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ Umsetzung erst nach Freigabe).
 | W4 | Entwurf: Stufe «erhöhter Schutz». Beschlossen: fünf Datenklassen (B2) | **Merkmal «erhöhter Schutz»** zur Klasse «personenbezogen»; B2 behält fünf Klassen | #129 |
 | W5 | Entwurf: eigene Massnahmentabelle. Beschlossen: Verschlüsselung (B6), Leseprotokoll (B11), `read_sensitive` (RO3) | **Nur die Lücken:** heikle Felder standardmässig nicht in Export, Suche und Schnittstellen | #129 |
 | W6 | Entwurf: Katalog «Verwendung» mit Rechten je Verwendung. Beschlossen: Personengruppen ohne Rechte, Rechte nur aus Rollen (KONZEPT-ROLLEN §2, RO3) | **Verwendung = Personengruppe.** Liste um Mitarbeitende und Behördenmitglied ergänzen; Mehrfachzugehörigkeit mit Zeitraum; Rechte nur aus Rollen | #130 |
-| W7 | Entwurf: neue Module. Beschlossen: Schlüssel nur aus dem Register | **`registry` und `health` als «geplant» eintragen;** `people` entfällt (W1) | #127 |
+| W7 | Entwurf: neue Module. Beschlossen: Schlüssel nur aus dem Register | **`registry` und `health` als «geplant» eintragen;** `people` entfällt (W1). Am 10.12.2026 eingetragen als `registry` (aktiv, Repo vorhanden) und `healthcare` (statt `health`, wegen `/health`) | #127 |
 | W8 | Pflichtspalten nach A3a und Mandant nicht ausgeschrieben | bleibt so, bis feststeht, in welchem Schema die Tabellen liegen (Hinweis im Kopf der DBML-Datei) | – |
 
 Die DBML-Datei ist auf diese Entscheide angepasst: Personengruppen statt Verwendungen, alle Referenzlisten als Tabellen
@@ -95,7 +95,8 @@ Nicht abgeglichen wurden KONZEPT-CORE, KONZEPT-IDENT, KONZEPT-ANMELDUNG und KONZ
 ## 7. Weitere offene Punkte
 
 - Geburtsdatum im Kern oder in People.
-- Lehrperson als eigene Verwendung oder aus der Zugehörigkeit zu einer Klasse abgeleitet.
+- ~~Lehrperson als eigene Verwendung oder aus der Zugehörigkeit zu einer Klasse abgeleitet.~~ Entschieden: Lehrperson ist
+  eine eigene Personengruppe (`teacher`, RO5); die Lehrperson einer Klasse führt `registry` (#151).
 - Notizen am Kontakt beibehalten oder in die Fachmodule verlegen (Freitext umgeht den Schutz).
 - Heimatort als Freitext ohne zuordenbare Gemeinde.
 - Nutzungsbedingungen der Quellen für Referenzdaten prüfen.
@@ -115,3 +116,4 @@ Abbilder des Entwurfs; private Arbeitsflächen der Projektverantwortlichen. Mass
 
 - 28.11.2026: Entwurf aus dem Chat abgelegt (#124).
 - 28.11.2026: Richtungsentscheide W1–W8; DBML angepasst; Issues #126–#130 angelegt.
+- 10.12.2026: W2, W6 und W7 in die Konzepte übernommen (#127, #130, #151).

@@ -1,6 +1,6 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
-Stand: 25.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide RO1–RO4);
+Stand: 10.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
 
 Baut auf der bestehenden Mechanik auf: Rollen je Modul und Organisation, geprüft wird auf Rechte (DB B4); Scopes
@@ -17,19 +17,36 @@ dieselben Regeln für Befristung, Stellvertretung und Austritt. Eine Schule kann
 - keine Rollen über Module hinweg («Admin überall»); Ausnahme bleibt der Super-Admin aus Ident
 - keine Rollenlogik im Client; geprüft wird immer serverseitig (API C2)
 
-## 2. Personengruppen (BESCHLOSSEN)
+## 2. Personengruppen (BESCHLOSSEN, RO5, RO6)
 
 Personengruppen beschreiben, **wer** jemand ist; sie geben keine Rechte. Rechte kommen nur aus Rollen.
 
-| Gruppe | Quelle | Typische Rollen |
-| --- | --- | --- |
-| Schulleitung | Ident / Connect | `admin` in Intranet, Staffing, Timetable |
-| Verwaltung | Ident / Connect | `editor` bzw. `admin` in Verwaltungsmodulen |
-| Lehrperson | Ident / Connect (Edulog-Rolle Lehrperson) | `reader`, `editor` in fachlichen Modulen |
-| Schülerin, Schüler | Connect (Edulog `pupil`) | nur nach RO4 |
-| Eltern, Erziehungsberechtigte | Connect (Edulog `legal_guardian`) | nur nach RO4, nur über Portal |
-| IT | Ident | `admin`; Super-Admin nur aus Ident mit zweitem Faktor |
-| Extern (Ärztin, Zahnarzt, Behörde, Anbieter) | Portal bzw. Servicekonto | nur Portal bzw. Scopes |
+| Gruppe | Wert | Edulog-Rolle | Quelle | Typische Rollen |
+| --- | --- | --- | --- | --- |
+| Schulleitung | `school_management` | `principal` | Ident / Connect | `admin` in Intranet, Staffing, Timetable |
+| Verwaltung | `administration` | `administration` | Ident / Connect | `editor` bzw. `admin` in Verwaltungsmodulen |
+| Lehrperson | `teacher` | `teacher` | Ident / Connect | `reader`, `editor` in fachlichen Modulen |
+| Mitarbeitende | `employee` | – | Ident / Connect | je Modul |
+| Behördenmitglied | `board_member` | – | Ident / Connect | je Modul |
+| Schülerin, Schüler | `student` | `pupil` | Connect | nur nach RO4 |
+| Eltern, Erziehungsberechtigte | `guardian` | `legal_guardian` | Connect | nur nach RO4, nur über Portal |
+| IT | `it` | `technician` | Ident | `admin`; Super-Admin nur aus Ident mit zweitem Faktor |
+| Extern (Ärztin, Zahnarzt, andere Behörde, Anbieter) | `external` | – | Portal bzw. Servicekonto | nur Portal bzw. Scopes |
+
+Die Edulog-Rolle `other` und eine leere Rolle ergeben keine Personengruppe. Die Abbildung auf Rollen in Ident bleibt, wie
+in [KONZEPT-IDENT.md](KONZEPT-IDENT.md) §2.1 beschlossen.
+
+**Ein Begriff, ein Katalog (RO5):** Die «Verwendung» eines Kontakts im [Entwurf Datenmodell](ENTWURF-DATENMODELL.md) ist die
+Personengruppe. Eine Person kann **mehreren Personengruppen gleichzeitig** angehören, jede Zugehörigkeit hat einen
+**Zeitraum** (`valid_from`, `valid_until`; leeres Ende = offen). Beispiel: Mutter eines Schülers und zugleich
+Behördenmitglied.
+
+**Zulassung je Modul (RO6):** Ein Modul erhält aus `connect` nur Kontakte der Personengruppen, die für dieses Modul
+zugelassen sind. Beispiel: Time erhält Mitarbeitende und Lehrpersonen, aber keine Schülerinnen, Schüler oder Eltern. Die
+Zulassung begrenzt, welche Daten ein Modul bekommt; sie gibt **niemandem Zugang und keine Rechte** (Rollen: §3, Minderjährige: §7).
+
+OFFEN (mit #43, #126): wo die Zulassung gepflegt wird (Steckbrief des Moduls oder Katalog in `connect`) und ob
+Schulleitung, Verwaltung, Lehrpersonen und IT zusätzlich als `employee` geführt werden.
 
 ## 3. Standardrollen (BESCHLOSSEN, RO1)
 
@@ -147,8 +164,11 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO2 | Namensschema der Rechte | `<ressource>.<aktion>` mit Fachaktionen / nur vier Aktionen / mit Modul | `<ressource>.<aktion>`, Fachaktionen mit Zuordnung zu einer Scope-Aktion | BESCHLOSSEN 25.11.2026 |
 | RO3 | Datenebene | Feldgruppen + Teilmengen / nur Teilmengen / je Modul | Feldgruppen (`*_sensitive`) und Geltungsbereiche, Policy-Baustein in Core | BESCHLOSSEN 25.11.2026 |
 | RO4 | Minderjährige | Freigabe je Modul / vorerst kein Zugang / Eltern auch im Intranet | SuS nur eigene Daten, Eltern nur Kinder und nur über Portal, Freigabe je Modul; löst W7 | BESCHLOSSEN 25.11.2026 |
+| RO5 | Personengruppen | Werte wie Datenmodell / wie Edulog | ein Katalog, ergänzt um `employee` und `board_member`; Werte wie im Datenmodell mit Zuordnung zu Edulog; mehrere Gruppen je Person mit Zeitraum | BESCHLOSSEN 10.12.2026 (#130) |
+| RO6 | Kontakte je Modul | feste Regel / Empfehlung / keine | Modul erhält nur Kontakte der zugelassenen Personengruppen | BESCHLOSSEN 10.12.2026 (#130) |
 
 ## 11. Verlauf
 
 - 25.11.2026: Konzept angelegt (#77), RO1–RO4 im Chat entschieden.
 - 26.11.2026: Befehl `eduksx:rollen-rechte` beschlossen; Reihenfolge der Umsetzung in Core nach API G3.
+- 10.12.2026: RO5 und RO6 im Chat entschieden: Personengruppen ergänzt, Werte, Mehrfachzugehörigkeit, Zulassung je Modul (#130).

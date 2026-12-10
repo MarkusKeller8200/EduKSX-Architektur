@@ -1,6 +1,6 @@
 # Module der EduKSX-Plattform – Übersicht und Systemgrenzen
 
-Stand: 13.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** für Zweck und Kurzbeschreibung (Chat
+Stand: 10.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** für Zweck und Kurzbeschreibung (Chat
 13.11.2026); Abgrenzungen und Plugin-Integration **EMPFOHLEN**, bis das jeweilige Modul-Konzept sie bestätigt.
 
 Schlüssel, Repos und Status führt allein das [Modulregister](REGISTER-MODULE.md). Icons aus dem EduKSX-Icon-Set, einzige Quelle
@@ -17,6 +17,8 @@ verweisen direkt dorthin; dieses Repo hält keine Kopien mehr (seit 22.11.2026).
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-glossary-color.svg" width="32" alt=""> | EduKSX-Glossary | `glossary` | Verzeichnis von Begriffen und Abkürzungen | wenig | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-codex-color.svg" width="32" alt=""> | EduKSX-Codex | `codex` | systematische Rechtssammlung jeder Gemeinde, später Gegenüberstellung mehrerer Gemeinden | wenig | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-connect-color.svg" width="32" alt=""> | EduKSX-Connect | `connect` | verbinden und synchronisieren verschiedener Systeme; Stammdaten und ID-Zuordnung | viele | aktiv (Repo EduKSX-Connect) |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-registry-color.svg" width="32" alt=""> | EduKSX-Registry | `registry` | Klasseneinteilung, Schullaufbahn, sonderpädagogische Massnahmen und Statistik der Lernenden | viele, besonders schützenswert | aktiv (Repo EduKSX-Registry) |
+| | EduKSX-Healthcare | `healthcare` | Gesundheitsangaben, Schularzt, Schulzahnarzt (Icon fehlt noch) | viele, besonders schützenswert | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-licence-color.svg" width="32" alt=""> | EduKSX-Licence | `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | viele | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-timetable-color.svg" width="32" alt=""> | EduKSX-Timetable «Stundenplan» | `timetable` | Planen von Stundenplänen: SuS, LP, Räume und Lektionen | viele | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-staffing-color.svg" width="32" alt=""> | EduKSX-Staffing «Einsatzplanung» | `staffing` | Planen von Mitarbeitenden und vor allem Lehrpersonen | viele | geplant |
@@ -38,7 +40,9 @@ um `connect`.
 ```text
  Plattform-Grundlagen      core · ident · ops
  Eigenständig, offen       glossary · codex
- Schulische Stammdaten     connect ─┬─ licence
+ Schulische Stammdaten     connect ─┬─ registry
+                                    ├─ healthcare
+                                    ├─ licence
                                     ├─ timetable
                                     └─ staffing
  Dienste für Mitarbeitende time · shop · sign
@@ -89,7 +93,32 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
   (M365/Entra, Google, Apple School Manager, Escola, CMI, LMVZ …); Abgleich mit Protokoll und Ereignissen (#43).
 - **Nicht:** keine Anmeldung (→ `ident`, das für `connect` ein Zielsystem ist), keine Lizenzlogik (→ `licence`),
   keine Stundenpläne, keine Termine im Schuljahr (→ `planner`). `connect` ist führend für das Schuljahr (ID, Beginn,
-  Ende; #115).
+  Ende; #115). Keine Zuteilung der Lernenden zu Klassen und keine Schullaufbahn (→ `registry`), keine
+  Gesundheitsangaben (→ `healthcare`). Klassen und Schulhäuser selbst führt `connect` (DB-E17, W2).
+
+### registry – Klasseneinteilung und Schullaufbahn
+- **Macht:** Fachmodul zu den Lernenden auf Basis der Stammdaten aus `connect` (beschlossen 28.11.2026 und 06.12.2026,
+  #127, #151). Konzept im Repo EduKSX-Registry:
+  [KONZEPT-REGISTRY.md](https://github.com/MarkusKeller8200/EduKSX-Registry/blob/main/docs/KONZEPT-REGISTRY.md).
+  - Klasseneinteilung: Lernende je Schuljahr einer Klasse zuteilen, mit Zeitraum
+  - Lehrperson der Klasse: eigene Tabelle in `registry`, Synchronisation über `connect` möglich
+  - Schullaufbahn: Eintritt, Übertritt, Promotion bzw. Repetition, Austritt
+  - sonderpädagogische Massnahmen: Werte wo nötig verschlüsselt, mindestens mit Rollen geschützt
+  - Statistik zu Lernenden, Klassen und Schulhäusern
+  - Ereignisse: meldet Zuteilungen als `registry.<objekt>.<verb>` (API B7); Brauchbarkeit nach der ersten Nutzung prüfen
+  - Betriebsart: isoliert je Schule; mehrere Schulen mit einer öffentlichen Instanz müssen möglich bleiben
+    (Mandantentrennung je Organisation, DB B1)
+  - Löschfrist Übertrittsdaten: zum Löschen vorschlagen, wenn die Rekursfrist abgelaufen ist und das Schuljahr begonnen
+    hat, plus 30 Tage; nach der ersten Nutzung überprüfen
+- **Nicht:** keine Führung von Personen, Klassen und Schulhäusern (→ `connect`), keine Gesundheitsangaben
+  (→ `healthcare`; befristete Ausnahme: Rückseite des Übertrittsformulars, bis `healthcare` besteht), keine Stundenpläne
+  (→ `timetable`), keine Konten (→ `ident`).
+
+### healthcare – Gesundheit
+- **Macht:** Gesundheitsangaben der Lernenden einschliesslich gesundheitlicher Notfallangaben, Schularzt und
+  Schulzahnarzt; durchgehend Datenklasse «besonders schützenswert» (DB B2). Geplant, noch ohne Konzept (#127).
+- **Nicht:** keine Notfallkontakte wie Name und Nummer (→ `connect`), keine sonderpädagogischen Massnahmen
+  (→ `registry`), kein Zugang für Ärztinnen und Zahnärzte (→ `portal`).
 
 ### licence – Lizenzen und Zugänge
 - **Macht:** welche Person bzw. Klasse welche Software-Lizenz oder welchen Plattformzugang erhält; Zuweisung und
@@ -182,3 +211,5 @@ Web-Komponenten des Moduls; Versionierung der Plugin-Schnittstelle; Freigabe von
 - 13.11.2026: Icons für intranet, timetable, staffing, ops freigegeben.
 - 22.11.2026: Sichtbare Namen nach M1 (EduKSX-UI KONZEPT-MARKE): alle `EduKSX-<Begriff>` mit deutschem Untertitel.
   Neues Modul `planner` EduKSX-Planner «Jahresplanung».
+- 10.12.2026: `registry` und `healthcare` aufgenommen, Abgrenzung zu `connect` (#127); Entscheide vom 06.12.2026 zu
+  `registry` (#151).

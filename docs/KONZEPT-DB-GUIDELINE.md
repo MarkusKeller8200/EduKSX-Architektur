@@ -582,6 +582,10 @@ Sprachen, Schulstufen) werden nicht in mehreren Modulen gepflegt, sondern – we
 Tabelle; deutsche Labels nach A8). **Stammdaten einer Organisation** – Schulhäuser, Klassen, Fächer, Zuordnung von
 Personen – führt `connect` und bietet sie über seine API an; andere Module halten nur Verweise (`platform_id`, E3).
 
+**Ausnahme `registry` (BESCHLOSSEN 06.12.2026, #127, #151):** Die Zuteilung der Lernenden zu Klassen und die Lehrperson der
+Klasse führt `registry` in eigenen Tabellen, mit Verweisen auf Personen und Klassen aus `connect`. Klassen und Schulhäuser
+selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist möglich.
+
 ### E5 Versionsbindung und Konformitätstests
 
 - Jedes Modul nennt in seinem Datenmodell, nach welcher **Version dieses Standards** es arbeitet (z. B. «DB-Standard
@@ -649,7 +653,7 @@ Personen – führt `connect` und bietet sie über seine API an; andere Module h
 | DB-E18 | Sicherung präzisiert | RPO/RTO bleiben, PITR für PostgreSQL im Betrieb; Restore-Test monatlich automatisch mit Prüfprotokoll; Dateien mit Versionierung + restic; Wiederherstellung je Organisation Pflicht für zentrale Module (C2) | BESCHLOSSEN 22.11.2026 (#74) |
 | DB-E19 | Zuordnung der Datenklassen zum Kanton Zürich | Spalte in B2 nach KONZEPT-DATENSCHUTZ-ZH DZ1 | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
-| DB-E17 | Gemeinsame Stammdaten | Codelisten in `eduksx/core`, Stammdaten der Organisation in `connect` (E4) | BESCHLOSSEN 22.11.2026 (#73) |
+| DB-E17 | Gemeinsame Stammdaten | Codelisten in `eduksx/core`, Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.

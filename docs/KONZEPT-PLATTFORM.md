@@ -69,7 +69,7 @@ Dieses Papier legt fest:
 | Betriebsart | Beispiele | Instanzen | Datenbank | Öffentlich |
 | --- | --- | --- | --- | --- |
 | zentral | Glossary, Rechtssammlung | eine für alle | PostgreSQL | Lesen ohne Login |
-| isoliert | Intranet, Stundenplan | je Kunde | SQLite (klein) bzw. PostgreSQL | nie |
+| isoliert | Intranet, Stundenplan, Registry | je Kunde | SQLite (klein) bzw. PostgreSQL | nie |
 
 Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über Konfiguration und Einstellungen.
 
@@ -153,7 +153,7 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   **CloudEvents 1.0** JSON, Zustellung mit Wiederholung und Ausgangswarteschlange.
 - Arten (mit Modulschlüssel nach API B7): `ident.user.updated`, `ident.user.disabled`, `ident.user.deleted`,
   `ident.organization.created`, `ident.organization.updated`, `ident.organization.deleted`, `ident.membership.added`,
-  `ident.membership.removed`, `ident.role.changed`.
+  `ident.membership.removed`, `ident.role.changed`. Ereignisse anderer Module: [API-Standard](KONZEPT-API-GUIDELINE.md) B7.
 - Module verarbeiten idempotent (Ereignis-ID), weisen Ereignisse älter als 5 Minuten ab.
 - Maschinenlesbar in [`spec/`](../spec/README.md) (#3). Signatur: `EduKSX-Signature: t=<Unix-Sekunden>,v1=<hex>`
   über `<t>.<Body>` (SP6). Arten mit Präfix und Feld `role` (S1) BESCHLOSSEN 13.11.2026 (SP4/SP5; vorher ohne Präfix

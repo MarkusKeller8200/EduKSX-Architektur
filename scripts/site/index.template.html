@@ -107,11 +107,11 @@ h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 .35rem;font-weight:650}
 .ln.daten{border-color:var(--brand-orange)}.ln.dienst{border-color:var(--brand-blue)}.ln.plugin{border-color:var(--brand-violet)}.ln.offen{border-top-style:dashed;border-color:var(--muted-foreground)}
 .graphwrap{overflow-x:auto;border:1px solid var(--border);border-radius:.75rem;background:var(--muted)}
 .graph{display:block;width:100%;min-width:56rem;height:auto;font-family:Inter,system-ui,sans-serif}
-.graph .node rect{fill:var(--card);stroke:var(--border);stroke-width:1.5}
-.graph .node.hub rect{fill:var(--primary);stroke:var(--primary)}
+.graph .node>rect{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+.graph .node.hub>rect{fill:var(--primary);stroke:var(--primary)}
 .graph .node.hub .t,.graph .node.hub .s,.graph .node.hub .gi{fill:var(--primary-foreground);color:var(--primary-foreground)}
-.graph .node.extern rect{fill:none;stroke:var(--muted-foreground);stroke-dasharray:5 4}
-.graph .node.band rect{fill:var(--secondary);stroke:none}
+.graph .node.extern>rect{fill:none;stroke:var(--muted-foreground);stroke-dasharray:5 4}
+.graph .node.band>rect{fill:var(--secondary);stroke:none}
 .graph .node.band .t,.graph .node.band .s{fill:var(--secondary-foreground)}
 .graph .node.band .gi{color:var(--secondary-foreground)}
 .graph .gi{color:var(--foreground)}
@@ -119,7 +119,7 @@ h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 .35rem;font-weight:650}
 .graph .s{font-size:12px;fill:var(--muted-foreground)}
 .graph .edge{stroke-width:2.5;transition:opacity .15s}
 .graph .node{cursor:pointer;transition:opacity .15s}
-.graph .node:focus{outline:none}.graph .node:focus-visible rect{stroke:var(--ring);stroke-width:3}
+.graph .node:focus{outline:none}.graph .node:focus-visible>rect{stroke:var(--ring);stroke-width:3}
 .graph.fokus .edge:not(.an),.graph.fokus .node:not(.an){opacity:.15}
 .small{font-size:.875rem;margin-top:1rem}
 .edgelist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem 1.5rem;margin-top:.5rem}
@@ -356,6 +356,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
       <div class="mod">{{icon:sign}}<div><h3>Sign <span class="badge plan">geplant</span></h3><p>Dokumente unterschreiben</p><code>sign</code></div></div>
       <div class="mod">{{icon:staffing}}<div><h3>Staffing <span class="badge plan">geplant</span></h3><p>Einsatzplanung der Lehrpersonen</p><code>staffing</code></div></div>
       <div class="mod">{{icon:planner}}<div><h3>Planner <span class="badge ok">✓ aktiv</span></h3><p>Jahresplanung, Jahreskalender</p><code>planner</code><p class="links"><a href="https://github.com/MarkusKeller8200/EduKSX-Planner">Repo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> EduKSX-Planner</span></a></p></div></div>
+      <div class="mod">{{icon:registry}}<div><h3>Registry <span class="badge ok">✓ aktiv</span></h3><p>Klasseneinteilung, Schullaufbahn, Statistik</p><code>registry · isoliert</code><p class="links"><a href="https://github.com/MarkusKeller8200/EduKSX-Registry">Repo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="vh"> EduKSX-Registry</span></a></p></div></div>
+      <div class="mod">{{icon:healthcare}}<div><h3>Healthcare <span class="badge plan">geplant</span></h3><p>Gesundheitsangaben, Schularzt, Schulzahnarzt</p><code>healthcare</code></div></div>
     </div>
   </div>
 </section>
