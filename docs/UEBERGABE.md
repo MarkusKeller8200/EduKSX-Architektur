@@ -53,6 +53,7 @@ Issues #71–#80, Grundlage [LUECKENANALYSE-0.4.0.md](LUECKENANALYSE-0.4.0.md). 
 
 - Blueprint von 0.8.1 auf 0.10.0: Release-Regel, Workflow `issue-status`, `docs/GITHUB-ABLAUF.md` auf Vorlagenstand,
   Meldeweg in SECURITY.md, `[datenschutz]` gemäss PROJEKTSTART und neu `docs/DATENSCHUTZ.md` (alle Punkte OFFEN).
+- `pruefungen` ist neu Pflichtprüfung vor dem Merge; Block «Deployment» in `blueprint.toml` ausgeschaltet (Zeilen `#~`).
 - Vor dem nächsten finalen Release braucht es einen Meilenstein «X.Y.Z – …» ohne offene Issues.
 - Nach dem Merge legt «Einstellungen anwenden» das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären» an.
 

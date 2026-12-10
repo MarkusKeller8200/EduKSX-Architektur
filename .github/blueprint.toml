@@ -74,7 +74,7 @@ pr_pflicht = "auto"               # Änderungen am Standard-Branch nur über Pul
 web_commit_signoff = "auto"       # Sign-off bei Commits im Browser (DCO); auto: öffentlich an
 secret_scanning = "auto"          # Secret Scanning + Push-Schutz; auto: öffentlich an (privat kostenpflichtig)
 branch_schutz = true              # Rulesets: Standard-Branch nicht löschen/force-pushen, Versions-Tags v* unveränderlich
-pflicht_pruefungen = []           # Status-Checks vor dem Merge (Job-Namen, z. B. ["pruefungen"]); start.py: team/öffentlich → ["pruefungen"]
+pflicht_pruefungen = ["pruefungen"] # Status-Checks vor dem Merge (Job-Namen, z. B. ["pruefungen"]); start.py: team/öffentlich → ["pruefungen"]
 lineare_historie = "auto"         # keine Merge-Commits auf dem Standard-Branch; auto: öffentlich an
 branch_schutz_ohne = ""            # Pflicht-Begründung, wenn branch_schutz = false (sonst Konformität «nicht bestanden»)
 
@@ -292,61 +292,61 @@ platzhalter = false
 # eintragen; leere Variablen und fehlende Secrets erscheinen unter «Von Hand». Nicht benötigte Einträge entfernen.
 #
 # Umgebungen (Environments)
-[[umgebungen]]
-name = "test"
-nur_branches = ["main"]
-
-[[umgebungen]]
-name = "produktion"
-pruefer = true                    # Deployment nur nach Freigabe durch die Eigentümerin / den Eigentümer
-nur_branches = ["main"]
-nur_tags = ["v*"]
-wartezeit = 0                     # Minuten Wartezeit vor dem Deployment
-
+#~ [[umgebungen]]
+#~ name = "test"
+#~ nur_branches = ["main"]
+#~
+#~ [[umgebungen]]
+#~ name = "produktion"
+#~ pruefer = true                    # Deployment nur nach Freigabe durch die Eigentümerin / den Eigentümer
+#~ nur_branches = ["main"]
+#~ nur_tags = ["v*"]
+#~ wartezeit = 0                     # Minuten Wartezeit vor dem Deployment
+#~
 # Variablen (nicht geheim); bereich = "actions" (ganzes Repository) oder "umgebung:<name>"
-[[variablen]]
-name = "APP_URL"
-wert = ""                         # z. B. https://test.example.org
-bereich = "umgebung:test"
-
-[[variablen]]
-name = "APP_URL"
-wert = ""                         # z. B. https://www.example.org
-bereich = "umgebung:produktion"
-
-[[variablen]]
-name = "DEPLOY_HOST"
-wert = ""                         # z. B. server.example.org
-bereich = "umgebung:produktion"
-
-[[variablen]]
-name = "DEPLOY_USER"
-wert = ""                         # z. B. deploy
-bereich = "umgebung:produktion"
-
-[[variablen]]
-name = "DEPLOY_PFAD"
-wert = ""                         # z. B. /srv/app
-bereich = "umgebung:produktion"
-
+#~ [[variablen]]
+#~ name = "APP_URL"
+#~ wert = ""                         # z. B. https://test.example.org
+#~ bereich = "umgebung:test"
+#~
+#~ [[variablen]]
+#~ name = "APP_URL"
+#~ wert = ""                         # z. B. https://www.example.org
+#~ bereich = "umgebung:produktion"
+#~
+#~ [[variablen]]
+#~ name = "DEPLOY_HOST"
+#~ wert = ""                         # z. B. server.example.org
+#~ bereich = "umgebung:produktion"
+#~
+#~ [[variablen]]
+#~ name = "DEPLOY_USER"
+#~ wert = ""                         # z. B. deploy
+#~ bereich = "umgebung:produktion"
+#~
+#~ [[variablen]]
+#~ name = "DEPLOY_PFAD"
+#~ wert = ""                         # z. B. /srv/app
+#~ bereich = "umgebung:produktion"
+#~
 # Secrets (Werte nie hier; aus Umgebungsvariablen gleichen Namens, sonst unter «Von Hand»)
 # bereich = "actions", "umgebung:<name>", "codespaces", "dependabot" oder "agents" (Copilot Coding Agent)
-[[secrets]]
-name = "DEPLOY_SSH_KEY"
-bereich = "umgebung:produktion"
-beschreibung = "privater SSH-Schlüssel für das Deployment auf den Server"
-
-[[secrets]]
-name = "DEPLOY_KNOWN_HOSTS"
-bereich = "umgebung:produktion"
-beschreibung = "Ausgabe von ssh-keyscan des Servers"
-
+#~ [[secrets]]
+#~ name = "DEPLOY_SSH_KEY"
+#~ bereich = "umgebung:produktion"
+#~ beschreibung = "privater SSH-Schlüssel für das Deployment auf den Server"
+#~
+#~ [[secrets]]
+#~ name = "DEPLOY_KNOWN_HOSTS"
+#~ bereich = "umgebung:produktion"
+#~ beschreibung = "Ausgabe von ssh-keyscan des Servers"
+#~
 # Deploy-Keys (öffentlicher Schlüssel als Datei; ohne Datei erscheint die Anleitung als offener Punkt)
-[[deploy_keys]]
-titel = "Server – Pull"
-zweck = "Server holt den Code per git pull"
-nur_lesen = true
-oeffentlicher_schluessel = ""     # z. B. "~/.ssh/projekt-server.pub"
+#~ [[deploy_keys]]
+#~ titel = "Server – Pull"
+#~ zweck = "Server holt den Code per git pull"
+#~ nur_lesen = true
+#~ oeffentlicher_schluessel = ""     # z. B. "~/.ssh/projekt-server.pub"
 # --- /Deployment
 
 # --- Weitere Beispiele (bei Bedarf einkommentieren) ----------------------------------------------------------
@@ -383,7 +383,7 @@ recht = ["IDG (Kanton Zürich)", "DSG"] # anwendbares Recht, z. B. ["IDG (Kanton
 oeffentliches_organ = true        # Anwendung für ein öffentliches Organ (Schule, Gemeinde, Kanton, Bund)
 
 [betrieb]
-# Reines Konzept-Repository: keine Umgebungen (Block «Deployment» weiter oben nicht in Gebrauch).
+# Reines Konzept-Repository: keine Umgebungen (Block «Deployment» weiter oben ausgeschaltet).
 umgebungen = []
 # Desktop: Kanäle statt Umgebungen – «entwicklung» (Developer Release: Artefakte aus main), «beta» (Vorabversion
 # X.Y.Z-beta.N, Pre-Release) und «stabil» (finale Version X.Y.Z)
