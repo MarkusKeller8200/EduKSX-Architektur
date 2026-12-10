@@ -74,7 +74,7 @@ pr_pflicht = "auto"               # Änderungen am Standard-Branch nur über Pul
 web_commit_signoff = "auto"       # Sign-off bei Commits im Browser (DCO); auto: öffentlich an
 secret_scanning = "auto"          # Secret Scanning + Push-Schutz; auto: öffentlich an (privat kostenpflichtig)
 branch_schutz = true              # Rulesets: Standard-Branch nicht löschen/force-pushen, Versions-Tags v* unveränderlich
-pflicht_pruefungen = []           # Status-Checks vor dem Merge (Job-Namen, z. B. ["pruefungen"]); start.py: team/öffentlich → ["pruefungen"]
+pflicht_pruefungen = ["pruefungen"] # Status-Checks vor dem Merge (Job-Namen, z. B. ["pruefungen"]); start.py: team/öffentlich → ["pruefungen"]
 lineare_historie = "auto"         # keine Merge-Commits auf dem Standard-Branch; auto: öffentlich an
 branch_schutz_ohne = ""            # Pflicht-Begründung, wenn branch_schutz = false (sonst Konformität «nicht bestanden»)
 
@@ -150,6 +150,10 @@ vorabversionen_aufraeumen = false
 # Release. Sie brauchen «workflow_dispatch» mit der Eingabe «tag» (z. B. v0.2.0). Nötig, weil ein Release, das
 # «release» mit dem GITHUB_TOKEN anlegt, «on: release: published» nicht auslöst (#46).
 nach_release = []
+# Release-Regel (#120): eine finale Version erst, wenn ihr Release-Meilenstein «X.Y.Z – …» existiert, keine offenen
+# Issues mehr hat und keines auf «_3 Beta-Test» steht; danach schliesst release.yml den Meilenstein und legt den
+# nächsten an. Vorabversionen brauchen nur den Meilenstein, DEV-Versionen (X.Y.Z-dev.N) bekommen nie ein Release.
+meilenstein_pflicht = true
 
 [release_dateien]
 # Dateien am Release, vor allem Installer von Desktop-Anwendungen. Ein Workflow aus versionierung.release_nach lädt
@@ -288,61 +292,61 @@ platzhalter = false
 # eintragen; leere Variablen und fehlende Secrets erscheinen unter «Von Hand». Nicht benötigte Einträge entfernen.
 #
 # Umgebungen (Environments)
-[[umgebungen]]
-name = "test"
-nur_branches = ["main"]
-
-[[umgebungen]]
-name = "produktion"
-pruefer = true                    # Deployment nur nach Freigabe durch die Eigentümerin / den Eigentümer
-nur_branches = ["main"]
-nur_tags = ["v*"]
-wartezeit = 0                     # Minuten Wartezeit vor dem Deployment
-
+#~ [[umgebungen]]
+#~ name = "test"
+#~ nur_branches = ["main"]
+#~
+#~ [[umgebungen]]
+#~ name = "produktion"
+#~ pruefer = true                    # Deployment nur nach Freigabe durch die Eigentümerin / den Eigentümer
+#~ nur_branches = ["main"]
+#~ nur_tags = ["v*"]
+#~ wartezeit = 0                     # Minuten Wartezeit vor dem Deployment
+#~
 # Variablen (nicht geheim); bereich = "actions" (ganzes Repository) oder "umgebung:<name>"
-[[variablen]]
-name = "APP_URL"
-wert = ""                         # z. B. https://test.example.org
-bereich = "umgebung:test"
-
-[[variablen]]
-name = "APP_URL"
-wert = ""                         # z. B. https://www.example.org
-bereich = "umgebung:produktion"
-
-[[variablen]]
-name = "DEPLOY_HOST"
-wert = ""                         # z. B. server.example.org
-bereich = "umgebung:produktion"
-
-[[variablen]]
-name = "DEPLOY_USER"
-wert = ""                         # z. B. deploy
-bereich = "umgebung:produktion"
-
-[[variablen]]
-name = "DEPLOY_PFAD"
-wert = ""                         # z. B. /srv/app
-bereich = "umgebung:produktion"
-
+#~ [[variablen]]
+#~ name = "APP_URL"
+#~ wert = ""                         # z. B. https://test.example.org
+#~ bereich = "umgebung:test"
+#~
+#~ [[variablen]]
+#~ name = "APP_URL"
+#~ wert = ""                         # z. B. https://www.example.org
+#~ bereich = "umgebung:produktion"
+#~
+#~ [[variablen]]
+#~ name = "DEPLOY_HOST"
+#~ wert = ""                         # z. B. server.example.org
+#~ bereich = "umgebung:produktion"
+#~
+#~ [[variablen]]
+#~ name = "DEPLOY_USER"
+#~ wert = ""                         # z. B. deploy
+#~ bereich = "umgebung:produktion"
+#~
+#~ [[variablen]]
+#~ name = "DEPLOY_PFAD"
+#~ wert = ""                         # z. B. /srv/app
+#~ bereich = "umgebung:produktion"
+#~
 # Secrets (Werte nie hier; aus Umgebungsvariablen gleichen Namens, sonst unter «Von Hand»)
 # bereich = "actions", "umgebung:<name>", "codespaces", "dependabot" oder "agents" (Copilot Coding Agent)
-[[secrets]]
-name = "DEPLOY_SSH_KEY"
-bereich = "umgebung:produktion"
-beschreibung = "privater SSH-Schlüssel für das Deployment auf den Server"
-
-[[secrets]]
-name = "DEPLOY_KNOWN_HOSTS"
-bereich = "umgebung:produktion"
-beschreibung = "Ausgabe von ssh-keyscan des Servers"
-
+#~ [[secrets]]
+#~ name = "DEPLOY_SSH_KEY"
+#~ bereich = "umgebung:produktion"
+#~ beschreibung = "privater SSH-Schlüssel für das Deployment auf den Server"
+#~
+#~ [[secrets]]
+#~ name = "DEPLOY_KNOWN_HOSTS"
+#~ bereich = "umgebung:produktion"
+#~ beschreibung = "Ausgabe von ssh-keyscan des Servers"
+#~
 # Deploy-Keys (öffentlicher Schlüssel als Datei; ohne Datei erscheint die Anleitung als offener Punkt)
-[[deploy_keys]]
-titel = "Server – Pull"
-zweck = "Server holt den Code per git pull"
-nur_lesen = true
-oeffentlicher_schluessel = ""     # z. B. "~/.ssh/projekt-server.pub"
+#~ [[deploy_keys]]
+#~ titel = "Server – Pull"
+#~ zweck = "Server holt den Code per git pull"
+#~ nur_lesen = true
+#~ oeffentlicher_schluessel = ""     # z. B. "~/.ssh/projekt-server.pub"
 # --- /Deployment
 
 # --- Weitere Beispiele (bei Bedarf einkommentieren) ----------------------------------------------------------
@@ -373,13 +377,13 @@ oeffentlicher_schluessel = ""     # z. B. "~/.ssh/projekt-server.pub"
 # docs/DATENSCHUTZ.md mit offenen Punkten (Datenfluss, Aufbewahrung, Zugriffe, Drittanbieter/KI, Backups); bei
 # «besonders schützenswert» oder öffentlichen Organen zusätzlich ein Issue «DSFA bzw. Vorabkontrolle klären».
 # Der Blueprint sagt nichts über Datenschutzkonformität aus – das ist Aufgabe des Projekts.
-daten = ""                        # "keine Personendaten", "Personendaten" oder "besonders schützenswert"; leer = nicht erhoben
-schutzbedarf = ""                 # "öffentlich", "intern", "vertraulich", "geheim"
-recht = []                        # anwendbares Recht, z. B. ["IDG (Kanton Zürich)"] oder ["DSG"]
-oeffentliches_organ = false       # Anwendung für ein öffentliches Organ (Schule, Gemeinde, Kanton, Bund)
+daten = "besonders schützenswert" # "keine Personendaten", "Personendaten" oder "besonders schützenswert"; leer = nicht erhoben
+schutzbedarf = "vertraulich"      # "öffentlich", "intern", "vertraulich", "geheim"
+recht = ["IDG (Kanton Zürich)", "DSG"] # anwendbares Recht, z. B. ["IDG (Kanton Zürich)"] oder ["DSG"]
+oeffentliches_organ = true        # Anwendung für ein öffentliches Organ (Schule, Gemeinde, Kanton, Bund)
 
 [betrieb]
-# Reines Konzept-Repository: keine Umgebungen (Block «Deployment» weiter oben nicht in Gebrauch).
+# Reines Konzept-Repository: keine Umgebungen (Block «Deployment» weiter oben ausgeschaltet).
 umgebungen = []
 # Desktop: Kanäle statt Umgebungen – «entwicklung» (Developer Release: Artefakte aus main), «beta» (Vorabversion
 # X.Y.Z-beta.N, Pre-Release) und «stabil» (finale Version X.Y.Z)
@@ -414,3 +418,15 @@ blueprint = ""                    # Quelle des Blueprints (owner/name), leer = M
 # vorschlagen (Release-Notes, Konflikte bei im Projekt angepassten Dateien). Token: BLUEPRINT_ADMIN_TOKEN zusätzlich mit
 # «Contents», «Pull requests» und «Workflows» (Read and write), sonst ohne Workflow-Dateien.
 workflow = true
+# Kanal (#120): «stabil» = nur finale Blueprint-Versionen; «beta» = auch Vorabversionen X.Y.Z-beta.N (nur für ein
+# Testprojekt, Beta gehört auf TEST, nie in alle Projekte).
+kanal = "stabil"
+
+[paket_releases]
+# Pakete, die das Projekt als Datei aus einem GitHub-Release bezieht (Adresse …/releases/download/vX.Y.Z/…tgz in
+# package.json). Dependabot erkennt sie nicht; der Workflow «Pakete aus Releases» prüft täglich das neueste Release und
+# schlägt eine neuere Version als PR vor (CHANGELOG-Einträge, «**Übernahme nötig**» oben). Leer = Workflow nicht
+# einrichten. «kennung»: Präfix der Baustein-Kennungen im CHANGELOG des Pakets (z. B. "EDX-UI"); Einträge, deren
+# Kennung im eigenen Code vorkommt, werden im PR hervorgehoben.
+# Beispiel: pakete = [{ name = "@eduksx/ui", repo = "MarkusKeller8200/EduKSX-UI", kennung = "EDX-UI" }]
+pakete = []
