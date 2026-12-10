@@ -1,7 +1,7 @@
 """Erzeugt die SVG-Grafik «Wie die Module zusammenarbeiten» (Quelle: docs/MODULE-UEBERSICHT.md §2–4)."""
 import math
 
-W, H = 1130, 700
+W, H = 1130, 790
 NW, NH = 166, 52
 
 # key: (x, y, Name, Untertitel, Art)  Art: modul | hub | extern
@@ -18,12 +18,16 @@ NODES = {
     "timetable": (1035, 410, "Timetable", "Stundenplan", "modul"),
     "staffing": (1035, 520, "Staffing", "Einsatzplanung", "modul"),
     "connect": (820, 440, "Connect", "Stammdaten, Sync", "hub"),
+    "registry": (700, 620, "Registry", "Klassen, Laufbahn", "modul"),
+    "healthcare": (940, 620, "Healthcare", "Gesundheit", "modul"),
     "extern": (560, 440, "Fremdsysteme", "M365, ASM, Escola, CMI …", "extern"),
     "time": (560, 540, "Time", "Zeiterfassung", "modul"),
     "ops": (100, 480, "Ops", "Leitstand", "modul"),
 }
 # (von, nach, Art, Text für die Liste)  Art: daten | dienst | plugin | offen
 EDGES = [
+    ("connect", "registry", "daten", "Connect liefert Personen, Klassen und Schulhäuser an Registry"),
+    ("connect", "healthcare", "daten", "Connect liefert Personen an Healthcare"),
     ("connect", "licence", "daten", "Connect liefert Personen und Klassen an Licence"),
     ("connect", "timetable", "daten", "Connect liefert Personen und Klassen an Timetable"),
     ("connect", "staffing", "daten", "Connect liefert Personen an Staffing"),
@@ -44,8 +48,8 @@ EDGES = [
 ]
 FARBE = {"daten": "var(--brand-orange)", "dienst": "var(--brand-blue)", "plugin": "var(--brand-violet)",
          "offen": "var(--muted-foreground)"}
-BANDS = [("ident", 590, "Ident", "Anmeldung für alle Module – optional, lokales Login ist Standard"),
-         ("core", 645, "eduksx/core", "gemeinsame Bausteine in jedem Modul")]
+BANDS = [("ident", 680, "Ident", "Anmeldung für alle Module – optional, lokales Login ist Standard"),
+         ("core", 735, "eduksx/core", "gemeinsame Bausteine in jedem Modul")]
 BAND_X, BAND_W, BAND_H = 17, 1096, 42
 
 
@@ -65,7 +69,7 @@ def esc(t):
 def svg(icon):
     out = [f'<svg class="graph" viewBox="0 0 {W} {H}" role="img" aria-labelledby="g-titel g-desc">',
            '<title id="g-titel">Wie die EduKSX-Module zusammenarbeiten</title>',
-           '<desc id="g-desc">Connect liefert Stammdaten an Licence, Timetable, Staffing, Portal und Ident und gleicht sie mit '
+           '<desc id="g-desc">Connect liefert Stammdaten an Registry, Healthcare, Licence, Timetable, Staffing, Portal und Ident und gleicht sie mit '
            'Fremdsystemen ab. Shop übergibt Lizenzen an Licence. Intranet, Portal, Codex und Flow nutzen Sign. Portal übergibt Formulare an Flow, Planner liefert Termine an Flow und Timetable, Staffing liefert Stellvertretungen an Timetable. Intranet bindet '
            'Glossary und Codex als Plugins ein. Alle Module nutzen Core und optional Ident. Die Liste unter der Grafik '
            'nennt alle Verbindungen.</desc>', '<defs>']

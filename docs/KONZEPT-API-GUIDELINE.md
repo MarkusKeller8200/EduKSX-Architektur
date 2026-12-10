@@ -438,6 +438,12 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
 - Eingehende Webhooks (z. B. Unterschriften im Intranet) prüfen die Signatur je Anbieter, laufen ohne Token, aber mit
   Abruflimit und eigener Protokollierung.
 
+**Ereignisse der Module** (Arten von Ident: Plattform S4):
+
+| Modul | Arten | Inhalt | Status |
+| --- | --- | --- | --- |
+| `registry` | `registry.<objekt>.<verb>` | Zuteilungen der Lernenden, nur IDs; die einzelnen Arten legt das Modul in seinem Vertrag fest | BESCHLOSSEN 06.12.2026 (#151); Brauchbarkeit nach der ersten Nutzung prüfen |
+
 ---
 
 ## C · Sicherheit und Datenschutz

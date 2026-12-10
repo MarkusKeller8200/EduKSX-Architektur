@@ -16,6 +16,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Module `registry` und `healthcare` (#127, #151):** im Register und in der Modulübersicht mit Abgrenzung zu `connect`; Schlüssel
+  `healthcare` statt `health` (Verwechslung mit `/health`). Entscheide zu `registry` vom 06.12.2026: Betriebsart, Lehrperson der
+  Klasse, sonderpädagogische Massnahmen, Ereignisse (API B7), Löschfrist.
+- **Personengruppen (#130):** KONZEPT-ROLLEN RO5 (Mitarbeitende und Behördenmitglied, englische Werte mit Edulog-Zuordnung, mehrere
+  Gruppen je Person mit Zeitraum) und RO6 (Modul erhält nur Kontakte zugelassener Personengruppen).
 - **Entwurf Datenmodell Kontakt-Kern (#124):** `docs/datenmodell/kontakt-kern.dbml` (DBML, 31 Tabellen, 16 Enums, Namen nach
   DB-Standard A1), `docs/datenmodell/README.md` (Arbeitsweise mit drawDB), `docs/ENTWURF-DATENMODELL.md` mit Datenarten und
   acht Widersprüchen zu beschlossenen Konzepten samt Richtungsentscheiden vom 28.11.2026 (Issues #126–#130); Vermerk «Datenmodell und Ansichten» in `AGENTS.md`. Status ENTWURF.

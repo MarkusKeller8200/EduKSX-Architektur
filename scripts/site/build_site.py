@@ -29,7 +29,10 @@ css = (
 
 
 def icon(key: str) -> str:
-    svg = (UI / f"icons/svg/eduksx-{key}.svg").read_text(encoding="utf-8")
+    datei = UI / f"icons/svg/eduksx-{key}.svg"
+    if not datei.is_file():  # geplantes Modul ohne eigenes Icon: Zeichen der Plattform
+        datei = UI / "icons/svg/eduksx.svg"
+    svg = datei.read_text(encoding="utf-8")
     svg = re.sub(r"<title>.*?</title>\s*", "", svg, flags=re.S)
     svg = svg.replace('role="img"', 'aria-hidden="true" focusable="false" class="ico"')
     return re.sub(r">\s+<", "><", svg.strip())

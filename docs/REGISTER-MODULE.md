@@ -1,6 +1,6 @@
 # Modulregister der EduKSX-Plattform
 
-Stand: 25.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
+Stand: 10.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
 
 Einzige Quelle für die **Modulschlüssel**. DB-Standard (E1) und API-Standard (G2) verweisen hierher. Änderungen nur per
 Pull Request.
@@ -38,7 +38,13 @@ Beschreibung, Abgrenzung und Icons je Modul: [MODULE-UEBERSICHT.md](MODULE-UEBER
 | `staffing` | Einsatzplanung von Mitarbeitenden und vor allem Lehrpersonen | EduKSX-Staffing | – | offen | geplant |
 | `flow` | fachliche Abläufe: Schritte, Zuständigkeiten und Fristen, die Vorgänge in den anderen Modulen aufrufen | EduKSX-Flow | EduKSX-Flow | offen | aktiv (Repo angelegt, Prototyp in EduKSX-Prototyp) |
 | `planner` | Jahreskalender und Jahresplanung: Ferien, Anlässe, Spezialwochen, Organisationsplanung | EduKSX-Planner | EduKSX-Planner | offen | aktiv (Repo angelegt, noch leer) |
+| `registry` | Klasseneinteilung, Schullaufbahn, sonderpädagogische Massnahmen und Statistik der Lernenden | EduKSX-Registry | EduKSX-Registry | isoliert (mehrere Schulen je Instanz möglich, #151) | aktiv (Repo vorhanden; #127) |
+| `healthcare` | Gesundheitsangaben, Schularzt, Schulzahnarzt | EduKSX-Healthcare | – | offen | geplant (#127) |
 | `services` | Produktfamilie | – | – | – | reserviert (noch nicht definiert) |
+
+**`healthcare` statt `health` (BESCHLOSSEN 10.12.2026, #127):** Der Richtungsentscheid vom 28.11.2026 nannte `health`. Vergeben
+wurde `healthcare`, weil jedes Modul unter `/health` seinen Zustand meldet (Plattform S5) und beides in Protokollen und
+Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.
 
 **Kein Modul:** Repo **EduKSX-Suite** (angelegt 13.11.2026, leer) ist das Verteilpaket für das Selbst-Hosting (Installer, Update-Dienst,
 VM-Vorlage; [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md)) und erhält keinen Modulschlüssel. Ebenso ohne Schlüssel
