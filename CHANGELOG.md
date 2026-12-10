@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-DESIGN: DS35 Lucide-Bediensymbole über `@eduksx/ui`, Nutzung je Modul automatisch erfasst (EduKSX-UI #195).
 - Blueprint auf 0.8.1 nachgeführt: Skripte, Workflows `pruefungen`, `konformitaet`, `codeql-erweitert`, neu `formatieren.py`; `blueprint.toml` mit `ci.umgebung` und `konformitaet.melden` (#159).
 - KONZEPT-DESIGN: DS31 Seitenleiste aus dem Menü des INTRANET (EduKSX-UI #174).
 
