@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Übersichtsseite: eigenes Icon für `healthcare` (Schild mit Herz, EduKSX-UI #202).
 - `docs/LIZENZEN.md` neu erzeugt (Format von Blueprint 0.10.0 mit markiertem Block; Komponenten unverändert, #161).
 - Blueprint auf 0.10.0 nachgeführt (#166): Release-Regel (finale Version nur mit leerem Meilenstein «X.Y.Z – …»), neuer Workflow `issue-status` (Status-Label beim Schliessen entfernen, bei offener Testliste wieder öffnen); `docs/GITHUB-ABLAUF.md` auf dem Stand der Vorlage, SECURITY.md mit «Report a vulnerability», `[datenschutz]` gemäss Projektstart und neu `docs/DATENSCHUTZ.md`; `pruefungen` als Pflichtprüfung vor dem Merge, ungenutzter Block «Deployment» in `blueprint.toml` ausgeschaltet.
 - KONZEPT-DESIGN: DS35 Lucide-Bediensymbole über `@eduksx/ui`, Nutzung je Modul automatisch erfasst (EduKSX-UI #195).
