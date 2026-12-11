@@ -67,6 +67,11 @@ Issues #71–#80, Grundlage [LUECKENANALYSE-0.4.0.md](LUECKENANALYSE-0.4.0.md). 
 
 ## Sitzungen
 
+### Sitzung 11.12.2026 – Blueprint 0.11.0 (#173)
+
+- Blueprint von 0.10.0 auf 0.11.0: Prüfsummen in `.github/blueprint/DATEIEN` (alle `ok`), neue Einstellungen mit Vorgabewert,
+  `docs/GITHUB-ABLAUF.md` auf Vorlagenstand. Keine eigene CI, kein eigener Release-Workflow.
+
 ### Sitzung 10.12.2026 – Blueprint 0.10.0 (#166)
 
 - Blueprint von 0.8.1 auf 0.10.0: Release-Regel, Workflow `issue-status`, `docs/GITHUB-ABLAUF.md` auf Vorlagenstand,

@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Blueprint auf 0.11.0 nachgeführt (#173): Prüfsummen der Blueprint-Dateien (`.github/blueprint/DATEIEN`), neue Einstellungen `release_workflow`, `eigene_dateien`, `[renovate]` mit Vorgabewert; `docs/GITHUB-ABLAUF.md` auf Vorlagenstand.
 - Übersichtsseite: eigenes Icon für `healthcare` (Schild mit Herz, EduKSX-UI #202).
 - `docs/LIZENZEN.md` neu erzeugt (Format von Blueprint 0.10.0 mit markiertem Block; Komponenten unverändert, #161).
 - Blueprint auf 0.10.0 nachgeführt (#166): Release-Regel (finale Version nur mit leerem Meilenstein «X.Y.Z – …»), neuer Workflow `issue-status` (Status-Label beim Schliessen entfernen, bei offener Testliste wieder öffnen); `docs/GITHUB-ABLAUF.md` auf dem Stand der Vorlage, SECURITY.md mit «Report a vulnerability», `[datenschutz]` gemäss Projektstart und neu `docs/DATENSCHUTZ.md`; `pruefungen` als Pflichtprüfung vor dem Merge, ungenutzter Block «Deployment» in `blueprint.toml` ausgeschaltet.
