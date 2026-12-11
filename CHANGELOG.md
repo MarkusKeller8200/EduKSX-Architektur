@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Dokumentierten Stack nachgeführt (#175): KONZEPT-STACK §3 (PHP 8.6 erschienen), §6 (Settings in Core 0.3.0 umgesetzt), §7 (Stand der Module 11.12.2026, Übergang auf PHP 8.5, Node 26, PostgreSQL 18 erledigt; verbleibende Abweichungen); STACK-GLOSSARY auf Glossary 0.22.0 und PHP 8.5.
 - Blueprint auf 0.11.0 nachgeführt (#173): Prüfsummen der Blueprint-Dateien (`.github/blueprint/DATEIEN`), neue Einstellungen `release_workflow`, `eigene_dateien`, `[renovate]` mit Vorgabewert; `docs/GITHUB-ABLAUF.md` auf Vorlagenstand.
 - Übersichtsseite: eigenes Icon für `healthcare` (Schild mit Herz, EduKSX-UI #202).
 - `docs/LIZENZEN.md` neu erzeugt (Format von Blueprint 0.10.0 mit markiertem Block; Komponenten unverändert, #161).

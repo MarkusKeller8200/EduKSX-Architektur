@@ -39,7 +39,7 @@ Mindestversionen für alle Module ab **31.12.2026**:
 
 | Komponente | Mindestversion | Fehlerkorrekturen bis | Nächster Wechsel spätestens |
 | --- | --- | --- | --- |
-| PHP | **8.5** | 31.12.2027 | PHP 8.6 bis 31.12.2027 |
+| PHP | **8.5** | 31.12.2027 | PHP 8.6 bis 31.12.2027 (erschienen 19.11.2026; Laravel 13 unterstützt PHP 8.3–8.6) |
 | Laravel | **13** | Q3 2027 | Laravel 14 bis Q3 2027 (verlangt PHP 8.4, erfüllt) |
 | Node.js (Build, Tests) | **26 LTS** | 27.10.2027 (Ende aktive LTS-Phase) | Node 28 bis 27.10.2027 |
 | PostgreSQL | **18** | 14.11.2030 | – (neue Major erst nach eigenem Entscheid) |
@@ -92,18 +92,21 @@ Muster aus dem Glossary (`App\Support\Settings`, #106, #366), als Baustein in **
 - **Rechte und Nachweis:** Ändern nur mit einem systemkritischen Recht, jede Änderung im Protokoll (DB A7).
 - **Herkunft sichtbar:** Die Administration zeigt je Wert «Umgebung», «Administration» oder «Vorgabe».
 - **Feature-Schalter** sind Einstellungen vom Typ `bool`; ein Schalter ohne Wirkung wird mit dem nächsten MINOR entfernt.
-- Kommt in Core, sobald das zweite Modul es braucht (Core 4.1) – Glossary und Intranet erfüllen das; Fahrplan in
-  [KONZEPT-CORE.md](KONZEPT-CORE.md) ZU PRÜFEN (Core-Minor nach 0.3).
+- **Umgesetzt** in `eduksx/core` 0.3.0 (26.11.2026, EduKSX-Core #31): `EduKSX\Core\Settings\Settings` mit Sperre durch
+  die## 7. Stand der Module und Übergang
 
-## 7. Stand der Module und Übergang
+Stand 11.12.2026 (Abgleich der Repos, #175). Der Übergang auf PHP 8.5, Node 26 und PostgreSQL 18 ist erledigt.
 
-| Modul | Heute | Bis 31.12.2026 umzustellen |
+| Modul | Heute | Offen |
 | --- | --- | --- |
-| Glossary | PHP ^8.4 (Image 8.4), Laravel 13, Inertia 3, React 19; CI mit Node 22 und PostgreSQL 16 | PHP 8.5, Node 26, PostgreSQL 18 in der CI |
-| Intranet (sek-intranet) | PHP ^8.3 (Image 8.4), Laravel 13, Inertia 3, React 19; CI mit Node 22 | PHP 8.5, Node 26 |
-| Core | PHP ^8.4, Laravel 13 | PHP-Anforderung auf 8.5 |
-| Ident (Brücke) | PHP ^8.4, Laravel 13 | PHP 8.5, Node 26 |
+| Glossary | PHP ^8.5 (Image 8.5), Laravel 13, Inertia 3, React 19, `eduksx/core` 0.8, `@eduksx/ui` 0.12; CI mit Node 26 und PostgreSQL 18 | Spectral und `oasdiff` laufen im Workflow `ci`, nicht in `ci:check`; axe-core fehlt (ST4) |
+| Registry | PHP ^8.5 (Image 8.5), Laravel 13, Inertia 3, React 19, `eduksx/core` 0.8, `@eduksx/ui` 0.10; CI mit Node 26 und PostgreSQL 18 | `@eduksx/ui` auf 0.12; Spectral nur im Workflow `ci`, `oasdiff` und axe-core fehlen (ST4) |
+| Intranet (sek-intranet) | PHP ^8.5 (Image 8.5), Laravel 13, Inertia 3, React 19, `@eduksx/ui` 0.1; CI mit Node 26; Daten als JSON-Dateien | `eduksx/core` nicht eingebunden; `@eduksx/ui` 0.1; Spectral, `oasdiff`, axe-core fehlen (ST4) |
+| Core | PHP ^8.5, Laravel 13; CI mit PostgreSQL 17 und 18 | – |
+| Ident (Brücke) | PHP ^8.5, Laravel 13, `eduksx/core` ^0.1, Tailwind und Vite ohne Inertia/React | Core-Version nachziehen; Oberfläche nach ST1 oder Eintrag im Ausnahmeregister klären |
 | übrige Module | noch ohne Code | starten direkt mit diesem Stand |
+
+ge Module | noch ohne Code | starten direkt mit diesem Stand |
 
 Die Umstellung ist ein Folgeauftrag je Modul-Repo (#83). Bis dahin ist keine Ausnahme nötig; ein Modul, das den
 31.12.2026 nicht schafft, braucht einen Eintrag im Ausnahmeregister.
@@ -121,3 +124,4 @@ Die Umstellung ist ein Folgeauftrag je Modul-Repo (#83). Bis dahin ist keine Aus
 ## 9. Verlauf
 
 - 25.11.2026: Konzept angelegt (#79), ST1–ST5 im Chat entschieden.
+- 11.12.2026: §3 Hinweis PHP 8.6, §6 Settings in Core umgesetzt, §7 Stand der Module nachgeführt (#175).
