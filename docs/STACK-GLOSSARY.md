@@ -1,6 +1,6 @@
 # Entwickler-Stack EduKSX-Glossary
 
-Stand 22.11.2026 (Glossary 0.18.0-beta.1 plus Merges bis #497). Reine Übersicht, keine Konzeptänderung; massgebend
+Stand 11.12.2026 (Glossary 0.22.0; Versionen nachgeführt, #175). Reine Übersicht, keine Konzeptänderung; massgebend
 sind die Dokumente im Repo [EduKSX-Glossary](https://github.com/MarkusKeller8200/EduKSX-Glossary) (`DEPLOY.md`,
 `docs/KONZEPT-DEPLOYMENT.md`) und für den Betrieb [MarKusSX-Operation](https://github.com/MarkusKeller8200/markussx-operation).
 Als bearbeitbares Whiteboard: [Entwickler-Stack EduKSX-Glossary](https://claude.ai/artifact/7rRR1wivpJYFbrAzQg1Bjw)
@@ -21,7 +21,7 @@ flowchart TB
         API["API-Client<br/>REST /api/v1"]
     end
 
-    subgraph App["Laravel 13 · PHP 8.4 · Docker"]
+    subgraph App["Laravel 13 · PHP 8.5 · Docker"]
         direction LR
         R1["Web + Inertia<br/>Seiten, Administration"]
         R2["API v1 · Sync<br/>Token, Scopes"]
