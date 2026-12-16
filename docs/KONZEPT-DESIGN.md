@@ -112,8 +112,9 @@ Intranet (#83), nicht rückwirkend.
   Jede Oberfläche wird in den **Pflicht-Ansichten** geprüft: Handy hoch und quer, Tablet hoch und quer,
   Darstellungsoptimiert, Breit, Voll, jeweils hell und dunkel. Die Testseite von EduKSX-UI schaltet sie direkt um.
 - **Seitenbreite verbindlich (DS15, EduKSX-UI #70):** Alle Module übernehmen das Konzept der Ansicht aus EduKSX-Glossary:
-  vier Stufen Mobil (384 px), Darstellungsoptimiert (1152 px, Vorgabe), Breit (1536 px), Voll; darstellungsoptimierte
-  Seiten (Detail, Konto, Anmeldung, Formulare) bleiben bei Breit und Voll auf 1152 px; Wahl nur im Browser gespeichert;
+  vier Stufen Mobil (384 px), Darstellungsoptimiert (1152 px, Vorgabe), Breit (1536 px), Voll; Höchststufe je
+  **Seitenart** (ergänzt 16.12.2026, EduKSX-UI #215): Info-Seiten bis Breit, Arbeitsseiten (Eingaben, Formulare,
+  Detailseiten, Tabellen, Listen) bis Voll, schmale Seiten (Anmeldung, Konto) immer 1152 px; Wahl nur im Browser gespeichert;
   ohne EduKSX-Plattform lauffähig. Weniger Stufen oder andere Breiten nur mit Entscheid in EduKSX-UI
   (KONZEPT-TOKENS 4.3).
 - **Farbschema verbindlich (DS16, EduKSX-UI #71):** Hell / Dunkel / Wie System (DS8), gespeichert nur in
@@ -155,7 +156,7 @@ Intranet (#83), nicht rückwirkend.
 | DS12 | GUI-Profile nach Modul- und Ansichtsart (Idee EduKSX-UI #23) | Regeltabelle im Guideline-Text von EduKSX-UI, ohne eigene Technik | BESCHLOSSEN 22.11.2026 |
 | DS13 | GUI-Tester (Idee EduKSX-UI #21) | Testseite von EduKSX-UI wird zum GUI-Tester ausgebaut: Erscheinungsbild, Themes in der Vorschau, je Baustein Beispiele, Versionen und Status, Überarbeitung, Wünsche (Regeln aus dem Intranet übernommen, nicht verlinkt) | BESCHLOSSEN 22.11.2026 |
 | DS14 | Eigenes CSS für eingebettete Inhalte bei Dritten | Ausnahme zu DS4 nur für die Codex-Einbettung auf Gemeinde-Homepages; CSS geprüft, im Baustein gekapselt, Kontrastprüfung warnt; Verantwortung bei der Gemeinde ([Codex](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) CX4) | BESCHLOSSEN 26.11.2026 |
-| DS15 | Seitenbreite (Ansicht) für alle Module (EduKSX-UI #70, Vorschlag Registry AD19) | Konzept von EduKSX-Glossary verbindlich: vier Stufen Mobil / Darstellungsoptimiert (Vorgabe) / Breit / Voll, darstellungsoptimierte Seiten bleiben schmal, nur `localStorage`, ohne Plattform; Einzelheiten EduKSX-UI KONZEPT-TOKENS 4.3 | BESCHLOSSEN 06.12.2026 |
+| DS15 | Seitenbreite (Ansicht) für alle Module (EduKSX-UI #70, Vorschlag Registry AD19) | Konzept von EduKSX-Glossary verbindlich: vier Stufen Mobil / Darstellungsoptimiert (Vorgabe) / Breit / Voll, Höchststufe je Seitenart: Info bis Breit, Arbeitsseiten (auch Formulare und Detailseiten) bis Voll, schmale Seiten immer darstellungsoptimiert (`viewWidthClass(view, kind)`, ergänzt mit EduKSX-UI #215, Wunsch Registry #303), nur `localStorage`, ohne Plattform; Einzelheiten EduKSX-UI KONZEPT-TOKENS 4.3 | BESCHLOSSEN 06.12.2026, Seitenart ergänzt 16.12.2026 (Auftrag Markus) |
 | DS16 | Farbschema-Speicherung und Zugänge für Externe (EduKSX-UI #71, Vorschlag Registry AD20/AD21) | Weg der Registry verbindlich: nur `localStorage` mit gleichem Speicher in allen Modulen (`eduksx:ansicht`, `eduksx:farbschema`, EduKSX-UI #72), kein Cookie, Skript gegen Aufblitzen, PDFs immer hell; Externe ohne Einschränkung (Ansicht und Farbschema umschaltbar); Glossary stellt um | BESCHLOSSEN 06.12.2026 |
 | DS17 | Kleinzahlregel in Statistiken (EduKSX-UI #73, Vorschlag Registry U33) | Pflicht für jedes Modul, das in Statistiken Personen zählt: Baustein `StatCount` («< 5» für 1–4, «–» für sekundär unterdrückte Zellen, 0 sichtbar), Schwelle je Modul mit Vorgabe 5, Unterdrückung im Backend, gilt für jede Ausgabe; Einzelheiten EduKSX-UI KONZEPT-BAUSTEINE 2.8 | BESCHLOSSEN 06.12.2026 |
 | DS18 | Schuljahr (EduKSX-UI #74, Vorschlag Registry U36) | Pflicht für alle Module mit Schuljahren: kurz «SJ 27/28», lang «Schuljahr 2027/28»; gespeichert nur das Startjahr; Stichtag je Modul (Vorgabe 1. August), Quelle einmalig durch den Admin (eigene Einstellung oder zentrales Modul, holen/abgleichen); TS in `@eduksx/ui`, PHP als Muster; EduKSX-UI Guideline §6.1 | BESCHLOSSEN 06.12.2026 |
@@ -197,3 +198,4 @@ Intranet (#83), nicht rückwirkend.
 - 08.12.2026: DS32 Fachbausteine aus EduKSX-Prototyp und Rest aus dem INTRANET (EduKSX-UI #183–#187).
 - 09.12.2026: DS36 Änderungen an die Module melden, nur Paketversion, «geändert in» automatisch aus dem CHANGELOG; DS25 angepasst (EduKSX-UI #197).
 - 13.12.2026: DS37 Ausrichtung der Seite Automatisch / Zentriert / Links (EduKSX-UI #212).
+- 16.12.2026: DS15 ergänzt um die Seitenart (Info bis Breit, Arbeitsseiten bis Voll, schmale Seiten), Formulare und Detailseiten dürfen neu «Voll» (EduKSX-UI #215).
