@@ -12,6 +12,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 - Die Bewertung stellt fest, wo Konzept und Umsetzung auseinanderlaufen (Core-Version, Werkzeuge des Betriebs, Datenbank,
   S2). Nachgeführt ist davon noch nichts.
 
+## Nachtrag 17.12.2026: Registry eigenständig (#183)
+
+- Entscheid im Chat: `registry` ist ein eigenständiges Modul und führt Lernende, Klassen und Lehrpersonen selbst.
+  Nachgeführt in Modulübersicht, Register und ENTWURF-DATENMODELL W2. **Offen:** DB-Standard E17 («`connect` führt Klassen
+  und Schulhäuser») widerspricht dem noch und wird mit #43 angepasst.
+
 ## Nachtrag 10.12.2026: Module registry und healthcare, Personengruppen (#127, #130, #151)
 
 - Register und Modulübersicht führen neu `registry` (aktiv) und `healthcare` (geplant, ohne Konzept und Icon). Der Schlüssel heisst

@@ -35,13 +35,17 @@ Leitlinie (Chat 13.11.2026): **Module mit wenig oder keinen Personendaten bleibe
 lassen sich auch ohne die übrige Plattform nutzen. Module, die von den schulischen Stammdaten leben, gruppieren sich
 um `connect`.
 
+**Ausnahme `registry` (BESCHLOSSEN 17.12.2026, #183):** `registry` gilt als eigenständiges Modul, obwohl es viele
+Personendaten hält. Es führt Lernende, Klassen und Lehrpersonen selbst und läuft ohne `connect`; `connect` entsteht
+später aus dem, was die Registry schon hat. Wann und wie `connect` die Stammdaten übernimmt, klärt #43.
+
 ## 2. Gruppen
 
 ```text
  Plattform-Grundlagen      core · ident · ops
  Eigenständig, offen       glossary · codex
- Schulische Stammdaten     connect ─┬─ registry
-                                    ├─ healthcare
+ Eigenständig, geschützt   registry (führt seine Stammdaten selbst, #183)
+ Schulische Stammdaten     connect ─┬─ healthcare
                                     ├─ licence
                                     ├─ timetable
                                     └─ staffing
@@ -97,8 +101,8 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
   Gesundheitsangaben (→ `healthcare`). Klassen und Schulhäuser selbst führt `connect` (DB-E17, W2).
 
 ### registry – Klasseneinteilung und Schullaufbahn
-- **Macht:** Fachmodul zu den Lernenden auf Basis der Stammdaten aus `connect` (beschlossen 28.11.2026 und 06.12.2026,
-  #127, #151). Konzept im Repo EduKSX-Registry:
+- **Macht:** eigenständiges Fachmodul zu den Lernenden (beschlossen 28.11.2026 und 06.12.2026, #127, #151). Seit
+  17.12.2026 (#183) führt es Lernende, Klassen und Lehrpersonen selbst, statt auf den Stammdaten aus `connect` aufzubauen. Konzept im Repo EduKSX-Registry:
   [KONZEPT-REGISTRY.md](https://github.com/MarkusKeller8200/EduKSX-Registry/blob/main/docs/KONZEPT-REGISTRY.md).
   - Klasseneinteilung: Lernende je Schuljahr einer Klasse zuteilen, mit Zeitraum
   - Lehrperson der Klasse: eigene Tabelle in `registry`, Synchronisation über `connect` möglich
@@ -110,7 +114,8 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
     (Mandantentrennung je Organisation, DB B1)
   - Löschfrist Übertrittsdaten: zum Löschen vorschlagen, wenn die Rekursfrist abgelaufen ist und das Schuljahr begonnen
     hat, plus 30 Tage; nach der ersten Nutzung überprüfen
-- **Nicht:** keine Führung von Personen, Klassen und Schulhäusern (→ `connect`), keine Gesundheitsangaben
+- **Nicht:** keine Stammdaten für andere Module (→ später `connect`, #43; bis dahin führt `registry` Personen, Klassen
+  und Schulhäuser nur für sich, #183), keine Gesundheitsangaben
   (→ `healthcare`; befristete Ausnahme: Rückseite des Übertrittsformulars, bis `healthcare` besteht), keine Stundenpläne
   (→ `timetable`), keine Konten (→ `ident`).
 
@@ -213,3 +218,4 @@ Web-Komponenten des Moduls; Versionierung der Plugin-Schnittstelle; Freigabe von
   Neues Modul `planner` EduKSX-Planner «Jahresplanung».
 - 10.12.2026: `registry` und `healthcare` aufgenommen, Abgrenzung zu `connect` (#127); Entscheide vom 06.12.2026 zu
   `registry` (#151).
+- 17.12.2026: `registry` als eigenständiges Modul eingeordnet; führt seine Stammdaten selbst (#183).
