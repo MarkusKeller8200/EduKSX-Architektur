@@ -33,6 +33,8 @@
 
 ## Offen bzw. geplant
 
+- **Architekturbewertung 17.12.2026** ([ARCHITEKTURBEWERTUNG-2026-12.md](ARCHITEKTURBEWERTUNG-2026-12.md)): Analyse, noch nicht beurteilt;
+  die Vorschläge sind keine Aufträge und werden erst nach Freigabe als Issue je Repository angelegt.
 - Meilenstein «Anpassungen aus der Umsetzung»: #36 PoC, #35 DPoP/mTLS, #34 RLS, #43 connect, #37 Probe-Modul,
   #51 Suite (Projektstart 14.11.2026 erledigt, Umsetzung in EduKSX-Suite #2–#8), #52 Plugin-Probe, #22 Datenschutz
 

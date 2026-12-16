@@ -20,6 +20,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Architekturbewertung Dezember 2026:** `docs/ARCHITEKTURBEWERTUNG-2026-12.md` mit drei Bildern (`docs/bilder/`) – Analyse der Plattform über neun Repositories (Basis, Frameworks, Schnittstellen, Deployment), 17 Befunde und 20 Vorschläge in vier Phasen. Gekürzte Fassung ohne Einzelheiten zu Sicherheit und Datenschutz; nichts umgesetzt.
 - **Module `registry` und `healthcare` (#127, #151):** im Register und in der Modulübersicht mit Abgrenzung zu `connect`; Schlüssel
   `healthcare` statt `health` (Verwechslung mit `/health`). Entscheide zu `registry` vom 06.12.2026: Betriebsart, Lehrperson der
   Klasse, sonderpädagogische Massnahmen, Ereignisse (API B7), Löschfrist.
