@@ -4,6 +4,26 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
+## Nachtrag 17.12.2026: Architekturbewertung
+
+- [ARCHITEKTURBEWERTUNG-2026-12.md](ARCHITEKTURBEWERTUNG-2026-12.md): reine Analyse über neun Repositories, **keine Konzeptänderung**
+  und keine Freigabe. Gekürzte Fassung (Repository ist öffentlich); Einzelheiten zu Sicherheit und Datenschutz bei
+  Projektverantwortliche:r.
+- Die Bewertung stellt fest, wo Konzept und Umsetzung auseinanderlaufen (Core-Version, Werkzeuge des Betriebs, Datenbank,
+  S2). Nachgeführt ist davon noch nichts.
+
+## Nachtrag 17.12.2026: PostgreSQL für Personendaten (#184)
+
+- Entscheid im Chat (KONZEPT-STACK ST6): Module mit Personendaten laufen im Betrieb auf PostgreSQL, SQLite nur noch für
+  Selbst-Hosting. Folge-Issues: EduKSX-Registry #333, MarKusSX-Operation #173 (beide `triage`). **Offen:** Glossary
+  (wenig Personendaten, heute SQLite mit Litestream auf prod) ist damit nicht entschieden.
+
+## Nachtrag 17.12.2026: Registry eigenständig (#183)
+
+- Entscheid im Chat: `registry` ist ein eigenständiges Modul und führt Lernende, Klassen und Lehrpersonen selbst.
+  Nachgeführt in Modulübersicht, Register und ENTWURF-DATENMODELL W2. **Offen:** DB-Standard E17 («`connect` führt Klassen
+  und Schulhäuser») widerspricht dem noch und wird mit #43 angepasst.
+
 ## Nachtrag 10.12.2026: Module registry und healthcare, Personengruppen (#127, #130, #151)
 
 - Register und Modulübersicht führen neu `registry` (aktiv) und `healthcare` (geplant, ohne Konzept und Icon). Der Schlüssel heisst

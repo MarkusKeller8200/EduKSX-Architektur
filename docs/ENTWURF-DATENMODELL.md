@@ -78,7 +78,7 @@ Konzepte werden über je ein Issue `konzept-anpassung` geändert. **Übernommen 
 | Nr. | Widerspruch | Entscheid 28.11.2026 | Issue |
 | --- | --- | --- | --- |
 | W1 | Entwurf: Kontakt-Kern als gemeinsame Tabellen. Beschlossen: Schema je Modul (E2), Personen über Modulgrenzen nur als Referenz (E3) | **`connect` führt die Kontaktdaten.** Andere Module halten nur die Personenreferenz aus Core (C7). Das Modell dieses Entwurfs wird Grundlage für das Konzept `connect` | #126, #43 |
-| W2 | Entwurf: Klassen und Schulhäuser im Kontakt-Kern. Beschlossen: führt `connect` (DB-E17) | **`connect` bleibt führend;** Fachmodul `registry` (Klasseneinteilung, Schullaufbahn, Statistik) arbeitet damit | #127 |
+| W2 | Entwurf: Klassen und Schulhäuser im Kontakt-Kern. Beschlossen: führt `connect` (DB-E17) | **`connect` bleibt führend;** Fachmodul `registry` (Klasseneinteilung, Schullaufbahn, Statistik) arbeitet damit. **Geändert 17.12.2026 (#183):** `registry` ist eigenständig und führt Klassen und Schulhäuser vorerst selbst; `connect` übernimmt später (#43), DB-E17 ist dafür noch anzupassen | #127, #183 |
 | W3 | Entwurf: Referenzdaten als Tabellen. Beschlossen: Codelisten als Code in `eduksx/core` (DB-E17) | **Alle Listen als Tabellen,** aktualisiert über den Update-Dienst der Suite; die Schule kann eigene Einträge hinzufügen sowie Einträge aktivieren und deaktivieren | #128 |
 | W4 | Entwurf: Stufe «erhöhter Schutz». Beschlossen: fünf Datenklassen (B2) | **Merkmal «erhöhter Schutz»** zur Klasse «personenbezogen»; B2 behält fünf Klassen | #129 |
 | W5 | Entwurf: eigene Massnahmentabelle. Beschlossen: Verschlüsselung (B6), Leseprotokoll (B11), `read_sensitive` (RO3) | **Nur die Lücken:** heikle Felder standardmässig nicht in Export, Suche und Schnittstellen | #129 |

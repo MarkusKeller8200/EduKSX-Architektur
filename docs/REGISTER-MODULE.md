@@ -42,6 +42,9 @@ Beschreibung, Abgrenzung und Icons je Modul: [MODULE-UEBERSICHT.md](MODULE-UEBER
 | `healthcare` | Gesundheitsangaben, Schularzt, Schulzahnarzt | EduKSX-Healthcare | – | offen | geplant (#127) |
 | `services` | Produktfamilie | – | – | – | reserviert (noch nicht definiert) |
 
+**`registry` eigenständig (BESCHLOSSEN 17.12.2026, #183):** `registry` läuft ohne `connect` und führt Lernende, Klassen und
+Lehrpersonen selbst; Einordnung in [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md) §1 und §2.
+
 **`healthcare` statt `health` (BESCHLOSSEN 10.12.2026, #127):** Der Richtungsentscheid vom 28.11.2026 nannte `health`. Vergeben
 wurde `healthcare`, weil jedes Modul unter `/health` seinen Zustand meldet (Plattform S5) und beides in Protokollen und
 Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.

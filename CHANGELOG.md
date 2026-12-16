@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **KONZEPT-STACK ST6 (#184, Entscheid 17.12.2026):** PostgreSQL im Betrieb für jedes Modul mit Personendaten, SQLite nur noch für Selbst-Hosting; Folge-Issues in EduKSX-Registry und MarKusSX-Operation.
+- **`registry` als eigenständiges Modul eingeordnet (#183, Entscheid 17.12.2026):** führt Lernende, Klassen und Lehrpersonen selbst; Modulübersicht (Leitlinie, Gruppen, Abgrenzung), Register und ENTWURF-DATENMODELL W2 nachgeführt. DB-Standard E17 bleibt bis #43 offen.
 - DS15 Seitenbreite um die Seitenart ergänzt: Info-Seiten bis Breit, Arbeitsseiten (auch Formulare und Detailseiten) bis Voll, schmale Seiten immer darstellungsoptimiert (EduKSX-UI #215).
 - Dokumentierten Stack nachgeführt (#175): KONZEPT-STACK §3 (PHP 8.6 erschienen), §6 (Settings in Core 0.3.0 umgesetzt), §7 (Stand der Module 11.12.2026, Übergang auf PHP 8.5, Node 26, PostgreSQL 18 erledigt; verbleibende Abweichungen); STACK-GLOSSARY auf Glossary 0.22.0 und PHP 8.5.
 - Blueprint auf 0.11.0 nachgeführt (#173): Prüfsummen der Blueprint-Dateien (`.github/blueprint/DATEIEN`), neue Einstellungen `release_workflow`, `eigene_dateien`, `[renovate]` mit Vorgabewert; `docs/GITHUB-ABLAUF.md` auf Vorlagenstand.
@@ -20,6 +22,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Architekturbewertung Dezember 2026:** `docs/ARCHITEKTURBEWERTUNG-2026-12.md` mit drei Bildern (`docs/bilder/`) – Analyse der Plattform über neun Repositories (Basis, Frameworks, Schnittstellen, Deployment), 17 Befunde und 20 Vorschläge in vier Phasen. Gekürzte Fassung ohne Einzelheiten zu Sicherheit und Datenschutz; nichts umgesetzt.
 - **Module `registry` und `healthcare` (#127, #151):** im Register und in der Modulübersicht mit Abgrenzung zu `connect`; Schlüssel
   `healthcare` statt `health` (Verwechslung mit `/health`). Entscheide zu `registry` vom 06.12.2026: Betriebsart, Lehrperson der
   Klasse, sonderpädagogische Massnahmen, Ereignisse (API B7), Löschfrist.
