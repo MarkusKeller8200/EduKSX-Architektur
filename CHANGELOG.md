@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **KONZEPT-STACK ST6 (#184, Entscheid 17.12.2026):** PostgreSQL im Betrieb für jedes Modul mit Personendaten, SQLite nur noch für Selbst-Hosting; Folge-Issues in EduKSX-Registry und MarKusSX-Operation.
 - **`registry` als eigenständiges Modul eingeordnet (#183, Entscheid 17.12.2026):** führt Lernende, Klassen und Lehrpersonen selbst; Modulübersicht (Leitlinie, Gruppen, Abgrenzung), Register und ENTWURF-DATENMODELL W2 nachgeführt. DB-Standard E17 bleibt bis #43 offen.
 - DS15 Seitenbreite um die Seitenart ergänzt: Info-Seiten bis Breit, Arbeitsseiten (auch Formulare und Detailseiten) bis Voll, schmale Seiten immer darstellungsoptimiert (EduKSX-UI #215).
 - Dokumentierten Stack nachgeführt (#175): KONZEPT-STACK §3 (PHP 8.6 erschienen), §6 (Settings in Core 0.3.0 umgesetzt), §7 (Stand der Module 11.12.2026, Übergang auf PHP 8.5, Node 26, PostgreSQL 18 erledigt; verbleibende Abweichungen); STACK-GLOSSARY auf Glossary 0.22.0 und PHP 8.5.

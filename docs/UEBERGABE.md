@@ -12,6 +12,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 - Die Bewertung stellt fest, wo Konzept und Umsetzung auseinanderlaufen (Core-Version, Werkzeuge des Betriebs, Datenbank,
   S2). Nachgeführt ist davon noch nichts.
 
+## Nachtrag 17.12.2026: PostgreSQL für Personendaten (#184)
+
+- Entscheid im Chat (KONZEPT-STACK ST6): Module mit Personendaten laufen im Betrieb auf PostgreSQL, SQLite nur noch für
+  Selbst-Hosting. Folge-Issues: EduKSX-Registry #333, MarKusSX-Operation #173 (beide `triage`). **Offen:** Glossary
+  (wenig Personendaten, heute SQLite mit Litestream auf prod) ist damit nicht entschieden.
+
 ## Nachtrag 17.12.2026: Registry eigenständig (#183)
 
 - Entscheid im Chat: `registry` ist ein eigenständiges Modul und führt Lernende, Klassen und Lehrpersonen selbst.
