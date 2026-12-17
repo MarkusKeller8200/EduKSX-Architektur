@@ -104,6 +104,23 @@ Issues #71–#80, Grundlage [LUECKENANALYSE-0.4.0.md](LUECKENANALYSE-0.4.0.md). 
 
 ## Sitzungen
 
+### Sitzung 17.12.2026 (10:40–11:10) – Blueprint 0.13.0 (PR #201)
+
+- Erledigt: Blueprint von 0.11.1 auf 0.13.0 über den Workflow «Blueprint aktualisieren», PR #201 als Squash gemergt.
+  Neu: Skill `.claude/skills/github-ablauf`, gekürzter AGENTS.md-Block, CLAUDE.md «Arbeitsweise» mit Link-vor-Kachel
+  und Status je Punkt, Seite «Repository-Einstellungen» (`site/einstellungen.html`, öffentlich).
+- Erledigt: Konflikte einzeln entschieden: `pages.yml`, `KONZEPT-VORLAGE.md`, `UNTERSTUETZEN.md` auf Vorlage;
+  `GITHUB-ABLAUF.md` um die neuen Abschnitte ergänzt; README mit Abschnitt «Unterstützen»; PROJEKTSTAND-Tabellen
+  ausgerichtet, Einleitung des Archivs angeglichen. Behalten: CHANGELOG, CONTRIBUTING, SECURITY, PR-Vorlage, Issue-Config.
+- Erledigt: «Einstellungen anwenden» grün; Konformität 40 bestanden, 0 offen.
+- Offen: Die gemeinsamen Skills aus EduKSX-Registry (`skills_quelle`) kamen nicht mit (alter Update-Workflow gab das
+  Token nicht weiter, in 0.13.0 behoben). Sie kommen mit dem nächsten Blueprint-Update.
+- Offen: `eigene_dateien` gilt nur für Blueprint-Skripte und Workflows, nicht für Vorlagen; die fünf behaltenen Dateien
+  erscheinen im nächsten Update-PR wieder als Hinweis.
+- Offen: Secret `BLUEPRINT_ADMIN_TOKEN` läuft am 23.12.2026 ab; nach Erneuerung in allen Repos neu eintragen.
+- Erledigt: «Preserve this repository» war schon eingeschaltet (im Browser geprüft), neu in `von_hand_erledigt`.
+- Offen (nach Bedarf): Social Preview, Projekt-Board, Codespaces, Interaction limits.
+
 ### Sitzung 11.12.2026 – Blueprint 0.11.0 (#173)
 
 - Blueprint von 0.10.0 auf 0.11.0: Prüfsummen in `.github/blueprint/DATEIEN` (alle `ok`), neue Einstellungen mit Vorgabewert,
