@@ -19,6 +19,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Doku
 
+- **Plan S3, S6 und S7 (#189, #190):** `docs/PLAN-S3-S6-S7-2026-12.md` beschreibt die Fälle für Konten in isolierten
+  Instanzen (Anlage beim ersten Login, SCIM zurückgestellt), drei Stufen für den Leitstand und zwei für den Modulwechsel,
+  je mit Folge-Issues in Core, Ident, UI und Operation. KONZEPT-PLATTFORM S3, S6 und S7 verweisen darauf.
 - **Ident: Vergleich der drei Wege (#191):** `docs/VERGLEICH-IDENT-2026-12.md` stellt Zitadel, fertige schlanke Dienste
   und eine eigene Lösung auf Laravel den Anforderungen gegenüber. **Entscheid 17.12.2026: Zitadel bleibt**, mit den Auflagen Z1–Z6
   (KONZEPT-IDENT §1).

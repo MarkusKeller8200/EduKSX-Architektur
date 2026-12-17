@@ -33,11 +33,11 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 | --- | --- | --- |
 | S1 Anmeldung (OIDC) | Ident liefert die Claims `eduksx_orgs` und `eduksx_roles`; OIDC-Client und JWT-Prüfung im Core fehlen | In Arbeit |
 | S2 Dienst-Token | Servicekonten mit modul-eigenen Tokens veröffentlicht (Core 0.5.0); Token-Wechsel gemergt (Core #163); JWT über JWKS folgt mit Ident | In Arbeit |
-| S3 SCIM | nichts umgesetzt | Offen |
+| S3 Konten in isolierte Instanzen | nichts umgesetzt; [Plan](PLAN-S3-S6-S7-2026-12.md) §1: Anlage beim ersten Login, SCIM zurückgestellt | Offen |
 | S4 Ereignisse | Empfang, Signatur und CloudEvent veröffentlicht (Core 0.2.0); Absender-Pflicht gemergt (Core #158); Versand aus Ident fehlt | In Arbeit |
 | S5 Steckbrief, `/health`, `/metrics` | Steckbrief und `/health` veröffentlicht (Core 0.2.0); `/metrics` gemergt (Core #161) | Im Test |
-| S6 Heartbeat und Aufträge | nur Schema in `spec/`; Glossary hat einen eigenen Update-Dienst | Offen |
-| S7 Modulwechsel und Navigation | nichts umgesetzt | Offen |
+| S6 Heartbeat und Aufträge | nur Schema in `spec/`; Glossary hat einen eigenen Update-Dienst; [Plan](PLAN-S3-S6-S7-2026-12.md) §2 | Offen |
+| S7 Modulwechsel und Navigation | nichts umgesetzt; [Plan](PLAN-S3-S6-S7-2026-12.md) §3 | Offen |
 | S8 Daten-APIs | je Modul: Glossary, Registry und Ident mit OpenAPI-Vertrag; kein gemeinsamer Baustein im Core | In Arbeit |
 
 **Betrieb:** Server, Werkzeuge, Zugang, Sicherung und Überwachung beschreibt nur MarKusSX-Operation

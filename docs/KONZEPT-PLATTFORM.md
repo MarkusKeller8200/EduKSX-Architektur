@@ -150,6 +150,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   der Ident-Brücke erst, wenn eine isolierte Instanz vorab angelegte Konten braucht (Ident I8, BESCHLOSSEN 22.11.2026).
 - Sperren/Löschen in Ident wird per SCIM bzw. Ereignis (S4) in der Instanz umgesetzt.
 - Nur die für die Instanz freigegebenen Personen werden übertragen.
+- **Umsetzungsplan (17.12.2026, #189):** Fälle von der ersten Anmeldung bis zur Löschung, Reihenfolge und Folge-Issues in
+  [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §1. SCIM bleibt zurückgestellt (I8).
 
 ### S4 · Ereignisse (Ident → Module)
 
@@ -181,11 +183,15 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   Aufträge signiert. Bei uns gehostete Instanzen aktualisiert Komodo (Operation); S6 gilt für selbst gehostete
   Instanzen mit deren Update-Dienst ([KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md)).
 - Images nur signiert aus der offiziellen Registry; Update mit Sicherung, Prüfung, Rücksprung.
+- **Umsetzungsplan (17.12.2026, #190):** drei Stufen, zuerst Zustand der Module in der Lagekarte des Betriebs, in
+  [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §2.
 
 ### S7 · Modulwechsel und Navigation
 
 - `GET /api/v1/me/modules` in Ident: Module, auf die die Person Zugriff hat (Name, URL, Symbol) – Grundlage für die
   gemeinsame Kopfzeile in allen Modulen.
+- **Umsetzungsplan (17.12.2026, #190):** zuerst Liste aus der Konfiguration, danach aus Ident, in
+  [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §3.
 
 ### S8 · Öffentliche Daten-APIs der Module
 

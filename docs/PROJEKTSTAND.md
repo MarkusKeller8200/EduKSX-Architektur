@@ -30,6 +30,8 @@
 
 ## Umsetzung in den Modul-Repos (Stand 17.12.2026)
 
+Der Plan zu den Schnittstellen S3, S6 und S7 steht in [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) (#189, #190); gebaut ist davon noch nichts. Status: Offen.
+
 Was je Konzept umgesetzt ist, steht in [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md) (#185). Veröffentlichte Versionen:
 
 - EduKSX-Core 0.8.0, EduKSX-UI 0.13.0, EduKSX-Ident 0.1.0, EduKSX-Glossary 0.23.0-beta.2, EduKSX-Registry 0.4.0,

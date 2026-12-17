@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 17.12.2026 (5): Plan S3, S6, S7 (#189, #190)
+
+- [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md): Fälle, Stufen, Reihenfolge. Folge-Issues (`triage`): EduKSX-Core
+  #184 und #185, EduKSX-Ident #64, EduKSX-UI #231, MarKusSX-Operation #189. Status: Im Test.
+- S6: Modul `ops` entsteht gemäss KONZEPT-LEITSTAND L6 erst mit dem ersten Kunden im Selbst-Hosting (Stufe 2 und 3);
+  bis dahin Stufe 1 (Zustand in der Lagekarte). Status: Offen.
+- Im Plan als «nicht beschlossen» markiert: Rückmeldung einer Löschung an Ident (F6), Bestandsabgleich (F7), Konto bei
+  fehlender Zuweisung (F1), Instanz ohne eingehende Verbindungen (F11). Status: Offen.
+
 ## Nachtrag 17.12.2026 (4): Vergleich Ident (#191)
 
 - [VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md): Zitadel behalten, fertiger schlanker Dienst oder eigene Lösung.
