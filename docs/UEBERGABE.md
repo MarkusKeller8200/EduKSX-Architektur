@@ -5,6 +5,11 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 17.12.2026 (6): Anmeldung AN6 (EduKSX-Core #162)
+
+- KONZEPT-ANMELDUNG §4 und §6: Schärfungen der föderierten Anmeldung als AN6 beschlossen. Status: 🟢 Erledigt.
+- Aufbewahrungsfrist des Sicherheitsprotokolls der Anmeldung. Status: Offen.
+
 ## Nachtrag 17.12.2026 (5): Plan S3, S6, S7 (#189, #190)
 
 - [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md): Fälle, Stufen, Reihenfolge. Folge-Issues (`triage`): EduKSX-Core

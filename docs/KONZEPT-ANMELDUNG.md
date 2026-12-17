@@ -67,7 +67,24 @@ zurückgesetzt werden sie nur per Befehl auf dem Server.
 - Schlüssel des Kontos: `issuer` + `subject`; für Entra ergänzend `tid`/`oid`. Eine gleiche E-Mail-Adresse allein verknüpft nie.
 - Einen zweiten Faktor des Anbieters erkennt das Modul nur an, wenn `acr`/`amr` ihn belegen und die Anerkennung für diesen Anbieter freigegeben ist; sonst verlangt das Modul seinen eigenen.
 - **Ident** liefert zusätzlich Organisationen und Rollen (Claims S1); **Entra/Google** liefern nur die Identität – Rollen vergibt das Modul (bzw. Zuordnung über Gruppen oder Domäne).
-- Abmelden: RP-initiated Logout; Back-Channel-Logout, wo der Anbieter ihn bietet (Ident: ja).
+- Abmelden: RP-initiated Logout; Back-Channel-Logout, wo der Anbieter ihn bietet (Ident: ja). Die Sitzung im Modul
+  endet zuerst, danach folgt die Abmeldung beim Anbieter; so bleibt keine Sitzung übrig, wenn der Anbieter ausfällt (AN6).
+
+Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
+[PLAN-OIDC-CLIENT-2026-12](https://github.com/MarkusKeller8200/EduKSX-Core/blob/main/docs/PLAN-OIDC-CLIENT-2026-12.md) §3):
+
+- Der Client ist vertraulich. `state` und `nonce` gelten einmalig und sind an die Sitzung gebunden; nach der Anmeldung
+  wird die Sitzungs-ID erneuert.
+- Zulässige Algorithmen sind fest RS256 und ES256; `none` und HS\* werden abgelehnt. Die `kid` muss in der Schlüsselmenge
+  des Anbieters stehen. Toleranz bei `exp` höchstens 60 Sekunden.
+- Entra ID: Der Aussteller aus der Konfiguration wird gegen `tid` geprüft; «common» ist nicht erlaubt.
+- Bestehende Konten bestätigen die Verknüpfung einmalig mit dem lokalen Passwort (2), Konten mit Verwaltungsrechten
+  zusätzlich mit dem zweiten Faktor. Die Bestätigung ist ratenbegrenzt; die Antwort verrät nicht, ob ein Konto besteht.
+- Neue Konten legt nur das Modul an. Ohne Zuweisung entsteht kein Datensatz
+  ([PLAN-S3-S6-S7-2026-12](PLAN-S3-S6-S7-2026-12.md) §5, D2).
+- Sicherheitsprotokoll mit fester Feldliste: Ereignis, Zeitpunkt, Anbieter, interne Konto-ID, Fehlercode. Nie das
+  Subjekt im Klartext, eine E-Mail-Adresse, ein Token oder Rohmeldungen des Anbieters. Die Aufbewahrungsfrist ist
+  **OFFEN** (entscheidet die projektverantwortliche Person).
 
 ## 5. Umsetzung
 
@@ -87,6 +104,7 @@ zurückgesetzt werden sie nur per Befehl auf dem Server.
 | AN3 | Regeln lokales Login | Tabelle 3 (Glossary plus NIST SP 800-63B-4) | BESCHLOSSEN 22.11.2026 |
 | AN4 | Externe mit Selbstregistrierung | Modus `mixed` als begründete Ausnahme je Modul | BESCHLOSSEN 22.11.2026 |
 | AN5 | Übergangsfrist, Sitzungsdauer, externe Passwortprüfung | Vorschläge übernommen: 30 Tage; 30 Min. Administration, 8 Std. sonst, absolut 12 Std.; externe Prüfung nur per Schalter (Vorgabe aus); Werte als Einstellungen | BESCHLOSSEN 26.11.2026 |
+| AN6 | Schärfungen der föderierten Anmeldung (4) | wie im Plan zum OIDC-Client vorgeschlagen übernommen; Prüfung der Signatur mit `firebase/php-jwt`, erste Anbieter Entra ID und allgemeines OIDC, Konten bleiben im Modul (`AccountResolver`) | BESCHLOSSEN 17.12.2026 |
 
 ## 7. Quellen
 
@@ -97,3 +115,4 @@ zurückgesetzt werden sie nur per Befehl auf dem Server.
 
 - 22.11.2026: Angelegt nach Entscheid W11 (Gesamtprüfung 0.4.0).
 - 26.11.2026: AN5 beschlossen (Vorschläge übernommen, Werte als Einstellungen).
+- 17.12.2026: AN6 beschlossen (Schärfungen in 4, aus dem Plan zum OIDC-Client, EduKSX-Core #162).

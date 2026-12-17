@@ -19,6 +19,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Doku
 
+- **Anmeldung, AN6 (EduKSX-Core #162, Entscheid 17.12.2026):** `KONZEPT-ANMELDUNG.md` §4 nennt die Schärfungen der
+  föderierten Anmeldung aus dem Plan zum OIDC-Client (einmalige `state`/`nonce`, feste Algorithmen, Prüfung von `tid`,
+  Bestätigung der Verknüpfung, Feldliste des Sicherheitsprotokolls, Reihenfolge beim Abmelden).
 - **Plan S3, S6 und S7 (#189, #190):** `docs/PLAN-S3-S6-S7-2026-12.md` beschreibt die Fälle für Konten in isolierten
   Instanzen (Anlage beim ersten Login, SCIM zurückgestellt), drei Stufen für den Leitstand und zwei für den Modulwechsel,
   je mit Folge-Issues in Core, Ident, UI und Operation. KONZEPT-PLATTFORM S3, S6 und S7 verweisen darauf.
