@@ -6,8 +6,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Doku
+
+- **Umsetzungsplan zur Architekturbewertung (#185):** `docs/UMSETZUNGSPLAN-2026-12.md` mit den Entscheiden von Markus vom 17.12.2026, der Reihenfolge und den Issues je Repo (Meilensteine in neun Repos).
+
 ### Geändert
 
+- **Plattform S2 (#187, Entscheid 17.12.2026):** modul-eigene Dienst-Tokens sind der Standard, JWT über Ident ist der Zusatz; API-Standard C1 nachgeführt.
+- **KONZEPT-STACK ST7 (#192, Entscheid 17.12.2026):** je Modul genau eine Datenbank in allen Umgebungen (Personendaten: PostgreSQL, kleine Module: SQLite).
+- **Modulregister (#186, Entscheid 17.12.2026):** neue Repos nur noch für eigenständige Module.
 - **An das Rollenkonzept im Core (Version 1.4) angeglichen (#195, Entscheid 17.12.2026):** KONZEPT-ROLLEN: RO1 (Standardrollen) abgelöst, Geltungsbereiche (RO3) und Stellvertretung (§6) verweisen auf das Core-Konzept, das bei Widersprüchen vorgeht. KONZEPT-PLATTFORM und KONZEPT-API-GUIDELINE: Access-Token höchstens 5 Minuten, `eduksx_orgs.role` nur Anzeige, Claim `eduksx_roles` mit Verweis auf das neue Format. Schema `spec/v1/oidc-claims.schema.json` unverändert bis Core #148.
 - **KONZEPT-STACK ST6 (#184, Entscheid 17.12.2026):** PostgreSQL im Betrieb für jedes Modul mit Personendaten, SQLite nur noch für Selbst-Hosting; Folge-Issues in EduKSX-Registry und MarKusSX-Operation.
 - **`registry` als eigenständiges Modul eingeordnet (#183, Entscheid 17.12.2026):** führt Lernende, Klassen und Lehrpersonen selbst; Modulübersicht (Leitlinie, Gruppen, Abgrenzung), Register und ENTWURF-DATENMODELL W2 nachgeführt. DB-Standard E17 bleibt bis #43 offen.

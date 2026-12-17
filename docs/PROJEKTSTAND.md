@@ -36,6 +36,7 @@
 
 ## Offen bzw. geplant
 
+- **Umsetzungsplan 17.12.2026** ([UMSETZUNGSPLAN-2026-12.md](UMSETZUNGSPLAN-2026-12.md)): Entscheide von Markus, Reihenfolge, Issues je Repo; Phase 1 umgesetzt, Rest `triage`.
 - **Architekturbewertung 17.12.2026** ([ARCHITEKTURBEWERTUNG-2026-12.md](ARCHITEKTURBEWERTUNG-2026-12.md)): Analyse, noch nicht beurteilt;
   die Vorschläge sind keine Aufträge und werden erst nach Freigabe als Issue je Repository angelegt.
 - Meilenstein «Anpassungen aus der Umsetzung»: #36 PoC, #35 DPoP/mTLS, #34 RLS, #43 connect, #37 Probe-Modul,

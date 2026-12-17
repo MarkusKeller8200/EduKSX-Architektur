@@ -13,6 +13,9 @@ Pull Request.
 - **Marketingname frei:** Wie ein Modul gegenüber Kundinnen und Kunden heisst, wird situativ festgelegt und darf sich
   ändern, ohne dass Code, Datenbank oder API angepasst werden. Die Spalte «Marketingname» ist nur ein Hinweis; sie folgt dem
   Entscheid M1 (EduKSX-UI `docs/KONZEPT-MARKE.md`, 22.11.2026): `EduKSX-<Begriff>`, deutsche Bezeichnung als Untertitel.
+- **Repos nur für eigenständige Module (Entscheid 17.12.2026, #186):** Ein eigenes Repo entsteht nur noch für ein
+  Modul, das allein lauffähig ist (z. B. `glossary`, `registry`, `codex`). Teilmodule des Ökosystems bleiben `geplant`
+  ohne Repo, bis die Arbeit beginnt. Was mit bereits angelegten, leeren Repos geschieht, wird je Repo entschieden (#186).
 - **Status:** `aktiv` (Repo vorhanden), `geplant` (Schlüssel vergeben, noch kein Repo), `reserviert` (für die
   Produktfamilie freigehalten, noch kein Modul).
 

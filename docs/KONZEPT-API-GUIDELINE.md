@@ -454,8 +454,8 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
 | --- | --- | --- |
 | Öffentlich (veröffentlichte Daten) | ohne Anmeldung | BESCHLOSSEN (Glossary) |
 | Person über Oberfläche oder KI-Client | OIDC über Ident (Plattform S1); MCP mit OAuth 2.1 + PKCE + dynamischer Registrierung | BESCHLOSSEN (Ziel) |
-| Dienst zu Dienst | OAuth2 Client Credentials, JWT, Prüfung über JWKS, `aud` = Modul (Plattform S2) | BESCHLOSSEN (Ziel) |
-| Übergang: Servicekonto des Moduls | eigenes Token (`Bearer`) mit Scopes | BESCHLOSSEN bis Plattform S2 steht |
+| Dienst zu Dienst mit Ident | OAuth2 Client Credentials, JWT, Prüfung über JWKS, `aud` = Modul (Plattform S2) | BESCHLOSSEN als Zusatz (17.12.2026, #187) |
+| Servicekonto des Moduls | eigenes Token (`Bearer`) mit Scopes | BESCHLOSSEN als Standard (17.12.2026, Plattform S2, #187) |
 | Übergang: persönliches Token (Intranet) | Token handelt im Namen der Person, mit Ablauf (API-E3) und feinen Scopes statt `read`/`write`; läuft aus, sobald Ident steht | BESCHLOSSEN 12.11.2026, API-E8 |
 
 - Tokens nur im Kopf `Authorization: Bearer …`, nie in URL, Query oder Cookie für die API.

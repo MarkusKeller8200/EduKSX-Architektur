@@ -26,7 +26,7 @@ sich in jedem anderen zurecht; Bausteine aus `eduksx/core` und `@eduksx/ui` pass
 | Oberfläche | **Inertia** mit **React** und **TypeScript** | eine Anwendung statt getrennter Frontend-App; `@eduksx/ui` liefert React-Bausteine; Glossary und Intranet nutzen es schon |
 | Gestaltung | **Tailwind CSS** mit **`@eduksx/ui`** (Tokens, Themes, Bausteine) | [KONZEPT-DESIGN.md](KONZEPT-DESIGN.md); Farben nur über Tokens |
 | Build | **Vite** (auch Vite+) | Standard von Laravel und Inertia |
-| Datenbank | **PostgreSQL** für zentrale Module und für jedes Modul mit Personendaten im Betrieb (ST6); **SQLite** nur für Selbst-Hosting und Module ohne nennenswerte Personendaten | [DB-Standard](KONZEPT-DB-GUIDELINE.md), Tests auf beiden |
+| Datenbank | **PostgreSQL** für zentrale Module und für jedes Modul mit Personendaten im Betrieb (ST6); **SQLite** nur für Selbst-Hosting und Module ohne nennenswerte Personendaten | [DB-Standard](KONZEPT-DB-GUIDELINE.md); je Modul genau eine Datenbank in allen Umgebungen (ST7) |
 | Auslieferung | **Docker-Image** je Modul | Plattform §6 «Betrieb» |
 
 Gilt für jedes Modul mit eigener Oberfläche. Module ohne Oberfläche (z. B. reine Dienste) brauchen nur Backend,
@@ -121,9 +121,11 @@ Die Umstellung ist ein Folgeauftrag je Modul-Repo (#83). Bis dahin ist keine Aus
 | ST4 | Gemeinsamer Prüfbefehl | aus Glossary übernehmen / je Modul | `composer ci:check` nach Glossary in der Modulvorlage | BESCHLOSSEN 25.11.2026 |
 | ST5 | Feature-Schalter | Baustein in Core / je Modul / nur beschreiben | Muster aus Glossary als Baustein in `eduksx/core` | BESCHLOSSEN 25.11.2026 |
 | ST6 | Datenbank für Module mit Personendaten | SQLite mit Litestream / PostgreSQL für Personendaten / beide weiter pflegen | **PostgreSQL** im Betrieb für jedes Modul mit Personendaten; Registry wechselt vor dem Start auf prod (EduKSX-Registry #333), die Wiederherstellung auf einen Zeitpunkt wird zuerst auf test erprobt (MarKusSX-Operation #173); SQLite nur noch für Selbst-Hosting | BESCHLOSSEN 17.12.2026 (#184) |
+| ST7 | Datenbank in Entwicklung und Test | beide je Modul weiter testen / je Modul genau eine | **Je Modul genau eine Datenbank in allen Umgebungen:** Module mit Personendaten laufen auch in Entwicklung, Test und CI auf PostgreSQL; kleine Module ohne besonders schützenswerte Daten (Glossary) bleiben ganz auf SQLite. Die doppelte Pflege je Modul entfällt (#192). DB-Standard E17 folgt mit #43 | BESCHLOSSEN 17.12.2026 |
 
 ## 9. Verlauf
 
 - 25.11.2026: Konzept angelegt (#79), ST1–ST5 im Chat entschieden.
 - 17.12.2026: ST6 PostgreSQL für Module mit Personendaten (#184).
+- 17.12.2026: ST7 je Modul genau eine Datenbank in allen Umgebungen (#192).
 - 11.12.2026: §3 Hinweis PHP 8.6, §6 Settings in Core umgesetzt, §7 Stand der Module nachgeführt (#175).
