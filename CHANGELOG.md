@@ -6,6 +6,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- **Vertrag der Connectors als Schema (#188, Entscheid 17.12.2026):** `spec/v1/connector.schema.json` beschreibt
+  `/plugin.json` der Fremd-APIs, `spec/v1/connector-problem.schema.json` die Fehlerantwort; je mit gültigen und
+  ungültigen Beispielen. Geprüft gegen die Beschreibungen aller zehn APIs aus EduKSX-Connectors. Festlegung SP9 in
+  `spec/README.md`; das Ausnahmeregister (API D8) nennt den Python-Stack und die Abweichungen der Connectors vom
+  API-Standard.
+
 ### Doku
 
 - `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,

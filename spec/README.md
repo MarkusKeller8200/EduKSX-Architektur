@@ -18,6 +18,8 @@ für einzelne Module.
 | [v1/signature.schema.json](v1/signature.schema.json) | S4 | Kopfzeile `EduKSX-Signature` |
 | [v1/module-manifest.schema.json](v1/module-manifest.schema.json) | S5 | Steckbrief `/.well-known/eduksx-module.json`, mit Abschnitt `ui` für Plugins ([KONZEPT-PLUGINS.md](../docs/KONZEPT-PLUGINS.md)) |
 | [v1/health.schema.json](v1/health.schema.json) | S5 | Antwort von `/health` |
+| [v1/connector.schema.json](v1/connector.schema.json) | Connectors | Beschreibung einer Fremd-API unter `/plugin.json` (Ist-Vertrag der EduKSX-Connectors, #188): Endpunkte, Anmeldung, Einstellungen; optional die Vertragsversion `x-eduksx.vertrag` |
+| [v1/connector-problem.schema.json](v1/connector-problem.schema.json) | Connectors | Fehlerantwort der Connectors als `application/problem+json` mit `request_id` (#188) |
 | [v1/ops-instances.openapi.json](v1/ops-instances.openapi.json) | S6 | Heartbeat und Aufträge zwischen Instanz und Leitstand (OpenAPI 3.1); Anmeldung per Client Credentials oder Instanz-Token |
 
 Beispiele liegen unter `v<n>/examples/<name>/valid|invalid/`, hier am Beispiel `v1/examples/<name>/valid|invalid/` (bei OpenAPI `v1/examples/<datei>/<Schema>/…`). Alle Werte sind
@@ -45,6 +47,7 @@ ausliefern (Core C11). Angaben `license` in den OpenAPI-Dateien bleiben; die MIT
 | SP5 | Rolle in `eduksx_orgs` | Feld heisst `role` (Plattform S1 schrieb «rolle»); Werte `admin`, `member` | BESCHLOSSEN 13.11.2026 |
 | SP6 | Signatur S4 | `EduKSX-Signature: t=<Unix-Sekunden>,v1=<hex>`; HMAC-SHA256 über `<t>.<roher Body>`; mehrere `v1=` beim Schlüsselwechsel; Abweisung nach 300 s; Vergleich in konstanter Zeit | BESCHLOSSEN 13.11.2026 |
 | SP7 | Personendaten in Ereignissen und Heartbeat | keine – nur IDs; Schemas verbieten zusätzliche Felder (`additionalProperties: false`) | BESCHLOSSEN (API B7, Plattform S6) |
+| SP9 | Vertrag der Connectors | eigener Vertrag `v1/connector*` neben S1–S8 (Entscheid 17.12.2026, Connectors #242). Beschrieben ist der Ist-Stand; Abweichungen vom API-Standard stehen im Ausnahmeregister (API D8). Ausnahme zu SP3: `/plugin.json` folgt dem Format der Intranet-Plugins, unter `x-eduksx` bleiben deutsche Feldnamen. Ausnahme zu SP7: Die Fehlerantwort lässt zusätzliche Felder aus dem Bestand zu. Die Vertragsversion `x-eduksx.vertrag` ist optional, bis die Connectors sie führen (Connectors #249) | BESCHLOSSEN 17.12.2026 (eigener Vertrag); Feldname `vertrag` Vorschlag |
 | SP8 | Aufträge S6 | signiert als JWS mit abgetrenntem Inhalt; Images nur mit `@sha256:`-Digest | BESCHLOSSEN 13.11.2026 |
 
 ## Versionierung
