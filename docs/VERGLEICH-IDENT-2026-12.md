@@ -11,8 +11,8 @@
 | --- | --- | --- |
 | Zitadel im Betrieb | Zitadel läuft nur im PoC (`poc/ident-zitadel/`, v4, mit eigenem Login-Container und PostgreSQL). Auf test und prod gibt es keine Instanz, in MarKusSX-Operation kommt Zitadel nicht vor | 🟢 Erledigt |
 | Brücke | EduKSX-Ident 0.1.0: rund 770 Zeilen PHP, drei Endpunkte für Zitadel (Claims, Edulog-Abbildung, Ereignisse), Tabellen für Organisationen, Konten, Zugehörigkeiten und Modulrollen | 🟢 Erledigt |
-| PoC (#36) | Bestanden: Anmeldung, Organisationen, Claims, Wiederherstellung. Offen: Admin-MFA, echter Edulog-Anschluss. Festgestellt: kein DPoP, SCIM nur als Server, SAML-Zertifikat entspricht nicht der Vorgabe von Edulog, Claim-Abfrage blockiert bei Ausfall der Brücke jede Anmeldung | 🟢 Erledigt |
-| Was Core schon kann | Lokale Anmeldung mit zweitem Faktor, Wiederherstellungscodes, Step-up, Sicherheitsprotokoll, Servicekonten mit Tokens. Das Rollenkonzept (Core, Version 1.6) ist beschlossen, aber noch nicht gebaut | 🟢 Erledigt |
+| PoC (#36) | Bestanden: Anmeldung, Organisationen, Claims, Abmeldung über Back-Channel, Wiederherstellung. Teilweise: Ereignisse (kommen signiert an, die Umwandlung nach S4 fehlt). Offen: Admin-MFA, echter Edulog-Anschluss. Nicht geprüft: Entra ID, Google, Passkeys. **Kein Abbruchkriterium des PoC ist eingetreten.** Festgestellt: kein DPoP, SCIM nur als Server, SAML-Zertifikat entspricht nicht der Vorgabe von Edulog, Claim-Abfrage blockiert bei Ausfall der Brücke jede Anmeldung | 🟢 Erledigt |
+| Was Core schon kann | Lokale Anmeldung mit zweitem Faktor (TOTP), Wiederherstellungscodes, Step-up, Sicherheitsprotokoll, Servicekonten mit Tokens. Noch nicht gebaut: Passkeys, OIDC-Client (#162 im Core), Rollenkonzept (Version 1.6, beschlossen) | 🟢 Erledigt |
 | Entscheid 17.12.2026 | Ident wird hochgezogen; das Konzept mit Zitadel wird überprüft | 🟢 Erledigt |
 
 ## 2. Anforderungen
@@ -23,7 +23,7 @@ Quelle: KONZEPT-IDENT, KONZEPT-PLATTFORM 4.1 und S1–S4, KONZEPT-ANMELDUNG, Rol
 | --- | --- | --- |
 | A1 | OIDC-Anbieter für die Module (Code mit PKCE, vertrauliche Clients, Abmeldung über Back-Channel, kurze Token) | Muss |
 | A2 | Anmeldung über Entra ID und Google (OIDC) | Muss |
-| A3 | Anmeldung über Edulog: SAML 2.0, Ident ist einmal Dienstleistungsanbieter; Abbildung der Edulog-Attribute, Rollen nur als Vorschlag | Muss, Anschluss noch nicht gestellt |
+| A3 | Anmeldung über Edulog, Ident ist einmal Dienstleistungsanbieter; Abbildung der Edulog-Attribute, Rollen nur als Vorschlag. Protokoll: SAML 2.0, bevorzugt OIDC, falls Edulog es anbietet (I13, bei der Geschäftsstelle zu klären) | Muss, Anschluss noch nicht gestellt |
 | A4 | Zweiter Faktor zentral, `acr` für privilegierte Rollen; Passkeys | Muss |
 | A5 | Eine Instanz für alle Kunden, Kunde = Organisation | Muss |
 | A6 | Claims `eduksx_orgs` und `eduksx_roles` nach `spec/v2` (ein Token gilt für eine Organisation und ein Modul); Sperren wirken sofort, Rechteänderungen innert 5 Minuten | Muss |
@@ -40,14 +40,18 @@ Quelle: KONZEPT-IDENT, KONZEPT-PLATTFORM 4.1 und S1–S4, KONZEPT-ANMELDUNG, Rol
 ### Weg A: Zitadel behalten
 
 Zitadel übernimmt Anmeldung, zweiten Faktor, Föderation und Tokens. Die Brücke liefert Claims, bildet Edulog ab und
-wandelt Ereignisse um.
+wandelt Ereignisse um. Das ist der beschlossene Stand (I1, I3, I4, I10).
 
-- **Dafür:** A1, A2, A4, A5 sind fertig und im PoC bestanden. Protokolle und Schlüsselverwaltung verantwortet ein
-  Hersteller, der davon lebt.
+- **Dafür:** A1 und A5 sind im PoC bestanden, dazu Abmeldung über Back-Channel, Verwaltung von Clients und Organisationen
+  über die API, zentrale Anmeldeseite mit eigener Gestaltung und Schlüssel in der Sicherung. A2 und A4 bietet das Produkt,
+  sie sind aber noch nicht geprüft. Protokolle und Schlüsselverwaltung verantwortet ein Hersteller, der davon lebt.
 - **Dagegen:** Zwei Systeme mit zwei Datenbanken; Organisationen, Konten und Rollen liegen doppelt (Zitadel und Brücke)
-  und müssen abgeglichen werden. Die Brücke muss hochverfügbar sein, weil ohne sie niemand ein Token erhält. A11 und A12
-  fehlen und müssten in der Brücke nachgebaut werden. Für A3 braucht es eine Lösung für das SAML-Zertifikat. Lizenz
-  AGPL-3.0 mit akzeptiertem Restrisiko (P9). Das Portal (A8) ist in jedem Fall selbst zu bauen.
+  und müssen abgeglichen werden. Die Brücke muss hochverfügbar sein, weil ohne sie niemand ein Token erhält. Zitadel ist
+  im Betrieb noch nicht aufgenommen (Sicherung mit Wiederherstellung auf einen Zeitpunkt, Updates). Bei SAML zu Edulog
+  weicht das Zertifikat von der Vorgabe ab; mit OIDC zu Edulog (I13) entfiele das. Lizenz AGPL-3.0 mit akzeptiertem
+  Restrisiko (P9). Das Portal (A8) ist in jedem Fall selbst zu bauen.
+- **Kein Unterschied zu Weg C:** SCIM (A11) ist mit der Anlage beim ersten Login gelöst (I8); DPoP (A12) fehlt und ist kein
+  Abbruchgrund.
 
 ### Weg B: fertiger schlanker Dienst
 
@@ -55,7 +59,7 @@ Geprüft wurde, ob ein kleinerer fertiger OIDC-Dienst Zitadel ersetzen kann.
 
 | Dienst | Lizenz | A2 OIDC-Föderation | A3 SAML-Föderation | A5 Organisationen | Urteil |
 | --- | --- | --- | --- | --- | --- |
-| Pocket ID (in Operation für den Admin-Zugang im Einsatz) | BSD-2 | nein | nein | nein | nur Passkeys, kein Ersatz |
+| Pocket ID (in Operation für den Admin-Zugang vorgesehen) | BSD-2 | nein | nein | nein | nur Passkeys, kein Ersatz |
 | Authelia | Apache-2.0 | nein | nein | nein | kein Ersatz |
 | Kanidm | MPL-2.0 | nein | nein | nein | kein Ersatz |
 | Rauthy | Apache-2.0 | ja | nein | nein | A3 und A5 fehlen |
@@ -76,35 +80,59 @@ OIDC-Client aus Core (#162 im Core) für Entra ID und Google. Konten, Organisati
 Ort.
 
 - **Dafür:** Ein Stack, eine Datenbank, ein Betrieb wie bei jedem anderen Modul (Sicherung, `/health`, `/metrics`,
-  Protokolle). Anmeldung, zweiter Faktor, Sicherheitsprotokoll und Servicekonten kommen aus Core und sind getestet. Das
+  Protokolle). Zweiter Faktor mit TOTP, Sicherheitsprotokoll und Servicekonten kommen aus Core und sind getestet. Das
   Rollenkonzept wird direkt ausgewertet, die Claim-Abfrage über das Netz entfällt und damit der Ausfallpunkt aus dem PoC.
-  A10 bis A12 lassen sich bei Bedarf ergänzen, ohne auf einen Hersteller zu warten. Kein Lizenzrisiko.
+  Kein Lizenzrisiko.
 - **Dagegen:** Die Sicherheitsverantwortung für einen Identitätsanbieter liegt ganz bei uns: Schlüsselwechsel, Sitzungen,
   Abmeldung über Back-Channel, Schutz vor Token-Diebstahl, Konformität zum Standard. Fehler treffen alle Module zugleich.
   Der OIDC-Aufsatz für Passport ist verbreitet, aber nicht zertifiziert. Es gibt keinen Hersteller, der Lücken meldet und
   schliesst.
+- **Selbst zu bauen, was Zitadel im PoC geliefert hat:** OIDC-Anbieter mit Abmeldung über Back-Channel, zentrale
+  Anmeldeseite mit Gestaltung je Organisation, Verwaltung der Clients, Schlüssel und ihr Wechsel, Föderation zu Entra ID,
+  Google und Edulog, Passkeys, `acr`. Für Organisationen gibt es heute fünf Tabellen und zwei Konsolenbefehle in der Brücke.
+- **Hebt beschlossene Entscheide auf:** I1 (Zitadel), I3 (Anmeldeseite von Zitadel), I4, I10 (Lizenz) und den Plan B
+  Keycloak, der nur für einen gescheiterten PoC vorgesehen ist.
 
 ## 4. Vergleich
 
 | Kriterium | A Zitadel | B fertiger Dienst | C eigene Lösung |
 | --- | --- | --- | --- |
-| Muss-Anforderungen ohne Eigenbau | A1, A2, A4, A5 | je nach Dienst; schlanke Dienste nur A1 | A4, A5 (aus Core und Brücke) |
-| Selbst zu bauen | Portal, Ereignisse, Abgleich, Edulog-Zertifikat, hochverfügbare Brücke | wie A, dazu was dem Dienst fehlt | OIDC-Anbieter, Föderation, Portal, Ereignisse |
-| Aufwand bis zum ersten Modul (Schätzung, nicht gemessen) | mittel | mittel bis hoch | mittel bis hoch |
-| Laufender Betrieb | zwei Systeme, Updates des Herstellers (zwei Hauptversionen in rund 18 Monaten) | zwei Systeme | ein System, Updates wie bei den Modulen |
+| Im PoC bestanden oder vorhanden | A1, A5, Abmeldung, Anmeldeseite, Schlüssel | je nach Dienst; schlanke Dienste nur A1 | TOTP, Protokoll, Servicekonten (Core); Tabellen der Brücke |
+| Vom Produkt geboten, ungeprüft | A2, A4 | je nach Dienst | – |
+| Selbst zu bauen | Portal, Ereignisse nach S4, Abgleich, Betrieb der Brücke ohne Ausfall | wie A, dazu was dem Dienst fehlt | OIDC-Anbieter, Anmeldeseite, Föderation, Passkeys, Clients, Schlüssel, Portal, Ereignisse |
+| Aufwand bis zum ersten Modul (Schätzung, nicht gemessen) | kleiner | mittel bis hoch | grösser |
+| Laufender Betrieb | zwei Systeme, Updates des Herstellers | zwei Systeme | ein System, Updates wie bei den Modulen |
 | Sicherheitsverantwortung | geteilt mit dem Hersteller | geteilt mit dem Projekt | ganz bei uns |
 | Datenhaltung | doppelt (Zitadel und Brücke) | doppelt | einmal |
 | Passt zum Rollenkonzept (ein Token je Organisation und Modul) | über Claim-Abfrage | über Claim-Abfrage oder gar nicht | direkt |
 | Datenschutz | Personendaten in zwei Systemen | Personendaten in zwei Systemen | Personendaten in einem System |
 
+Der Datenschutz ist für keinen Weg unabhängig beurteilt. Vor der Umsetzung des gewählten Wegs prüft der
+`privacy-reviewer` den Plan. Status: Offen.
+
 ## 5. Empfehlung
 
-**Weg C, mit Auflagen.** Begründung: Was Zitadel abnimmt (Anmeldung, zweiter Faktor, Organisationen), ist im Core und in
-der Brücke grösstenteils schon vorhanden; was bei Zitadel fehlt oder klemmt (Claim-Abfrage als Ausfallpunkt, doppelte
-Datenhaltung, SCIM, DPoP, Edulog-Zertifikat), müsste ohnehin selbst gelöst werden. Ein schlanker fertiger Dienst (Weg B)
-erfüllt die Muss-Anforderungen nicht.
+**Weg A: Zitadel behalten und schlank halten.** Begründung:
 
-Das stärkste Argument dagegen ist die Sicherheitsverantwortung. Sie wird nur mit diesen Auflagen tragbar:
+1. Kein Abbruchkriterium des PoC ist eingetreten. Die beschlossenen Entscheide I1, I3, I4 und I10 gelten weiter; es gibt
+   keinen neuen Befund, der sie umstösst.
+2. Ein fertiger schlanker Dienst (Weg B) erfüllt die Muss-Anforderungen nicht.
+3. Weg C spart ein System und die doppelte Datenhaltung, verlangt aber den Eigenbau genau der Teile, bei denen Fehler am
+   teuersten sind (Protokollkern, Schlüssel, Sitzungen), ohne Hersteller im Rücken. Datenschutz und Sicherheit gehen der
+   Wartbarkeit vor.
+
+Damit Weg A tragbar bleibt:
+
+| Nr. | Auflage | Status |
+| --- | --- | --- |
+| Z1 | Erste Stufe ohne Ident: Anmeldung über Entra ID direkt im Core (#162 im Core); Module bleiben ohne Ident lauffähig (A13) | Offen |
+| Z2 | Brücke so bauen, dass ihr Ausfall die Anmeldung nicht blockiert (zwei Instanzen oder Zwischenspeicher der Claims) | Offen |
+| Z3 | Zitadel in MarKusSX-Operation aufnehmen: Sicherung mit Wiederherstellung auf einen Zeitpunkt, Update-Ablauf, Überwachung | Offen |
+| Z4 | Bei der Geschäftsstelle Edulog klären, ob OIDC möglich ist (I13); sonst Lösung für das SAML-Zertifikat | Offen |
+| Z5 | Noch nicht geprüfte Teile nachholen: Entra ID, Google, Admin-MFA, Passkeys, `acr` | Offen |
+| Z6 | Erneut beurteilen, sobald der echte Edulog-Anschluss steht oder Z2 bis Z4 scheitern; dann ist Weg C die Alternative | Offen |
+
+**Wenn Weg C gewählt wird,** gelten diese Auflagen:
 
 | Nr. | Auflage | Status |
 | --- | --- | --- |
@@ -112,12 +140,9 @@ Das stärkste Argument dagegen ist die Sicherheitsverantwortung. Sie wird nur mi
 | C2 | Konformitätstests der OpenID Foundation (Basic OP, Config OP) laufen im Endtest vor jeder Beta und jedem Release | Offen |
 | C3 | Unabhängige Sicherheitsprüfung vor dem ersten Einsatz mit echten Konten | Offen |
 | C4 | Schlüsselverwaltung beschrieben und geübt: Wechsel der Signaturschlüssel, Vorgehen bei Verlust | Offen |
-| C5 | Module bleiben ohne Ident lauffähig (A13); die erste Stufe ist die Anmeldung über Entra ID direkt im Core (#162 im Core) | Offen |
+| C5 | Erste Stufe wie Z1 | Offen |
 | C6 | Der PoC mit Zitadel bleibt als Rückfallweg im Repo, bis C2 und C3 bestanden sind | Offen |
-| C7 | Datenschutz: Verzeichnis und DSFA von Ident werden für die neue Lösung neu beurteilt, bevor echte Daten fliessen | Offen |
-
-Wer die Sicherheitsverantwortung nicht selbst tragen will, wählt Weg A. Weg A ist der Weg mit dem kleinsten Risiko im
-Protokollkern und dem grössten Aufwand im Betrieb.
+| C7 | Verzeichnis und DSFA von Ident werden neu beurteilt, bevor echte Daten fliessen | Offen |
 
 ## 6. Entscheid
 

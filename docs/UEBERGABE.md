@@ -8,7 +8,7 @@ danach wird er geschlossen.
 ## Nachtrag 17.12.2026 (4): Vergleich Ident (#191)
 
 - [VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md): Zitadel behalten, fertiger schlanker Dienst oder eigene Lösung.
-  Empfehlung: eigene Lösung auf Laravel mit Auflagen C1–C7. Status: Im Test.
+  Empfehlung: Zitadel behalten mit Auflagen Z1–Z6; für die eigene Lösung gälten C1–C7. Status: Im Test.
 - Entscheid durch Projektverantwortliche:r steht aus; danach KONZEPT-IDENT anpassen und Folge-Issues anlegen. Status: Offen.
 - Die Angaben zu fremden Diensten (Föderation, Organisationen) sind nicht am Dienst selbst geprüft. Status: Offen.
 
