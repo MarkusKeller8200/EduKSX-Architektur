@@ -755,6 +755,14 @@ Schlank gehalten – keine Gremien, sondern Prüfungen, die automatisch laufen:
 | --- | --- | --- | --- | --- |
 | `intranet` | D3 Vertrag zuerst | Beschreibung wird aus dem Code erzeugt (API-E11) | Umbau des Intranets | Projektverantwortliche:r |
 | `glossary` | B5 Kopfzeilen | `X-Glossary-Release` parallel zu `EduKSX-Release` (API-E7) | Release 1.0 | Projektverantwortliche:r |
+| `connectors` | Stack ST1 | Python und FastAPI statt PHP und Laravel: Anpassungsschicht zu Fremdsystemen im internen Netz, ohne Oberfläche und ohne eigene Datenhaltung (Entscheid 17.12.2026, Connectors #242) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | A1 Pfade | deutsche Pfade ohne `/api/v1/` aus dem Bestand | Umstellung in einem Schritt (Connectors #250) | Projektverantwortliche:r |
+| `connectors` | A2 Hülle und Feldnamen | Beim Durchreichen bleiben Aufbau und Feldnamen des Fremdsystems (Entscheid 17.12.2026) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | A5 Pagination | Listen folgen dem Fremdsystem (Seiten, CSV) statt Cursor | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | A6 Fehlerformat | `application/problem+json` mit `request_id`, aber ohne `code`, `instance` und `errors`; Felder aus dem Bestand bleiben (`spec/v1/connector-problem.schema.json`) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | B3 Idempotenz | kein `Idempotency-Key`; Schreiben nur mit Schalter je Fremdsystem und Probelauf | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | C1 Anmeldung | ein Schlüssel je API in `X-API-Key` (auch als `Bearer` angenommen) statt Token mit Scopes | Schlüssel je Abnehmer nach dem Echtbetrieb der Registry (Connectors #251) | Projektverantwortliche:r |
+| `connectors` | D3 Vertrag zuerst | Beschreibung wird aus dem Code erzeugt; der Vertrag ist `spec/v1/connector.schema.json`, der Vergleich in der CI folgt (Connectors #249) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 
 ---
 
