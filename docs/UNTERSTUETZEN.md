@@ -33,4 +33,5 @@ Danke an alle, die EduKSX-Architektur unterstützen! Wer genannt werden möchte,
 EduKSX-Architektur geht und unter welchem Namen bzw. mit welchem Logo.
 
 <!-- Einträge: - Name (Stufe, seit Monat Jahr) -->
+
 - (noch niemand – sei die oder der Erste!)
