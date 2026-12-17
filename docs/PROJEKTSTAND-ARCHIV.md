@@ -1,8 +1,7 @@
-# Projektstand – Archiv
+# Projektstand – Archiv (EduKSX-Architektur)
 
-Ältere Sitzungen aus [PROJEKTSTAND.md](PROJEKTSTAND.md), gekürzt. Neueste oben.
-
-
+Ältere Einträge aus [PROJEKTSTAND.md](PROJEKTSTAND.md) und [UEBERGABE.md](UEBERGABE.md), neueste oben. Hierher
+verschieben, wenn die aktuellen Dateien zu lang werden; nichts löschen.
 
 ## 13.11.2026 (21:30)
 
