@@ -9,7 +9,8 @@ danach wird er geschlossen.
 
 - Markus hat die Bewertung kommentiert. Seine Entscheide, die Reihenfolge und alle Issues stehen in
   [UMSETZUNGSPLAN-2026-12.md](UMSETZUNGSPLAN-2026-12.md). Phase 1 ist umgesetzt und gemergt.
-- In diesem Repo: Meilenstein «Nachführen nach Architekturbewertung 12/2026» (#185–#193), alle `triage`.
+- In diesem Repo: Meilenstein «Nachführen nach Architekturbewertung 12/2026» (#185–#193). #188 (Vertrag der
+  Connectors) und #193 (Prüfstufen, QZ5 in KONZEPT-QUALITAET §4a) sind umgesetzt und im Beta-Test, die übrigen `triage`.
 - Bereits in den Konzepten festgehalten: Repos-Regel (#186, Modulregister), S2 (#187, Plattform und API-Standard C1),
   ST7 Datenbank je Modul (#192, KONZEPT-STACK). Die Issues bleiben offen, bis Markus die Texte gesehen hat.
 - Neu gilt: Weicht ein Modul vom Konzept ab, läuft das über dieses Repo. Neue Repos nur für eigenständige Module.

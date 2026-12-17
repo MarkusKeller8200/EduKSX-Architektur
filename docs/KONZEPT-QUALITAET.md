@@ -1,6 +1,7 @@
 # Konzept: Qualitätsziele (0.4.0, #80)
 
-Stand: 17.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide QZ1–QZ4; QZ5 am 17.12.2026);
+Stand: 17.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide QZ1–QZ4;
+QZ5 am 17.12.2026);
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt.
 
 Ergänzt die bereits festgelegten Ziele – Sicherheit (ASVS L2, API C10), Barrierefreiheit (WCAG 2.1 AA, KONZEPT-DESIGN),
@@ -61,8 +62,8 @@ MarKusSX-Operation. Verbindlichkeit: Stufen nach [KONZEPT-VORLAGE.md](KONZEPT-VO
 | Abhängigkeiten | **Sicherheitsupdates innert 7 Tagen**, übrige monatlich (Dependabot, Workflow «Fremdkomponenten prüfen») |
 | Laufzeiten und Frameworks | nur Versionen mit Fehlerkorrekturen ([KONZEPT-STACK.md](KONZEPT-STACK.md) ST3) |
 
-Alle Werte prüft `composer ci:check` (KONZEPT-STACK §5); eine Unterschreitung lässt die CI scheitern. Wann welche
-Prüfung läuft, regelt §4a.
+Alle Werte prüft `composer ci:check` (KONZEPT-STACK §5); eine Unterschreitung lässt die CI scheitern. Tests im
+Browser gehören nicht dazu; sie laufen im Endtest (§4a).
 
 ## 4a. Prüfstufen (BESCHLOSSEN, QZ5)
 
@@ -71,8 +72,8 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
 
 | Stufe | Wann | Inhalt | Wirkung |
 | --- | --- | --- | --- |
-| **1 – schnelle Prüfung** | bei jedem Push und in jedem Pull Request | Format und Lint, statische Analyse, Unit- und Feature-Tests, Konformitätstest, Prüfung der Abhängigkeiten; **keine** Tests im Browser | Pflicht für den Merge |
-| **2 – Endtest** | vor jeder Beta und vor jedem Release, von Hand ausgelöst oder mit dem Release-Kandidaten | Hauptabläufe im Browser (je Rolle ein Durchlauf), Barrierefreiheit mit axe-core auf diesen Seiten (WCAG 2.1 AA), Abdeckung nach § 4, Lauf auf PostgreSQL; bei zentralen Modulen der Lasttest nach § 5 | Pflicht für Beta und Release; ein Fehler hält das Release an |
+| **1 – schnelle Prüfung** | bei jedem Push und in jedem Pull Request | `composer ci:check` nach KONZEPT-STACK §5: Stil, statische Analyse, Tests auf SQLite und PostgreSQL mit Abdeckung nach §4, Konformitätstest, Schnittstelle; **keine** Tests im Browser | Pflicht für den Merge |
+| **2 – Endtest** | vor jeder Beta und vor jedem Release, von Hand ausgelöst oder mit dem Release-Kandidaten | Hauptabläufe im Browser (je Rolle ein Durchlauf) und Barrierefreiheit mit axe-core auf diesen Seiten (WCAG 2.1 AA, DS7); bei zentralen Modulen vor einem MINOR-Release zusätzlich der Lasttest nach §5 | Pflicht für Beta und Release; ein Fehler hält das Release an |
 
 - **Zeitziel Stufe 1 (EMPFOHLEN):** höchstens 10 Minuten bis zum Ergebnis. Wird es zwei Wochen lang verfehlt, wandern
   langsame Prüfungen in den Endtest oder in einen Nachtlauf.
@@ -85,7 +86,7 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
 
 | Punkt | Status |
 | --- | --- |
-| Zwei Stufen im Standard beschrieben (dieser Abschnitt) | Im Test |
+| Zwei Stufen im Standard beschrieben (dieser Abschnitt; KONZEPT-STACK §5, KONZEPT-DESIGN §7 und KONZEPT-MODULVORLAGE nachgeführt) | Im Test |
 | Endtest im Glossary ([EduKSX-Glossary#683](https://github.com/MarkusKeller8200/EduKSX-Glossary/issues/683)) | Offen |
 | Endtest in der Registry ([EduKSX-Registry#341](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/341), [EduKSX-Registry#367](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/367)) | Offen |
 | Vorlage für den Workflow «Endtest» im Blueprint | Offen |

@@ -9,8 +9,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Neu
 
 - **Prüfstufen (#193, QZ5):** `KONZEPT-QUALITAET.md` §4a legt zwei Stufen fest: schnelle Prüfung bei jedem Push ohne
-  Tests im Browser, Endtest mit Hauptabläufen im Browser, Barrierefreiheit, Abdeckung und PostgreSQL vor jeder Beta
-  und jedem Release.
+  Tests im Browser (`ci:check` wie bisher mit Abdeckung und PostgreSQL), Endtest mit Hauptabläufen im Browser und
+  axe-core vor jeder Beta und jedem Release. KONZEPT-STACK §5, KONZEPT-DESIGN §7 und KONZEPT-MODULVORLAGE nachgeführt.
 - **Vertrag der Connectors als Schema (#188, Entscheid 17.12.2026):** `spec/v1/connector.schema.json` beschreibt
   `/plugin.json` der Fremd-APIs, `spec/v1/connector-problem.schema.json` die Fehlerantwort; je mit gültigen und
   ungültigen Beispielen. Geprüft gegen die Beschreibungen aller zehn APIs aus EduKSX-Connectors. Festlegung SP9 in
