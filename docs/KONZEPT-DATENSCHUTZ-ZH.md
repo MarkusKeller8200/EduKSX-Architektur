@@ -67,9 +67,10 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 - Verschlüsselung der Ablage und Schlüssel getrennt vom Anbieter nach DB C2 und dem Leitfaden «Verschlüsselung der
   Daten im Rahmen der Auslagerung» (ZU PRÜFEN #22: Abgleich im Detail).
 - Prüfliste Plattform §6: Modul nennt seine Anbieter; ein Modul mit Personendaten hinter Cloudflare besteht nicht.
-- **Cloudflare, Stand 17.12.2026 (#185):** Der heutige Einsatz gilt als datenschutzkonform (Entscheid
-  Projektverantwortliche:r) und wird nicht mehr als offener Punkt geführt. Er wird später erneut geprüft, spätestens wenn
-  sich der Einsatz ändert oder die Prüfung durch eine Fachperson (#22) ansteht. Die Regel DZ3 bleibt unverändert.
+- **Cloudflare, Stand 17.12.2026 (#185):** Cloudflare gilt als datenschutzkonform (Entscheid Projektverantwortliche:r); die
+  Klärung dazu wird nicht mehr als offener Punkt geführt und später erneut geprüft, spätestens mit der Prüfung durch eine
+  Fachperson (#22). Den Umfang des Einsatzes im Betrieb legt MarKusSX-Operation fest (E31 dort). **Status: Offen** – ob
+  DZ3 («nur öffentliche Inhalte») deshalb angepasst wird, entscheidet Projektverantwortliche:r; bis dahin gilt DZ3.
 
 ## 5. Archivierung (BESCHLOSSEN, DZ4)
 

@@ -300,8 +300,7 @@ wiederholt die Werkzeuge nicht, sondern verweist darauf.
 
 **Nachgeführt 17.12.2026 (#185):** Der frühere Auszug der Werkzeuge an dieser Stelle ist entfernt, weil er vom Stand in
 Operation abwich. Hosting, Verwaltung, Zugang, Reverse Proxy, Geheimnisse, Protokolle und Alarme, Sicherung und
-Provisionierung stehen nur noch in MarKusSX-Operation (`docs/KONZEPT-PLATTFORM.md` und `docs/PROJEKTSTAND.md` dort). Nennt
-ein Konzept in diesem Repo ein Werkzeug des Betriebs, ist das ein Beispiel und keine Vorgabe; es gilt Operation. Für das
+Provisionierung stehen nur noch in MarKusSX-Operation (`docs/KONZEPT-PLATTFORM.md` und `docs/PROJEKTSTAND.md` dort). Für das
 Selbst-Hosting beim Kunden gilt [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md).
 
 **Widerspruch zum DB-Standard, an Operation übergeben (ZU PRÜFEN, MarKusSX-Operation #27):** DB-Standard C2 verlangt für PostgreSQL
@@ -317,7 +316,7 @@ Das Selbst-Hosting beim Kunden (#40) ist bewusst einfacher und braucht diese Bet
 ### 7.4 Automatisch aktualisieren
 
 Hier stehen nur die **Anforderungen**; die Werkzeuge legt MarKusSX-Operation fest (7.3a), beim Selbst-Hosting die Suite.
-Werkzeugnamen stehen nur in 7.3a (Entscheid W3, 22.11.2026).
+Werkzeugnamen stehen nur in MarKusSX-Operation, auf das 7.3a verweist (Entscheid W3, 22.11.2026; nachgeführt 17.12.2026, #185).
 
 | Was | Anforderung |
 | --- | --- |
