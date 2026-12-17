@@ -1,7 +1,8 @@
 # Konzept: Anmeldung – lokales Login als Standard, föderiert optional (0.4.0, #71 W11)
 
 Stand: 22.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
-[Gesamtprüfung](GESAMTPRUEFUNG-0.4.0.md)); die Werte aus AN5 sind seit 26.11.2026 beschlossen.
+[Gesamtprüfung](GESAMTPRUEFUNG-0.4.0.md)); die Werte aus AN5 sind seit 26.11.2026 beschlossen, AN6 seit
+17.12.2026.
 
 Ändert [Plattform S1 und §6](KONZEPT-PLATTFORM.md) («Anmeldung nur über Ident» → lokales Login als Standard, Ident
 optional) und verallgemeinert [Selbst-Hosting SH-E1](KONZEPT-SELBSTHOSTING.md). Grundlage ist die erprobte Anmeldung im
@@ -78,11 +79,12 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 - Zulässige Algorithmen sind fest RS256 und ES256; `none` und HS\* werden abgelehnt. Die `kid` muss in der Schlüsselmenge
   des Anbieters stehen. Toleranz bei `exp` höchstens 60 Sekunden.
 - Entra ID: Der Aussteller aus der Konfiguration wird gegen `tid` geprüft; «common» ist nicht erlaubt.
-- Bestehende Konten bestätigen die Verknüpfung einmalig mit dem lokalen Passwort (2), Konten mit Verwaltungsrechten
+- Bestehende Konten bestätigen die Verknüpfung einmalig mit dem lokalen Passwort (§2), Konten mit Verwaltungsrechten
   zusätzlich mit dem zweiten Faktor. Die Bestätigung ist ratenbegrenzt; die Antwort verrät nicht, ob ein Konto besteht.
-- Neue Konten legt nur das Modul an. Ohne Zuweisung entsteht kein Datensatz
+- Neue Konten legt nur das Modul an. Ohne Zuweisung entsteht kein Datensatz, bis F1 geklärt ist
   ([PLAN-S3-S6-S7-2026-12](PLAN-S3-S6-S7-2026-12.md) §5, D2).
-- Sicherheitsprotokoll mit fester Feldliste: Ereignis, Zeitpunkt, Anbieter, interne Konto-ID, Fehlercode. Nie das
+- Sicherheitsprotokoll mit fester Feldliste: Ereignis (`login.succeeded`, `login.failed`,
+  `identity.linked`, `identity.unlinked`, `identity.link_refused`), Zeitpunkt, Anbieter, interne Konto-ID, Fehlercode. Nie das
   Subjekt im Klartext, eine E-Mail-Adresse, ein Token oder Rohmeldungen des Anbieters. Die Aufbewahrungsfrist ist
   **OFFEN** (entscheidet die projektverantwortliche Person).
 
