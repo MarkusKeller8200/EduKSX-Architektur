@@ -4,6 +4,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
+## Nachtrag 17.12.2026 (2): Umsetzungsplan
+
+- Markus hat die Bewertung kommentiert. Seine Entscheide, die Reihenfolge und alle Issues stehen in
+  [UMSETZUNGSPLAN-2026-12.md](UMSETZUNGSPLAN-2026-12.md). Phase 1 ist umgesetzt und gemergt.
+- In diesem Repo: Meilenstein «Nachführen nach Architekturbewertung 12/2026» (#185–#193), alle `triage`.
+- Neu gilt: Weicht ein Modul vom Konzept ab, läuft das über dieses Repo. Neue Repos nur für eigenständige Module.
+
 ## Nachtrag 17.12.2026: Architekturbewertung
 
 - [ARCHITEKTURBEWERTUNG-2026-12.md](ARCHITEKTURBEWERTUNG-2026-12.md): reine Analyse über neun Repositories, **keine Konzeptänderung**

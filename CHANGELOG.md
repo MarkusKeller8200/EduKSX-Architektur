@@ -6,6 +6,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Doku
+
+- **Umsetzungsplan zur Architekturbewertung (#185):** `docs/UMSETZUNGSPLAN-2026-12.md` mit den Entscheiden von Markus vom 17.12.2026, der Reihenfolge und den Issues je Repo (Meilensteine in neun Repos).
+
 ### Geändert
 
 - **KONZEPT-STACK ST6 (#184, Entscheid 17.12.2026):** PostgreSQL im Betrieb für jedes Modul mit Personendaten, SQLite nur noch für Selbst-Hosting; Folge-Issues in EduKSX-Registry und MarKusSX-Operation.
