@@ -20,6 +20,8 @@ für einzelne Module.
 | [v1/health.schema.json](v1/health.schema.json) | S5 | Antwort von `/health` |
 | [v1/connector.schema.json](v1/connector.schema.json) | Connectors | Beschreibung einer Fremd-API unter `/plugin.json` (Ist-Vertrag der EduKSX-Connectors, #188): Endpunkte, Anmeldung, Einstellungen; optional die Vertragsversion `x-eduksx.vertrag` |
 | [v1/connector-problem.schema.json](v1/connector-problem.schema.json) | Connectors | Fehlerantwort der Connectors als `application/problem+json` mit `request_id` (#188) |
+| [v1/connector-profile-escola-dossier.schema.json](v1/connector-profile-escola-dossier.schema.json) | Connectors | Profil «Dokument ins Escola-Dossier legen» (#211): sieben Operationen, Fehlercodes je Status, Feldnamen der Antworten |
+| [v1/connector-profile-deepsign-signature.schema.json](v1/connector-profile-deepsign-signature.schema.json) | Connectors | Profil «PDF zur Unterschrift geben» (#211): sechs Operationen, Auftrag, Stand, Prüfsumme des unterschriebenen PDF |
 | [v1/ops-instances.openapi.json](v1/ops-instances.openapi.json) | S6 | Heartbeat und Aufträge zwischen Instanz und Leitstand (OpenAPI 3.1); Anmeldung per Client Credentials oder Instanz-Token |
 
 Beispiele liegen unter `v<n>/examples/<name>/valid|invalid/`, hier am Beispiel `v1/examples/<name>/valid|invalid/` (bei OpenAPI `v1/examples/<datei>/<Schema>/…`). Alle Werte sind
@@ -48,7 +50,41 @@ ausliefern (Core C11). Angaben `license` in den OpenAPI-Dateien bleiben; die MIT
 | SP6 | Signatur S4 | `EduKSX-Signature: t=<Unix-Sekunden>,v1=<hex>`; HMAC-SHA256 über `<t>.<roher Body>`; mehrere `v1=` beim Schlüsselwechsel; Abweisung nach 300 s; Vergleich in konstanter Zeit | BESCHLOSSEN 13.11.2026 |
 | SP7 | Personendaten in Ereignissen und Heartbeat | keine – nur IDs; Schemas verbieten zusätzliche Felder (`additionalProperties: false`) | BESCHLOSSEN (API B7, Plattform S6) |
 | SP9 | Vertrag der Connectors | eigener Vertrag `v1/connector*` neben S1–S8 (Entscheid 17.12.2026, Connectors #242). Beschrieben ist der Ist-Stand; Abweichungen vom API-Standard stehen im Ausnahmeregister (API D8). Ausnahme zu SP3: `/plugin.json` folgt dem Format der Intranet-Plugins, unter `x-eduksx` bleiben deutsche Feldnamen. Ausnahme zu SP7: Die Fehlerantwort lässt zusätzliche Felder aus dem Bestand zu. Die Vertragsversion `x-eduksx.vertrag` ist optional, bis die Connectors sie führen (Connectors #249) | BESCHLOSSEN 17.12.2026 (eigener Vertrag); Feldname `vertrag` Vorschlag |
+| SP10 | Profile der Connectors | Je Ablauf ein kleiner, fester Ausschnitt des Vertrags als `v1/connector-profile-<api>-<ablauf>.schema.json` (#211, Connectors-Plan Schritt 7). Das Schema prüft die Beschreibung unter `/plugin.json`: Sie muss die Operationen des Profils mit Methode und Pfad anbieten und den Vertrag 2.x führen. `x-eduksx-profile` nennt maschinenlesbar Kopfzeilen, Probelauf und den Fehlercode je HTTP-Status; `$defs` legt die Feldnamen fest, die ein Abnehmer sendet oder liest. Feldnamen bleiben wie im Bestand (SP9); weitere Felder in Antworten werden ignoriert. Eine Operation oder ein Pflichtfeld zu entfernen ist ein Bruch und braucht ein neues Profil | Im Test (Freigabe 17.12.2026, Abnahme offen) |
 | SP8 | Aufträge S6 | signiert als JWS mit abgetrenntem Inhalt; Images nur mit `@sha256:`-Digest | BESCHLOSSEN 13.11.2026 |
+
+## Profile der Connectors (#211)
+
+Ein Modul soll für einen Ablauf nicht alle Endpunkte einer Fremd-API kennen. Ein Profil nennt die wenigen Operationen,
+die der Ablauf braucht. Der PHP-Client (Connectors #243) baut darauf auf; die Connectors prüfen in ihrer CI, dass ihre
+Beschreibung jedes Profil erfüllt.
+
+| Profil | Operationen (`x-eduksx-profile.operations[].key`) | Bausteine (`$defs`) |
+| --- | --- | --- |
+| `escola-dossier` | `login`, `two_factor`, `logout`, `student`, `folder`, `upload`, `delete` | `login_result`, `folder`, `upload_query`, `upload_result` |
+| `deepsign-signature` | `create`, `status`, `signed`, `withdraw`, `delete`, `webhook` | `order`, `create_result`, `dry_run_result`, `status_result`, `signed_headers` |
+
+Fehlercodes: Die Connectors liefern `type: about:blank` ohne eigenen Code (Ausnahme zu API A6). Das Profil ordnet
+deshalb je Operation dem HTTP-Status einen festen Code zu (`errors`), zum Beispiel `404` → `not_found`,
+`429` → `rate_limited`; alles Übrige ist `provider_error`. Ist der Connector nicht erreichbar, meldet der Client
+`unreachable`.
+
+Probelauf: Schreibende Operationen kennen `?probelauf=true`; dann wird nichts angelegt, geändert oder versendet. Beim
+Ablegen im Dossier ist der Probelauf die Vorgabe, echtes Schreiben verlangt `probelauf=false`.
+
+Personendaten: Die Profile enthalten keine. Zur Laufzeit gehen das PDF, die Nummer der Person in Escola und die
+E-Mail-Adressen der Unterzeichnenden durch die Aufrufe; sie gehören nie in Protokolle, Fehlermeldungen oder Tests. Titel,
+Referenz und Dateiname sind neutral zu halten (keine Namen).
+
+Offene Punkte:
+
+| Punkt | Status |
+| --- | --- |
+| Beide Profile sind aus dem Code der Connectors (Vertrag 2.0) und der Registry abgeleitet; Prüfung am echten System steht aus (Connectors #279, #280) | Offen |
+| Escola: Status 401 unterscheidet nicht zwischen falschem Schlüssel und fehlender Sitzung; das Profil führt 401 als `unauthorized`, eine abgelaufene Sitzung kommt als 503 (`session_expired`) | Offen |
+| Deepsign: Einheit der Positionen des Unterschriftsfelds (Punkte oder Millimeter) | Offen |
+| Die Connectors prüfen ihre Beschreibung in der CI gegen die Profile (Folge-Issue in EduKSX-Connectors) | Offen |
+| `x-eduksx.vertrag` im Schema der Beschreibung lässt neben 1.x auch 2.x zu (vorher nur 1.x, obwohl die Connectors seit #250 «2.0» führen) | Im Test |
 
 ## Versionierung
 
@@ -69,7 +105,7 @@ ausliefern (Core C11). Angaben `license` in den OpenAPI-Dateien bleiben; die MIT
 - jedes Schema ist gültig (Draft 2020-12) und trägt die richtige `$id`;
 - jede OpenAPI-Datei ist 3.1, hat Lizenz, Modulschlüssel, eindeutige `operationId` und `security` je Operation;
 - je Schema mindestens ein gültiges und ein ungültiges Beispiel, beide werden geprüft; Beispiele in der
-  OpenAPI-Datei ebenso;
+  OpenAPI-Datei ebenso; Beispiele zu einzelnen Bausteinen (`$defs`) unter `examples/<name>/defs/<baustein>/valid|invalid`;
 - in Beispielen nur Adressen unter `.example`.
 
 Formate (`uuid`, `email`) werden geprüft, soweit `jsonschema` sie ohne Zusatzpakete kennt. Die volle Prüfung von

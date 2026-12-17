@@ -3,6 +3,7 @@
 - Jedes JSON Schema ist gültig nach Draft 2020-12 und hat eine $id unter https://docs.eduksx.ch/spec/v<n>/.
 - Jede OpenAPI-Beschreibung ist OpenAPI 3.1 mit eindeutigen operationId; ihre Schemas sind gültige JSON Schemas.
 - Zu jedem Schema gibt es mindestens ein gültiges und ein ungültiges Beispiel; beide werden geprüft.
+- Beispiele zu einzelnen Bausteinen (`$defs`) liegen unter examples/<name>/defs/<baustein>/valid|invalid.
 
 Benötigt das Paket «jsonschema» (requirements-pruefung.txt).
 """
@@ -48,6 +49,15 @@ class Schemas(unittest.TestCase):
                     )
                     validator = Draft202012Validator(schema, format_checker=FORMATS)
                     self._pruefe_beispiele(validator, v / "examples" / name)
+                    # Beispiele zu einzelnen Bausteinen: examples/<name>/defs/<baustein>/valid|invalid
+                    bausteine = v / "examples" / name / "defs"
+                    for ordner in sorted(p for p in bausteine.glob("*") if p.is_dir()):
+                        self.assertIn(ordner.name, schema.get("$defs", {}), f"Beispiele für unbekannten Baustein {ordner.name}")
+                        registry = Registry().with_resource(schema["$id"], Resource.from_contents(schema, DRAFT202012))
+                        teil = Draft202012Validator(
+                            {"$ref": f"{schema['$id']}#/$defs/{ordner.name}"}, registry=registry, format_checker=FORMATS
+                        )
+                        self._pruefe_beispiele(teil, ordner)
 
     def test_openapi_gueltig_und_mit_beispielen(self) -> None:
         for v in VERSIONS:
