@@ -19,6 +19,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Doku
 
+- **Stand der Umsetzung (#185):** neue Seite `docs/STAND-DER-UMSETZUNG.md` mit Status je Konzept und Schnittstelle.
+  Register, Modulübersicht und Projektstand nennen die veröffentlichten Versionen (Core 0.8.0, UI 0.13.0, Ident 0.1.0,
+  Glossary 0.23.0-beta.2, Registry 0.4.0, Connectors 0.1.0). Plattform §7.3a verweist für Werkzeuge des Betriebs nur noch
+  auf MarKusSX-Operation, der abweichende Auszug ist entfernt. Ident als aktives Vorhaben vermerkt, Cloudflare mit
+  Vermerk zur späteren erneuten Prüfung.
 - `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
   Wartbarkeit), Tokenkosten, Fragen und Entscheide als Kachel mit Empfehlung und «Eigener Text»
   (my-github-blueprint #176).

@@ -17,6 +17,10 @@ Ident ist die einzige Stelle für Anmeldung, zweiten Faktor, Konten, Organisatio
 und einer schlanken eigenen Brücke entsteht, und beschreibt den PoC so, dass er ohne weitere Klärung durchgeführt
 werden kann.
 
+**Stand 17.12.2026 (#185):** Ident ist ein aktives Vorhaben und wird hochgezogen (Entscheid Projektverantwortliche:r).
+Das Konzept mit Zitadel wird überprüft: Vergleich Zitadel, fertiger schlanker Dienst oder eigene Lösung in #191. Bis zum
+Entscheid dort gilt dieses Konzept. Umsetzungsstand: [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md).
+
 **Nichtziele:**
 - kein eigener Identity-Provider, keine Änderungen am Quellcode von Zitadel
 - keine Zitadel-Eigenheiten in den Modulen – Module sprechen nur OIDC (S1), OAuth2 (S2), SCIM (S3) und S4-Ereignisse

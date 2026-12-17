@@ -5,6 +5,16 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 17.12.2026 (3): Stand der Umsetzung (#185)
+
+- Neu [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md): Status je Konzept und Schnittstelle, veröffentlichte Versionen.
+  Nachträge zum Umsetzungsstand kommen künftig dorthin, nicht in die Konzepte.
+- Register, Modulübersicht und Projektstand nennen die veröffentlichten Versionen (Stand 17.12.2026).
+- Plattform §7.3a: Auszug der Werkzeuge entfernt, es gilt nur MarKusSX-Operation. **Offen:** DB-Standard, KONZEPT-STACK,
+  STACK-GLOSSARY, KONZEPT-LEITSTAND und KONZEPT-NOTFALL nennen weiterhin einzelne Werkzeuge (Litestream, restic, Komodo)
+  als Beispiel; sie gelten laut §7.3a nicht als Vorgabe.
+- Ident als aktives Vorhaben vermerkt (Vergleich in #191); Cloudflare mit Vermerk zur späteren erneuten Prüfung.
+
 ## Nachtrag 17.12.2026 (2): Umsetzungsplan
 
 - Markus hat die Bewertung kommentiert. Seine Entscheide, die Reihenfolge und alle Issues stehen in

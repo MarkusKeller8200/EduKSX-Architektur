@@ -21,14 +21,16 @@ Pull Request.
 
 ## Register
 
-Beschreibung, Abgrenzung und Icons je Modul: [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md).
+Beschreibung, Abgrenzung und Icons je Modul: [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md). Versionen in der Spalte «Status»:
+zuletzt veröffentlichte Version, Stand 17.12.2026 (#185); was davon umgesetzt ist, steht in
+[STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md).
 
 | Schlüssel | Modul (intern) | Marketingname (Stand) | Repo | Betriebsart | Status |
 | --- | --- | --- | --- | --- | --- |
-| `core` | gemeinsame Bibliothek `eduksx/core` (kein Dienst, Plattform 4.3) | EduKSX-Core | EduKSX-Core | Paket | aktiv (0.2.0) |
-| `ident` | Anmeldung, Konten, Organisationen, Rollen | EduKSX-Ident | EduKSX-Ident | zentral | aktiv (Brücke 0.1, unveröffentlicht) |
+| `core` | gemeinsame Bibliothek `eduksx/core` (kein Dienst, Plattform 4.3) | EduKSX-Core | EduKSX-Core | Paket | aktiv (0.8.0) |
+| `ident` | Anmeldung, Konten, Organisationen, Rollen | EduKSX-Ident | EduKSX-Ident | zentral | aktiv (0.1.0; wird hochgezogen, Vergleich zu Zitadel in #191) |
 | `ops` | Leitstand: Kunden, Instanzen, Versionen, Updates, Zustand | EduKSX-Ops | – | intern | geplant |
-| `glossary` | Glossar | EduKSX-Glossary | EduKSX-Glossary | zentral | aktiv |
+| `glossary` | Glossar | EduKSX-Glossary | EduKSX-Glossary | zentral | aktiv (0.23.0-beta.2) |
 | `codex` | Rechtssammlung | EduKSX-Codex | EduKSX-Codex | zentral | aktiv |
 | `intranet` | Intranet einer Schule | EduKSX-Intranet | sek-intranet | isoliert | aktiv |
 | `timetable` | Stundenplan | EduKSX-Timetable | – | isoliert | geplant |
@@ -41,7 +43,7 @@ Beschreibung, Abgrenzung und Icons je Modul: [MODULE-UEBERSICHT.md](MODULE-UEBER
 | `staffing` | Einsatzplanung von Mitarbeitenden und vor allem Lehrpersonen | EduKSX-Staffing | – | offen | geplant |
 | `flow` | fachliche Abläufe: Schritte, Zuständigkeiten und Fristen, die Vorgänge in den anderen Modulen aufrufen | EduKSX-Flow | EduKSX-Flow | offen | aktiv (Repo angelegt, Prototyp in EduKSX-Prototyp) |
 | `planner` | Jahreskalender und Jahresplanung: Ferien, Anlässe, Spezialwochen, Organisationsplanung | EduKSX-Planner | EduKSX-Planner | offen | aktiv (Repo angelegt, noch leer) |
-| `registry` | Klasseneinteilung, Schullaufbahn, sonderpädagogische Massnahmen und Statistik der Lernenden | EduKSX-Registry | EduKSX-Registry | isoliert (mehrere Schulen je Instanz möglich, #151) | aktiv (Repo vorhanden; #127) |
+| `registry` | Klasseneinteilung, Schullaufbahn, sonderpädagogische Massnahmen und Statistik der Lernenden | EduKSX-Registry | EduKSX-Registry | isoliert (mehrere Schulen je Instanz möglich, #151) | aktiv (0.4.0; #127) |
 | `healthcare` | Gesundheitsangaben, Schularzt, Schulzahnarzt | EduKSX-Healthcare | – | offen | geplant (#127) |
 | `services` | Produktfamilie | – | – | – | reserviert (noch nicht definiert) |
 
@@ -57,6 +59,7 @@ VM-Vorlage; [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md)) und erhält ke
 (22.11.2026, Gesamtprüfung W13): **EduKSX-Connectors** (Sammlung der Anbindungen an Fremd-APIs, Grundlage für `connect`)
 und **EduKSX-Prototyp** (Prototypen und Umsetzungsgrundlagen, kein produktives Modul). Ebenso ohne Schlüssel das Repo
 **EduKSX-UI** (npm-Paket `@eduksx/ui`, Design-System, [KONZEPT-DESIGN.md](KONZEPT-DESIGN.md); Repo angelegt 22.11.2026, öffentlich).
+Veröffentlichte Versionen dieser Repos (Stand 17.12.2026): EduKSX-Connectors 0.1.0, EduKSX-UI 0.13.0.
 
 ## Umbenennungen
 

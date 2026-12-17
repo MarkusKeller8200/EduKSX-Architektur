@@ -28,11 +28,15 @@
 | Technologie-Stack, Versionen, `ci:check`, Feature-Schalter (#79)     | beschlossen 25.11.2026, Umstellung der Module bis 31.12.2026 offen (#83)                                                                           | unveröffentlicht | `docs/KONZEPT-STACK.md`                            |
 | Entwurf Datenmodell Kontakt-Kern (#124)                              | **ENTWURF**, nicht freigegeben; Richtung W1–W8 entschieden 28.11.2026, W2, W6, W7 übernommen 10.12.2026 (#127, #130, #151), offen #126, #128, #129 | unveröffentlicht | `docs/ENTWURF-DATENMODELL.md`, `docs/datenmodell/` |
 
-## Umsetzung in den Modul-Repos (Stand 14.11.2026)
+## Umsetzung in den Modul-Repos (Stand 17.12.2026)
 
-- EduKSX-Core 0.1.1 veröffentlicht; 0.2 (#13–#16) veröffentlicht als 0.2.0. `spec/` zusätzlich unter MIT (Core liefert die Schemas aus).
-- EduKSX-Ident: Brücke 0.1 gemergt (#2–#6 im Beta-Test), unveröffentlicht.
-- EduKSX-Glossary: Umstellung auf Core 0.1 als PR #335 bereit (#334).
+Was je Konzept umgesetzt ist, steht in [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md) (#185). Veröffentlichte Versionen:
+
+- EduKSX-Core 0.8.0, EduKSX-UI 0.13.0, EduKSX-Ident 0.1.0, EduKSX-Glossary 0.23.0-beta.2, EduKSX-Registry 0.4.0,
+  EduKSX-Connectors 0.1.0, MarKusSX-Operation 0.3.0.
+- **Ident** ist aktives Vorhaben und wird hochgezogen (Entscheid 17.12.2026); der Vergleich Zitadel, fertiger schlanker
+  Dienst oder eigene Lösung läuft als #191.
+- **Registry** geht im Januar 2027 in Betrieb und hat Vorrang.
 
 ## Offen bzw. geplant
 
