@@ -18,7 +18,8 @@ und einer schlanken eigenen Brücke entsteht, und beschreibt den PoC so, dass er
 werden kann.
 
 **Stand 17.12.2026 (#185):** Ident ist ein aktives Vorhaben und wird hochgezogen (Entscheid Projektverantwortliche:r).
-Das Konzept mit Zitadel wird überprüft: Vergleich Zitadel, fertiger schlanker Dienst oder eigene Lösung in #191. Bis zum
+Das Konzept mit Zitadel wird überprüft: Vergleich Zitadel, fertiger schlanker Dienst oder eigene Lösung in #191
+([VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md)). Bis zum
 Entscheid dort gilt dieses Konzept. Umsetzungsstand: [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md).
 
 **Nichtziele:**
