@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Schemas für Sperrstand und Herkunft (#213):** `spec/v2/event` (Art `ident.access.changed`), `spec/v2/access-state`
+  (Abgleich des Sperr- und Sicherheitsversionsstands) und `spec/v2/access-assignment` (Herkunft einer Zuweisung und
+  aufgelöste Geltungsbereiche) mit Beispielen; Festlegung SP11. Grundlage: Rollenkonzept im Core, E52 und E53.
 
 - **Prüfstufen (#193, QZ5):** `KONZEPT-QUALITAET.md` §4a legt zwei Stufen fest: schnelle Prüfung bei jedem Push ohne
   Tests im Browser (`ci:check` wie bisher mit Abdeckung und PostgreSQL), Endtest mit Hauptabläufen im Browser und
