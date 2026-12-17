@@ -59,3 +59,10 @@ Sicherheitslücken bitte nicht öffentlich melden, sondern wie in [SECURITY.md](
 
 Änderungen stehen im [CHANGELOG.md](CHANGELOG.md). Releases entstehen nach Freigabe automatisch (`version.py`,
 Workflow `release.yml`).
+
+## Unterstützen
+
+[![GitHub Sponsors](docs/unterstuetzen-github-sponsors.svg)](https://github.com/sponsors/MarkusKeller8200)
+[![Unterstützen auf Ko-fi](docs/unterstuetzen-ko-fi.svg)](https://ko-fi.com/markussxch)
+
+Weitere Wege, auch ohne Geld: [docs/UNTERSTUETZEN.md](docs/UNTERSTUETZEN.md)
