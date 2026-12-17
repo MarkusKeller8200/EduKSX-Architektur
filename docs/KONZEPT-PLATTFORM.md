@@ -136,9 +136,13 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 
 ### S2 · Dienst zu Dienst
 
-- OAuth2 **Client Credentials**, JWT-Zugriffstoken, Prüfung über **JWKS**, `aud` = Ziel-Modul, Scopes je Endpunkt
-  (Schema `<modul>:<ressource>.<aktion>`, z. B. `glossary:terms.read`, `glossary:proposals.write`; siehe [API-Standard](KONZEPT-API-GUIDELINE.md) C2).
-- Ersetzt mittelfristig die modul-eigenen Servicekonten; diese bleiben bis dahin gültig.
+- **Standard (Entscheid 17.12.2026, #187): modul-eigene Dienst-Tokens.** Jedes Modul stellt Tokens für seine Abnehmer
+  selbst aus (Servicekonto, `Bearer`, nur als Hash gespeichert), mit Scopes je Endpunkt (Schema
+  `<modul>:<ressource>.<aktion>`, z. B. `glossary:terms.read`, `glossary:proposals.write`; siehe
+  [API-Standard](KONZEPT-API-GUIDELINE.md) C2), erkennbarem Präfix, Ablaufdatum, Wechsel mit Überlappung und Sperre.
+  Das gilt dauerhaft, weil Ident freiwillig ist. Umsetzung in `eduksx/core` (EduKSX-Core #163).
+- **Zusatz mit Ident:** OAuth2 **Client Credentials**, JWT-Zugriffstoken, Prüfung über **JWKS**, `aud` = Ziel-Modul,
+  dieselben Scopes. Ein Modul nimmt beide Arten an, sobald es an Ident angeschlossen ist.
 
 ### S3 · Konten in isolierte Instanzen
 

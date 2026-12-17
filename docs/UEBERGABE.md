@@ -9,6 +9,8 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 - Markus hat die Bewertung kommentiert. Seine Entscheide, die Reihenfolge und alle Issues stehen in
   [UMSETZUNGSPLAN-2026-12.md](UMSETZUNGSPLAN-2026-12.md). Phase 1 ist umgesetzt und gemergt.
 - In diesem Repo: Meilenstein «Nachführen nach Architekturbewertung 12/2026» (#185–#193), alle `triage`.
+- Bereits in den Konzepten festgehalten: Repos-Regel (#186, Modulregister), S2 (#187, Plattform und API-Standard C1),
+  ST7 Datenbank je Modul (#192, KONZEPT-STACK). Die Issues bleiben offen, bis Markus die Texte gesehen hat.
 - Neu gilt: Weicht ein Modul vom Konzept ab, läuft das über dieses Repo. Neue Repos nur für eigenständige Module.
 
 ## Nachtrag 17.12.2026: Architekturbewertung

@@ -12,6 +12,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Plattform S2 (#187, Entscheid 17.12.2026):** modul-eigene Dienst-Tokens sind der Standard, JWT über Ident ist der Zusatz; API-Standard C1 nachgeführt.
+- **KONZEPT-STACK ST7 (#192, Entscheid 17.12.2026):** je Modul genau eine Datenbank in allen Umgebungen (Personendaten: PostgreSQL, kleine Module: SQLite).
+- **Modulregister (#186, Entscheid 17.12.2026):** neue Repos nur noch für eigenständige Module.
 - **KONZEPT-STACK ST6 (#184, Entscheid 17.12.2026):** PostgreSQL im Betrieb für jedes Modul mit Personendaten, SQLite nur noch für Selbst-Hosting; Folge-Issues in EduKSX-Registry und MarKusSX-Operation.
 - **`registry` als eigenständiges Modul eingeordnet (#183, Entscheid 17.12.2026):** führt Lernende, Klassen und Lehrpersonen selbst; Modulübersicht (Leitlinie, Gruppen, Abgrenzung), Register und ENTWURF-DATENMODELL W2 nachgeführt. DB-Standard E17 bleibt bis #43 offen.
 - DS15 Seitenbreite um die Seitenart ergänzt: Info-Seiten bis Breit, Arbeitsseiten (auch Formulare und Detailseiten) bis Voll, schmale Seiten immer darstellungsoptimiert (EduKSX-UI #215).
