@@ -19,6 +19,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Doku
 
+- **Stand der Umsetzung (#185):** neue Seite `docs/STAND-DER-UMSETZUNG.md` mit Status je Konzept und Schnittstelle.
+  Register, Modulübersicht und Projektstand nennen die veröffentlichten Versionen (Core 0.8.0, UI 0.13.0, Ident 0.1.0,
+  Glossary 0.23.0-beta.2, Registry 0.4.0, Connectors 0.1.0). Plattform §7.3a verweist für Werkzeuge des Betriebs nur noch
+  auf MarKusSX-Operation, der abweichende Auszug ist entfernt. Ident als aktives Vorhaben vermerkt, Cloudflare mit
+  Vermerk zur späteren erneuten Prüfung.
 - `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
   Wartbarkeit), Tokenkosten, Fragen und Entscheide als Kachel mit Empfehlung und «Eigener Text»
   (my-github-blueprint #176).
@@ -26,6 +31,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **DZ3 Cloudflare an den Betrieb angeglichen (#185, Entscheid 17.12.2026):** Neben öffentlichen Inhalten sind Tunnel und Access vor Verwaltungsoberflächen des Betriebs erlaubt (MarKusSX-Operation E31). Personendaten der Module laufen weiterhin nie über Cloudflare.
 - **Claim-Schema `spec/v2/oidc-claims.schema.json` (#199):** `eduksx_roles` mit Zielorganisation, Version und Einträgen je Zuweisung (Geltungsbereiche, Herkunft, Delegation) nach dem Rollenkonzept im Core 1.4; `eduksx_orgs[].role` ist nur noch Anzeige. `v1` gilt parallel weiter, bis Ident und die Module umgestellt sind.
 - **Manifest-Schema (#199):** Beschreibung von `roles` nennt die Standardrollen nicht mehr als Pflicht (RO1 abgelöst, #195).
 - **Plattform S2 (#187, Entscheid 17.12.2026):** modul-eigene Dienst-Tokens sind der Standard, JWT über Ident ist der Zusatz; API-Standard C1 nachgeführt.

@@ -296,18 +296,12 @@ CDN (z. B. Cloudflare); isolierte Instanzen wahlweise bei uns oder beim Kunden.
 
 Wie die Plattform betrieben wird – Server, Werkzeuge, Zugang, Sicherung, Überwachung – legt das Repo
 **MarKusSX-Operation** fest (`docs/KONZEPT-PLATTFORM.md` dort, Entscheide seit 10.11.2026). Diese Architektur
-wiederholt die Werkzeuge nicht, sondern verweist darauf. Stand der Entscheide dort (Auszug, massgebend ist Operation):
+wiederholt die Werkzeuge nicht, sondern verweist darauf.
 
-| Bereich | Operation |
-| --- | --- |
-| Hosting | Infomaniak (Schweiz), VPS Lite; `waechter-01` (Überwachung, Verwaltung), `prod-01`, `test-01` (E4a, E4b, E35, E36) |
-| Verwaltung | **Komodo** (Core auf dem Wächter, Agent je Server), Admin-Portal mit Homepage, eigene Lagekarte (E3, E11, E13, E14) |
-| Zugang | Headscale-VPN und Cloudflare Access mit Entra ID; SSH nur über VPN (E9, E10, E33) |
-| Reverse Proxy | Caddy mit CrowdSec (E27) |
-| Geheimnisse | 1Password (CLI, Service Accounts) (E16) |
-| Protokolle, Alarme | VictoriaLogs; Uptime Kuma, ntfy/Teams (E17, E25, E34) |
-| Sicherung | Backrest (restic) nach Infomaniak Swiss Backup, Datenbank-Dump vor dem Backup, Hoster-Snapshots; optional NAS (E8, E24, E26) |
-| Provisionierung | OpenTofu + cloud-init, danach Komodo (E19) |
+**Nachgeführt 17.12.2026 (#185):** Der frühere Auszug der Werkzeuge an dieser Stelle ist entfernt, weil er vom Stand in
+Operation abwich. Hosting, Verwaltung, Zugang, Reverse Proxy, Geheimnisse, Protokolle und Alarme, Sicherung und
+Provisionierung stehen nur noch in MarKusSX-Operation (`docs/KONZEPT-PLATTFORM.md` und `docs/PROJEKTSTAND.md` dort). Für das
+Selbst-Hosting beim Kunden gilt [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md).
 
 **Widerspruch zum DB-Standard, an Operation übergeben (ZU PRÜFEN, MarKusSX-Operation #27):** DB-Standard C2 verlangt für PostgreSQL
 Wiederherstellung auf einen Zeitpunkt (Base Backup + WAL) und RPO 1 Minute (zentral, Ident) bzw. 15 Minuten
@@ -322,7 +316,7 @@ Das Selbst-Hosting beim Kunden (#40) ist bewusst einfacher und braucht diese Bet
 ### 7.4 Automatisch aktualisieren
 
 Hier stehen nur die **Anforderungen**; die Werkzeuge legt MarKusSX-Operation fest (7.3a), beim Selbst-Hosting die Suite.
-Werkzeugnamen stehen nur in 7.3a (Entscheid W3, 22.11.2026).
+Werkzeugnamen stehen nur in MarKusSX-Operation, auf das 7.3a verweist (Entscheid W3, 22.11.2026; nachgeführt 17.12.2026, #185).
 
 | Was | Anforderung |
 | --- | --- |

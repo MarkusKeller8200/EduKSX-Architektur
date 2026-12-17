@@ -22,6 +22,7 @@ Architektur, Schnittstellen und Betriebskonzept der EduKSX-Plattform (Ident, Mod
 | Schnittstellen als Schemas | [spec/README.md](spec/README.md) |
 | Prüfaufträge | [RLS](docs/PRUEFAUFTRAG-RLS.md), [DPoP/mTLS](docs/PRUEFAUFTRAG-DPOP-MTLS.md) |
 | Modulschlüssel | [docs/REGISTER-MODULE.md](docs/REGISTER-MODULE.md) |
+| Stand der Umsetzung je Konzept, veröffentlichte Versionen | [docs/STAND-DER-UMSETZUNG.md](docs/STAND-DER-UMSETZUNG.md) |
 
 Prüfen: `python3 -m pip install -r requirements-pruefung.txt`, dann `python3 -m unittest discover -s tests`.
 
