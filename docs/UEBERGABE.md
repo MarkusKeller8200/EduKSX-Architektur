@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 17.12.2026 (5): Plan S3, S6, S7 (#189, #190)
+
+- [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md): Fälle, Stufen, Reihenfolge. Folge-Issues (`triage`): EduKSX-Core
+  #184 und #185, EduKSX-Ident #64, EduKSX-UI #231, MarKusSX-Operation #189. Status: Im Test.
+- Kein Leitstand als Modul vorerst; S6 Stufe 2 und 3 erst mit dem ersten Kunden im Selbst-Hosting. Status: Offen.
+
 ## Nachtrag 17.12.2026 (4): Vergleich Ident (#191)
 
 - [VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md): Zitadel behalten, fertiger schlanker Dienst oder eigene Lösung.
