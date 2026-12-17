@@ -9,7 +9,8 @@ danach wird er geschlossen.
 
 - [VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md): Zitadel behalten, fertiger schlanker Dienst oder eigene Lösung.
   Empfehlung: Zitadel behalten mit Auflagen Z1–Z6; für die eigene Lösung gälten C1–C7. Status: Im Test.
-- Entscheid durch Projektverantwortliche:r steht aus; danach KONZEPT-IDENT anpassen und Folge-Issues anlegen. Status: Offen.
+- **Entscheid 17.12.2026: Zitadel bleibt**, Auflagen Z1–Z6 in KONZEPT-IDENT §1. Folge-Issues (`triage`): EduKSX-Ident
+  #62 und #63, MarKusSX-Operation #186, hier #207; Z1 ist EduKSX-Core #162. Status: 🟢 Erledigt.
 - Die Angaben zu fremden Diensten (Föderation, Organisationen) sind nicht am Dienst selbst geprüft. Status: Offen.
 
 ## Nachtrag 17.12.2026 (3): Stand der Umsetzung (#185)

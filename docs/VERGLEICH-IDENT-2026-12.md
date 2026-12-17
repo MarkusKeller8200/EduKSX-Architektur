@@ -1,7 +1,7 @@
 # Ident: Zitadel behalten, fertiger schlanker Dienst oder eigene Lösung
 
-**Stand:** 17.12.2026 (#191). **Verbindlichkeit:** Entscheidungsgrundlage, noch kein Entscheid. Bis zum Entscheid gilt
-[KONZEPT-IDENT.md](KONZEPT-IDENT.md) unverändert.
+**Stand:** 17.12.2026 (#191). **Entscheid 17.12.2026:** Weg A, Zitadel behalten, mit den Auflagen Z1–Z6 (§5, §6).
+[KONZEPT-IDENT.md](KONZEPT-IDENT.md) gilt weiter und nennt die Auflagen.
 
 **Status je Punkt:** Offen, In Arbeit, Im Test, 🟢 Erledigt.
 
@@ -125,11 +125,11 @@ Damit Weg A tragbar bleibt:
 
 | Nr. | Auflage | Status |
 | --- | --- | --- |
-| Z1 | Erste Stufe ohne Ident: Anmeldung über Entra ID direkt im Core (#162 im Core); Module bleiben ohne Ident lauffähig (A13) | Offen |
-| Z2 | Brücke so bauen, dass ihr Ausfall die Anmeldung nicht blockiert (zwei Instanzen oder Zwischenspeicher der Claims) | Offen |
-| Z3 | Zitadel in MarKusSX-Operation aufnehmen: Sicherung mit Wiederherstellung auf einen Zeitpunkt, Update-Ablauf, Überwachung | Offen |
-| Z4 | Bei der Geschäftsstelle Edulog klären, ob OIDC möglich ist (I13); sonst Lösung für das SAML-Zertifikat | Offen |
-| Z5 | Noch nicht geprüfte Teile nachholen: Entra ID, Google, Admin-MFA, Passkeys, `acr` | Offen |
+| Z1 | Erste Stufe ohne Ident: Anmeldung über Entra ID direkt im Core (#162 im Core); Module bleiben ohne Ident lauffähig (A13) (EduKSX-Core #162) | Offen |
+| Z2 | Brücke so bauen, dass ihr Ausfall die Anmeldung nicht blockiert (zwei Instanzen oder Zwischenspeicher der Claims) (EduKSX-Ident #62) | Offen |
+| Z3 | Zitadel in MarKusSX-Operation aufnehmen: Sicherung mit Wiederherstellung auf einen Zeitpunkt, Update-Ablauf, Überwachung (MarKusSX-Operation #186) | Offen |
+| Z4 | Bei der Geschäftsstelle Edulog klären, ob OIDC möglich ist (I13); sonst Lösung für das SAML-Zertifikat (#207) | Offen |
+| Z5 | Noch nicht geprüfte Teile nachholen: Entra ID, Google, Admin-MFA, Passkeys, `acr` (EduKSX-Ident #63) | Offen |
 | Z6 | Erneut beurteilen, sobald der echte Edulog-Anschluss steht oder Z2 bis Z4 scheitern; dann ist Weg C die Alternative | Offen |
 
 **Wenn Weg C gewählt wird,** gelten diese Auflagen:
@@ -148,10 +148,11 @@ Damit Weg A tragbar bleibt:
 
 | Punkt | Entscheid | Status |
 | --- | --- | --- |
-| Weg für Ident | noch offen, Entscheid durch Projektverantwortliche:r | Offen |
+| Weg für Ident | **Weg A: Zitadel behalten**, Auflagen Z1–Z6 (Entscheid Projektverantwortliche:r, 17.12.2026). I1, I3, I4 und I10 gelten weiter | 🟢 Erledigt |
 
-Nach dem Entscheid: KONZEPT-IDENT anpassen (I1, §2, §4), Folge-Issues in EduKSX-Ident und EduKSX-Core anlegen (`triage`),
-die Pläne zu S3 (#189) sowie S6 und S7 (#190) darauf abstimmen.
+Folge-Issues (alle `triage`): Z1 EduKSX-Core #162, Z2 EduKSX-Ident #62, Z3 MarKusSX-Operation #186, Z4 #207,
+Z5 EduKSX-Ident #63. Z6 ist eine Regel und steht in KONZEPT-IDENT. Die Pläne zu S3 (#189) sowie S6 und S7 (#190)
+bauen auf Weg A auf.
 
 ## 7. Quellen
 
