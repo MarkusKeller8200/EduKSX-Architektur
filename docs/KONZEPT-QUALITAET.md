@@ -1,6 +1,6 @@
 # Konzept: Qualitätsziele (0.4.0, #80)
 
-Stand: 25.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide QZ1–QZ4);
+Stand: 17.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide QZ1–QZ4; QZ5 am 17.12.2026);
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt.
 
 Ergänzt die bereits festgelegten Ziele – Sicherheit (ASVS L2, API C10), Barrierefreiheit (WCAG 2.1 AA, KONZEPT-DESIGN),
@@ -13,12 +13,13 @@ MarKusSX-Operation. Verbindlichkeit: Stufen nach [KONZEPT-VORLAGE.md](KONZEPT-VO
 | Ziel | Wert | Quelle |
 | --- | --- | --- |
 | Sicherheit | OWASP ASVS Stufe 2, Scan, Pentest | API C10 |
-| Barrierefreiheit | WCAG 2.1 AA (eCH-0059), axe-core in der CI | KONZEPT-DESIGN DS7 |
+| Barrierefreiheit | WCAG 2.1 AA (eCH-0059), axe-core im Endtest (§4a) | KONZEPT-DESIGN DS7 |
 | Datenverlust, Ausfallzeit | RPO/RTO je Dienstart | DB C2 |
 | Selbst-Hosting | Installation unter 15 Minuten ohne Docker-Kenntnisse | KONZEPT-SELBSTHOSTING |
 | **Antwortzeiten** | §2 | dieses Konzept (QZ1) |
 | **Verfügbarkeit** | §3 | dieses Konzept (QZ2) |
 | **Wartbarkeit** | §4 | dieses Konzept (QZ3) |
+| **Prüfstufen** | §4a | dieses Konzept (QZ5) |
 
 ## 2. Antwortzeiten und Last (BESCHLOSSEN, QZ1)
 
@@ -60,7 +61,34 @@ MarKusSX-Operation. Verbindlichkeit: Stufen nach [KONZEPT-VORLAGE.md](KONZEPT-VO
 | Abhängigkeiten | **Sicherheitsupdates innert 7 Tagen**, übrige monatlich (Dependabot, Workflow «Fremdkomponenten prüfen») |
 | Laufzeiten und Frameworks | nur Versionen mit Fehlerkorrekturen ([KONZEPT-STACK.md](KONZEPT-STACK.md) ST3) |
 
-Alle Werte prüft `composer ci:check` (KONZEPT-STACK §5); eine Unterschreitung lässt die CI scheitern.
+Alle Werte prüft `composer ci:check` (KONZEPT-STACK §5); eine Unterschreitung lässt die CI scheitern. Wann welche
+Prüfung läuft, regelt §4a.
+
+## 4a. Prüfstufen (BESCHLOSSEN, QZ5)
+
+Dev- und Test-Stände müssen schnell bleiben (Grundsatz Geschwindigkeit). Geprüft wird deshalb in zwei Stufen; die
+Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
+
+| Stufe | Wann | Inhalt | Wirkung |
+| --- | --- | --- | --- |
+| **1 – schnelle Prüfung** | bei jedem Push und in jedem Pull Request | Format und Lint, statische Analyse, Unit- und Feature-Tests, Konformitätstest, Prüfung der Abhängigkeiten; **keine** Tests im Browser | Pflicht für den Merge |
+| **2 – Endtest** | vor jeder Beta und vor jedem Release, von Hand ausgelöst oder mit dem Release-Kandidaten | Hauptabläufe im Browser (je Rolle ein Durchlauf), Barrierefreiheit mit axe-core auf diesen Seiten (WCAG 2.1 AA), Abdeckung nach § 4, Lauf auf PostgreSQL; bei zentralen Modulen der Lasttest nach § 5 | Pflicht für Beta und Release; ein Fehler hält das Release an |
+
+- **Zeitziel Stufe 1 (EMPFOHLEN):** höchstens 10 Minuten bis zum Ergebnis. Wird es zwei Wochen lang verfehlt, wandern
+  langsame Prüfungen in den Endtest oder in einen Nachtlauf.
+- **Hauptabläufe** legt jedes Modul in seiner Testdoku fest: die Wege, ohne die das Modul nicht benutzbar ist
+  (Anmelden, der wichtigste Ablauf je Rolle, Export). Es sind wenige; Einzelfälle bleiben in Stufe 1.
+- **Testdaten** im Endtest sind erfunden; er läuft nie gegen eine Instanz mit echten Personendaten.
+- **Nachweis:** Das Ergebnis des Endtests steht im Release-Bericht. Ohne grünen Endtest gibt es weder Beta noch
+  Release; Ausnahmen entscheidet Markus und sie stehen im Bericht.
+- Prüfungen, die länger laufen und nichts am Merge entscheiden (Mutationstests, vollständige Scans), laufen nachts.
+
+| Punkt | Status |
+| --- | --- |
+| Zwei Stufen im Standard beschrieben (dieser Abschnitt) | Im Test |
+| Endtest im Glossary ([EduKSX-Glossary#683](https://github.com/MarkusKeller8200/EduKSX-Glossary/issues/683)) | Offen |
+| Endtest in der Registry ([EduKSX-Registry#341](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/341), [EduKSX-Registry#367](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/367)) | Offen |
+| Vorlage für den Workflow «Endtest» im Blueprint | Offen |
 
 ## 5. Messung (EMPFOHLEN)
 
@@ -90,7 +118,9 @@ Alle Werte prüft `composer ci:check` (KONZEPT-STACK §5); eine Unterschreitung 
 | QZ2 | Verfügbarkeit | 99,5/99/99,9 % / überall 99,9 % / überall 99 % | zentral 99,5 %, isoliert 99 %, Ident 99,9 %; Wartungsfenster So 03:00–05:00 | BESCHLOSSEN 25.11.2026 |
 | QZ3 | Wartbarkeit | Stufe 7, 80 %, 7 Tage / max, 90 % / ohne Abdeckung | PHPStan 7 (neu 8), 80 % Services/Policies, Sicherheitsupdates 7 Tage | BESCHLOSSEN 25.11.2026 |
 | QZ4 | Verfehlen | interne Ziele / Zusage an Kunden | interne Ziele, Issue `fehler`, Monatsbericht | BESCHLOSSEN 25.11.2026 |
+| QZ5 | Prüfstufen | alles je Push / zwei Stufen / Oberflächentests weglassen | zwei Stufen: schnelle Prüfung je Push, Endtest mit Oberflächentests vor Beta und Release | BESCHLOSSEN 17.12.2026 (Kommentar Markus zur Architekturbewertung) |
 
 ## 8. Verlauf
 
 - 25.11.2026: Konzept angelegt (#80), QZ1–QZ4 im Chat entschieden.
+- 17.12.2026: §4a Prüfstufen ergänzt (#193, QZ5).
