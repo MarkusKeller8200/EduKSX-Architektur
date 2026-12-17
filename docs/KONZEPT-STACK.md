@@ -76,7 +76,7 @@ Glossary:
 | Oberfläche | Linter und Format (`npm run check`), Typprüfung (`tsc`), JavaScript-Tests |
 | Tests | PHPUnit auf SQLite **und** PostgreSQL, inkl. Konformitätstest aus `eduksx/core` (API D8) |
 | Schnittstelle | Spectral-Regelsatz `eduksx`, `oasdiff` gegen die letzte Version (API D3) |
-| Barrierefreiheit | axe-core («serious»/«critical» als Fehler, DS7) |
+| Barrierefreiheit | axe-core («serious»/«critical» als Fehler, DS7): seit QZ5 (17.12.2026) nicht mehr in `ci:check`, sondern mit den Tests im Browser im Endtest ([KONZEPT-QUALITAET.md](KONZEPT-QUALITAET.md) §4a) |
 
 Die Modulvorlage trägt den Befehl ein ([KONZEPT-MODULVORLAGE.md §4.1](KONZEPT-MODULVORLAGE.md)).
 

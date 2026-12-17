@@ -133,8 +133,9 @@ Intranet (#83), nicht rückwirkend.
 ## 7. Prüfung (BESCHLOSSEN)
 
 - Kontrasttest der Tokens und jedes Themes (CI und beim Aktivieren).
-- **axe-core** auf den Hauptseiten jedes Moduls in der CI (z. B. über Playwright); Befunde «serious» und «critical»
-  lassen die CI sofort scheitern, «moderate» und «minor» erscheinen als Warnung (DS7). In EduKSX-UI prüft axe-core
+- **axe-core** auf den Hauptseiten jedes Moduls im Endtest vor jeder Beta und jedem Release (z. B. über Playwright;
+  KONZEPT-QUALITAET §4a, QZ5 vom 17.12.2026, vorher bei jedem Push); Befunde «serious» und «critical»
+  lassen den Endtest scheitern, «moderate» und «minor» erscheinen als Warnung (DS7). In EduKSX-UI prüft axe-core
   jede Seite der Testseite (EduKSX-UI #14).
 - Abnahmecheckliste des CI-Manuals (§ 13) in der PR-Vorlage jedes Moduls.
 
