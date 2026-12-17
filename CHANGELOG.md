@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Doku
 
+- `CLAUDE.md` mit Abschnitt «Arbeitsweise»: Grundsätze (Konzepte, Datenschutz, Bedienbarkeit, Geschwindigkeit,
+  Wartbarkeit), Tokenkosten, Fragen und Entscheide als Kachel mit Empfehlung und «Eigener Text»
+  (my-github-blueprint #176).
 - **Umsetzungsplan zur Architekturbewertung (#185):** `docs/UMSETZUNGSPLAN-2026-12.md` mit den Entscheiden von Markus vom 17.12.2026, der Reihenfolge und den Issues je Repo (Meilensteine in neun Repos).
 
 ### Geändert
