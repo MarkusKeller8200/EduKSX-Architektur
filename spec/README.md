@@ -13,13 +13,14 @@ für einzelne Module.
 | Datei | Schnittstelle | Inhalt |
 | --- | --- | --- |
 | [v1/oidc-claims.schema.json](v1/oidc-claims.schema.json) | S1 | Claims im ID-Token: Standard-Claims, `acr`/`amr`, `eduksx_orgs`, `eduksx_roles` |
+| [v2/oidc-claims.schema.json](v2/oidc-claims.schema.json) | S1 | Claims im ID-Token nach dem Rollenkonzept im Core: `eduksx_roles` mit Zielorganisation, Version und Einträgen je Zuweisung (Geltungsbereiche, Herkunft, Delegation); `eduksx_orgs[].role` nur noch Anzeige. Gilt parallel zu `v1`, bis Ident und alle Module umgestellt sind (#195) |
 | [v1/event.schema.json](v1/event.schema.json) | S4 | Ereignis als CloudEvents 1.0 (JSON) mit den Arten aus Ident und ihren Daten |
 | [v1/signature.schema.json](v1/signature.schema.json) | S4 | Kopfzeile `EduKSX-Signature` |
 | [v1/module-manifest.schema.json](v1/module-manifest.schema.json) | S5 | Steckbrief `/.well-known/eduksx-module.json`, mit Abschnitt `ui` für Plugins ([KONZEPT-PLUGINS.md](../docs/KONZEPT-PLUGINS.md)) |
 | [v1/health.schema.json](v1/health.schema.json) | S5 | Antwort von `/health` |
 | [v1/ops-instances.openapi.json](v1/ops-instances.openapi.json) | S6 | Heartbeat und Aufträge zwischen Instanz und Leitstand (OpenAPI 3.1); Anmeldung per Client Credentials oder Instanz-Token |
 
-Beispiele liegen unter `v1/examples/<name>/valid|invalid/` (bei OpenAPI `v1/examples/<datei>/<Schema>/…`). Alle Werte sind
+Beispiele liegen unter `v<n>/examples/<name>/valid|invalid/`, hier am Beispiel `v1/examples/<name>/valid|invalid/` (bei OpenAPI `v1/examples/<datei>/<Schema>/…`). Alle Werte sind
 erfunden; Adressen nur unter `.example`. Der Steckbrief des Glossary bleibt ein **Entwurf** – die Werte (Version, Rollen,
 Ereignisse) übernimmt das Glossary mit Glossary #189.
 
