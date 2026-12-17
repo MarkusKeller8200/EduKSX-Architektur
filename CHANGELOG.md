@@ -15,6 +15,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Claim-Schema `spec/v2/oidc-claims.schema.json` (#199):** `eduksx_roles` mit Zielorganisation, Version und Einträgen je Zuweisung (Geltungsbereiche, Herkunft, Delegation) nach dem Rollenkonzept im Core 1.4; `eduksx_orgs[].role` ist nur noch Anzeige. `v1` gilt parallel weiter, bis Ident und die Module umgestellt sind.
+- **Manifest-Schema (#199):** Beschreibung von `roles` nennt die Standardrollen nicht mehr als Pflicht (RO1 abgelöst, #195).
 - **Plattform S2 (#187, Entscheid 17.12.2026):** modul-eigene Dienst-Tokens sind der Standard, JWT über Ident ist der Zusatz; API-Standard C1 nachgeführt.
 - **KONZEPT-STACK ST7 (#192, Entscheid 17.12.2026):** je Modul genau eine Datenbank in allen Umgebungen (Personendaten: PostgreSQL, kleine Module: SQLite).
 - **Modulregister (#186, Entscheid 17.12.2026):** neue Repos nur noch für eigenständige Module.
