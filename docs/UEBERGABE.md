@@ -2,7 +2,8 @@
 
 Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren); Erweiterungsrunde im Meilenstein «0.4.0 – Konzept erweitert» (#70–#80).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
-`docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
+`docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
+danach wird er geschlossen.
 
 ## Nachtrag 17.12.2026 (2): Umsetzungsplan
 
