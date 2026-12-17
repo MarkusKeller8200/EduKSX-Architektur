@@ -1,7 +1,12 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
-Stand: 10.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
+Stand: 17.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
+RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195).
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
+
+**Vorrang (#195):** Für Rollen, Geltungsbereiche, Zuweisung, Stellvertretung, Claim und Entzug gilt das
+[Rollenkonzept im Core](https://github.com/MarkusKeller8200/EduKSX-Core/blob/main/docs/KONZEPT-ROLLEN.md) (Version 1.4). Dieses Dokument bleibt massgebend für das Namensschema der Rechte (RO2), Minderjährige (RO4) und
+Personengruppen (RO5, RO6). Wo beide sich widersprechen, gilt das Core-Konzept.
 
 Baut auf der bestehenden Mechanik auf: Rollen je Modul und Organisation, geprüft wird auf Rechte (DB B4); Scopes
 `<modul>:<ressource>.<aktion>` (API C2); Rollen über den Claim `eduksx_roles` (Plattform S1); Rollen im Steckbrief (S5).
@@ -48,7 +53,11 @@ Zulassung begrenzt, welche Daten ein Modul bekommt; sie gibt **niemandem Zugang 
 OFFEN (mit #43, #126): wo die Zulassung gepflegt wird (Steckbrief des Moduls oder Katalog in `connect`) und ob
 Schulleitung, Verwaltung, Lehrpersonen und IT zusätzlich als `employee` geführt werden.
 
-## 3. Standardrollen (BESCHLOSSEN, RO1)
+## 3. Standardrollen (ABGELÖST, RO1)
+
+> **Abgelöst am 17.12.2026 (Core E21, #195):** Die drei Standardrollen sind keine Pflicht mehr. Ein Modul benennt seine
+> Modulrollen frei; geprüft wird das Berechtigungsmanifest. Für Module ohne Schemaversion im Manifest gilt dieser
+> Abschnitt übergangsweise weiter (Core E32).
 
 Jedes Modul bietet **mindestens** diese drei Rollen an; die Namen sind in allen Modulen gleich.
 
@@ -79,6 +88,11 @@ Jedes Modul bietet **mindestens** diese drei Rollen an; die Namen sind in allen 
 
 ## 5. Rechte auf Datenebene (BESCHLOSSEN, RO3)
 
+> **Weitergeführt im Core-Konzept (#195):** Die Typen der Geltungsbereiche und ihre Schlüssel (`organization`, `site`,
+> `unit`, `level`, `class`, `group` …) stehen dort im Abschnitt «Geltungsbereiche und Bedingungen». Eine Zuweisung nennt
+> ihren Geltungsbereich immer ausdrücklich; «Organisation» ist keine stille Vorgabe mehr. Die Feldgruppen (`*_sensitive`)
+> gelten unverändert.
+
 **Feldgruppen:** Felder der Datenklasse «besonders schützenswert» (DB B2, Stufe «vertraulich» nach
 [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md)) liest und ändert nur, wer das eigene Recht
 `<ressource>.read_sensitive` bzw. `<ressource>.write_sensitive` hat. `reader` und `editor` haben es nicht von selbst;
@@ -104,6 +118,9 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
 (voraussichtlich Time bzw. Intranet).
 
 ## 6. Befristung, Stellvertretung, Austritt (EMPFOHLEN)
+
+> **Weitergeführt im Core-Konzept (#195):** Stellvertretung ist dort eine befristete Zuweisung durch die Vergabestelle
+> oder eine Delegation durch die Inhaberin bzw. den Inhaber (E30); die Regel zum letzten Admin steht dort als E37.
 
 - **Befristet:** `valid_until` ist bei jeder Zuweisung möglich; abgelaufene Zuweisungen wirken nicht mehr und bleiben im
   Protokoll.
@@ -160,7 +177,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 
 | Nr. | Frage | Optionen | Entscheid | Status |
 | --- | --- | --- | --- | --- |
-| RO1 | Standardrollen je Modul | reader·editor·admin / fünf Stufen / keine Vorgabe | `reader`, `editor`, `admin`; Fachrollen zusätzlich | BESCHLOSSEN 25.11.2026 |
+| RO1 | Standardrollen je Modul | reader·editor·admin / fünf Stufen / keine Vorgabe | `reader`, `editor`, `admin`; Fachrollen zusätzlich | ABGELÖST 17.12.2026 durch Core E21 (#195) |
 | RO2 | Namensschema der Rechte | `<ressource>.<aktion>` mit Fachaktionen / nur vier Aktionen / mit Modul | `<ressource>.<aktion>`, Fachaktionen mit Zuordnung zu einer Scope-Aktion | BESCHLOSSEN 25.11.2026 |
 | RO3 | Datenebene | Feldgruppen + Teilmengen / nur Teilmengen / je Modul | Feldgruppen (`*_sensitive`) und Geltungsbereiche, Policy-Baustein in Core | BESCHLOSSEN 25.11.2026 |
 | RO4 | Minderjährige | Freigabe je Modul / vorerst kein Zugang / Eltern auch im Intranet | SuS nur eigene Daten, Eltern nur Kinder und nur über Portal, Freigabe je Modul; löst W7 | BESCHLOSSEN 25.11.2026 |
@@ -172,3 +189,5 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 25.11.2026: Konzept angelegt (#77), RO1–RO4 im Chat entschieden.
 - 26.11.2026: Befehl `eduksx:rollen-rechte` beschlossen; Reihenfolge der Umsetzung in Core nach API G3.
 - 10.12.2026: RO5 und RO6 im Chat entschieden: Personengruppen ergänzt, Werte, Mehrfachzugehörigkeit, Zulassung je Modul (#130).
+- 17.12.2026: An das Rollenkonzept im Core (Version 1.4) angeglichen: RO1 abgelöst, Geltungsbereiche und Stellvertretung
+  verweisen auf das Core-Konzept (#195).

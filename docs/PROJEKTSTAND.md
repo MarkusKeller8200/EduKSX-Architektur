@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 17.12.2026: KONZEPT-ROLLEN an das Rollenkonzept im Core (Version 1.4) angeglichen (#195): RO1 abgelöst,
+> Core-Konzept geht vor; Access-Token höchstens 5 Minuten. Nur Doku.
+>
 > Stand 13.11.2026 (23:50): Release 0.3.0 «Konzept abgeschlossen» – Konzept eingefroren; Änderungen nur über
 > `konzept-anpassung`. Offen nur, was die Umsetzung entscheidet (Meilenstein «Anpassungen aus der Umsetzung»).
 

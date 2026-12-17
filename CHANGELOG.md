@@ -8,6 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **An das Rollenkonzept im Core (Version 1.4) angeglichen (#195, Entscheid 17.12.2026):** KONZEPT-ROLLEN: RO1 (Standardrollen) abgelöst, Geltungsbereiche (RO3) und Stellvertretung (§6) verweisen auf das Core-Konzept, das bei Widersprüchen vorgeht. KONZEPT-PLATTFORM und KONZEPT-API-GUIDELINE: Access-Token höchstens 5 Minuten, `eduksx_orgs.role` nur Anzeige, Claim `eduksx_roles` mit Verweis auf das neue Format. Schema `spec/v1/oidc-claims.schema.json` unverändert bis Core #148.
 - **KONZEPT-STACK ST6 (#184, Entscheid 17.12.2026):** PostgreSQL im Betrieb für jedes Modul mit Personendaten, SQLite nur noch für Selbst-Hosting; Folge-Issues in EduKSX-Registry und MarKusSX-Operation.
 - **`registry` als eigenständiges Modul eingeordnet (#183, Entscheid 17.12.2026):** führt Lernende, Klassen und Lehrpersonen selbst; Modulübersicht (Leitlinie, Gruppen, Abgrenzung), Register und ENTWURF-DATENMODELL W2 nachgeführt. DB-Standard E17 bleibt bis #43 offen.
 - DS15 Seitenbreite um die Seitenart ergänzt: Info-Seiten bis Breit, Arbeitsseiten (auch Formulare und Detailseiten) bis Voll, schmale Seiten immer darstellungsoptimiert (EduKSX-UI #215).
