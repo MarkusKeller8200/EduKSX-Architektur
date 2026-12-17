@@ -466,7 +466,7 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
 
   | Art | Laufzeit |
   | --- | --- |
-  | Zugriffstoken aus OIDC/OAuth (Plattform S1, S2), JWT, signiert, mit `aud` | höchstens 10 Minuten, Erneuerung serverseitig |
+  | Zugriffstoken aus OIDC/OAuth (Plattform S1, S2), JWT, signiert, mit `aud` | höchstens 5 Minuten, Erneuerung serverseitig (#195) |
   | Statisches Token eines Servicekontos, das automatisch erneuert wird | höchstens 90 Tage, Rotation mit Überlappung |
   | Persönliches Token, das automatisch erneuert wird | höchstens 30 Tage |
   | Statisches Token für Abnehmer, die **nicht** automatisch erneuern können (feste Konfiguration, Fremdsystem) | höchstens 12 Monate, Vorgabe 90 Tage; Warnung an die Besitzer 30 und 7 Tage vor Ablauf |
@@ -504,7 +504,7 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
 - Jeder Endpunkt nennt in der OpenAPI-Beschreibung seine Scopes (`security`) und das nötige Recht
   (`x-eduksx-ability`). Name des Rechts
   nach [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) RO2: `<ressource>.<aktion>`, Fachaktionen mit Zuordnung zu einer
-  Scope-Aktion (Steckbrief `abilities`); Standardrollen `reader`, `editor`, `admin` (RO1).
+  Scope-Aktion (Steckbrief `abilities`); Modulrollen nach dem Rollenkonzept im Core (RO1 abgelöst, #195).
 - Ein Token berechtigt nie zur Veröffentlichung oder zu Rechteänderungen, ausser das Modul hat dafür einen eigenen,
   eng begrenzten Scope beschlossen (Glossary DEC-017). KI-Werkzeuge veröffentlichen nie ohne Prüfung durch Menschen.
 - Privilegierte Vorgänge über die API nur mit frischem zweitem Faktor bzw. eigenem Servicekonto (C1).

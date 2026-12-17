@@ -120,10 +120,10 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   | `email`, `email_verified` | Adresse und Bestätigung |
   | `given_name`, `family_name`, `name`, `locale` | Anzeige |
   | `acr`, `amr` | Stärke der Anmeldung (z. B. `mfa`) |
-  | `eduksx_orgs` | Liste `{id, name, role}` der Organisationen (`admin`, `member`) |
-  | `eduksx_roles` | Rollen je Modul, z. B. `{"glossary": ["moderator"]}` |
+  | `eduksx_orgs` | Liste `{id, name, role}` der Organisationen (`admin`, `member`); Auswahlliste, `role` ist reine Anzeige und gewährt keine Rechte (#195) |
+  | `eduksx_roles` | Rollen je Modul, z. B. `{"glossary": ["moderator"]}`; mit dem Rollenkonzept im Core je Modul Einträge mit Geltungsbereich, Zuweisung und Herkunft, für genau eine Organisation je Token (Schema folgt mit Core #148, #195) |
 
-- **Lebensdauer:** ID/Access-Token 5–10 Minuten, Refresh nur serverseitig; Sitzung im Modul höchstens so lange wie
+- **Lebensdauer:** ID/Access-Token höchstens 5 Minuten (#195), Refresh nur serverseitig; Sitzung im Modul höchstens so lange wie
   in Ident.
 - **Abmelden:** RP-initiated Logout und **Back-Channel-Logout** an alle Module.
 - **Zweiter Faktor:** Module verlangen für privilegierte Rollen `acr=mfa`; fehlt er, Weiterleitung zu Ident mit
