@@ -19,6 +19,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Doku
 
+- **Ident: Vergleich der drei Wege (#191):** `docs/VERGLEICH-IDENT-2026-12.md` stellt Zitadel, fertige schlanke Dienste
+  und eine eigene Lösung auf Laravel den Anforderungen gegenüber. Empfehlung: Zitadel behalten, mit Auflagen Z1–Z6.
+  Noch kein Entscheid.
 - **Stand der Umsetzung (#185):** neue Seite `docs/STAND-DER-UMSETZUNG.md` mit Status je Konzept und Schnittstelle.
   Register, Modulübersicht und Projektstand nennen die veröffentlichten Versionen (Core 0.8.0, UI 0.13.0, Ident 0.1.0,
   Glossary 0.23.0-beta.2, Registry 0.4.0, Connectors 0.1.0). Plattform §7.3a verweist für Werkzeuge des Betriebs nur noch
