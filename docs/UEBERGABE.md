@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (1): Art des Akteurs im Claim (#216)
+
+- `spec/v2/oidc-claims`: Pflichtfeld `eduksx_roles.actor` (`person`, `guest`, `service`), Festlegung SP12; Grundlage
+  ist E60 im Rollenkonzept des Core (Version 1.10). Ident (#36 dort) setzt den Wert, der Core übernimmt das Schema
+  mit `bin/spec.php update`. Status: Im Test.
+
 ## Nachtrag 17.12.2026 (8): Schemas für Sperrstand und Herkunft (#213)
 
 - `spec/v2/event` (Art `ident.access.changed`), `spec/v2/access-state` und `spec/v2/access-assignment` mit Beispielen,
