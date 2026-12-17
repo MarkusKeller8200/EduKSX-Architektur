@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 17.12.2026 (8): Schemas für Sperrstand und Herkunft (#213)
+
+- `spec/v2/event` (Art `ident.access.changed`), `spec/v2/access-state` und `spec/v2/access-assignment` mit Beispielen,
+  Festlegung SP11; Grundlage sind E52 und E53 im Rollenkonzept des Core (Version 1.8, Core PR 192). Status: Im Test.
+- Der Core übernimmt die Schemas mit `php bin/spec.php update` und baut danach Client und lokalen Stand (Core #148,
+  #159); Ident bietet Ereignis und die zwei Leseschnittstellen an (Ident #36). Status: Offen.
+- KONZEPT-IDENT nennt die zwei Schnittstellen noch nicht im Einzelnen (Pfad, Scope des Dienst-Tokens, Protokoll der
+  Abrufe); das gehört zur Planung von Ident #36. Status: Offen.
+
 ## Nachtrag 17.12.2026 (7): Profile der Connectors (#211)
 
 - Zwei Profile in `spec/v1/` (Escola-Dossier, Deepsign-Unterschrift), Festlegung SP10 in `spec/README.md`, Prüfung der
