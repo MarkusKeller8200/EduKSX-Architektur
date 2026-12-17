@@ -60,17 +60,18 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 | --- | --- | --- | --- |
 | **Infomaniak** (Schweiz) | test und prod, Sicherungen | ja | Risikoanalyse nach Merkblatt Cloud Computing in der Vorlage; Datenort Schweiz |
 | **Hostinger** | dev | **nein** | nur erfundene bzw. anonymisierte Daten (DB B12) |
-| **Cloudflare** (US-Unternehmen) | DNS, öffentliche Seiten | **nein** | **nur öffentliche Inhalte** (z. B. Glossary, Codex, GitHub Pages); Personendaten laufen nie über Cloudflare – damit entfällt die Frage CLOUD Act für Personendaten |
+| **Cloudflare** (US-Unternehmen) | DNS, öffentliche Seiten; Tunnel und Access vor Verwaltungsoberflächen des Betriebs | **nein** (Daten der Module) | **öffentliche Inhalte** (z. B. Glossary, Codex, GitHub Pages) **und Zugangsschutz vor Verwaltungsoberflächen** des Betriebs (MarKusSX-Operation E31); Personendaten der Module laufen nie über Cloudflare – damit entfällt die Frage CLOUD Act für diese Daten |
 | GitHub (US-Unternehmen) | Quellcode, Issues | nein | keine echten Daten in Issues, Commits oder Bildschirmfotos (AGENTS.md) |
 
 - Neue Anbieter nur mit Eintrag in dieser Tabelle und, wenn Personendaten betroffen sind, mit Risikoanalyse.
 - Verschlüsselung der Ablage und Schlüssel getrennt vom Anbieter nach DB C2 und dem Leitfaden «Verschlüsselung der
   Daten im Rahmen der Auslagerung» (ZU PRÜFEN #22: Abgleich im Detail).
-- Prüfliste Plattform §6: Modul nennt seine Anbieter; ein Modul mit Personendaten hinter Cloudflare besteht nicht.
+- Prüfliste Plattform §6: Modul nennt seine Anbieter; ein Modul mit Personendaten hinter Cloudflare besteht nicht (Proxy, Tunnel
+  oder Access; reines DNS ohne Proxy ist erlaubt).
 - **Cloudflare, Stand 17.12.2026 (#185):** Cloudflare gilt als datenschutzkonform (Entscheid Projektverantwortliche:r); die
   Klärung dazu wird nicht mehr als offener Punkt geführt und später erneut geprüft, spätestens mit der Prüfung durch eine
-  Fachperson (#22). Den Umfang des Einsatzes im Betrieb legt MarKusSX-Operation fest (E31 dort). **Status: Offen** – ob
-  DZ3 («nur öffentliche Inhalte») deshalb angepasst wird, entscheidet Projektverantwortliche:r; bis dahin gilt DZ3.
+  Fachperson (#22). DZ3 ist an den Betrieb angeglichen: zusätzlich zu öffentlichen Inhalten sind Tunnel und Access vor
+  Verwaltungsoberflächen erlaubt (MarKusSX-Operation E31); Daten der Module bleiben ausgeschlossen. **Status: Erledigt** 🟢
 
 ## 5. Archivierung (BESCHLOSSEN, DZ4)
 
@@ -104,7 +105,7 @@ und die Vorlage. ZU PRÜFEN: wer (z. B. Datenschutzberatung der Schulgemeinde od
 | --- | --- | --- | --- | --- |
 | DZ1 | Zuordnung DB B2 → Stufen des Kantons | nach MBA / strenger / B2 ersetzen | nach MBA: personenbezogen → intern, besonders schützenswert und Geheimnisse → vertraulich; «geheim» nicht in EduKSX | BESCHLOSSEN 25.11.2026 |
 | DZ2 | Grundlage Vertrag | AGB des Kantons / eigener Vertrag | AGB Datenbearbeitung durch Dritte + Vorlage mit Checklisten-Abgleich | BESCHLOSSEN 25.11.2026 |
-| DZ3 | Cloudflare | nur öffentliche Inhalte / mit Risikoanalyse / gar nicht | nur öffentliche Inhalte, keine Personendaten | BESCHLOSSEN 25.11.2026 |
+| DZ3 | Cloudflare | nur öffentliche Inhalte / mit Risikoanalyse / gar nicht | öffentliche Inhalte und Zugangsschutz (Tunnel, Access) vor Verwaltungsoberflächen des Betriebs; keine Personendaten der Module | BESCHLOSSEN 25.11.2026, angeglichen an Operation E31 am 17.12.2026 (#185) |
 | DZ4 | Format Archivexport | eCH-0160 / PDF/A + CSV / offen | PDF/A + CSV; eCH-0160 bei Bedarf | BESCHLOSSEN 25.11.2026 |
 | DZ5 | Nachweis für das ISMS | je Modul | `docs/NACHWEIS-ISMS.md` je Modul nach Vorlage | BESCHLOSSEN 25.11.2026 |
 

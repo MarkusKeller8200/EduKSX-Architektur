@@ -13,8 +13,9 @@ danach wird er geschlossen.
 - Plattform §7.3a: Auszug der Werkzeuge entfernt, es gilt nur MarKusSX-Operation. **Offen:** DB-Standard, KONZEPT-STACK,
   STACK-GLOSSARY, KONZEPT-LEITSTAND und KONZEPT-NOTFALL nennen weiterhin einzelne Werkzeuge (Litestream, restic, Komodo);
   massgebend ist Operation. Status: Offen.
-- Ident als aktives Vorhaben vermerkt (Vergleich in #191); Cloudflare mit Vermerk zur späteren erneuten Prüfung. Status: Im Test;
-  Abgleich von DZ3 mit dem Einsatz in Operation (E31): Offen.
+- Ident als aktives Vorhaben vermerkt (Vergleich in #191); Cloudflare mit Vermerk zur späteren erneuten Prüfung. DZ3 an Operation E31
+  angeglichen (Entscheid 17.12.2026: Tunnel und Access vor Verwaltungsoberflächen erlaubt, Daten der Module nicht).
+  Status: Im Test.
 
 ## Nachtrag 17.12.2026 (2): Umsetzungsplan
 
