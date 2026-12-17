@@ -190,8 +190,8 @@
         },
         "vertrag": {
           "type": "string",
-          "pattern": "^1\\.\\d+$",
-          "description": "Version dieses Vertrags (`1.<minor>`). Heute optional; Pflicht, sobald die Connectors sie führen (Connectors #249)."
+          "pattern": "^[1-9]\\d*\\.\\d+$",
+          "description": "Version dieses Vertrags (`<major>.<minor>`), unabhängig vom Ordner `v1` des Schemas. 1.x: deutsche Pfade; 2.x: englische Pfade unter `/api/v1` (Connectors #250). Heute optional; Pflicht, sobald die Connectors sie führen (Connectors #249)."
         },
         "gruppen": {
           "type": "array",
@@ -244,7 +244,7 @@
         "path": {
           "type": "string",
           "pattern": "^/",
-          "description": "Pfad relativ zur API. Heute deutsch und ohne `/api/v1/`; die Umstellung auf englische Pfade folgt mit Connectors #250."
+          "description": "Pfad relativ zur API. Vertrag 1.x: deutsch und ohne `/api/v1/`; Vertrag 2.x: englisch unter `/api/v1/` (Connectors #250)."
         },
         "label": {
           "type": "string",

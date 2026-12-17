@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 17.12.2026 (7): Profile der Connectors (#211)
+
+- Zwei Profile in `spec/v1/` (Escola-Dossier, Deepsign-Unterschrift), Festlegung SP10 in `spec/README.md`, Prüfung der
+  Bausteine in `tests/test_spec.py`. Status: Im Test.
+- Abgeleitet aus dem Code, nicht am echten System geprüft (Connectors #279, #280); offene Punkte in `spec/README.md`
+  «Profile der Connectors». Status: Offen.
+- Danach: PHP-Client (Connectors #243), Ort des Pakets noch nicht entschieden. Status: Offen.
+
 ## Nachtrag 17.12.2026 (6): Anmeldung AN6 (EduKSX-Core #162)
 
 - KONZEPT-ANMELDUNG §4 und §6: Schärfungen der föderierten Anmeldung als AN6 beschlossen. Status: 🟢 Erledigt.
