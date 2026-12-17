@@ -4,6 +4,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
+## Nachtrag 17.12.2026: Rollenkonzept (#195)
+
+- Das Rollenkonzept im Core (EduKSX-Core `docs/KONZEPT-ROLLEN.md`, Version 1.4) geht dem hiesigen `KONZEPT-ROLLEN.md` vor:
+  RO1 ist abgelöst, Geltungsbereiche und Stellvertretung verweisen dorthin. Access-Token höchstens 5 Minuten
+  (Plattform, API-Guideline).
+- Offen: `spec/v1/oidc-claims.schema.json` beschreibt noch den alten Claim; das neue Schema kommt mit Core #148 und #159.
+
 ## Nachtrag 17.12.2026: Architekturbewertung
 
 - [ARCHITEKTURBEWERTUNG-2026-12.md](ARCHITEKTURBEWERTUNG-2026-12.md): reine Analyse über neun Repositories, **keine Konzeptänderung**
