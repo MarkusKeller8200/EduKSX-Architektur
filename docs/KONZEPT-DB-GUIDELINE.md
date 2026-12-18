@@ -9,7 +9,7 @@ abgenommen ist. Entschieden am 18.12.2026: Schema der Referenzlisten (E4a) und R
 Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst, DB-E23).
 **Nachtrag zu A7a Regel 8 ist im Test** (#250): Die Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-E25).
 **Nachtrag B2b ist im Test** (#247): Sperrvermerke wirken auch ohne Recht (DB-E26); Schnitt der Rechte nach Zweck (DB-E27) und
-Auskunft bei Sperrvermerken (DB-E28) sind EMPFOHLEN, Entscheid offen.
+Auskunft bei Sperrvermerken (DB-E28): Schnitt EMPFOHLEN, Entscheid offen; Auskunft entschieden am 18.12.2026, ZU PRÜFEN (#22).
 **Nachtrag C2 ist beschlossen** (18.12.2026, #246): Dump aus der Anwendung und Zurückspielen in ein laufendes System (DB-E24).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
@@ -444,18 +444,18 @@ keine Zuweisung ab Werk):
 | Schnitt als Empfehlung, das Modul entscheidet | flexibel | uneinheitlich, bei der Prüfung nicht einforderbar |
 | **Schnitt nach Zweck verbindlich (Empfehlung)** | jede Rolle erhält nur, was ihr Zweck verlangt; im Steckbrief prüfbar | mehr Rechte in der Matrix; gemildert durch Rollen (RS4) und Gruppen (RS5) |
 
-**3. Auskunft an Betroffene und Sperrvermerke (DB-E28; EMPFOHLEN, ZU PRÜFEN #22).** B8 liefert «alle Daten einer
+**3. Auskunft an Betroffene und Sperrvermerke (DB-E28; Entscheid 18.12.2026, Kachel: Regel gilt jetzt, ZU PRÜFEN #22).** B8 liefert «alle Daten einer
 Person». Ein Sperrvermerk, der eine Person vor einer bestimmten anderen schützt, verweist auf diese andere Person. Die
 Auskunft an sie darf weder die Sperre noch die geschützten Angaben offenlegen.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| AS1 | **Eigene Sperren gehören zur Auskunft.** Sperrvermerke, die die anfragende Person schützen, sind ihre Daten und stehen in der Auskunft | Offen |
-| AS2 | **Sperren zum Schutz Dritter nicht.** Sperrvermerke, die eine andere Person vor der anfragenden Person schützen, und die davon gedeckten Angaben stehen nicht in der automatischen Auskunft («Meine Daten», `/me/data-export`), auch nicht als Verweis, Zähler oder erkennbare Lücke. Das gilt für die Auskunft jedes Moduls, auch für Auszug, Historie, Beziehungszeilen und Protokolle; ein Modul, das nur den Ja/Nein-Hinweis kennt, lässt solche Angaben generell weg oder fragt nach SV10 ab | Offen |
-| AS3 | **Fester Satz in jeder Auskunft.** Jede automatische Auskunft trägt denselben Hinweis, unabhängig davon, ob etwas zurückgehalten wurde: Sie enthält keine Angaben über andere Personen, deren Bekanntgabe eingeschränkt sein kann; über weitergehende Auskunft entscheidet die zuständige Stelle auf Gesuch | Offen |
-| AS4 | **Einzelfall bei der Verwaltung.** Der Export für die Administration (B8, Anfrage per Brief) trennt zwei Teile: «zur Herausgabe» und «zurückgehalten». Den zweiten sieht nur, wer das Recht `read_protected` für Sperrvermerke hat. Jeder Verwaltungsexport trägt den Vermerk «vor Herausgabe Prüfung durch die Stelle mit dem Recht», auch wenn nichts zurückgehalten ist, damit niemand unwissentlich Vollständigkeit bestätigt. Über die Herausgabe entscheidet das öffentliche Organ im Einzelfall nach Abwägung der Interessen, nicht die Software; Entscheid und Export stehen im Sicherheitsprotokoll | Offen |
-| AS5 | **Vertretung.** Verlangt ein Elternteil Auskunft für ein Kind und besteht eine Sperre gegenüber diesem Elternteil, gilt AS2 für die Daten des Kindes; die vollständige Auskunft läuft über die Verwaltung (AS4) | Offen |
-| AS6 | **Test.** Der Test zu B8 legt zusätzlich eine Sperre gegenüber der anfragenden Person an und prüft, dass die automatische Auskunft weder den Vermerk noch die gedeckten Angaben enthält und sich nicht von einer Auskunft ohne Sperre unterscheiden lässt | Offen |
+| AS1 | **Eigene Sperren gehören zur Auskunft.** Sperrvermerke, die die anfragende Person schützen, sind ihre Daten und stehen in der Auskunft | Im Test |
+| AS2 | **Sperren zum Schutz Dritter nicht.** Sperrvermerke, die eine andere Person vor der anfragenden Person schützen, und die davon gedeckten Angaben stehen nicht in der automatischen Auskunft («Meine Daten», `/me/data-export`), auch nicht als Verweis, Zähler oder erkennbare Lücke. Das gilt für die Auskunft jedes Moduls, auch für Auszug, Historie, Beziehungszeilen und Protokolle; ein Modul, das nur den Ja/Nein-Hinweis kennt, lässt solche Angaben generell weg oder fragt nach SV10 ab | Im Test |
+| AS3 | **Fester Satz in jeder Auskunft.** Jede automatische Auskunft trägt denselben Hinweis, unabhängig davon, ob etwas zurückgehalten wurde: Sie enthält keine Angaben über andere Personen, deren Bekanntgabe eingeschränkt sein kann; über weitergehende Auskunft entscheidet die zuständige Stelle auf Gesuch | Im Test |
+| AS4 | **Einzelfall bei der Verwaltung.** Der Export für die Administration (B8, Anfrage per Brief) trennt zwei Teile: «zur Herausgabe» und «zurückgehalten». Den zweiten sieht nur, wer das Recht `read_protected` für Sperrvermerke hat. Jeder Verwaltungsexport trägt den Vermerk «vor Herausgabe Prüfung durch die Stelle mit dem Recht», auch wenn nichts zurückgehalten ist, damit niemand unwissentlich Vollständigkeit bestätigt. Über die Herausgabe entscheidet das öffentliche Organ im Einzelfall nach Abwägung der Interessen, nicht die Software; Entscheid und Export stehen im Sicherheitsprotokoll | Im Test |
+| AS5 | **Vertretung.** Verlangt ein Elternteil Auskunft für ein Kind und besteht eine Sperre gegenüber diesem Elternteil, gilt AS2 für die Daten des Kindes; die vollständige Auskunft läuft über die Verwaltung (AS4) | Im Test |
+| AS6 | **Test.** Der Test zu B8 legt zusätzlich eine Sperre gegenüber der anfragenden Person an und prüft, dass die automatische Auskunft weder den Vermerk noch die gedeckten Angaben enthält und sich nicht von einer Auskunft ohne Sperre unterscheiden lässt | Im Test |
 
 Ob das Zurückhalten ohne Mitteilung im Einzelfall mit dem Auskunftsrecht und der Begründungspflicht nach IDG vereinbar
 ist, ob ein Vermerk «gegenüber X» auch Personendaten von X ist und wer bei AS5 für das Kind entscheidet, sieht die
@@ -547,7 +547,7 @@ Dieser Standard ist keine Rechtsberatung; Fristen und Folgenabschätzungen prüf
   Aufruf steht im Sicherheitsprotokoll.
 - Berichtigung ändert die Daten mit Historie; die Historie enthält personenbezogene Werte ohnehin nicht (B2).
 - Ein Test legt Daten einer Person in jeder Tabelle an und prüft, dass der Export alles und nichts von anderen enthält.
-- **Sperrvermerke (EMPFOHLEN, ZU PRÜFEN #22; #247):** Sperrvermerke zum Schutz Dritter und die davon gedeckten Angaben
+- **Sperrvermerke (Entscheid 18.12.2026, ZU PRÜFEN #22; #247):** Sperrvermerke zum Schutz Dritter und die davon gedeckten Angaben
   stehen nicht in der automatischen Auskunft; über die Herausgabe entscheidet die Verwaltung im Einzelfall (B2b
   Ziffer 3, DB-E28).
 
@@ -906,7 +906,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 | DB-E26 | Wirkung von Sperrvermerken ohne Recht | Wirkung und Einsicht getrennt: gedeckte Angaben ohne Recht unterdrückt, neutraler Hinweis, Durchsetzung auf dem Server (B2b Ziffer 1) | **Im Test** (#247) |
 | DB-E27 | Schnitt der Rechte `*_protected` | EMPFOHLEN: verbindlich nach Zweck, ohne Umbau im Core (B2b Ziffer 2) | **Offen** (Entscheid, #247) |
-| DB-E28 | Auskunft an Betroffene und Sperrvermerke | EMPFOHLEN: automatische Auskunft ohne Sperren zum Schutz Dritter, fester Satz, Einzelfall bei der Verwaltung (B2b Ziffer 3) | **Offen** (Entscheid, ZU PRÜFEN #22; #247) |
+| DB-E28 | Auskunft an Betroffene und Sperrvermerke | EMPFOHLEN: automatische Auskunft ohne Sperren zum Schutz Dritter, fester Satz, Einzelfall bei der Verwaltung (B2b Ziffer 3) | Entschieden 18.12.2026 (Kachel): Regel gilt, bis die Fachperson geantwortet hat; **Im Test**, ZU PRÜFEN (#22; #247) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.

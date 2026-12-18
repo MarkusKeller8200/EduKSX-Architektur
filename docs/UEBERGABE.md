@@ -14,7 +14,7 @@ API-Standard C4; Verweise in KONZEPT-CONNECT und KONZEPT-ROLLEN §5.
 | --- | --- |
 | 1 Wirkung von Sperrvermerken ohne Recht: DB B2b Ziffer 1 (SV1–SV14, DB-E26), API C4 (`meta.withheld`, API-E40) | Im Test |
 | 2 Schnitt der Rechte `*_protected` nach Zweck: DB B2b Ziffer 2 (RS1–RS6, DB-E27), empfohlen; Entscheid durch Projektverantwortliche:n | Offen |
-| 3 Auskunft an Betroffene und Sperrvermerke: DB B2b Ziffer 3 (AS1–AS6, DB-E28), B8; empfohlen; Entscheid und Fachperson (Prüfauftrag Frage 16) | Offen |
+| 3 Auskunft an Betroffene und Sperrvermerke: DB B2b Ziffer 3 (AS1–AS6, DB-E28), B8; entschieden 18.12.2026 (Kachel «Regel jetzt, Fachperson prüft»); Fachperson: Prüfauftrag Frage 16 | Im Test |
 | Prüfauftrag Datenschutz um die Fragen 15 und 16 ergänzt (#22) | Erledigt |
 | Folgen für `connect`: Katalog der Sperrarten, Einzelabfrage, Frist des Abgleichs, Ressourcen nach Zweckgruppen (KONZEPT-CONNECT §7, #43) | Offen |
 | Rollenkonzept im Core: E77 q und r auf dieses Ergebnis verweisen lassen (Issue im Core mit `triage`) | Offen |
