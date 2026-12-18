@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (2): Plattformkontext in den Schemas (#218)
+
+- `spec/v2/oidc-claims`: eigener Claim `eduksx_platform` (Version, Akteur, je Modul Einträge mit Modulrolle, Zuweisung,
+  Ablauf). `spec/v2/access-state` und `ident.access.changed` in `spec/v2/event`: `context: platform` ohne Organisation;
+  ohne `context` bleibt die Organisation Pflicht. Festlegung SP13, Grundlage Rollenkonzept im Core E61 und E62.
+- Status: Im Test. Offen: Abnahme der Schemas; Übernahme in den Core mit `php bin/spec.php update`; Gegenstelle in Ident.
+
 ## Nachtrag 18.12.2026 (1): Art des Akteurs im Claim (#216)
 
 - `spec/v2/oidc-claims`: Pflichtfeld `eduksx_roles.actor` (`person`, `guest`, `service`), Festlegung SP12; Grundlage

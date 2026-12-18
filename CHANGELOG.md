@@ -7,6 +7,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Plattformkontext in den Schemas (#218):** `spec/v2/oidc-claims` kennt den eigenen Claim `eduksx_platform` (Rollen der
+  Plattform je Modul, ohne Organisation und Geltungsbereiche); `spec/v2/access-state` und `ident.access.changed` in
+  `spec/v2/event` kennen `context: platform` ohne Organisation. Beispiele ergänzt, Festlegung SP13. Grundlage:
+  Rollenkonzept im Core, E61 und E62.
 - **Art des Akteurs im Claim (#216):** `spec/v2/oidc-claims` verlangt in `eduksx_roles` neu das Feld `actor`
   (`person`, `guest`, `service`); Beispiele ergänzt, Festlegung SP12. Grundlage: Rollenkonzept im Core, E60.
 - **Schemas für Sperrstand und Herkunft (#213):** `spec/v2/event` (Art `ident.access.changed`), `spec/v2/access-state`
