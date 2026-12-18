@@ -109,6 +109,11 @@
         "user_id": {
           "$ref": "#/$defs/uuid"
         },
+        "subject": {
+          "type": "string",
+          "pattern": "^[^@\\s]+$",
+          "description": "`sub` aus dem ID-Token (Zitadel-Kennung), damit das Modul die Person über Aussteller und Subjekt zuordnet (Plan S3 K5, EduKSX-Ident #87). Fehlt, solange das Konto in Ident noch nicht mit einer Anmeldung verknüpft ist; dann kennt kein Modul die Person."
+        },
         "role": {
           "enum": [
             "admin",
@@ -128,6 +133,11 @@
       "properties": {
         "user_id": {
           "$ref": "#/$defs/uuid"
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "^[^@\\s]+$",
+          "description": "`sub` aus dem ID-Token (Zitadel-Kennung), damit das Modul die Person über Aussteller und Subjekt zuordnet (Plan S3 K5, EduKSX-Ident #87). Fehlt, solange das Konto in Ident noch nicht mit einer Anmeldung verknüpft ist; dann kennt kein Modul die Person."
         },
         "organization_id": {
           "$ref": "#/$defs/uuid"
