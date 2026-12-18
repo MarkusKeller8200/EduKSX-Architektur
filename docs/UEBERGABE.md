@@ -18,7 +18,7 @@ API-Standard C4; Verweise in KONZEPT-CONNECT und KONZEPT-ROLLEN §5.
 | Prüfauftrag Datenschutz um die Fragen 15 und 16 ergänzt (#22) | Erledigt |
 | Folgen für `connect`: Katalog der Sperrarten, Einzelabfrage, Frist des Abgleichs, Ressourcen nach Zweckgruppen (KONZEPT-CONNECT §7, #43) | Offen |
 | Rollenkonzept im Core: E77 q und r auf dieses Ergebnis verweisen lassen (EduKSX-Core #293, `triage`) | Offen |
-| DB B13: Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (#253, `triage`) | Offen |
+| DB B13: Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (#253): EB1–EB8, DB-E29, entschieden 18.12.2026 (Kachel «Eigener offener Hinweis»); Fachperson: Prüfauftrag Frage 17; Recht für Setzen und Aufheben: EduKSX-Core #303 (`triage`) | Im Test |
 
 ## Nachtrag 18.12.2026 (4): Datensicherung als Baustein des Core (#246)
 
@@ -44,7 +44,7 @@ zuerst»). Der `privacy-reviewer` hat den Plan als «unbedenklich mit Auflagen»
 | #128 | DB-Standard 1.6: E4 neu gefasst, E4a Referenzlisten als Tabellen; Update-Weg in KONZEPT-SELBSTHOSTING §4.2a; Quellen in `third-party.json` | Schema entschieden 18.12.2026 (Core liefert, je Modul im eigenen Schema); offen: Nutzungsbedingungen swisstopo, Länder, Sprachen | Im Test |
 | #129 | DB-Standard B2a (Merkmal, DB-E21, DB-E22), B11; API-Standard 1.4 (C4, API-E39); Abgleich in KONZEPT-ROLLEN §5 und KONZEPT-ANMELDUNG §3 | Recht `*_protected` mit Pflicht zum zweiten Faktor entschieden 18.12.2026; Nachführung im Core (EduKSX-Core #211, `triage`); Fachperson sieht die Grenzfälle (#22) | Im Test |
 | #169 | Einschätzung in [DATENSCHUTZ.md](DATENSCHUTZ.md): für dieses Repository keine DSFA und keine Vorabkontrolle | Einschätzung bestätigt 18.12.2026; Testliste abhaken | Im Test |
-| #22 | [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md): 16 Fragen für die Fachperson | Fachperson bestimmen, gegenlesen lassen, Rückmeldungen nachführen | In Arbeit |
+| #22 | [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md): 17 Fragen für die Fachperson | Fachperson bestimmen, gegenlesen lassen, Rückmeldungen nachführen | In Arbeit |
 | #207 | nichts geändert; die Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage durch Projektverantwortliche:r, Antwort in I13 festhalten | Offen |
 | #238 | DB-Standard A7a (leere Hülle, DB-E23), B9 mit Fristen des Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst), KONZEPT-PROTOKOLLIERUNG §3 | Abnahme; Fristen durch die Fachperson (#22); Umsetzung in EduKSX-Core #188 | Im Test |
 | #240 | KONZEPT-ROLLEN §8 und RO7: eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls | Abnahme; Umsetzung in EduKSX-Core #188 (dritter Teil) | Im Test |

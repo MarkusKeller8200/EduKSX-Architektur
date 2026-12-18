@@ -10,6 +10,7 @@ Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst, DB-E23).
 **Nachtrag zu A7a Regel 8 ist im Test** (#250): Die Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-E25).
 **Nachtrag B2b ist im Test** (#247): Sperrvermerke wirken auch ohne Recht (DB-E26); Schnitt der Rechte nach Zweck (DB-E27) und
 Auskunft bei Sperrvermerken (DB-E28): beide entschieden am 18.12.2026; Auskunft ZU PRÜFEN (#22).
+**Nachtrag B13 ist im Test** (#253): Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (DB-E29), entschieden am 18.12.2026.
 **Nachtrag C2 ist beschlossen** (18.12.2026, #246): Dump aus der Anwendung und Zurückspielen in ein laufendes System (DB-E24).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
@@ -408,8 +409,7 @@ Restrisiko (akzeptiert am 18.12.2026, Kachel «Tatsache erkennbar, Details nicht
 diesen Kontakt eine Einschränkung besteht, nicht aber welche und gegenüber wem. Das ist nötig, weil eine still fehlende
 Angabe zu Doppelerfassung führt und weil eine Auskunftssperre sonst mündlich nicht wirkt. Verworfen ist die Variante
 «Angabe mit Warnhinweis für alle, die das Recht auf die Person haben»: Sie würde auch die gesperrte Angabe selbst allen
-zeigen und dem Merkmal (B2a) widersprechen. Was bei eingeschränkter Bearbeitung nach B13 angezeigt wird, ist dort noch
-nicht festgelegt und folgt mit einem eigenen Issue.
+zeigen und dem Merkmal (B2a) widersprechen. Was bei eingeschränkter Bearbeitung angezeigt wird, steht in B13 (EB1–EB8, #253).
 
 **2. Schnitt der Rechte nach Zweck (DB-E27; BESCHLOSSEN 18.12.2026, Kachel «Verbindlich nach Zweck»).** Ein Recht je Ressource würde alle Felder mit
 dem Merkmal bündeln: Wer die Abholberechtigung sehen muss, sähe auch AHV-Nummer und Herkunft. Massstab ist der Zweck je
@@ -613,6 +613,28 @@ sind immer erfunden.
 
 - Konten haben ein Merkmal `is_processing_restricted`: Die Daten bleiben gespeichert, werden aber nicht mehr angezeigt,
   exportiert oder geändert (z. B. während eine Berichtigung strittig ist).
+- **Anzeige und Kennzeichen (BESCHLOSSEN 18.12.2026, Kachel «Eigener offener Hinweis»; #253, DB-E29):** Was Oberfläche und API bei eingeschränkter
+  Bearbeitung zeigen:
+
+  | Nr. | Regel | Status |
+  | --- | --- | --- |
+  | EB1 | **Auffindbar bleiben.** Anzeigename und Personengruppe bleiben für alle mit Recht auf die Person sichtbar, damit der Eintrag gefunden und die Einschränkung aufgehoben werden kann. Alle übrigen Angaben werden nicht geliefert | Im Test |
+  | EB2 | **Eigener, offener Hinweis.** Die Personenansicht zeigt «Bearbeitung eingeschränkt – Angaben werden zurzeit nicht angezeigt und können nicht geändert werden. Auskünfte an Dritte nur über die zuständige Stelle; Rückfragen ebenfalls dort». Der Hinweis nennt den Zustand, aber weder Grund noch Anlass. Anders als bei Sperrvermerken (B2b SV4) ist der Zustand selbst nicht geheim: Er schützt die Person vor weiterer Bearbeitung, nicht vor einer bestimmten anderen Person | Im Test |
+  | EB3 | **Kennzeichen in der API.** Die Antwort trägt `meta.processing_restricted: true`; die nicht gelieferten Felder stehen in `meta.withheld` (API C4). Schreibzugriffe antworten mit `403` und dem Problemtyp `processing-restricted` | Im Test |
+  | EB4 | **Listen, Suche, Export.** In Listen erscheint der Eintrag mit Anzeigename und Kennzeichen. Gefunden wird er nur über den Anzeigenamen; Sortierung, Filter, Zähler und Druck sprechen nicht auf die übrigen Angaben an. In Serienbriefen und Versänden fehlt die Person. Exporte, Ereignisse und der Abgleich enthalten ausser der ID und dem Kennzeichen nichts; das Kennzeichen geht nur an Systeme, die den Eintrag bereits führen. Module und Fremdsysteme entfernen vorhandene Angaben aus Auszug, Suchindex, Zwischenspeicher und Versandwarteschlange (wie B2b SV10) und werten den Eintrag nicht als gelöscht | Im Test |
+  | EB5 | **Wer weiterhin alles sieht.** Nur die Stelle, die die Einschränkung setzt und aufhebt, nur für diesen Zweck und nur auf ausdrückliche Anfrage, mit Eintrag im Protokoll der Lesezugriffe (B11). Von Sperren gedeckte Angaben sieht auch sie nur mit dem Recht nach B2b. Für den Notfall gilt der Notfallzugriff wie in B2b SV12. Welches Recht das Setzen und Aufheben erlaubt, legt das Rollenkonzept im Core fest (Issue dort mit `triage`) | Im Test |
+  | EB6 | **Rechte der Person.** Die Auskunft an die betroffene Person bleibt im Umfang von B8 unverändert; B2b Ziffer 3 gilt weiter. Löschfristen laufen weiter (B3), ausser ein Halt gilt (A7a Regel 8). Jede Einschränkung trägt ein Datum zur Überprüfung, damit keine unbefristet stehen bleibt | Im Test; Löschfristen ZU PRÜFEN (#22) |
+  | EB7 | **Zusammentreffen mit einer Sperre (B2b).** Die Einschränkung wird vor Sperre und Recht geprüft. Hinweis, `meta` und Schreibantwort sind mit und ohne Sperre identisch, damit sich aus dem Muster nichts ablesen lässt. Die Aufhebung der Einschränkung legt gedeckte Angaben nicht frei | Im Test |
+  | EB8 | **Protokoll und Test.** Setzen und Aufheben stehen im Sicherheitsprotokoll (wer, wann, Geschäftsnummer; ohne Grund im Klartext). Ein Konformitätstest setzt das Merkmal, füllt die Felder mit erkennbaren Werten und prüft, dass ausser Anzeigename und Personengruppe nichts in Antwort, Liste, Suche, Sortierung, Filter, Zähler, Druck, Serienbrief, Export, Ereignis und im Auszug eines anderen Moduls erscheint; ein zweiter Fall mit Einschränkung und Sperre liefert dieselbe Antwort | Im Test |
+
+  Alternative: dasselbe neutrale Kennzeichen wie bei Sperrvermerken, ohne `meta.processing_restricted`. Das würde den
+  Zustand verbergen, Mitarbeitende wüssten aber nicht, warum sie nichts ändern können, und eine Sperre bliebe trotzdem am
+  Muster der fehlenden Felder erkennbar. Deshalb verworfen.
+
+  Ob das IDG ein vollständiges Ausblenden verlangt oder ein Bestreitungsvermerk an der strittigen Angabe genügt, und ob
+  das Ausblenden mit der Aufgabe der Schule vereinbar ist (Unterricht, Notfallkontakt), sieht die Fachperson
+  ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 17). Offen bleibt auch, ob Anmeldung und «Meine
+  Daten» für die betroffene Person während der Einschränkung weiter funktionieren.
 - Bei einer **Datenschutzverletzung** muss sich rasch bestimmen lassen, wer betroffen ist: über Datenklassen, Zweck je
   Tabelle (B9) und Protokolle. Meldung nach Recht (DSG: bei voraussichtlich hohem Risiko; DSGVO: innerhalb von 72
   Stunden) – Ablauf im Betriebskonzept.
@@ -907,6 +929,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E26 | Wirkung von Sperrvermerken ohne Recht | Wirkung und Einsicht getrennt: gedeckte Angaben ohne Recht unterdrückt, neutraler Hinweis, Durchsetzung auf dem Server; die Tatsache einer Einschränkung ist erkennbar, Art und Gegenpartei nicht (B2b Ziffer 1) | Erkennbarkeit BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#247) |
 | DB-E27 | Schnitt der Rechte `*_protected` | verbindlich nach Zweck, ohne Umbau im Core (B2b Ziffer 2) | BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#247) |
 | DB-E28 | Auskunft an Betroffene und Sperrvermerke | EMPFOHLEN: automatische Auskunft ohne Sperren zum Schutz Dritter, fester Satz, Einzelfall bei der Verwaltung (B2b Ziffer 3) | Entschieden 18.12.2026 (Kachel): Regel gilt, bis die Fachperson geantwortet hat; **Im Test**, ZU PRÜFEN (#22; #247) |
+| DB-E29 | Anzeige bei eingeschränkter Bearbeitung | Anzeigename bleibt, eigener offener Hinweis, `meta.processing_restricted` (B13 EB1–EB8) | BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#253) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.
@@ -942,3 +965,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
 - 18.12.2026: Nachtrag B2b im Test – Sperrvermerke wirken auch ohne Recht (DB-E26); Schnitt der Rechte nach Zweck
   (DB-E27) und Auskunft bei Sperrvermerken (DB-E28) am 18.12.2026 per Kachel entschieden, Auskunft ZU PRÜFEN (#22)
   (#247, EduKSX-Core #211).
+- 18.12.2026: Nachtrag B13 – Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (EB1–EB8, DB-E29), entschieden
+  per Kachel, im Test (#253).

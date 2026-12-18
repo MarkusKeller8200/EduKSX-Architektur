@@ -7,6 +7,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Anzeige bei eingeschränkter Bearbeitung (#253):** DB-Standard B13 (EB1–EB8, DB-E29) und API-Standard C4: Anzeigename
+  bleibt sichtbar, eigener offener Hinweis, Kennzeichen `meta.processing_restricted`; entschieden am 18.12.2026, im Test.
 - **Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247):** DB-Standard B2b: Sperrvermerke wirken unabhängig
   vom Recht der handelnden Person, gedeckte Angaben werden ohne Recht unterdrückt und neutral gekennzeichnet (DB-E26,
   API-Standard C4 mit `meta.withheld`, API-E40). Rechte `*_protected` sind je Zweck zu schneiden (DB-E27).
