@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Entscheide zu den Prüfpunkten #132–#140:** `docs/ENTSCHEIDE-PRUEFPUNKTE-2026-12.md` hält die neun Entscheide vom
+  18.12.2026 mit Zielkonzept und Folgearbeit fest (Administration, Fremd-APIs, Stammdaten, Datenklasse und DSFA,
+  Datenschutzprüfung, Glossary-Einbindung, Lizenzübersicht, Anmeldung).
 - **Sitemap-Pflicht für Module (#177):** KONZEPT-MODULVORLAGE §4.1 und neuer §4.5 «Sitemap» mit S1–S7 (Seite `/sitemap`,
   `sitemap.xml` nur öffentlich, Produktion allein indexiert, Vollständigkeitstest); Vermerk in MODULE-UEBERSICHT und
   KONZEPT-DATENSCHUTZ-ZH. Status OFFEN bis zur Freigabe.
