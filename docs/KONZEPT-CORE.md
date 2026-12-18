@@ -107,8 +107,16 @@ Erst wenn beide Module Core 0.1 nutzen, gilt ein Baustein als bewährt; Ausnahme
 
 ### 4.3 Sicherheit und Datenschutz
 
-- Core verarbeitet keine Personendaten selbst; Protokolle maskieren nach Datenklasse (API C7).
+- Core verarbeitet keine Personendaten selbst; Protokolle maskieren nach Datenklasse (API C7). Ausnahme seit
+  18.12.2026 (#270): Die Bausteine der Anmeldung führen eigene Tabellen mit Personendaten (Passkeys, offene
+  Einladungen und Registrierungen) nach [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md) §3a und §3b.
 - Abhängigkeiten von Core sind minimal (nur Laravel); jede neue Abhängigkeit mit Lizenz- und Pflegeprüfung.
+- Geprüft am 18.12.2026 (#270, Entscheid AN7 in [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md)): Für Passkeys nutzt Core
+  `web-auth/webauthn-lib` (MIT, ab 5.3.18, aktiv gepflegt, alle bekannten Sicherheitsmeldungen ab dieser Version behoben)
+  als **optionale** Abhängigkeit: nur Module, die Passkeys einschalten, installieren sie. Sie zieht rund 30 Pakete nach;
+  darum bleibt sie hinter einer eigenen Schnittstelle des Core, ohne Attestation und ohne Netzwerkzugriff. Verworfen:
+  `lbuchs/webauthn` (seit Juli 2024 kein Release), `laravel/passkeys` und `spatie/laravel-passkeys` (binden an ein
+  eigenes Kontomodell), `laragear/webauthn` (archiviert). Vor dem Bau zu belegen: Lauf unter PHP 8.5. Status: Offen.
 - Sicherheitslücken in Core betreffen alle Module: eigenes `SECURITY.md`, Patch-Releases ohne Wartezeit.
 
 ### 4.4 Tests

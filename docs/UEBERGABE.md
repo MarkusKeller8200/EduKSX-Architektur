@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (9): Anmeldung Stufe 2 (#270, EduKSX-Core #86 und #95)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-ANMELDUNG AN7–AN11 (§2 NK, §3a PK, §3b RG, §3c ZF, §4 FA) | Regeln aus dem freigegebenen Plan eingetragen, Plan durch den `privacy-reviewer` geprüft, Entscheide per Kachel am 18.12.2026 | Umsetzung im Core (EduKSX-Core #351 bis #354, #95); je Regel Status «Offen» bis zum Bau | Im Test |
+| AN10: zweiten Faktor zurücksetzen, eine Person genügt | entschieden gegen die Auflage «zweite Person» der Datenschutzprüfung | Ausgleich ZF1–ZF7; Folgenabschätzung des Core nachführen (Restrisiko, neue Tabellen, Frage Vorabkontrolle) | Offen |
+| KONZEPT-CORE 4.3: WebAuthn-Bibliothek | Lizenz und Pflege geprüft, optionale Abhängigkeit | Lauf unter PHP 8.5 belegen (EduKSX-Core #351) | Offen |
+| RG11, FA7 | – | Rechtsgrundlage Selbstregistrierung; Vertrag und Standort bei Google und Microsoft: Fachperson bzw. Schule (#22) | Offen |
+
 ## Nachtrag 18.12.2026 (8): Halt im Vertrag über das Bearbeiten im Auftrag (#265)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
