@@ -61,7 +61,7 @@ Modul wieder Anfragen an.
 | SI7 | Liste | Manifest je Sicherung ausserhalb der Datenbank / Tabelle / nur Verzeichnis | Manifest ausserhalb der Datenbank, Vorgänge im Sicherheitsprotokoll. Eine Tabelle ginge beim Wiederherstellen selbst zurück | EMPFOHLEN |
 | SI8 | Zeigt die Liste auch die Stände des Betriebs? | ja, nur lesend / nein | ja: Der Ordner des Betriebs wird nur lesend eingebunden (wie heute in Registry) | OFFEN |
 | SI9 | Schalter je Modul | – | `list` an; `create`, `download`, `restore_command` aus. `download` setzt nur der Betrieb in der Konfiguration, nie die Oberfläche. Module mit besonders schützenswerten Personendaten brauchen für `download` einen zweiten, bewusst gesetzten Schalter | EMPFOHLEN |
-| SI10 | Zweck des Downloads | Umzug einer Instanz / kein Download auf `produktion` | einziger Zweck ist der Umzug einer Instanz; er steht im Verzeichnis der Bearbeitungen. Ohne festgehaltenen Zweck bleibt `download` auf `produktion` aus. Zu begründen bleibt, wozu der Betrieb mit Serverzugang den Weg über die Oberfläche braucht. Die Übergabe an eine einzelne Organisation gehört zum Vorhaben «Export je Organisation», nicht hierher | OFFEN |
+| SI10 | Zweck des Downloads | Umzug einer Instanz / kein Download auf `produktion` | `download` ist ab Werk aus; der Betrieb schaltet ihn nur für den Umzug einer Instanz ein. Der Zweck steht im Verzeichnis der Bearbeitungen. In Registry bleibt er aus. Im Verzeichnis zu begründen bleibt, wozu der Betrieb mit Serverzugang den Weg über die Oberfläche braucht. Die Übergabe an eine einzelne Organisation gehört zum Vorhaben «Export je Organisation», nicht hierher | BESCHLOSSEN 18.12.2026 |
 | SI11 | Wer darf erstellen und herunterladen? | Plattformkontext / Organisations-Admin | nur Plattformkontext (mindestens `privileged`, zweiter Faktor, Protokoll), weil ein Dump alle Organisationen enthält; nie Organisations-Admin, keine Gäste. Rechte `backups.read`, `backups.create`, `backups.download`; Einordnung im Rollenkonzept des Core | EMPFOHLEN |
 | SI12 | Download | – | zweiter Faktor höchstens 10 Minuten alt, Pflichtgrund aus einer Auswahl mit Geschäftsnummer (keine Personendaten), einmaliger kurzlebiger Link, Obergrenze je Zeitraum, Protokoll auch bei Abbruch, Alarm bei jedem Download und jedem abgelehnten Versuch (KONZEPT-PROTOKOLLIERUNG §8) | EMPFOHLEN |
 | SI13 | Dump im Aufruf oder als Auftrag? | im Aufruf / als Auftrag mit späterem Download | als Auftrag; die fertige Datei liegt höchstens 1 Stunde bereit | OFFEN |
@@ -156,6 +156,7 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
 
 ## 6. Verlauf
 
+- 18.12.2026: SI10 beschlossen – Download auf `produktion` nur für den Umzug einer Instanz, ab Werk aus.
 - 18.12.2026: SI4 beschlossen – den privaten Schlüssel hält im Plattformbetrieb der Betrieb, getrennt von der Person, die
   herunterlädt.
 - 18.12.2026: Konzept angelegt nach dem Entscheid zu EduKSX-Core #94 (SI1) und der Freigabe «Konzept zuerst».
