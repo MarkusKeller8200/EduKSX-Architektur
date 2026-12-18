@@ -337,8 +337,8 @@ Plattform folgen dem Core-Konzept E41 ohne Abstriche. Die leichte Stufe betrifft
 
 | Wo | Inhalt | Status |
 | --- | --- | --- |
-| EduKSX-Core, Konzept | R14 um die Ausnahme der Grundrechte ergänzen; R6, E36 und E54 um die Selbstgründung; E41 und E82 um die fachliche Plattformrolle | Offen |
-| EduKSX-Core, Code | Kennzeichnung je Plattformrolle im Manifest; Vergabe, Fristen und Meldung nach FP3 bis FP6 | Offen |
+| EduKSX-Core #326, Konzept | R14 um die Ausnahme der Grundrechte ergänzen; R6, E36 und E54 um die Selbstgründung; E41 und E82 um die fachliche Plattformrolle | Offen |
+| EduKSX-Core #326, Code | Kennzeichnung je Plattformrolle im Manifest; Vergabe, Fristen und Meldung nach FP3 bis FP6 | Offen |
 | EduKSX-Glossary #682 | Grundrechte ausweisen und abschaltbar machen, Mengengrenzen, Selbstgründung nach SG2 bis SG7, Auflage 11 im Register der Datenschutzauflagen anpassen | Offen |
 
 ## 9. Beispielmatrix: Glossary
