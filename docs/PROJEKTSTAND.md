@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026 (Nachtrag 4): Plattformrollen im lokalen Betrieb (RO9) und Übernahme bestehender Rollen (RO10) in
+> KONZEPT-ROLLEN §8, in Arbeit (#254, Anlass EduKSX-Core #292).
+>
 > Stand 18.12.2026 (Nachtrag 3): Frist der Protokolleinträge zu einem Halt (DB-Standard A7a Regel 8, DB-E25) im Test
 > (#250, Anlass EduKSX-Core #188).
 >

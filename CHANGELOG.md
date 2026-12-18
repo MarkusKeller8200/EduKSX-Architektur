@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Plattformrollen im lokalen Betrieb, Übernahme bestehender Rollen (#254):** KONZEPT-ROLLEN §8, RO9 (Regeln P1–P6:
+  ohne Ident führt der Core die Plattformrollen mit den Regeln aus E41) und RO10 (Regeln U1–U4: bestehende Rollen
+  werden als Vorschlag übernommen, die Schule bestätigt). Anlass: EduKSX-Core #292.
 - **Frist der Einträge zu einem Halt (#250):** DB-Standard A7a Regel 8 und B9 (DB-E25): Die Protokolleinträge zu einem
   Halt bleiben, solange er läuft, und danach 12 Monate. Nachtrag in KONZEPT-PROTOKOLLIERUNG §3 und KONZEPT-ROLLEN §8.
 - **Plan S3, Entscheide K1–K7 (#189, EduKSX-Core #184):** `docs/PLAN-S3-S6-S7-2026-12.md` §1.4 hält die Entscheide vom

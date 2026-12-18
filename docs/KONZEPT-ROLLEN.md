@@ -70,7 +70,8 @@ Jedes Modul bietet **mindestens** diese drei Rollen an; die Namen sind in allen 
 - **Fachrollen** sind zusätzlich erlaubt (z. B. `moderator` im Glossary), mit Namen nach Steckbrief-Schema
   (`^[a-z][a-z0-9_]*$`).
 - **Super-Admin** bleibt Plattformrolle aus Ident (DB B4); bis zum Anschluss an Ident die höchste geschützte Rolle des
-  Moduls. Er ist keine Standardrolle und nicht über die Administration vergebbar.
+  Moduls. Er ist keine Standardrolle und nicht über die Administration der Organisation vergebbar. Ohne Ident vergibt
+  ihn der Plattformbetrieb der Installation nach §8 (RO9).
 - Rollen sind kombinierbar; die effektiven Rechte sind die Vereinigung aller Rollen (Vorbild Glossary).
 
 ## 4. Namensschema der Rechte (BESCHLOSSEN, RO2)
@@ -175,6 +176,28 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
   Schritt. Antrag, Bestätigung und Ablehnung stehen im Sicherheitsprotokoll. Ein Halt dauert höchstens 5 Jahre; ist
   seine Überprüfung 30 Tage überfällig, wird das Schulpräsidium benachrichtigt (Core-Konzept F78). Die
   Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-Standard A7a Regel 8, DB-E25, #250).
+- **Plattformrollen im lokalen Betrieb (RO9, In Arbeit, #254):** Ein Modul im Modus `platform` oder `hybrid` kann
+  Plattformrollen (z. B. die globale Redaktion) auch ohne Ident vergeben. Die Regeln sind dieselben wie mit Ident
+  (Core-Konzept E41), der Schutz ist nicht schwächer:
+
+  | Punkt | Regel | Status |
+  | --- | --- | --- |
+  | P1 | Ohne Ident führt der lokale Baustein des Core die Zuweisungen von Plattformrollen selbst. Sie liegen getrennt von den Zuweisungen der Organisationen; ein Weg aus dem einen Kontext gilt nie im anderen (Core-Konzept R45). | In Arbeit |
+  | P2 | «Plattformbetrieb» ist lokal, wer die Installation betreibt. Die erste Plattformrolle setzt ein Installationsbefehl mit der Referenz des schriftlichen Auftrags, nur solange es noch keine wirksame gibt (wie der erste Organisations-Admin lokal, Core-Konzept E54). | In Arbeit |
+  | P3 | Jede weitere Vergabe folgt E41 unverändert: Antrag, Bestätigung durch eine zweite Person des Plattformbetriebs (nie die begünstigte; ohne zweite Person bleibt der Antrag offen), zweiter Faktor, höchstens 12 Monate, Sicherheitsprotokoll, halbjährliche Überprüfung, Sperre nach 30 Tagen ohne Bestätigung. Die letzte wirksame Zuweisung der höchsten Plattformrolle lässt sich nicht entziehen. | In Arbeit |
+  | P4 | Nur Personen und Servicekonten, keine Gäste (E64); jedes Plattformrecht bleibt privilegiert mit zweitem Faktor (E65). Sperren laufen über den Sperrstand der Plattform (E62). | In Arbeit |
+  | P5 | Der lokale Claim hat die Form von `eduksx_platform` (E61), gilt nur kurz und verlässt den Core nie. | In Arbeit |
+  | P6 | Mit dem Anschluss an Ident endet der lokale Bestand; Ident ist dann das Register. Die Übernahme nach Ident braucht das Austauschformat für lokale Zuweisungen (offen, Core-Konzept F33). | Offen |
+
+- **Übernahme bestehender Rollen (RO10, In Arbeit, #254):** Stellt ein Modul auf das Rollenmodell des Core um, werden
+  bestehende Rollen nie still übernommen:
+
+  | Punkt | Regel | Status |
+  | --- | --- | --- |
+  | U1 | Das Modul liefert eine Zuordnung «bisherige Rolle → Funktionsrolle» bzw. «→ Plattformrolle». Ein Befehl des Core legt daraus je Konto einen Vorschlag an; wirksam wird nichts von selbst. | In Arbeit |
+  | U2 | Ein Vorschlag hat keinen Geltungsbereich. Der Organisations-Admin bestätigt ihn und wählt dabei den Geltungsbereich (wie bei Edulog, Core-Konzept E29); Vorschläge für Plattformrollen bestätigt die zweite Person nach P3. | In Arbeit |
+  | U3 | Anlegen, Bestätigen, Ablehnen und Verfall stehen im Sicherheitsprotokoll. Bis zur Umstellung des Moduls gilt das bisherige Modell weiter (Core-Konzept E32). | In Arbeit |
+  | U4 | Unbestätigte Vorschläge verfallen nach der Frist für offene Anträge. | In Arbeit |
 
 ## 9. Beispielmatrix: Glossary
 
@@ -210,6 +233,8 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO6 | Kontakte je Modul | feste Regel / Empfehlung / keine | Modul erhält nur Kontakte der zugelassenen Personengruppen | BESCHLOSSEN 10.12.2026 (#130) |
 | RO7 | Export des Sicherheitsprotokolls | Leserecht genügt / eigenes Recht / eigenes Recht auch für Organisations-Admins | eigenes Recht `access.audit.export`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #240); Ausgestaltung **Im Test** |
 | RO8 | Halt auf Einträge des Sicherheitsprotokolls | mit dem Exportrecht / eigenes Recht, eine Person / eigenes Recht, zweite Person | eigenes Recht `access.audit.hold`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz; eine zweite Person mit demselben Recht bestätigt (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #243); Ausgestaltung **Im Test** |
+| RO9 | Plattformrollen ohne Ident | lokal im Core mit den Regeln aus E41 / erst mit Ident / fest in der Konfiguration | lokal im Core: erste Rolle per Installationsbefehl mit Auftragsreferenz, jede weitere mit zweiter Person, zweitem Faktor, höchstens 12 Monate und halbjährlicher Überprüfung (§8, P1–P6) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #292, #254); Ausgestaltung **In Arbeit** |
+| RO10 | Übernahme bestehender Rollen | als Vorschlag zur Bestätigung / direkt wirksam mit Auftrag / nur Anleitung | als Vorschlag ohne Geltungsbereich; der Organisations-Admin bestätigt und wählt den Geltungsbereich (§8, U1–U4) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #292, #254); Ausgestaltung **In Arbeit** |
 
 ## 11. Verlauf
 
@@ -221,3 +246,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: §5 um das Recht `*_protected` für das Merkmal «erhöhter Schutz» ergänzt (Entscheid 18.12.2026, #129).
 - 18.12.2026: RO7 – eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls (§8, #240).
 - 18.12.2026: RO8 – eigenes Recht `access.audit.hold` für den Halt, mit Bestätigung durch eine zweite Person (§8, #243).
+- 18.12.2026: RO9 und RO10 – Plattformrollen im lokalen Betrieb und Übernahme bestehender Rollen als Vorschlag (§8, #254).
