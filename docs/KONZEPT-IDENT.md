@@ -109,9 +109,9 @@ Sperren und Entzüge (#213): Ident meldet sie als Art `ident.access.changed`
 [KONZEPT-PLATTFORM](KONZEPT-PLATTFORM.md) §S4. Pfad, Scope des Dienst-Tokens und Protokoll der Abrufe sind bei der
 Planung von Ident #36 noch festzulegen. Status: Im Test.
 
-Verpasste Löschung und Entzug (#245): Vorschlag einer dritten Schnittstelle `POST /api/v1/accounts/status`, mit der ein
-Modul seinen eigenen Bestand prüft, in [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md). Entwurf, noch nicht
-abgenommen. Status: Offen.
+Verpasste Löschung und Entzug (#245, BESCHLOSSEN 18.12.2026): dritte Schnittstelle `POST /api/v1/accounts/status`, mit
+der ein Modul seinen eigenen Bestand prüft ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)). Umsetzung in
+EduKSX-Ident #91 und #92. Status: Offen.
 
 ### 2.3 Sicherheitsanforderungen von Edulog an Ident
 

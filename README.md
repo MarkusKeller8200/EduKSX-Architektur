@@ -15,7 +15,7 @@ Architektur, Schnittstellen und Betriebskonzept der EduKSX-Plattform (Ident, Mod
 | Datenschutz Kanton Zürich: Klassifizierung, Auftragsbearbeitung, Anbieter, Archiv | [docs/KONZEPT-DATENSCHUTZ-ZH.md](docs/KONZEPT-DATENSCHUTZ-ZH.md), [Vorlage](docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) |
 | DB- und API-Standard | [docs/KONZEPT-DB-GUIDELINE.md](docs/KONZEPT-DB-GUIDELINE.md), [docs/KONZEPT-API-GUIDELINE.md](docs/KONZEPT-API-GUIDELINE.md) |
 | Datensicherung als Baustein des Core: Dump, Schlüssel, Wiederherstellen | [docs/KONZEPT-DATENSICHERUNG.md](docs/KONZEPT-DATENSICHERUNG.md) |
-| Bestandsabgleich: verpasste Löschung und Entzug zwischen Ident und Modulen (Entwurf) | [docs/KONZEPT-BESTANDSABGLEICH.md](docs/KONZEPT-BESTANDSABGLEICH.md) |
+| Bestandsabgleich: verpasste Löschung und Entzug zwischen Ident und Modulen | [docs/KONZEPT-BESTANDSABGLEICH.md](docs/KONZEPT-BESTANDSABGLEICH.md) |
 | `connect`: Kontaktmodell (Entwurf) | [docs/KONZEPT-CONNECT.md](docs/KONZEPT-CONNECT.md) |
 | Prüfauftrag Datenschutz für die Fachperson | [docs/PRUEFAUFTRAG-DATENSCHUTZ.md](docs/PRUEFAUFTRAG-DATENSCHUTZ.md) |
 | Gemeinsame Bibliothek `eduksx/core` | [docs/KONZEPT-CORE.md](docs/KONZEPT-CORE.md) |

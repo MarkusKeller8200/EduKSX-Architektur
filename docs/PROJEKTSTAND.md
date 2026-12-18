@@ -1,8 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 18.12.2026 (Nachtrag 6): Entwurf «Bestandsabgleich für verpasste Lösch- und Entzugsereignisse» (#245, Plan S3
-> F7): Schnittstelle, Takt und Feldliste beschrieben, durch den `privacy-reviewer` geprüft; Entscheide BA1–BA16 noch
-> nicht abgenommen. Offene Punkte in [UEBERGABE.md](UEBERGABE.md).
+> Stand 18.12.2026 (Nachtrag 6): Konzept «Bestandsabgleich für verpasste Lösch- und Entzugsereignisse» abgenommen
+> (#245, Plan S3 F7): Schnittstelle, Takt und Feldliste, durch den `privacy-reviewer` geprüft, Entscheide BA1–BA16
+> beschlossen. Umsetzung über die Folge-Issues (`triage`). Offene Punkte in [UEBERGABE.md](UEBERGABE.md).
 >
 > Stand 18.12.2026 (Nachtrag 5): DB-Standard B13 um Anzeige und Kennzeichen bei eingeschränkter Bearbeitung ergänzt
 > (EB1–EB8, DB-E29; #253), entschieden am 18.12.2026, im Test.

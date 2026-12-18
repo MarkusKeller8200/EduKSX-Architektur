@@ -12,10 +12,8 @@ beurteilt (A1–A14, eingearbeitet).
 
 | Punkt | Status |
 | --- | --- |
-| [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md): Entwurf mit Schnittstelle, Takt und Feldliste | Im Test |
-| Abnahme der Entscheide BA1–BA7 und BA9–BA15 (EMPFOHLEN) durch Projektverantwortliche:n | Offen |
-| BA16: Wer gibt einen angehaltenen Lauf frei, Frist 7 Tage (OFFEN) | Offen |
-| Restrisiko Abfrage mit dem Dienst-Token (§4.4, Auflage A5): tragen oder BA1 neu entscheiden | Offen |
+| [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md): Schnittstelle, Takt und Feldliste | Erledigt |
+| Entscheide BA1–BA16 abgenommen am 18.12.2026 (Kachel «Mergen, alles wie empfohlen»), darunter BA10 (`unassigned`), BA16 (Betrieb gibt frei, 7 Tage) und das getragene Restrisiko der Abfrage (§4.4) | Erledigt |
 | Stabilität des Subjekts in Zitadel bei einem Wechsel der Kennung (D7) klären | Offen |
 | Fachperson: Rechtsgrundlage der Abfrage, Nachtrag der Folgenabschätzung je Modul, Vorabkontrolle | Offen |
 | Folge-Issues (alle `triage`): #258 Schema, EduKSX-Ident #91 und #92, EduKSX-Core #310, MarKusSX-Operation #212 | Offen |
