@@ -7,6 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Plan S3, Entscheide K1–K7 (#189, EduKSX-Core #184):** `docs/PLAN-S3-S6-S7-2026-12.md` §1.4 hält die Entscheide vom
+  18.12.2026 zu Rückmeldung der Löschung, Entzug, Bestandsabgleich (#245), Profilabgleich, `subject` in
+  Zugehörigkeits-Ereignissen (EduKSX-Ident #87), Frist gesperrter Konten und nicht zugestellten Ereignissen (EduKSX-Ident #88) fest.
+- **S7 Stufe 2 ohne gespeichertes Token (EduKSX-Core #232):** Modulliste nur bei der Anmeldung abgerufen und bis zum
+  Ende der Sitzung gehalten (ändert Auflage D5, Beschreibung in `spec/v1/me-modules.schema.json`).
 - **Datensicherung als Baustein des Core (#246):** `docs/KONZEPT-DATENSICHERUNG.md` mit den Entscheiden
   SI1–SI21: Einzelsnapshot neben der Sicherung des Betriebs, Verschlüsselung mit öffentlichem Schlüssel, Liste aus
   Manifesten, Schalter je Modul, Download nur im Plattformkontext mit zweitem Faktor, Wiederherstellen per Befehl ohne
