@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 18.12.2026 (Nachtrag 2): Konzept «Datensicherung als Baustein des Core» als Entwurf (#246, Anlass EduKSX-Core
-> #94); Nachträge in DB-Standard C2, A7a und B9 im Test. Offene Entscheide in [UEBERGABE.md](UEBERGABE.md).
+> Stand 18.12.2026 (Nachtrag 2): Konzept «Datensicherung als Baustein des Core» abgenommen (#246, Anlass EduKSX-Core
+> #94); Nachträge in DB-Standard C2, A7a und B9. Offene Punkte in [UEBERGABE.md](UEBERGABE.md).
 >
 > Stand 18.12.2026 (Nachtrag): DB-Standard A7a «Löschung im verketteten Protokoll» und Fristen des
 > Sicherheitsprotokolls je Kategorie im Test (#238, Anlass EduKSX-Core #188).

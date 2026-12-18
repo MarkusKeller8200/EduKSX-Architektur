@@ -7,12 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
-- **Datensicherung als Baustein des Core (#246):** `docs/KONZEPT-DATENSICHERUNG.md` (Entwurf) mit den Entscheiden
+- **Datensicherung als Baustein des Core (#246):** `docs/KONZEPT-DATENSICHERUNG.md` mit den Entscheiden
   SI1–SI21: Einzelsnapshot neben der Sicherung des Betriebs, Verschlüsselung mit öffentlichem Schlüssel, Liste aus
   Manifesten, Schalter je Modul, Download nur im Plattformkontext mit zweitem Faktor, Wiederherstellen per Befehl ohne
   Rückschritt bei Protokoll, Halten und Sperrstand. Nachträge in DB-Standard C2, A7a, B9 (DB-E24), KONZEPT-CORE,
-  KONZEPT-NOTFALL, KONZEPT-SELBSTHOSTING und KONZEPT-PROTOKOLLIERUNG; im Test. Schlüsselhalter, Zweck des Downloads und
-  Fristen am 18.12.2026 entschieden.
+  KONZEPT-NOTFALL, KONZEPT-SELBSTHOSTING und KONZEPT-PROTOKOLLIERUNG. Abgenommen am 18.12.2026.
 - **Recht für den Halt im Sicherheitsprotokoll (#243):** KONZEPT-ROLLEN §8 und RO8: eigenes Recht
   `access.audit.hold`, privilegiert, ab Werk nur Informationssicherheit und Datenschutz, Bestätigung durch eine
   zweite Person; im Test.
