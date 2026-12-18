@@ -12,6 +12,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Zugehörigkeits-Ereignissen (EduKSX-Ident #87), Frist gesperrter Konten und nicht zugestellten Ereignissen (EduKSX-Ident #88) fest.
 - **S7 Stufe 2 ohne gespeichertes Token (EduKSX-Core #232):** Modulliste nur bei der Anmeldung abgerufen und bis zum
   Ende der Sitzung gehalten (ändert Auflage D5, Beschreibung in `spec/v1/me-modules.schema.json`).
+- **Datensicherung als Baustein des Core (#246):** `docs/KONZEPT-DATENSICHERUNG.md` mit den Entscheiden
+  SI1–SI21: Einzelsnapshot neben der Sicherung des Betriebs, Verschlüsselung mit öffentlichem Schlüssel, Liste aus
+  Manifesten, Schalter je Modul, Download nur im Plattformkontext mit zweitem Faktor, Wiederherstellen per Befehl ohne
+  Rückschritt bei Protokoll, Halten und Sperrstand. Nachträge in DB-Standard C2, A7a, B9 (DB-E24), KONZEPT-CORE,
+  KONZEPT-NOTFALL, KONZEPT-SELBSTHOSTING und KONZEPT-PROTOKOLLIERUNG. Abgenommen am 18.12.2026.
+- **Recht für den Halt im Sicherheitsprotokoll (#243):** KONZEPT-ROLLEN §8 und RO8: eigenes Recht
+  `access.audit.hold`, privilegiert, ab Werk nur Informationssicherheit und Datenschutz, Bestätigung durch eine
+  zweite Person; im Test.
 - **Recht für den Export des Sicherheitsprotokolls (#240):** KONZEPT-ROLLEN §8 und RO7: eigenes Recht
   `access.audit.export`, privilegiert, ab Werk nur Informationssicherheit und Datenschutz; im Test.
 - **Löschung im verketteten Protokoll (#238):** DB-Standard A7a (leere Hülle, DB-E23) und Fristen des

@@ -5,6 +5,20 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (4): Datensicherung als Baustein des Core (#246)
+
+Auftrag aus EduKSX-Core #94 (Entscheid 18.12.2026: voller Umfang im Core, je Modul einstellbar; Freigabe «Konzept
+zuerst»). Der `privacy-reviewer` hat den Plan als «unbedenklich mit Auflagen» beurteilt.
+
+| Punkt | Status |
+| --- | --- |
+| [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md), Entscheide SI1–SI21, abgenommen 18.12.2026 | Erledigt |
+| Nachträge: DB-Standard C2, A7a Regel 9, B9, DB-E24; KONZEPT-CORE (Fahrplan, Nichtziel); KONZEPT-NOTFALL §2; KONZEPT-SELBSTHOSTING §4.3a; KONZEPT-PROTOKOLLIERUNG §8 | Erledigt |
+| Entscheide durch Projektverantwortliche:n vom 18.12.2026: SI4 Schlüsselhalter (Betrieb, getrennte Person), SI10 Download nur für den Umzug, SI14 Fristen (24 Stunden, 30 Tage, 1 Jahr), SI8, SI13, SI19, SI20, SI21 nach Empfehlung | Erledigt |
+| Fachperson: Erweitert der Baustein die Vorabkontrolle? Genügen 30 Tage Verbleib gelöschter Daten in Snapshots? (in den Prüfauftrag #22 aufnehmen) | Offen |
+| Umsetzung: EduKSX-Core #276–#281, EduKSX-Registry #389, EduKSX-Glossary #741, MarKusSX-Operation #209 (alle `triage`, Freigabe je Issue durch Projektverantwortliche:n) | Offen |
+| Einordnung der Rechte `backups.*` im Rollenkonzept des Core (`docs/KONZEPT-ROLLEN.md` dort), nur nach Absprache mit dem Thread, der es bearbeitet | Offen |
+
 ## Nachtrag 18.12.2026: Meilenstein «0.6.0 – Konzept-Nachführung», Block Konzepte (#215, #89, #126, #128, #129, #169, #22, #207)
 
 | Issue | Was gemacht ist | Was offen ist | Status |
@@ -19,6 +33,7 @@ danach wird er geschlossen.
 | #207 | nichts geändert; die Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage durch Projektverantwortliche:r, Antwort in I13 festhalten | Offen |
 | #238 | DB-Standard A7a (leere Hülle, DB-E23), B9 mit Fristen des Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst), KONZEPT-PROTOKOLLIERUNG §3 | Abnahme; Fristen durch die Fachperson (#22); Umsetzung in EduKSX-Core #188 | Im Test |
 | #240 | KONZEPT-ROLLEN §8 und RO7: eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls | Abnahme; Umsetzung in EduKSX-Core #188 (dritter Teil) | Im Test |
+| #243 | KONZEPT-ROLLEN §8 und RO8: eigenes Recht `access.audit.hold` für den Halt, mit zweiter Person | Abnahme; Umsetzung in EduKSX-Core #188 | Im Test |
 
 - DB-Standard 1.6 und API-Standard 1.4 sind **im Test**, nicht beschlossen: Die Richtung stammt vom 28.11.2026 (W1, W3–W5),
   die Ausgestaltung ist EMPFOHLEN.
