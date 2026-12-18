@@ -42,6 +42,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Administratorzugänge und Notfallzugriff.
 - Sperrvermerke: Die Tatsache einer Einschränkung ist für Mitarbeitende mit Recht auf die Person erkennbar, Art und
   Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
+- Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
+  ZU PRÜFEN (Prüfauftrag Frage 17). Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 
