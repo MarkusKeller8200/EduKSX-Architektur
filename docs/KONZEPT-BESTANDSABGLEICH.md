@@ -97,7 +97,7 @@ Modul (Core)                                   Ident (Brücke)
 | BA11 | Protokoll | – | Ident protokolliert je Aufruf nur Instanz, Zeitpunkt, Anzahl Paare und Anzahl je Status; keine Subjekte, kein Inhalt der Anfrage, auch nicht in Fehlerantworten, im vorgeschalteten Proxy oder in der Fehlererfassung. Ident speichert nicht, welche Instanz nach welcher Person gefragt hat. Das Modul protokolliert je Lauf die Zahlen und je Wirkung einen Eintrag im Sicherheitsprotokoll mit pseudonymer Kennung, wie beim Ereignis (D3, D4) | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 | BA12 | Ident nicht erreichbar, Antwort ungültig | – | Der Lauf ändert nichts und wird wiederholt. Ungültig ist eine Antwort, die nicht genau die gefragten Paare, einen andern Aussteller oder keine Stand-Kennung enthält. Nach drei Tagen ohne erfolgreichen Lauf meldet das Modul es dem Betrieb (Kennzahl, ohne Personendaten); nach sieben Tagen gilt die Eskalation aus BA16 | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 | BA13 | Instanz ohne eingehende Verbindungen (F11) | eigener Weg / derselbe Abgleich | Derselbe Abgleich, er läuft nur ausgehend. Weil dort kein Ereignis und kein Back-Channel-Logout ankommt, läuft er **stündlich**; die Bestätigung für Schritt 2 bleibt bei 24 Stunden. Sperre und Sitzungsende wirken damit nach höchstens einer Stunde | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
-| BA14 | Schema | im Konzept / in `spec/` | Anfrage und Antwort als `spec/v2/account-status-request.schema.json` und `spec/v2/account-status.schema.json` mit Beispielen, sobald BA1–BA3 und BA10 abgenommen sind | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
+| BA14 | Schema | im Konzept / in `spec/` | Anfrage und Antwort als `spec/v2/account-status-request.schema.json` und `spec/v2/account-status.schema.json` mit Beispielen (#258, SP16) | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 | BA15 | Zurückgespielter oder falscher Stand in Ident | nur Bestätigung nach 24 Stunden / zusätzlich Stand-Kennung | Die Antwort trägt eine **Stand-Kennung** ohne Personenbezug (`state_id`). Ident erzeugt sie bei der Einrichtung und nach jedem Zurückspielen seiner Daten neu. Ändert sie sich, wendet das Modul in diesem Lauf nichts an, hebt auch keine Sperre auf, meldet es dem Betrieb und beginnt die Bestätigungen neu. Ident schaltet den Endpunkt nach einem Zurückspielen erst wieder ein, wenn sein Löschregister angewendet ist (EduKSX-Ident #84) | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 | BA16 | Angehaltener Lauf: wer entscheidet, bis wann | Betrieb allein / Betrieb nach Rücksprache mit der Organisation / die Organisation | Der **Betrieb** gibt frei oder verwirft, nach Rücksprache mit der verantwortlichen Stelle der betroffenen Organisation; er sieht dabei nur Zahlen je Organisation, keine Personen. Frist **7 Tage** ab dem Anhalten, danach Meldung an die projektverantwortliche Person. Freigabe, Verwerfen und jede Änderung der Schwellen stehen mit handelnder Person und Grund im Sicherheitsprotokoll. Ein verworfener Lauf hält dieselben Paare nicht still zurück: Sie zählen beim nächsten Lauf wieder | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 
@@ -125,7 +125,9 @@ Antwort `200`:
 
 Regeln:
 
-- Zusätzliche Felder sind verboten (`additionalProperties: false`, SP7). Status: Offen.
+- Schemas: [`spec/v2/account-status-request`](../spec/v2/account-status-request.schema.json) und
+  [`spec/v2/account-status`](../spec/v2/account-status.schema.json) (#258). Status: Im Test.
+- Zusätzliche Felder sind verboten (`additionalProperties: false`, SP7). Status: Im Test.
 - Ident antwortet nur vollständig oder mit einem Fehler nach dem API-Standard (`401`, `403`, `422`, `429`); eine
   Teilantwort gibt es nicht. Fehlerantworten nennen kein Subjekt und geben den Inhalt der Anfrage nicht zurück.
   Status: Offen.
@@ -249,13 +251,13 @@ Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel. Status: Offen
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #245 | dieses Konzept | Im Test |
-| #258 | Schema `spec/v2/account-status` (BA14) | Offen (`triage`) |
-| EduKSX-Ident #91 | Dienst-Tokens je Instanz, Zuordnung Instanz zu Organisation (BA5, BA9) | Offen (`triage`) |
-| EduKSX-Ident #92 | Endpunkt `POST /api/v1/accounts/status` | Offen (`triage`) |
+| #258 | Schema `spec/v2/account-status` (BA14) | Im Test |
+| EduKSX-Ident #91 | Dienst-Tokens je Instanz, Zuordnung Instanz zu Organisation (BA5, BA9) | Offen (`_1 bereit` seit 18.12.2026) |
+| EduKSX-Ident #92 | Endpunkt `POST /api/v1/accounts/status` | Offen (`_1 bereit` seit 18.12.2026) |
 | EduKSX-Ident #84 | Löschregister nach Wiederherstellung anwenden (Voraussetzung, BA15) | Offen (`triage`) |
 | EduKSX-Ident #88 | Nicht zugestellte Ereignisse dem Betrieb melden (K7, bleibt nötig) | Offen |
-| EduKSX-Core #310 | Lauf im Modul: zwei Schritte, Notbremse, Pflichtlauf | Offen (`triage`) |
-| MarKusSX-Operation #212 | Inhalt der Anfragen nirgends festhalten (A9) | Offen (`triage`) |
+| EduKSX-Core #310 | Lauf im Modul: zwei Schritte, Notbremse, Pflichtlauf | Offen (`_1 bereit` seit 18.12.2026) |
+| MarKusSX-Operation #212 | Inhalt der Anfragen nirgends festhalten (A9) | Offen (`_1 bereit` seit 18.12.2026) |
 
 ## 6. Verlauf
 
@@ -264,3 +266,4 @@ Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel. Status: Offen
   Zuordnung je Instanz, Status `unassigned`, Fristen und Zuständigkeit bei angehaltenem Lauf (BA15, BA16).
 - 18.12.2026: Abgenommen durch die projektverantwortliche Person (Kachel «Mergen, alles wie empfohlen»): BA1–BA16
   beschlossen, Restrisiko der Abfrage getragen.
+- 18.12.2026: Schemas in `spec/v2/` (#258); Folge-Issues freigegeben.

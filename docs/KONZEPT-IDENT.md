@@ -110,7 +110,9 @@ Sperren und Entzüge (#213): Ident meldet sie als Art `ident.access.changed`
 Planung von Ident #36 noch festzulegen. Status: Im Test.
 
 Verpasste Löschung und Entzug (#245, BESCHLOSSEN 18.12.2026): dritte Schnittstelle `POST /api/v1/accounts/status`, mit
-der ein Modul seinen eigenen Bestand prüft ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)). Umsetzung in
+der ein Modul seinen eigenen Bestand prüft ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md); Schemas
+[`spec/v2/account-status-request`](../spec/v2/account-status-request.schema.json) und
+[`spec/v2/account-status`](../spec/v2/account-status.schema.json)). Umsetzung in
 EduKSX-Ident #91 und #92. Status: Offen.
 
 ### 2.3 Sicherheitsanforderungen von Edulog an Ident
