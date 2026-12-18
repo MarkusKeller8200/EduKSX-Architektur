@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (3): Token nur mit Plattformrollen (#225)
+
+- `spec/v2/oidc-claims`: Pflicht ist `eduksx_roles` oder `eduksx_platform`; `eduksx_orgs` nur mit `eduksx_roles`.
+  `eduksx_platform.actor` nur `person` oder `service` (keine Gäste); gleiche Art des Akteurs in beiden Claims.
+  Festlegung SP14, Grundlage Rollenkonzept im Core E63 und E64.
+- Status: Im Test. Offen: Abnahme des Schemas; Übernahme in den Core; Gegenstelle in Ident.
+
 ## Nachtrag 18.12.2026 (2): Plattformkontext in den Schemas (#218)
 
 - `spec/v2/oidc-claims`: eigener Claim `eduksx_platform` (Version, Akteur, je Modul Einträge mit Modulrolle, Zuweisung,

@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+- **Token nur mit Plattformrollen (#225):** `spec/v2/oidc-claims` verlangt neu `eduksx_roles` oder `eduksx_platform`
+  statt immer `eduksx_roles`; `eduksx_orgs` ist nur mit `eduksx_roles` Pflicht. `eduksx_platform.actor` kennt nur
+  `person` und `service`; beide Claims eines Tokens nennen dieselbe Art des Akteurs. Beispiele ergänzt, Festlegung
+  SP14. Grundlage: Rollenkonzept im Core, E63 und E64.
+
 ## [0.5.0] – 2026-12-18
 
 ### Neu
