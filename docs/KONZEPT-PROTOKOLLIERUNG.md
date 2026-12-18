@@ -36,7 +36,7 @@ den Protokollen und ohne Debug-Modus in prod.
 | **Anwendung** | Fehler, Warnungen, Abläufe | stdout/OTLP → Protokollspeicher | **30 Tage** | Betrieb, Support |
 | **Zugriff** | Anfragen nach C7 (Methode, Pfad ohne Query-Werte, Status, Dauer, Token-Präfix, Organisation) | stdout/OTLP → Protokollspeicher | **90 Tage** (wie API C9) | Betrieb, Sicherheit |
 | **Job** | Aufträge der Warteschlange, Zeitpläne, Sync | stdout/OTLP → Protokollspeicher | **30 Tage** | Betrieb, Support |
-| **Sicherheit** | Anmeldung, Rechteänderung, Debug ein/aus, Exporte, Lesezugriffe auf besonders schützenswerte Daten (DB B11) | Datenbank, hash-verkettet (DB A7) + Kopie im Protokollspeicher | **1 Jahr**, Rechteverwaltung je Kategorie bis 5 Jahre (DB-E15, B9; Im Test, #238); gelöscht wird als leere Hülle (DB A7a) | Sicherheit, `admin` der Organisation für eigene Einträge |
+| **Sicherheit** | Anmeldung, Rechteänderung, Debug ein/aus, Exporte, Lesezugriffe auf besonders schützenswerte Daten (DB B11) | Datenbank, hash-verkettet (DB A7) + Kopie im Protokollspeicher | **1 Jahr**, Rechteverwaltung je Kategorie bis 5 Jahre (DB-E15, B9; Im Test, #238); Einträge zu einem Halt bis zu dessen Ende und danach 12 Monate (DB-E25; Im Test, #250); gelöscht wird als leere Hülle (DB A7a) | Sicherheit, `admin` der Organisation für eigene Einträge |
 | **Historie (Audit)** | fachliche Änderungen `data_changes` | Datenbank (DB A7) | nach DB-E15 | nach Rollen des Moduls |
 
 Fristen gelten im Protokollspeicher des Betriebs und bei Selbst-Hosting in der Instanz. Sie sind **Höchstfristen**

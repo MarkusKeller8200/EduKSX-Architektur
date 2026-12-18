@@ -173,7 +173,8 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
   (zweiter Faktor), und ab Werk haben es nur Informationssicherheit und Datenschutz, nicht der `org_admin`. Jeder
   Schritt wirkt erst, wenn eine **zweite Person** mit demselben Recht ihn bestätigt hat; niemand bestätigt den eigenen
   Schritt. Antrag, Bestätigung und Ablehnung stehen im Sicherheitsprotokoll. Ein Halt dauert höchstens 5 Jahre; ist
-  seine Überprüfung 30 Tage überfällig, wird das Schulpräsidium benachrichtigt (Core-Konzept F78).
+  seine Überprüfung 30 Tage überfällig, wird das Schulpräsidium benachrichtigt (Core-Konzept F78). Die
+  Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-Standard A7a Regel 8, DB-E25, #250).
 
 ## 9. Beispielmatrix: Glossary
 
