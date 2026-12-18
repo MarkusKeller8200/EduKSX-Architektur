@@ -7,10 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
-- **Eingeschränkte Bearbeitung: Reihenfolge der Prüfung und Betrieb mit Ident (EduKSX-Core #330):** Vorschlag DB-E30 zu
+- **Eingeschränkte Bearbeitung: Reihenfolge der Prüfung und Betrieb mit Ident (EduKSX-Core #330):** DB-E30 zu
   DB B13 EB7 (Mandant und Leserecht vor der Antwort `processing-restricted`) und KONZEPT-ROLLEN §8c mit RO15 (EA1–EA10:
   Aufheben über das Schulpräsidium im Betrieb mit Ident, Besetzung als Stufe ohne Kennungen). Prüfauftrag um die Fragen 18
-  bis 20 ergänzt. Entscheide offen.
+  bis 20 ergänzt. Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entschieden am
+  18.12.2026; Umsetzung über Folge-Issues.
 - **Grundrechte des Kontos, fachliche Plattformrollen, selbst gegründete Organisation (#262):** KONZEPT-ROLLEN §8b mit
   RO12 (GK1–GK10: Recht des Moduls mit Leitplanken), RO13 (FP1–FP10: leichte Stufe der Vergabe nur für Rollen ohne
   Aussenwirkung) und RO14 (SG1–SG8: geregelte Ausnahme für die leere Organisation), je mit Varianten. Anlass: Umstellung des

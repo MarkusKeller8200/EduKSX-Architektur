@@ -341,7 +341,7 @@ Plattform folgen dem Core-Konzept E41 ohne Abstriche. Die leichte Stufe betrifft
 | EduKSX-Core #326, Code | Kennzeichnung je Plattformrolle im Manifest; Vergabe, Fristen und Meldung nach FP3 bis FP6 | Offen |
 | EduKSX-Glossary #682 | Grundrechte ausweisen und abschaltbar machen, Mengengrenzen, Selbstgründung nach SG2 bis SG7, Auflage 11 im Register der Datenschutzauflagen anpassen | Offen |
 
-### 8c. Eingeschränkte Bearbeitung im Betrieb mit Ident (RO15, OFFEN – EduKSX-Core #330)
+### 8c. Eingeschränkte Bearbeitung im Betrieb mit Ident (RO15, BESCHLOSSEN 18.12.2026 – EduKSX-Core #330)
 
 **Anlass:** Das Aufheben einer eingeschränkten Bearbeitung (DB-Standard B13) bestätigt eine zweite Person mit dem Recht
 `<ressource>.restrict_processing`; fehlt sie, bestätigt das Schulpräsidium (Core-Konzept E84 h, entschieden am
@@ -360,12 +360,12 @@ Varianten zur Feststellung, dass die zweite Person fehlt:
 
 | Variante | Beschreibung | Bewertung |
 | --- | --- | --- |
-| W1 Ident meldet die Besetzung als Stufe | Das Modul fragt Ident mit seinem Dienst-Token, wie viele Konten der Organisation eine seiner Modulrollen mit dem Recht tragen. Ident antwortet nur mit einer Stufe (keine, eine, mehrere) und mit Ja oder Nein, ob in den letzten 30 Tagen ein Konto eine dieser Rollen verloren hat | **Vorschlag:** gleiche Regel wie lokal (E84 h), auch für kleine Schulen; keine Kennungen und keine Angaben zur Einschränkung an Ident; erfasst auch den Entzug über die Zuordnung, die Ident führt. Kosten: eine neue, enge Schnittstelle in Ident; ohne Antwort von Ident keine Bestätigung über das Schulpräsidium |
+| W1 Ident meldet die Besetzung als Stufe | Das Modul fragt Ident mit seinem Dienst-Token, wie viele Konten der Organisation eine seiner Modulrollen mit dem Recht tragen. Ident antwortet nur mit einer Stufe (keine, eine, mehrere) und mit Ja oder Nein, ob in den letzten 30 Tagen ein Konto eine dieser Rollen verloren hat | **Gewählt am 18.12.2026 (Kachel «Ident meldet nur eine Stufe»):** gleiche Regel wie lokal (E84 h), auch für kleine Schulen; keine Kennungen und keine Angaben zur Einschränkung an Ident; erfasst auch den Entzug über die Zuordnung, die Ident führt. Kosten: eine neue, enge Schnittstelle in Ident; ohne Antwort von Ident keine Bestätigung über das Schulpräsidium |
 | W2 Kein Weg über das Schulpräsidium | Mit Ident bestätigt immer eine zweite Person mit dem Recht. Fehlt sie, gibt die Schule einer zweiten Person die Rolle (Antrag mit Freigabe) | Keine neue Schnittstelle. Die Einschränkung bleibt an kleinen Schulen bestehen, bis eine zweite Person bestimmt ist; die Regel unterscheidet sich vom lokalen Betrieb (Core-Konzept R44) |
 | W3 Erklärung des Schulpräsidiums | Das Schulpräsidium bestätigt und erklärt dabei, dass keine zweite Person das Recht hat; das Modul prüft es nicht | Keine Schnittstelle, aber die Schranke hängt allein an einer Erklärung; ein Entzug kurz vor dem Antrag bleibt unerkannt. Verworfen |
 | W4 Auszug aller Zuweisungen im Modul | Ident liefert dem Modul laufend, wer welche Rolle hat | Das Modul erhielte Kennungen und Rollen aller Konten der Organisation auf Vorrat; widerspricht der Datenminimierung und dem Grundsatz «nur das Token der anfragenden Person». Verworfen |
 
-Festlegungen zum Vorschlag W1 (der Status nennt den Stand von Entscheid und Umsetzung):
+Festlegungen zu W1 (der Status nennt den Stand der Umsetzung):
 
 | Nr. | Punkt | Liegt bei | Festlegung | Status |
 | --- | --- | --- | --- | --- |
@@ -381,15 +381,16 @@ Festlegungen zum Vorschlag W1 (der Status nennt den Stand von Entscheid und Umse
 | EA10 | Protokoll | Core (im Modul); Ident nur für Vergabe und Abfrage | Alle Schritte und abgewiesenen Versuche stehen im Sicherheitsprotokoll des Moduls (`access.processing.*`), mit der Kennung aus EA3; bei der Bestätigung durch das Schulpräsidium zusätzlich die Stufe aus EA6. Ident protokolliert Zuweisung, Entzug und die Abfrage nach EA8 | Offen |
 
 ZU PRÜFEN durch die Fachperson Datenschutz (#22, Frage 20): die Bestätigung durch das Schulpräsidium an sich (mit HI6)
-und die Meldung der Besetzung als Stufe. Bis zum Entscheid und zur Umsetzung gilt der heutige Stand: Mit Ident bestätigt
-nur eine zweite Person mit dem Recht.
+und die Meldung der Besetzung als Stufe. Bis zur Umsetzung gilt der heutige Stand: Mit Ident bestätigt nur eine zweite
+Person mit dem Recht.
 
-Folgearbeiten (Issues mit `triage`, angelegt nach dem Entscheid, umgesetzt nach Freigabe):
+Folgearbeiten (Issues mit `triage`, umgesetzt nach Freigabe):
 
-| Wo | Inhalt | Status |
+| Issue | Inhalt | Status |
 | --- | --- | --- |
-| EduKSX-Core | `Access\ProcessingRestrictions` im Betrieb mit Ident (EA2 bis EA6, EA9, EA10); Core-Konzept E84 h und F87 e nachführen | Offen |
-| EduKSX-Ident | Abfrage der Besetzung als Stufe (EA6 bis EA8), mit EduKSX-Ident #36 und #95 | Offen |
+| EduKSX-Core #339 | `Access\ProcessingRestrictions` im Betrieb mit Ident (EA2 bis EA6, EA9, EA10); Core-Konzept E84 h und F87 e nachführen | Offen |
+| EduKSX-Ident #102 | Abfrage der Besetzung als Stufe (EA6 bis EA8) und Regeln der Vergabe (EA1, EA5), mit EduKSX-Ident #36 und #95 | Offen |
+| EduKSX-Core #338 | Reihenfolge der Prüfung nach DB B13 EB7 (DB-E30) und gestufte Fristen des Protokolls im Baustein | Offen |
 
 ## 9. Beispielmatrix: Glossary
 
@@ -431,7 +432,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO12 | Rechte, die jedes angemeldete Konto hat | Recht des Moduls mit Leitplanken / Kontext `account` im Core / jetzt Modul, später Core | Recht des Moduls ausserhalb des Manifests, eng begrenzt und ausgewiesen (§8b, GK1–GK10) | BESCHLOSSEN 18.12.2026 (#262, Anlass EduKSX-Glossary #682); Ausgestaltung **Im Test** |
 | RO13 | Vergabe fachlicher Plattformrollen (Moderation, Redaktion im Glossary) | E41 ohne Abstriche / leichte Stufe nur ohne Aussenwirkung / leichte Stufe für alle fachlichen Rollen | leichte Stufe nur für Rollen ohne unmittelbare Aussenwirkung; eine Person der Rechteverwaltung vergibt, höchstens 12 Monate, jährliche Überprüfung (§8b, FP1–FP10) | BESCHLOSSEN 18.12.2026 (#262); ändert die Vergabe nach Core-Konzept E41 und E82 für gekennzeichnete Rollen; Ausgestaltung **Im Test** |
 | RO14 | Selbst gegründete Organisation | geregelte Ausnahme / Gründung mit Bestätigung / nur der Plattformbetrieb | gründende Person wird erste Admin der leeren Organisation, ohne Aufnahme fremder Konten (§8b, SG1–SG8) | BESCHLOSSEN 18.12.2026 (#262); SG8 ZU PRÜFEN; Ausgestaltung **Im Test** |
-| RO15 | Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident: wer gilt als Schulpräsidium, wer stellt fest, dass eine zweite Person fehlt | Ident beantwortet dem Modul eine enge Frage zur Besetzung / kein Weg über das Schulpräsidium, die Schule bestimmt eine zweite Person / Erklärung des Schulpräsidiums ohne Prüfung / Auszug aller Zuweisungen im Modul | Ablauf im Core beim Modul, Schulpräsidium aus dem Token, Besetzung als Stufe (keine, eine, mehrere) und Entzug der letzten 30 Tage aus Ident, ohne Kennungen (§8c, EA1–EA10) | OFFEN (EduKSX-Core #330); ZU PRÜFEN (#22, Frage 20) |
+| RO15 | Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident: wer gilt als Schulpräsidium, wer stellt fest, dass eine zweite Person fehlt | Ident beantwortet dem Modul eine enge Frage zur Besetzung / kein Weg über das Schulpräsidium, die Schule bestimmt eine zweite Person / Erklärung des Schulpräsidiums ohne Prüfung / Auszug aller Zuweisungen im Modul | Ablauf im Core beim Modul, Schulpräsidium aus dem Token, Besetzung als Stufe (keine, eine, mehrere) und Entzug der letzten 30 Tage aus Ident, ohne Kennungen (§8c, EA1–EA10) | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #330); ZU PRÜFEN (#22, Frage 20); Umsetzung offen |
 
 ## 11. Verlauf
 
@@ -447,4 +448,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: RO9 und RO10 – Plattformrollen im lokalen Betrieb und Übernahme bestehender Rollen als Vorschlag (§8, #254).
 - 18.12.2026: RO11 – Abgrenzung von Ident und Core beim Halt im Betrieb mit Ident: Ablauf im Core, Recht und Person aus Ident (§8a, EduKSX-Ident #93).
 - 18.12.2026: RO12 bis RO14 – Grundrechte des Kontos als Recht des Moduls mit Leitplanken, leichte Stufe der Vergabe für fachliche Plattformrollen ohne Aussenwirkung, selbst gegründete Organisation als geregelte Ausnahme (§8b, #262).
-- 18.12.2026: RO15 – Vorschlag zum Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident (§8c, EduKSX-Core #330), Entscheid offen.
+- 18.12.2026: RO15 – Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident: Schulpräsidium aus dem Token, Besetzung als Stufe aus Ident (§8c, EduKSX-Core #330).
