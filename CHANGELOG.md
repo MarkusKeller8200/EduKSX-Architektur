@@ -7,6 +7,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Löschung im verketteten Protokoll (#238):** DB-Standard A7a (leere Hülle, DB-E23) und Fristen des
+  Sicherheitsprotokolls je Kategorie (B9, DB-E15 neu gefasst), abgestimmt auf das Rollenkonzept E40; im Test.
 - **Kontaktmodell für `connect` (#126):** `docs/KONZEPT-CONNECT.md` beschreibt Kontakt, Personengruppe, Verbund,
   Zugehörigkeit, Beziehung, Kommunikationswege, Sperrvermerke und Stammdaten der Person (W1) und den Vorschlag, wie
   andere Module Namen und Adressen erhalten (K3, Entscheid 18.12.2026: Auszug nach Bedarf, Abruf für den Rest).

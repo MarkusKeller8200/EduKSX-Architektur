@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026 (Nachtrag): DB-Standard A7a «Löschung im verketteten Protokoll» und Fristen des
+> Sicherheitsprotokolls je Kategorie im Test (#238, Anlass EduKSX-Core #188).
+>
 > Stand 18.12.2026: Meilenstein «0.6.0 – Konzept-Nachführung», Block Konzepte: `spec/v2/oidc-claims` ohne `pupil` und
 > `relation` (#215), Design an die Marke angeglichen (#89), KONZEPT-CONNECT mit dem Kontaktmodell (#126), DB-Standard 1.6
 > und API-Standard 1.4 im Test (#128, #129), Einschätzung DSFA (#169), Prüfauftrag Datenschutz (#22). Offene Entscheide
