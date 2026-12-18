@@ -10,7 +10,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 ## 1. Was die Fachperson erhält
 
 - [API-Standard C9](KONZEPT-API-GUIDELINE.md) (Datenschutz nach DSGVO und IDG) und C4 (Datenklassen)
-- [DB-Standard](KONZEPT-DB-GUIDELINE.md) B2, B2a, B3, B7 bis B14
+- [DB-Standard](KONZEPT-DB-GUIDELINE.md) B2, B2a, B2b, B3, B7 bis B14
 - [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) und die Vorlage
   [AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md)
 - [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) §7 (Minderjährige)
@@ -33,6 +33,8 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 12 | Datenschutz-Folgenabschätzung und Vorabkontrolle: Reicht die Einschätzung je Modul, und wer reicht ein? | DB B10, [DATENSCHUTZ.md](DATENSCHUTZ.md) (#169) | DSFA je Modul, Einreichen durch das öffentliche Organ | – | Offen |
 | 13 | Löschfristen im Glossary | EduKSX-Glossary #278 | siehe dort | – | Offen |
 | 14 | Baustein «Datensicherung» im Core: Erweitert er die Vorabkontrolle? Genügen 30 Tage Verbleib gelöschter Daten in Einzelsnapshots? Meldepflicht nach IDG bei abhandengekommener Datei oder Schlüssel | [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md) SI14, §4.3 (#246) | 30 Tage; Nachtrag der Folgenabschätzung je Modul | – | Offen |
+| 15 | Sperrvermerke: Genügt es, gesperrte Angaben für alle ohne eigenes Recht zu unterdrücken und nur einen neutralen Hinweis zu zeigen? Ist der Schnitt der Rechte nach Zweck (Identifikator, Sorge und Auskunft, Abholung, Verständigung, Herkunft, gesperrte Angaben, Sperrvermerke, Notizen) angemessen? Darf die Tatsache einer Einschränkung für alle mit Recht auf die Person erkennbar sein? | DB B2b Ziffer 1 und 2 (#247) | unterdrücken mit neutralem Hinweis, Tatsache erkennbar, Art und Gegenpartei nicht; Schnitt nach Zweck verbindlich | – | Offen |
+| 16 | Auskunft und Sperrvermerke: Darf die automatische Auskunft Sperrvermerke zum Schutz Dritter und die gedeckten Angaben ohne Mitteilung im Einzelfall weglassen, wenn jede Auskunft denselben festen Hinweis trägt? Wie verhält sich das zur Begründungspflicht bei eingeschränktem Zugang nach IDG, und wer entscheidet im Einzelfall? | DB B2b Ziffer 3, DB B8 (#247) | automatisch filtern, fester Satz, Einzelfall beim öffentlichen Organ | – | Offen |
 
 ## 3. Ablauf
 

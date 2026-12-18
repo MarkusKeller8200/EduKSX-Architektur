@@ -3,6 +3,7 @@
 Stand: 18.12.2026 (Version 1.4) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.3 (G4 API-First)
 beschlossen am 22.11.2026 (Version 1.2 am 20.11.2026, Version 1.1 am 13.11.2026, Version 1.0 am 12.11.2026).
 **Version 1.4 ist im Test** (#129): heikle Felder standardmässig nicht in Antworten, Suche und Abgleich (C4, API-E39).
+**Nachtrag zu C4 ist im Test** (#247): Sperrvermerke wirken ohne Recht, neutrales Kennzeichen `meta.withheld` (API-E40).
 
 Verbindlicher Standard für **alle** Schnittstellen der EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan,
 Ident …) – für Menschen und KI-Agenten. Er enthält nur Regeln, die für jedes Modul gelten. Endpunkte, Felder und
@@ -565,6 +566,21 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
     (`/me/data-export`, C9).
   - Der Linter verlangt ab Stufe 2 für jedes Feld mit `x-eduksx-protected` einen Presenter, der es nur auf Anfrage
     liefert.
+- **Sperrvermerke wirken ohne Recht (API-E40; Im Test, #247; [DB B2b](KONZEPT-DB-GUIDELINE.md) Ziffer 1):** Deckt ein
+  Sperrvermerk eine Angabe, die sonst in der Standardantwort stünde (z. B. eine Adresse), gilt für Aufrufende ohne das
+  Recht `read_protected` für Sperrvermerke:
+  - Das Feld fehlt in der Antwort. Sein Name steht in `meta.withheld` (Liste der Feldnamen, bei Listen je Objekt), ohne
+    Grund, Art und Gegenpartei. Dass eine Einschränkung besteht, ist damit für Aufrufende mit Recht auf die Person
+    erkennbar (ausdrückliche Ausnahme, DB B2b SV4).
+  - Auch mit dem Recht kommen gedeckte Felder und der Vermerk nur mit `?fields=`; je Anfrage ein Protokolleintrag.
+  - Suche, Sortierung, Filter und Zähler behandeln das Feld, als wäre es leer.
+  - Schreibzugriffe auf das Feld antworten wie bei fehlendem Recht (`403`), gleich ob eine Angabe vorhanden ist.
+  - In Exporten, Ereignissen, im Change-Feed, im Abgleich (B6) und über MCP fehlt das Feld ohne Kennzeichen, auch wenn
+    die auslösende Person das Recht hat; Ausnahme nur nach DB-E22. Im Abgleich trägt der Kontakt den Ja/Nein-Hinweis
+    (DB B2b SV10); ein Fremdsystem darf das fehlende Feld nicht als gelöscht werten.
+  - Abgelehnte Anfragen mit `?fields=` und abgelehnte Schreibversuche stehen im Sicherheitsprotokoll.
+  - Art, Zeitraum und Gegenpartei einer Sperre sind selbst Felder mit `x-eduksx-protected`.
+  - Der Test zu den heiklen Feldern (oben) wird um einen Kontakt mit Sperre ergänzt (DB B2b SV14).
 
 ### C5 Abruflimits und Missbrauch (BESCHLOSSEN 120/Min., Glossary; Rest EMPFOHLEN)
 
@@ -804,6 +820,7 @@ markierten Punkte (⚙) automatisch ab.
 - [ ] Scope und Recht geprüft, Organisation aus dem Token, fremde Objekte `404` (C2, C3)
 - [ ] Presenter mit Positivliste, schreibbare Felder als Positivliste, Datenklassen und Zweck je Operation (C4, C9)
 - [ ] Heikle Felder mit `x-eduksx-protected`; nicht in Standardantwort, Suche, Export und Abgleich (C4, API-E39)
+- [ ] Von Sperrvermerken gedeckte Felder ohne Recht nicht geliefert, `meta.withheld` ohne Grund (C4, API-E40)
 - [ ] OWASP-Abgleich für neue Endpunkte (C8), insbesondere externe URLs (SSRF) und fremde Antworten
 - [ ] Abruflimit, CORS, keine Personendaten in URL oder Protokoll (C5–C7)
 - [ ] Nichts entfernt oder umbenannt in einer bestehenden Version; sonst `v2` mit Deprecation (D1)
@@ -855,6 +872,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E37 | Deutsche Beschreibungen zu englischen Namen | `title`/`description` je Schema, Feld, Parameter; `x-eduksx-labels` je Aufzählung; Texte gleich wie im Datenmodell (DB-E13) | A8 |
 | API-E38 | API-First | Stufen A (Vertrag zuerst) und B (jede Fachfunktion als API, gleicher Service und gleiche Policy) verbindlich, C (headless) erlaubt; automatische Prüfung Route ↔ `operationId`; interne APIs mit `x-eduksx-internal` (22.11.2026, #72) | G4 |
 | API-E39 | Heikle Felder in Antworten, Suche und Abgleich | `x-eduksx-protected: true` am Feld; standardmässig nicht enthalten, nur mit `?fields=`, Recht und Protokoll; nie über MCP an externe KI (Richtung 28.11.2026, Ausgestaltung im Test, #129) | C4 |
+| API-E40 | Sperrvermerke in Antworten | gedeckte Felder ohne Recht nicht geliefert, neutral gekennzeichnet in `meta.withheld`; in Export, Ereignis, Abgleich und MCP immer ohne (Im Test, #247) | C4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
 | – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
 | – | DPoP/mTLS für Dienst-zu-Dienst | mit Ident prüfen (#16); empfohlen: kurze JWT mit `private_key_jwt` ab Stufe 1, DPoP vor mTLS sobald Ident es kann ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md)); Entscheid #35 | C1 – ZU PRÜFEN |
@@ -928,3 +946,5 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 - 22.11.2026: Version 1.3 beschlossen – G4 API-First mit Stufen A/B/C, automatische Prüfung, interne APIs (API-E38, #72).
 - 18.12.2026: Version 1.4 im Test – heikle Felder standardmässig nicht in Antworten, Suche und Abgleich (C4, API-E39,
   #129); Verweis auf den Prüfauftrag Datenschutz (#22).
+- 18.12.2026: Nachtrag zu C4 im Test – von Sperrvermerken gedeckte Felder ohne Recht nicht geliefert, neutrales
+  Kennzeichen `meta.withheld` (API-E40, #247).

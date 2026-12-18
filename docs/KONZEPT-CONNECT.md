@@ -58,7 +58,8 @@ Regeln:
 - Jede Personengruppe, Zugehörigkeit und Beziehung hat einen Zeitraum; beendet wird mit Enddatum, nicht durch Löschen.
 - Ein Kontakt ohne laufende Personengruppe hat keinen Zweck mehr und wird nach der Frist des Löschkonzepts zur
   Löschung vorgeschlagen (DB B3).
-- Sperrvermerke gelten in jedem Modul, das Kontaktdaten zeigt oder weitergibt; sie reisen mit dem Auszug (§5).
+- Sperrvermerke gelten in jedem Modul, das Kontaktdaten zeigt oder weitergibt; sie reisen mit dem Auszug (§5). Sie
+  wirken unabhängig vom Recht der handelnden Person; nur ihre Einzelheiten brauchen das Recht (DB B2b Ziffer 1, #247).
 
 Massgebend für Tabellen und Felder ist die DBML-Datei; sie bleibt **Entwurf**, bis #43 das Schema festlegt (W8).
 
@@ -90,7 +91,9 @@ Kopie der Felder, die es braucht).
    (SP7); das Modul holt die geänderten Felder ab.
 3. Felder mit dem Merkmal «erhöhter Schutz» stehen **nie** im Auszug. Braucht ein Modul sie, ruft es sie im Einzelfall
    ab, mit Recht und Eintrag im Protokoll (DB B2a, DB-E22). Ausnahme: Sperrvermerke reisen als Ja/Nein-Hinweis mit,
-   damit kein Modul eine gesperrte Adresse zeigt.
+   damit kein Modul eine gesperrte Adresse zeigt. Der Hinweis nennt weder Art noch Gegenpartei; bei «Ja» liefert
+   `connect` die Adressen und Kommunikationswege des Kontakts nicht mehr in den Auszug, und das Modul entfernt sie
+   (DB B2b SV10, Im Test, #247).
 4. Endet die Personengruppe, die den Bezug begründet, oder wird die Person gelöscht, entfernt das Modul seinen Auszug
    (Löschregister, DB B3); der Auszug ist Teil der Auskunft nach DB B8.
 5. Alles, was nicht im Auszug steht, holt das Modul bei Bedarf per Abruf.
@@ -117,6 +120,8 @@ Kopie der Felder, die es braucht).
 | Notizen am Kontakt beibehalten oder in die Fachmodule verlegen (Freitext umgeht den Schutz) | #43, Fachperson (#22) | Offen |
 | Heimatort als Freitext ohne zuordenbare Gemeinde | #43 | Offen |
 | Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | Offen |
+| Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | #43 | Offen |
+| Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | Entscheid zu #247, danach #43 | Offen |
 
 ## 8. Entscheide
 
@@ -130,3 +135,4 @@ Kopie der Felder, die es braucht).
 
 - 18.12.2026: Angelegt mit dem Kontaktmodell aus dem Entwurf vom 28.11.2026 (#126); übrige Teile offen (#43).
 - 18.12.2026: K3 entschieden – Auszug nach Bedarf, Abruf für den Rest.
+- 18.12.2026: Wirkung von Sperrvermerken ohne Recht und Zweckgruppen verweisen auf DB B2b (#247).

@@ -5,6 +5,20 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (5): Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247)
+
+Auftrag aus der Datenschutzprüfung zu EduKSX-Core #211 (Rollenkonzept 1.22, E77 q und r). Regeln in DB-Standard B2b,
+API-Standard C4; Verweise in KONZEPT-CONNECT und KONZEPT-ROLLEN §5.
+
+| Punkt | Status |
+| --- | --- |
+| 1 Wirkung von Sperrvermerken ohne Recht: DB B2b Ziffer 1 (SV1–SV14, DB-E26), API C4 (`meta.withheld`, API-E40) | Im Test |
+| 2 Schnitt der Rechte `*_protected` nach Zweck: DB B2b Ziffer 2 (RS1–RS6, DB-E27), empfohlen; Entscheid durch Projektverantwortliche:n | Offen |
+| 3 Auskunft an Betroffene und Sperrvermerke: DB B2b Ziffer 3 (AS1–AS6, DB-E28), B8; empfohlen; Entscheid und Fachperson (Prüfauftrag Frage 16) | Offen |
+| Prüfauftrag Datenschutz um die Fragen 15 und 16 ergänzt (#22) | Erledigt |
+| Folgen für `connect`: Katalog der Sperrarten, Einzelabfrage, Frist des Abgleichs, Ressourcen nach Zweckgruppen (KONZEPT-CONNECT §7, #43) | Offen |
+| Rollenkonzept im Core: E77 q und r auf dieses Ergebnis verweisen lassen (Issue im Core mit `triage`) | Offen |
+
 ## Nachtrag 18.12.2026 (4): Datensicherung als Baustein des Core (#246)
 
 Auftrag aus EduKSX-Core #94 (Entscheid 18.12.2026: voller Umfang im Core, je Modul einstellbar; Freigabe «Konzept
@@ -29,7 +43,7 @@ zuerst»). Der `privacy-reviewer` hat den Plan als «unbedenklich mit Auflagen»
 | #128 | DB-Standard 1.6: E4 neu gefasst, E4a Referenzlisten als Tabellen; Update-Weg in KONZEPT-SELBSTHOSTING §4.2a; Quellen in `third-party.json` | Schema entschieden 18.12.2026 (Core liefert, je Modul im eigenen Schema); offen: Nutzungsbedingungen swisstopo, Länder, Sprachen | Im Test |
 | #129 | DB-Standard B2a (Merkmal, DB-E21, DB-E22), B11; API-Standard 1.4 (C4, API-E39); Abgleich in KONZEPT-ROLLEN §5 und KONZEPT-ANMELDUNG §3 | Recht `*_protected` mit Pflicht zum zweiten Faktor entschieden 18.12.2026; Nachführung im Core (EduKSX-Core #211, `triage`); Fachperson sieht die Grenzfälle (#22) | Im Test |
 | #169 | Einschätzung in [DATENSCHUTZ.md](DATENSCHUTZ.md): für dieses Repository keine DSFA und keine Vorabkontrolle | Einschätzung bestätigt 18.12.2026; Testliste abhaken | Im Test |
-| #22 | [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md): 13 Fragen für die Fachperson | Fachperson bestimmen, gegenlesen lassen, Rückmeldungen nachführen | In Arbeit |
+| #22 | [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md): 16 Fragen für die Fachperson | Fachperson bestimmen, gegenlesen lassen, Rückmeldungen nachführen | In Arbeit |
 | #207 | nichts geändert; die Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage durch Projektverantwortliche:r, Antwort in I13 festhalten | Offen |
 | #238 | DB-Standard A7a (leere Hülle, DB-E23), B9 mit Fristen des Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst), KONZEPT-PROTOKOLLIERUNG §3 | Abnahme; Fristen durch die Fachperson (#22); Umsetzung in EduKSX-Core #188 | Im Test |
 | #240 | KONZEPT-ROLLEN §8 und RO7: eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls | Abnahme; Umsetzung in EduKSX-Core #188 (dritter Teil) | Im Test |

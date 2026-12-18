@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026 (Nachtrag 4): DB-Standard B2b im Test (#247, Anlass EduKSX-Core #211): Sperrvermerke wirken auch
+> ohne Recht (DB-E26, API-E40); Schnitt der Rechte nach Zweck (DB-E27) und Auskunft bei Sperrvermerken (DB-E28) sind
+> empfohlen, Entscheid offen.
+>
 > Stand 18.12.2026 (Nachtrag 3): Frist der Protokolleinträge zu einem Halt (DB-Standard A7a Regel 8, DB-E25) im Test
 > (#250, Anlass EduKSX-Core #188).
 >
