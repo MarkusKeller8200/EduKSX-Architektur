@@ -7,6 +7,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Art des Akteurs im Claim (#216):** `spec/v2/oidc-claims` verlangt in `eduksx_roles` neu das Feld `actor`
+  (`person`, `guest`, `service`); Beispiele ergänzt, Festlegung SP12. Grundlage: Rollenkonzept im Core, E60.
 - **Schemas für Sperrstand und Herkunft (#213):** `spec/v2/event` (Art `ident.access.changed`), `spec/v2/access-state`
   (Abgleich des Sperr- und Sicherheitsversionsstands) und `spec/v2/access-assignment` (Herkunft einer Zuweisung und
   aufgelöste Geltungsbereiche) mit Beispielen; Festlegung SP11. Grundlage: Rollenkonzept im Core, E52 und E53.
