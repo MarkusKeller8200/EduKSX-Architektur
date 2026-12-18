@@ -27,6 +27,13 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 | ---------------------------------------------------------------------- | ------------------------------------------------- | ------ | ---------- |
 | [jsonschema (Python)](https://github.com/python-jsonschema/jsonschema) | Prüfung der Schemas unter spec/ in den Tests (#3) | MIT    | ❔ offen   |
 
-**Noch zu klären (Vermarkten):** jsonschema (Python), Inter (Schrift), EduKSX-UI (Tokens und Icons)
+### Vorlagen, Formatbeschreibungen und Texte
+
+| Komponente                                                                                                                                                                       | Verwendung                                                                                       | Lizenz                                                                   | Vermarkten |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ---------- |
+| [Amtliches Gemeindeverzeichnis der Schweiz (Bundesamt für Statistik)](https://www.bfs.admin.ch/de/nutzungsbedingungen)                                                           | Quelle der Referenzlisten Gemeinden und Kantone (DB-Standard E4a, #128); noch nicht ausgeliefert | OPEN-BY: freie Nutzung, Quellenangabe Pflicht (geprüft 18.12.2026)       | ❔ offen   |
+| [Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (swisstopo)](https://opendata.swiss/de/dataset/amtliches-ortschaftenverzeichnis-mit-postleitzahl-und-perimeter) | Quelle der Referenzliste Ortschaften mit PLZ (DB-Standard E4a, #128); noch nicht ausgeliefert    | Quellenangabe Pflicht; kommerzielle Nutzung ZU PRÜFEN (Stand 18.12.2026) | ❔ offen   |
+
+**Noch zu klären (Vermarkten):** jsonschema (Python), Inter (Schrift), EduKSX-UI (Tokens und Icons), Amtliches Gemeindeverzeichnis der Schweiz (Bundesamt für Statistik), Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (swisstopo)
 
 <!-- /third-party:liste -->

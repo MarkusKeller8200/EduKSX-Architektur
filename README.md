@@ -14,6 +14,8 @@ Architektur, Schnittstellen und Betriebskonzept der EduKSX-Plattform (Ident, Mod
 | Rollen und Rechte: Standardrollen, Namensschema, Datenebene, Minderjährige | [docs/KONZEPT-ROLLEN.md](docs/KONZEPT-ROLLEN.md) |
 | Datenschutz Kanton Zürich: Klassifizierung, Auftragsbearbeitung, Anbieter, Archiv | [docs/KONZEPT-DATENSCHUTZ-ZH.md](docs/KONZEPT-DATENSCHUTZ-ZH.md), [Vorlage](docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) |
 | DB- und API-Standard | [docs/KONZEPT-DB-GUIDELINE.md](docs/KONZEPT-DB-GUIDELINE.md), [docs/KONZEPT-API-GUIDELINE.md](docs/KONZEPT-API-GUIDELINE.md) |
+| `connect`: Kontaktmodell (Entwurf) | [docs/KONZEPT-CONNECT.md](docs/KONZEPT-CONNECT.md) |
+| Prüfauftrag Datenschutz für die Fachperson | [docs/PRUEFAUFTRAG-DATENSCHUTZ.md](docs/PRUEFAUFTRAG-DATENSCHUTZ.md) |
 | Gemeinsame Bibliothek `eduksx/core` | [docs/KONZEPT-CORE.md](docs/KONZEPT-CORE.md) |
 | Ident mit Zitadel, Proof of Concept | [docs/KONZEPT-IDENT.md](docs/KONZEPT-IDENT.md) |
 | Vorlage für neue Module, Datenschutz-Vorlagen | [docs/KONZEPT-MODULVORLAGE.md](docs/KONZEPT-MODULVORLAGE.md), [docs/vorlagen/](docs/vorlagen/DATENSCHUTZ-VERZEICHNIS.md) |

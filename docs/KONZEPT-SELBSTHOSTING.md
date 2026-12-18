@@ -68,6 +68,24 @@ Container), Aufträge über Dateien im gemeinsamen Volume bzw. über den Leitsta
 Signatur prüfen → Wartungsmodus → Sicherung → Austausch → `/health` → bei Fehler zurück samt Datenbank → Protokoll und
 Mail. Die Module selbst haben nie Docker-Zugriff.
 
+### 4.2a Referenzlisten aktualisieren (EMPFOHLEN, #128; Umsetzung in EduKSX-Suite #51)
+
+Länder, Kantone, Gemeinden, Ortschaften und Sprachen sind Tabellen ([DB-Standard E4a](KONZEPT-DB-GUIDELINE.md)). Sie
+ändern sich öfter als die Programme (Ortschaften monatlich, Gemeinden meist auf den 1. Januar) und kommen deshalb als
+eigenes **Datenpaket**.
+
+| Schritt | Inhalt | Status |
+| --- | --- | --- |
+| Paket | Datenpaket «Referenzdaten» mit eigener Version (Jahr.Monat), Prüfsumme und Signatur wie ein Image; je Liste Quelle und Stand | Offen (#51) |
+| Erste Installation | Das Image eines Moduls enthält den Stand zum Zeitpunkt des Baus | Offen (#51) |
+| Auftrag | Der Update-Dienst erhält den Auftrag «Referenzdaten» wie jeden anderen (Datei im Volume bzw. Leitstand, S6); zentral betriebene Instanzen über denselben Auftrag aus dem Leitstand | Offen (#51) |
+| Übernahme | Das Modul liest das Paket mit einem Befehl aus `eduksx/core` in einer Transaktion ein; mehrfaches Einlesen ändert nichts | Offen (Core) |
+| Schutz | Das Update ändert nur Einträge mit `entry_source = delivered`; eigene Einträge und die Aktivierung je Organisation bleiben unberührt; gelöscht wird nichts (Enddatum, Nachfolger) | Offen (Core) |
+| Bericht | neu, geändert, aufgehoben, Vorschläge zum Zusammenführen eigener Einträge; Eintrag in `reference_releases` | Offen (Core) |
+
+Referenzdaten gelten als Korrektur und dürfen im Zeitfenster automatisch eingespielt werden (SH-E5). Ein Wartungsmodus
+ist nicht nötig.
+
 ### 4.3 Anmeldung (SH-E1)
 
 Baustein «Anmeldung» in `eduksx/core` nach [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md) (gilt seit 22.11.2026 für alle

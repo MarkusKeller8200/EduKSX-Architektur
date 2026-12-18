@@ -7,7 +7,8 @@ Konkretisiert [Plattform 4.3 und §6 «Oberfläche»](KONZEPT-PLATTFORM.md), [Co
 [Plugins P5](KONZEPT-PLUGINS.md). Grundlagen: CI-Manual v1.0 und Markenfortschreibungen (Repo markussxch,
 `docs/brand/`), EduKSX-Produktfamilie (`docs/products/`), Intranet (`docs/KONZEPT-THEMES.md`, `docs/GUI-KOMPONENTEN.md`,
 `docs/KONZEPT-DESIGN.md`), Glossary (`docs/KONZEPT-DESIGN.md`, DEC-015, DEC-023). Verbindlichkeit: Stufen nach
-[KONZEPT-VORLAGE.md](KONZEPT-VORLAGE.md).
+[KONZEPT-VORLAGE.md](KONZEPT-VORLAGE.md). Für die Module ist das UI-Konzept verbindlich; Abweichungen nur begründet und
+regelmässig überprüft (DS38).
 
 ## 1. Ziel
 
@@ -89,7 +90,8 @@ immer vor** (WCAG 2.1 AA, eCH-0059).
   bleiben im Standard.
 - **Unverändert bleiben:** EduKSX-Wortmarke und Signets (Farben nach CI), Fokus-Sichtbarkeit, Statusbedeutung
   (Erfolg, Warnung, Fehler immer mit Symbol und Text). **Marke links oben** (KONZEPT-MARKE M3, EduKSX-UI): entweder die
-  EduKSX-Wortmarke des Moduls oder ein **eigenes Logo der Instanz** (White-Label); MarKusSXCH nur in der Signatur.
+  EduKSX-Wortmarke des Moduls oder ein **eigenes Logo der Instanz** (White-Label, alle Module); MarKusSXCH nur in der
+  Signatur «Developed by MarKusSXCH». Die Signatur ist eingeschaltet; der Admin der Instanz darf sie abschalten (M4).
 - Hell, dunkel oder System wählt die Person (DS8).
 - **Ausnahme Codex-Einbettung (DS14):** Für die auf der Homepage einer Gemeinde eingebettete Rechtssammlung darf die
   Gemeinde eigenes CSS hinterlegen (geprüft beim Speichern, wirkt nur im Baustein, Kontrastprüfung warnt). Codex selbst
@@ -146,7 +148,7 @@ Intranet (#83), nicht rückwirkend.
 | DS1 | Quelle für Aussehen und Bedienung | CI für Aussehen, Intranet/`@eduksx/ui` für Bedienung; Barrierefreiheit vor | BESCHLOSSEN 22.11.2026 |
 | DS2 | Token-Quelle | `tokens.json` (DTCG) mit Build | BESCHLOSSEN 22.11.2026 |
 | DS3 | Ort von `@eduksx/ui` | eigenes Repo EduKSX-UI, MIT | BESCHLOSSEN 22.11.2026 |
-| DS4 | Anpassung durch Organisationen | ganzes Theme, nur bekannte Tokens, aktivierbar erst nach bestandener Kontrastprüfung; Wortmarke unverändert | BESCHLOSSEN 22.11.2026 |
+| DS4 | Anpassung durch Organisationen | ganzes Theme, nur bekannte Tokens, aktivierbar erst nach bestandener Kontrastprüfung; Farben der Wortmarke unverändert; links oben EduKSX-Wortmarke oder eigenes Logo der Instanz (KONZEPT-MARKE M3), Signatur abschaltbar (M4) | BESCHLOSSEN 22.11.2026 |
 | DS5 | Intranet | EduKSX-Standard, SekBülach als Theme der Instanz | BESCHLOSSEN 22.11.2026 |
 | DS6 | Farbe je Modul | keine; Unterscheidung über Icons | BESCHLOSSEN 22.11.2026 |
 | DS7 | axe-core sofort als Fehler oder zuerst als Warnung; Musterseite (Storybook o. Ä.) | «serious»/«critical» sofort Fehler, Rest Warnung; Musterseite als eigene Testseite in EduKSX-UI (kein Storybook) | BESCHLOSSEN 22.11.2026 |
@@ -180,6 +182,7 @@ Intranet (#83), nicht rückwirkend.
 | DS35 | Lucide-Bediensymbole über `@eduksx/ui` (EduKSX-UI #195) | `lucide-react` ist Abhängigkeit von `@eduksx/ui` (eine Version für alle Module) und wird über den Einstieg `@eduksx/ui/lucide` weitergereicht; Module importieren Bediensymbole nur noch von dort, nicht direkt aus `lucide-react`. Die Nutzung meldet kein Modul von Hand: das Skript «Verwendet in» erfasst wöchentlich je Modul, welche Symbole wo genutzt werden, die Testseite zeigt sie je Modul (wie die Icon-Bundles) und führt direkte Importe als «noch umstellen». Löst «Lucide ist Abhängigkeit des Moduls» aus KONZEPT-MARKE §6.2 ab. Regel EduKSX-UI KONZEPT-MARKE §6.2 | BESCHLOSSEN 09.12.2026 (Markus, Karte: automatisch erfasst) |
 | DS36 | Änderungen an die Module melden (EduKSX-UI #197) | Module binden das ganze Paket `@eduksx/ui` ein; es gilt **nur die Paketversion**, **keine Versionsnummer je Baustein** (ersetzt «SemVer je Baustein» aus DS25, Lebenszyklus mit Status, Verlauf, Wünschen und Überarbeitung bleibt). **SemVer streng:** Korrektur = Patch, Neues = Minor, Änderung, die ein Modul anpassen muss = Major (vor 1.0.0 Minor), per Test geprüft. Jeder CHANGELOG-Eintrag nennt die Kennung `EDX-UI:<seite>` (DS33), Pflichtanpassungen beginnen mit «**Übernahme nötig:**». «Geändert in X.Y.Z» je Baustein entsteht **automatisch** aus dem CHANGELOG (`release.py set` macht aus «Unveröffentlicht» die Version), sichtbar im Seitenkopf der Testseite und auf «Änderungen für Module». Nach einem Release erhält jedes Modul einen Update-PR mit den Einträgen zu den Bausteinen, die es nutzt («Verwendet in»); Dependabot erkennt die tgz-Adresse nicht, darum eigener Ablauf (Umsetzung in den Modulen nach Rückfrage). Einzelheiten EduKSX-UI KONZEPT-BAUSTEINE §6.10 | BESCHLOSSEN 09.12.2026 |
 | DS37 | Ausrichtung der Seite (EduKSX-UI #212) | Zweite Einstellung neben der Seitenbreite (DS15): **Automatisch** (Vorgabe: links, wenn das Modul eine Navigation links hat, z. B. Seitenleiste nach DS31, sonst zentriert) / **Zentriert** / **Links**; wirkt nur, wenn die Seite schmaler als das Fenster ist (nicht bei «Voll»); darstellungsoptimierte Seiten und Fusszeile folgen; die Person wählt im Fenster «Erscheinungsbild» (DS20) und kann dort **«Ausrichtung in der Kopfzeile zeigen»** einschalten (drei Knöpfe neben der Breite, `ViewAlignToggle`, `eduksx:ausrichtung-kopfzeile`, Vorgabe aus); «Auf Vorgabe zurücksetzen» stellt «Automatisch» ein und blendet die Knöpfe aus; Speicher nur `localStorage` `eduksx:ausrichtung` wie DS15/DS16; Baustein `useViewAlign`/`viewAlignClass` in `@eduksx/ui`, Regel EduKSX-UI KONZEPT-TOKENS 4.3a | BESCHLOSSEN 13.12.2026 (Markus: Variante A Erscheinungsbild, Kopfzeile zuschaltbar) |
+| DS38 | Verbindlichkeit für Module (KONZEPT-MARKE M0, EduKSX-UI) | Module folgen dem UI-Konzept (dieses Konzept, KONZEPT-MARKE und KONZEPT-BAUSTEINE in EduKSX-UI). Eine Abweichung gibt es nur nach globaler Prüfung, mit Begründung im Modul und Eintrag im Abweichungsregister (KONZEPT-MARKE); sie wird vor jedem Meilenstein des Moduls überprüft | BESCHLOSSEN 22.11.2026 (M0), hier nachgeführt 18.12.2026 (#89) |
 
 ## 9. Verlauf
 
@@ -200,3 +203,4 @@ Intranet (#83), nicht rückwirkend.
 - 09.12.2026: DS36 Änderungen an die Module melden, nur Paketversion, «geändert in» automatisch aus dem CHANGELOG; DS25 angepasst (EduKSX-UI #197).
 - 13.12.2026: DS37 Ausrichtung der Seite Automatisch / Zentriert / Links (EduKSX-UI #212).
 - 16.12.2026: DS15 ergänzt um die Seitenart (Info bis Breit, Arbeitsseiten bis Voll, schmale Seiten), Formulare und Detailseiten dürfen neu «Voll» (EduKSX-UI #215).
+- 18.12.2026: An KONZEPT-MARKE angeglichen (#89): DS4 mit Marke links oben und abschaltbarer Signatur (M3, M4), neu DS38 Verbindlichkeit für Module (M0).

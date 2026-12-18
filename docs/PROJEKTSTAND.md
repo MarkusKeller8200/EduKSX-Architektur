@@ -1,5 +1,10 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026: Meilenstein «0.6.0 – Konzept-Nachführung», Block Konzepte: `spec/v2/oidc-claims` ohne `pupil` und
+> `relation` (#215), Design an die Marke angeglichen (#89), KONZEPT-CONNECT mit dem Kontaktmodell (#126), DB-Standard 1.6
+> und API-Standard 1.4 im Test (#128, #129), Einschätzung DSFA (#169), Prüfauftrag Datenschutz (#22). Offene Entscheide
+> in [UEBERGABE.md](UEBERGABE.md).
+>
 > Stand 17.12.2026: KONZEPT-ROLLEN an das Rollenkonzept im Core (Version 1.4) angeglichen (#195): RO1 abgelöst,
 > Core-Konzept geht vor; Access-Token höchstens 5 Minuten. Nur Doku.
 >
@@ -26,7 +31,7 @@
 | Rollen und Rechte, Steckbrief `abilities` (#77)                      | beschlossen 25.11.2026, Core-Baustein und Glossary-Umstellung offen (#83)                                                                          | unveröffentlicht | `docs/KONZEPT-ROLLEN.md`                           |
 | Datenschutz Kanton Zürich, DB-Standard 1.5 (#78)                     | beschlossen 25.11.2026, Prüfung durch Fachperson offen (#22)                                                                                       | unveröffentlicht | `docs/KONZEPT-DATENSCHUTZ-ZH.md`                   |
 | Technologie-Stack, Versionen, `ci:check`, Feature-Schalter (#79)     | beschlossen 25.11.2026, Umstellung der Module bis 31.12.2026 offen (#83)                                                                           | unveröffentlicht | `docs/KONZEPT-STACK.md`                            |
-| Entwurf Datenmodell Kontakt-Kern (#124)                              | **ENTWURF**, nicht freigegeben; Richtung W1–W8 entschieden 28.11.2026, W2, W6, W7 übernommen 10.12.2026 (#127, #130, #151), offen #126, #128, #129 | unveröffentlicht | `docs/ENTWURF-DATENMODELL.md`, `docs/datenmodell/` |
+| Entwurf Datenmodell Kontakt-Kern (#124)                              | **ENTWURF**, nicht freigegeben; Richtung W1–W8 entschieden 28.11.2026, W2, W6, W7 übernommen 10.12.2026 (#127, #130, #151), W1, W3–W5 im Test (#126, #128, #129) | unveröffentlicht | `docs/ENTWURF-DATENMODELL.md`, `docs/datenmodell/` |
 
 ## Umsetzung in den Modul-Repos (Stand 17.12.2026)
 

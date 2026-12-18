@@ -62,6 +62,15 @@ zurückgesetzt werden sie nur per Befehl auf dem Server.
 | Selbstregistrierung | nur, wo das Modul sie braucht: Double-Opt-in, Spam-Schutz, Schalter «Registrierung offen» (Vorgabe aus) | Glossary |
 | Protokoll | Anmeldung, Fehlversuche, Sperre, Zurücksetzen, Moduswechsel und Notfallkonto im Sicherheitsprotokoll (DB A7, Hash-Kette) | DB A7 |
 
+**Abgleich mit dem Merkmal «erhöhter Schutz» (#129; BESCHLOSSEN 18.12.2026, Kachel):** Die Tabelle bleibt unverändert.
+Zuzuordnen ist nur, was als «privilegiert» und was als «heikle Aktion» gilt:
+
+| Punkt | Zuordnung | Status |
+| --- | --- | --- |
+| Export mit Feldern der Klasse «besonders schützenswert» oder mit dem Merkmal ([DB B2a](KONZEPT-DB-GUIDELINE.md)) | heikle Aktion: frischer zweiter Faktor (Zeile «Heikle Aktionen», gilt schon für jeden Export) | Erledigt 🟢 |
+| Recht auf Felder der Klasse «besonders schützenswert» (`*_sensitive`) | privilegiert: zweiter Faktor Pflicht (Zeile «Pflicht zum zweiten Faktor») | Erledigt 🟢 |
+| Recht auf Felder mit dem Merkmal (`*_protected`, KONZEPT-ROLLEN §5) | ebenfalls privilegiert: zweiter Faktor Pflicht, aber ohne frischen Faktor bei jedem Lesen | Im Test |
+
 ## 4. Föderierte Anmeldung (BESCHLOSSEN)
 
 - OIDC, Authorization Code mit PKCE, Prüfung von `state`, `nonce`, Signatur, Aussteller, Audience, Ablauf und Redirect-URI.
@@ -118,3 +127,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 - 22.11.2026: Angelegt nach Entscheid W11 (Gesamtprüfung 0.4.0).
 - 26.11.2026: AN5 beschlossen (Vorschläge übernommen, Werte als Einstellungen).
 - 17.12.2026: AN6 beschlossen (Schärfungen in 4, aus dem Plan zum OIDC-Client, EduKSX-Core #162).
+- 18.12.2026: §3 mit dem Merkmal «erhöhter Schutz» abgeglichen (#129); Pflicht zum zweiten Faktor für `*_protected` entschieden.

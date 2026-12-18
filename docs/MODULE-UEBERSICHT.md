@@ -99,6 +99,8 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
 ### connect – Stammdaten und Sync
 - **Macht:** Personen (auch ohne Login), Klassen, Schuljahre mit Plattform-ID; Zuordnung der IDs in Fremdsystemen
   (M365/Entra, Google, Apple School Manager, Escola, CMI, LMVZ …); Abgleich mit Protokoll und Ereignissen (#43).
+  Führt die Kontaktdaten (Kontakt, Personengruppe, Verbund, Zugehörigkeit, Beziehung, Kommunikationswege,
+  Sperrvermerke, Stammdaten der Person; W1, #126): [KONZEPT-CONNECT.md](KONZEPT-CONNECT.md).
 - **Nicht:** keine Anmeldung (→ `ident`, das für `connect` ein Zielsystem ist), keine Lizenzlogik (→ `licence`),
   keine Stundenpläne, keine Termine im Schuljahr (→ `planner`). `connect` ist führend für das Schuljahr (ID, Beginn,
   Ende; #115). Keine Zuteilung der Lernenden zu Klassen und keine Schullaufbahn (→ `registry`), keine
@@ -223,3 +225,4 @@ Web-Komponenten des Moduls; Versionierung der Plugin-Schnittstelle; Freigabe von
 - 10.12.2026: `registry` und `healthcare` aufgenommen, Abgrenzung zu `connect` (#127); Entscheide vom 06.12.2026 zu
   `registry` (#151).
 - 17.12.2026: `registry` als eigenständiges Modul eingeordnet; führt seine Stammdaten selbst (#183).
+- 18.12.2026: `connect` führt die Kontaktdaten, Verweis auf KONZEPT-CONNECT (#126).

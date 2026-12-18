@@ -11,9 +11,53 @@
     "vorlage": "Vorlagen, Formatbeschreibungen und Texte"
   },
   "items": [
-    {"id": "app", "group": "app", "name": "EduKSX-Architektur", "use": "Dieses Projekt", "license": "GPL-3.0-or-later (spec/: GPL-3.0-or-later OR MIT)", "url": "https://github.com/MarkusKeller8200/eduksx-architektur"},
-    {"id": "jsonschema", "group": "entwicklung", "name": "jsonschema (Python)", "use": "Prüfung der Schemas unter spec/ in den Tests (#3)", "license": "MIT", "url": "https://github.com/python-jsonschema/jsonschema"},
-    {"id": "inter-font", "group": "laufzeit", "name": "Inter (Schrift)", "use": "Schrift der Übersichtsseite site/ (selbst gehostet, aus EduKSX-UI)", "license": "OFL-1.1", "url": "https://github.com/rsms/inter"},
-    {"id": "eduksx-ui", "group": "laufzeit", "name": "EduKSX-UI (Tokens und Icons)", "use": "Farben (tokens.json) und Modul-Icons der Übersichtsseite site/", "license": "MIT", "url": "https://github.com/MarkusKeller8200/EduKSX-UI"}
+    {
+      "id": "app",
+      "group": "app",
+      "name": "EduKSX-Architektur",
+      "use": "Dieses Projekt",
+      "license": "GPL-3.0-or-later (spec/: GPL-3.0-or-later OR MIT)",
+      "url": "https://github.com/MarkusKeller8200/eduksx-architektur"
+    },
+    {
+      "id": "jsonschema",
+      "group": "entwicklung",
+      "name": "jsonschema (Python)",
+      "use": "Prüfung der Schemas unter spec/ in den Tests (#3)",
+      "license": "MIT",
+      "url": "https://github.com/python-jsonschema/jsonschema"
+    },
+    {
+      "id": "inter-font",
+      "group": "laufzeit",
+      "name": "Inter (Schrift)",
+      "use": "Schrift der Übersichtsseite site/ (selbst gehostet, aus EduKSX-UI)",
+      "license": "OFL-1.1",
+      "url": "https://github.com/rsms/inter"
+    },
+    {
+      "id": "eduksx-ui",
+      "group": "laufzeit",
+      "name": "EduKSX-UI (Tokens und Icons)",
+      "use": "Farben (tokens.json) und Modul-Icons der Übersichtsseite site/",
+      "license": "MIT",
+      "url": "https://github.com/MarkusKeller8200/EduKSX-UI"
+    },
+    {
+      "id": "bfs-gemeindeverzeichnis",
+      "group": "vorlage",
+      "name": "Amtliches Gemeindeverzeichnis der Schweiz (Bundesamt für Statistik)",
+      "use": "Quelle der Referenzlisten Gemeinden und Kantone (DB-Standard E4a, #128); noch nicht ausgeliefert",
+      "license": "OPEN-BY: freie Nutzung, Quellenangabe Pflicht (geprüft 18.12.2026)",
+      "url": "https://www.bfs.admin.ch/de/nutzungsbedingungen"
+    },
+    {
+      "id": "swisstopo-ortschaftenverzeichnis",
+      "group": "vorlage",
+      "name": "Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (swisstopo)",
+      "use": "Quelle der Referenzliste Ortschaften mit PLZ (DB-Standard E4a, #128); noch nicht ausgeliefert",
+      "license": "Quellenangabe Pflicht; kommerzielle Nutzung ZU PRÜFEN (Stand 18.12.2026)",
+      "url": "https://opendata.swiss/de/dataset/amtliches-ortschaftenverzeichnis-mit-postleitzahl-und-perimeter"
+    }
   ]
 }

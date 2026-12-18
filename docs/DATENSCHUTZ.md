@@ -13,7 +13,9 @@ Quelle bzw. Entscheid).
 
 Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
-> **DSFA bzw. Vorabkontrolle:** Wegen besonders schützenswerter Daten ist zu klären, ob eine Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nötig ist – dazu gibt es das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären».
+> **DSFA bzw. Vorabkontrolle (#169):** Für dieses Repository ist weder eine DSFA noch eine Vorabkontrolle nötig, weil es
+> keine Personendaten bearbeitet. Die Pflicht entsteht je Modul beim öffentlichen Organ, das es einsetzt. Begründung unter
+> [Entscheide](#entscheide); bestätigt durch Projektverantwortliche:r am 18.12.2026.
 
 ## 1. Datenfluss
 
@@ -64,6 +66,20 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## Entscheide
 
-| Datum | Punkt | Entscheid | Quelle |
-| ----- | ----- | --------- | ------ |
-|       |       |           |        |
+| Datum | Punkt | Entscheid | Quelle | Status |
+| ----- | ----- | --------- | ------ | ------ |
+| 2026-12-18 | DSFA bzw. Vorabkontrolle (#169) | Für EduKSX-Architektur **nicht nötig**: Das Repository enthält Konzepte, Schemas und erfundene Beispiele, keine Personendaten. Die DSFA entsteht **je Modul** (DB-Standard B10, API C9); einreichen muss das öffentliche Organ, das ein Modul einsetzt. | IDG ZH § 10, IDV § 24; Merkblatt «Vorabkontrolle» der Datenschutzbeauftragten des Kantons Zürich; DB-Standard B10; Entscheid Projektverantwortliche:r 18.12.2026 (Kachel) | Im Test |
+
+### DSFA bzw. Vorabkontrolle (#169)
+
+Einschätzung als Arbeitshilfe, keine Rechtsberatung; die Fachperson sieht sie mit dem
+[Prüfauftrag Datenschutz](PRUEFAUFTRAG-DATENSCHUTZ.md) (Punkt 12, #22).
+
+| Punkt | Inhalt | Status |
+| --- | --- | --- |
+| Rechtsgrundlage | Birgt eine Bearbeitung besondere Risiken für die Grundrechte der Betroffenen, legt das öffentliche Organ sie vorab der bzw. dem Datenschutzbeauftragten zur Vorabkontrolle vor (§ 10 IDG, § 24 IDV). Ob besondere Risiken bestehen, zeigt die DSFA. Die Totalrevision des IDG ist in Arbeit; die Paragrafen sind beim Inkrafttreten neu zu prüfen | Im Test |
+| Dieses Repository | bearbeitet keine Personendaten: nur Konzepte, Schemas und erfundene Beispiele (Nichtziel «keine Kundendaten», AGENTS.md); die Tests prüfen Dokumente auf mögliche Geheimnisse. Damit gibt es hier keine Bearbeitung, die einer DSFA oder Vorabkontrolle unterliegt | Im Test |
+| Grundlage oben («besonders schützenswert», «vertraulich») | beschreibt die Plattform, für die das Repository die Regeln setzt, nicht Daten im Repository. Der Wert bleibt, damit die strengen Regeln des Blueprints gelten (nur erfundene Testdaten) | Im Test |
+| Wo die Pflicht entsteht | je Modul: Ein Modul mit Daten der Klasse «besonders schützenswert» oder mit Personendaten online für viele Personen geht erst mit DSFA produktiv (DB-Standard B10); die DSFA liegt im Repository des Moduls. Gleiche Issues laufen in Ident (#42, erledigt mit Folge-Issue #68), Registry, Glossary, Connectors und Core | Im Test |
+| Wer einreicht | das öffentliche Organ, das ein Modul einsetzt (Schule bzw. Schulgemeinde), nicht das Projekt; frühzeitig, spätestens vor dem Produktivbetrieb | Im Test |
+| Einreichen bzw. Termin für dieses Repository | entfällt | Erledigt 🟢 |
