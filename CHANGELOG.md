@@ -53,6 +53,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   KONZEPT-DATENSCHUTZ-ZH. Status BESCHLOSSEN 18.12.2026.
 
 ### Geändert
+- **Schema S4: `subject` in Zugehörigkeits-Ereignissen (EduKSX-Ident #87):** `ident.membership.added`,
+  `ident.membership.removed` und `ident.role.changed` tragen neben `user_id` das optionale Feld `subject` (`sub` aus dem
+  ID-Token), in `spec/v1` und `spec/v2`. Es fehlt nur bei Konten ohne Anmeldung. Damit ordnet ein Modul den Entzug
+  seinem Konto zu (Plan S3 K5). Neue Beispiele `membership-removed` und `adresse-als-subject`; Nachtrag KONZEPT-PLATTFORM S4.
 - **DB-Standard 1.6, im Test (#128, #129):** Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) sind
   Tabellen mit Herkunft, Aktivierung je Organisation, Gültigkeit und Nachfolger (E4a, DB-E17 neu gefasst); Update-Weg in
   `KONZEPT-SELBSTHOSTING.md` §4.2a, Quellen in `third-party.json`. Neu das Merkmal «erhöhter Schutz» zur Klasse
