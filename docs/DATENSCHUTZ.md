@@ -56,6 +56,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 - Was wird wie oft gesichert, wo liegen die Sicherungen, wie lange werden sie aufbewahrt?
 - Sind Sicherungen verschlüsselt? Wann wurde die Wiederherstellung zuletzt getestet?
+- Baustein «Datensicherung» im Core (#246, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)): Zweck des
+  Downloads, Schlüsselhalter, Fristen und die Regel für heruntergeladene Kopien sind offen (SI4, SI10, SI14, SI20).
+  Nachtrag der Folgenabschätzung je Modul vor dem Produktivbetrieb; Frage zur Vorabkontrolle an die Fachperson
+  ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 14). Status: OFFEN.
 
 ## 6. Rechte der betroffenen Personen
 

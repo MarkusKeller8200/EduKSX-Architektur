@@ -100,6 +100,11 @@ Konto über ein kleines «Konto-Modul» der Suite – erst bei Bedarf).
   verschlüsselt; eigenes restic-Repository, gesichert nach jeder Löschung, längere Aufbewahrung als die Datensicherung
   (DB B3).
 - Beim Zurückspielen einer Datensicherung gilt immer das **neueste** Register.
+- Einzelsnapshots vor Updates erstellt der Baustein «Datensicherung» von `eduksx/core`
+  ([KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md), EMPFOHLEN, #246); die Seite «System» zeigt die Liste. Die Schule ist hier
+  selbst der Betrieb: Sie hält den privaten Schlüssel auf dem Wiederherstellungsblatt. Der Download über die Oberfläche
+  bleibt aus. Der Dump kommt **zusätzlich**: Für den Rücksprung des Update-Dienstes (§4.2) gilt weiter die Sicherung
+  mit restic (SH-E6).
 - Der Installer erzeugt alle Schlüssel und ein **Wiederherstellungsblatt**; Notfallwege N1–N6 für fehlende Register,
   Schlüssel oder Sicherungen: [KONZEPT-NOTFALL.md](KONZEPT-NOTFALL.md).
 
@@ -131,5 +136,6 @@ der VM.
 
 ## 6. Verlauf
 
+- 18.12.2026: Einzelsnapshots über den Baustein «Datensicherung» des Core (§4.3a, #246; EMPFOHLEN).
 - 13.11.2026: Konzeptabschluss – alle Entscheide ausser den vom PoC abhängigen beschlossen; eingefroren mit 0.3.0.
 - 13.11.2026: Konzept angelegt; SH-E1–SH-E8 im Chat beschlossen.

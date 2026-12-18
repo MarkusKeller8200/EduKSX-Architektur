@@ -19,7 +19,10 @@ Grundsatz (API G3, BESCHLOSSEN): **nichts auf Vorrat.** Ein Baustein kommt erst 
 braucht und er im Glossary oder Intranet schon erprobt ist. Core 0.1 wird **herausgelöst, nicht neu erfunden**.
 
 **Nichtziele:**
-- kein Dienst, keine eigene Datenbank, keine eigene Oberfläche (Plattform 4.3, DB-E12)
+- kein Dienst, keine eigene Datenbank, keine eigene Oberfläche (Plattform 4.3, DB-E12). Präzisiert 18.12.2026
+  (EMPFOHLEN, #246): Core liefert Standardtabellen im Schema des Moduls (C1) und einzelne Seiten der Verwaltung, die
+  das Modul einschaltet und in seine Oberfläche einbindet (z. B. Mail, Rechteverwaltung, Sicherungen); eine eigene
+  Anwendung oder Navigation liefert Core nicht
 - keine Stammdaten von Personen oder Organisationen (gehören Ident)
 - kein Fachcode eines Moduls; keine Konfiguration einzelner Kunden
 
@@ -86,6 +89,7 @@ Core 0.1.0 ist veröffentlicht (Repo EduKSX-Core). Weiter ohne auf Ident zu wart
 | | Schemas aus `spec/` unverändert ausliefern; Konformitätstest prüft den Steckbrief | alle Module | C11 |
 | **0.3** (nach PoC #36) | OIDC-Client und Abmelden, JWT-/Scope-Prüfung (S2), Standardtabellen (C7) | Glossary #185, #186, #188 | S1, S2, Ident |
 | später | RLS-Helfer (nach #34), DPoP-Prüfung (nach #35) | zentrale Module | DB-E5, API C1 |
+| nach Abnahme des Konzepts | Baustein «Datensicherung» nach [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md): Liste, verschlüsselter Dump, Wiederherstellen per Befehl, Download mit zweitem Faktor; je Modul einstellbar (Quelle: Glossary; Auftrag 18.12.2026) | Glossary, Registry | DB B3, C2 |
 | nächste Minor | Baustein «Anmeldung» nach [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md): lokale Konten, TOTP, Passkeys, Notfallkonten, Modusschalter, OIDC für Ident/Entra/Google (Quelle: Glossary) | alle Module | Plattform S1 (geändert 22.11.2026) |
 
 ### 4.2 Herauslöse-Plan
@@ -124,5 +128,7 @@ Erst wenn beide Module Core 0.1 nutzen, gilt ein Baustein als bewährt; Ausnahme
 
 ## 6. Verlauf
 
+- 18.12.2026: Baustein «Datensicherung» im Fahrplan (4.1a), Nichtziel «keine eigene Oberfläche» präzisiert (#246,
+  EMPFOHLEN bis zur Abnahme).
 - 13.11.2026: Abgenommen; C5–C10 im Chat beschlossen, C11 (Schemas in `spec/`) aus #3 beschlossen.
 - 13.11.2026: Entwurf angelegt; C1–C4 im Chat entschieden.

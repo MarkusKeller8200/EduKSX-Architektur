@@ -83,6 +83,8 @@ Jedes Modul benennt in seinem Betriebsteil mindestens:
 - Anteil `5xx` über einem Schwellwert, `/health` nicht «ok»
 - Muster nach C7 (viele `401`/`403`, viele verschiedene IDs, grosse Exporte)
 - fehlgeschlagene Aufträge nach der letzten Wiederholung, Sicherung oder Restore-Test fehlgeschlagen
+- jeder Download einer Sicherung und jedes Wiederherstellen ([KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md), EMPFOHLEN, #246);
+  beide stehen als `backup.*` im Sicherheitsprotokoll, ohne Pfad und ohne Namen
 - Debug länger als erlaubt (sollte nie vorkommen)
 
 ## 9. Support-Zugriff (BESCHLOSSEN, PR4)
@@ -112,5 +114,6 @@ Folgeprojekte) für das Repo EduKSX-Core.
 
 ## 12. Verlauf
 
+- 18.12.2026: Alarm und Protokoll für Download und Wiederherstellen einer Sicherung (§8, #246; EMPFOHLEN).
 - 25.11.2026: Fristen als Höchstfristen festgelegt (Abgleich mit MarKusSX-Operation #19).
 - 25.11.2026: Konzept angelegt (#76), PR1–PR4 im Chat entschieden; API C7 auf BESCHLOSSEN.

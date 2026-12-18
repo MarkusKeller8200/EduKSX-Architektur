@@ -23,7 +23,13 @@ ohne dass gelöschte Personendaten zurückkommen und ohne dass jemand an der Dat
 | Daten je Modul | `/opt/eduksx/data/<modul>/` | täglich und vor Updates, restic (SH-E6) | Sicherungsschlüssel |
 | Löschregister je Modul | `/opt/eduksx/loeschregister/<modul>/` (ausserhalb `data/`), nur anhängend, verschlüsselt | **eigenes** restic-Repository, nach jeder Löschung, längere Aufbewahrung als die Datensicherung | Registerschlüssel |
 | Anwendungsschlüssel | `.env` (`APP_KEY` u. a.) | mit dem Wiederherstellungsblatt | – |
-| Wiederherstellungsblatt | Ausdruck/PDF vom Installer, Ablage offline (Tresor der Schule) | – | enthält Sicherungs-, Register- und Anwendungsschlüssel |
+| Wiederherstellungsblatt | Ausdruck/PDF vom Installer, Ablage offline (Tresor der Schule) | – | enthält Sicherungs-, Register- und Anwendungsschlüssel, beim Selbst-Hosting auch den privaten Schlüssel der Dumps (#246, EMPFOHLEN) |
+
+**Dump aus der Anwendung (EMPFOHLEN, #246):** Der Baustein «Datensicherung» von `eduksx/core` ([KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md))
+liefert zusätzlich Einzelsnapshots, verschlüsselt mit einem öffentlichen Schlüssel. Beim Selbst-Hosting steht der
+private Schlüssel dazu auf dem Wiederherstellungsblatt. Im Plattformbetrieb enthält ein Dump alle Organisationen;
+den privaten Schlüssel hält dort der Betrieb, nie eine einzelne Schule (SI4, OFFEN). Fehlt der private Schlüssel,
+sind die Dumps nicht lesbar: neuer Schlüssel und neue Sicherung; die Sicherung des Betriebs bleibt gültig (wie N5).
 
 Der Installer erzeugt alle Schlüssel, zeigt das Wiederherstellungsblatt **einmal** an und verlangt die Bestätigung, dass
 es abgelegt ist. Die Startseite «System» erinnert jährlich an die Prüfung des Blatts.
@@ -60,4 +66,5 @@ der älteren Sicherungen. So kommt kein gelöschter Datensatz zurück.
 
 ## 6. Verlauf
 
+- 18.12.2026: Dump aus der Anwendung und sein Schlüssel ergänzt (§2, #246; EMPFOHLEN).
 - 22.11.2026: Angelegt nach Entscheid W8 (Gesamtprüfung 0.4.0).
