@@ -7,6 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Halt auf Sicherheitsprotokollen im Vertrag über das Bearbeiten im Auftrag (#265):** Vorlage
+  `docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md` mit Teil E (Klausel HV1–HV15: Anlässe, Verlangen der Schule, Halt aus eigenem
+  Anlass der Plattform, Benachrichtigung, Höchstdauer 5 Jahre, Einträge zum Halt bis Ende plus 12 Monate, Zweckbindung,
+  Vertragsende) und den möglichen Grundlagen nach IDG; KONZEPT-DATENSCHUTZ-ZH §3a mit DZ6 (entschieden am 18.12.2026), Prüfauftrag Frage 21.
+  Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Status je Punkt «Offen» bis zur Beurteilung durch die Fachperson (#22).
 - **Eingeschränkte Bearbeitung: Reihenfolge der Prüfung und Betrieb mit Ident (EduKSX-Core #330):** DB-E30 zu
   DB B13 EB7 (Mandant und Leserecht vor der Antwort `processing-restricted`) und KONZEPT-ROLLEN §8c mit RO15 (EA1–EA10:
   Aufheben über das Schulpräsidium im Betrieb mit Ident, Besetzung als Stufe ohne Kennungen). Prüfauftrag um die Fragen 18
