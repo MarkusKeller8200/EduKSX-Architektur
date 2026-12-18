@@ -1,7 +1,18 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 18.12.2026 (Nachtrag 4): Plattformrollen im lokalen Betrieb (RO9) und Übernahme bestehender Rollen (RO10) in
+> Stand 18.12.2026 (Nachtrag 7): Plattformrollen im lokalen Betrieb (RO9) und Übernahme bestehender Rollen (RO10) in
 > KONZEPT-ROLLEN §8, in Arbeit (#254, Anlass EduKSX-Core #292).
+>
+> Stand 18.12.2026 (Nachtrag 6): Konzept «Bestandsabgleich für verpasste Lösch- und Entzugsereignisse» abgenommen
+> (#245, Plan S3 F7): Schnittstelle, Takt und Feldliste, durch den `privacy-reviewer` geprüft, Entscheide BA1–BA16
+> beschlossen. Umsetzung über die Folge-Issues (`triage`). Offene Punkte in [UEBERGABE.md](UEBERGABE.md).
+>
+> Stand 18.12.2026 (Nachtrag 5): DB-Standard B13 um Anzeige und Kennzeichen bei eingeschränkter Bearbeitung ergänzt
+> (EB1–EB8, DB-E29; #253), entschieden am 18.12.2026, im Test.
+>
+> Stand 18.12.2026 (Nachtrag 4): DB-Standard B2b im Test (#247, Anlass EduKSX-Core #211): Sperrvermerke wirken auch
+> ohne Recht (DB-E26, API-E40); Schnitt der Rechte nach Zweck (DB-E27) und Auskunft bei Sperrvermerken (DB-E28) sind
+> am 18.12.2026 entschieden (Auskunft: ZU PRÜFEN #22).
 >
 > Stand 18.12.2026 (Nachtrag 3): Frist der Protokolleinträge zu einem Halt (DB-Standard A7a Regel 8, DB-E25) im Test
 > (#250, Anlass EduKSX-Core #188).

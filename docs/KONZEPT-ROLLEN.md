@@ -110,7 +110,9 @@ hat.
 | Abgrenzung | `*_sensitive` bleibt den Feldern der Klasse «besonders schützenswert» vorbehalten (Vier-Augen-Antrag, keine Vererbung und Delegation, Core E43) | Erledigt 🟢 |
 | Protokoll | jeder Lesezugriff wird protokolliert (DB B11) | Im Test |
 | Zweiter Faktor | wer das Recht hat, gilt als privilegiert: zweiter Faktor Pflicht (KONZEPT-ANMELDUNG §3) | Im Test |
-| Rollenkonzept im Core | Berechtigungsmanifest um die Feldgruppe ergänzen (EduKSX-Core #211, `triage`) | Offen |
+| Rollenkonzept im Core | Berechtigungsmanifest um die Feldgruppe ergänzt: Eigenschaft `elevated` (Core-Konzept 1.22, E77; EduKSX-Core #211); Umsetzung im Code in EduKSX-Core #282 | Im Test |
+| Sperrvermerke | Die Sperre wirkt auch ohne das Recht; nur ihre Einzelheiten brauchen es (DB B2b Ziffer 1, DB-E26; #247) | Im Test |
+| Schnitt nach Zweck | Ein Recht `*_protected` deckt nur Felder eines Zwecks; Module schneiden ihre Ressourcen danach (DB B2b Ziffer 2, DB-E27; #247). BESCHLOSSEN 18.12.2026 (Kachel) | Im Test |
 
 **Teilmengen:** Eine Rollenzuweisung hat einen **Geltungsbereich**:
 
@@ -245,5 +247,6 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
   verweisen auf das Core-Konzept (#195).
 - 18.12.2026: §5 um das Recht `*_protected` für das Merkmal «erhöhter Schutz» ergänzt (Entscheid 18.12.2026, #129).
 - 18.12.2026: RO7 – eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls (§8, #240).
+- 18.12.2026: §5 verweist für Sperrvermerke und den Schnitt der Rechte nach Zweck auf DB B2b (#247).
 - 18.12.2026: RO8 – eigenes Recht `access.audit.hold` für den Halt, mit Bestätigung durch eine zweite Person (§8, #243).
 - 18.12.2026: RO9 und RO10 – Plattformrollen im lokalen Betrieb und Übernahme bestehender Rollen als Vorschlag (§8, #254).

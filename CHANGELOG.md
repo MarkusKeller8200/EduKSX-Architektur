@@ -10,6 +10,20 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Plattformrollen im lokalen Betrieb, Übernahme bestehender Rollen (#254):** KONZEPT-ROLLEN §8, RO9 (Regeln P1–P6:
   ohne Ident führt der Core die Plattformrollen mit den Regeln aus E41) und RO10 (Regeln U1–U4: bestehende Rollen
   werden als Vorschlag übernommen, die Schule bestätigt). Anlass: EduKSX-Core #292.
+- **Bestandsabgleich für verpasste Lösch- und Entzugsereignisse (#245):** `docs/KONZEPT-BESTANDSABGLEICH.md`
+  (Plan S3, Fall F7, Entscheid K3): Das Modul fragt täglich mit seinem eigenen Bestand bei Ident an
+  (`POST /api/v1/accounts/status`, nur Kennung und Status), wendet Abweichungen in zwei Schritten an (sofort sperren,
+  nach Bestätigung entziehen oder löschen) und hält bei auffällig vielen Abweichungen an. Geprüft durch den
+  `privacy-reviewer` («unbedenklich mit Auflagen», A1–A14 eingearbeitet). Entscheide BA1–BA16 abgenommen am 18.12.2026;
+  Verweise in KONZEPT-PLATTFORM S3, KONZEPT-IDENT §2.2 und im Plan S3.
+- **Anzeige bei eingeschränkter Bearbeitung (#253):** DB-Standard B13 (EB1–EB8, DB-E29) und API-Standard C4: Anzeigename
+  bleibt sichtbar, eigener offener Hinweis, Kennzeichen `meta.processing_restricted`; entschieden am 18.12.2026, im Test.
+- **Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247):** DB-Standard B2b: Sperrvermerke wirken unabhängig
+  vom Recht der handelnden Person, gedeckte Angaben werden ohne Recht unterdrückt und neutral gekennzeichnet (DB-E26,
+  API-Standard C4 mit `meta.withheld`, API-E40). Rechte `*_protected` sind je Zweck zu schneiden (DB-E27).
+  Sperrvermerke zum Schutz Dritter stehen nicht in der automatischen Auskunft (DB-E28, B8; ZU PRÜFEN #22). Entscheide
+  vom 18.12.2026, Ausgestaltung im Test.
+  Nachträge in KONZEPT-CONNECT, KONZEPT-ROLLEN §5 und im Prüfauftrag Datenschutz (Fragen 15 und 16).
 - **Frist der Einträge zu einem Halt (#250):** DB-Standard A7a Regel 8 und B9 (DB-E25): Die Protokolleinträge zu einem
   Halt bleiben, solange er läuft, und danach 12 Monate. Nachtrag in KONZEPT-PROTOKOLLIERUNG §3 und KONZEPT-ROLLEN §8.
 - **Plan S3, Entscheide K1–K7 (#189, EduKSX-Core #184):** `docs/PLAN-S3-S6-S7-2026-12.md` §1.4 hält die Entscheide vom
@@ -42,6 +56,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   KONZEPT-DATENSCHUTZ-ZH. Status BESCHLOSSEN 18.12.2026.
 
 ### Geändert
+- **Schema S4: `subject` in Zugehörigkeits-Ereignissen (EduKSX-Ident #87):** `ident.membership.added`,
+  `ident.membership.removed` und `ident.role.changed` tragen neben `user_id` das optionale Feld `subject` (`sub` aus dem
+  ID-Token), in `spec/v1` und `spec/v2`. Es fehlt nur bei Konten ohne Anmeldung. Damit ordnet ein Modul den Entzug
+  seinem Konto zu (Plan S3 K5). Neue Beispiele `membership-removed` und `adresse-als-subject`; Nachtrag KONZEPT-PLATTFORM S4.
 - **DB-Standard 1.6, im Test (#128, #129):** Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) sind
   Tabellen mit Herkunft, Aktivierung je Organisation, Gültigkeit und Nachfolger (E4a, DB-E17 neu gefasst); Update-Weg in
   `KONZEPT-SELBSTHOSTING.md` §4.2a, Quellen in `third-party.json`. Neu das Merkmal «erhöhter Schutz» zur Klasse

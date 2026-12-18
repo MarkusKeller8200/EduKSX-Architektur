@@ -32,6 +32,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Aufbewahrungsfrist je Datenart (gesetzliche Grundlage bzw. Archivpflicht).
 - Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
 - Umgang mit Daten ausgetretener Personen und mit Testdaten.
+- Bestandsabgleich (#245, [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)): Höchstfrist für angehaltene
+  Läufe (7 Tage), Zuständigkeit für Freigabe und Verwerfen (Betrieb nach Rücksprache, BA16) und das Restrisiko der
+  Abfrage mit dem Dienst-Token (getragen) sind am 18.12.2026 entschieden. Nachtrag der Folgenabschätzung je Modul und
+  Fragen an die Fachperson: OFFEN.
 
 ## 3. Zugriffskonzept
 
@@ -40,6 +44,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Rollen und Rechte: wer sieht und ändert welche Daten?
 - Anmeldung, Mehrfaktor, Protokollierung der Zugriffe.
 - Administratorzugänge und Notfallzugriff.
+- Sperrvermerke: Die Tatsache einer Einschränkung ist für Mitarbeitende mit Recht auf die Person erkennbar, Art und
+  Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
+- Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
+  ZU PRÜFEN (Prüfauftrag Frage 17). Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 
