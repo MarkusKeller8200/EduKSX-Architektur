@@ -126,7 +126,7 @@ Damit Weg A tragbar bleibt:
 | Nr. | Auflage | Status |
 | --- | --- | --- |
 | Z1 | Erste Stufe ohne Ident: Anmeldung über Entra ID direkt im Core (#162 im Core); Module bleiben ohne Ident lauffähig (A13) (EduKSX-Core #162) | Offen |
-| Z2 | Brücke so bauen, dass ihr Ausfall die Anmeldung nicht blockiert (zwei Instanzen oder Zwischenspeicher der Claims) (EduKSX-Ident #62) | Offen |
+| Z2 | Brücke so bauen, dass ihr Ausfall die Anmeldung nicht blockiert (zwei Instanzen oder Zwischenspeicher der Claims) (EduKSX-Ident #62). Entscheid 18.12.2026: zwei Instanzen ohne Zwischenspeicher, siehe [VERGLEICH-BRUECKE-AUSFALL-2026-12.md](VERGLEICH-BRUECKE-AUSFALL-2026-12.md) | In Arbeit |
 | Z3 | Zitadel in MarKusSX-Operation aufnehmen: Sicherung mit Wiederherstellung auf einen Zeitpunkt, Update-Ablauf, Überwachung (MarKusSX-Operation #186) | Offen |
 | Z4 | Bei der Geschäftsstelle Edulog klären, ob OIDC möglich ist (I13); sonst Lösung für das SAML-Zertifikat (#207) | Offen |
 | Z5 | Noch nicht geprüfte Teile nachholen: Entra ID, Google, Admin-MFA, Passkeys, `acr` (EduKSX-Ident #63) | Offen |

@@ -20,7 +20,8 @@ werden kann.
 **Stand 17.12.2026 (#185):** Ident ist ein aktives Vorhaben und wird hochgezogen (Entscheid Projektverantwortliche:r).
 Das Konzept mit Zitadel wurde überprüft ([VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md), #191).
 **Entscheid 17.12.2026: Zitadel bleibt** (I1 gilt weiter), mit diesen Auflagen: Z1 erste Stufe ohne Ident über Entra ID
-direkt im Core (EduKSX-Core #162); Z2 ein Ausfall der Brücke blockiert die Anmeldung nicht (EduKSX-Ident #62); Z3 Zitadel
+direkt im Core (EduKSX-Core #162); Z2 ein Ausfall der Brücke blockiert die Anmeldung nicht (EduKSX-Ident #62; Entscheid 18.12.2026: zwei Instanzen ohne
+Zwischenspeicher, [VERGLEICH-BRUECKE-AUSFALL-2026-12.md](VERGLEICH-BRUECKE-AUSFALL-2026-12.md)); Z3 Zitadel
 wird in den Betrieb aufgenommen (MarKusSX-Operation #186); Z4 OIDC zu Edulog klären (#207, I13); Z5 Entra ID, Google,
 Admin-MFA, Passkeys und `acr` nachprüfen (EduKSX-Ident #63); Z6 erneute Beurteilung, sobald der echte Edulog-Anschluss
 steht oder Z2 bis Z4 scheitern. Umsetzungsstand: [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md).
