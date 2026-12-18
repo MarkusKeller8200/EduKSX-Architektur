@@ -17,6 +17,7 @@ danach wird er geschlossen.
 | #169 | Einschätzung in [DATENSCHUTZ.md](DATENSCHUTZ.md): für dieses Repository keine DSFA und keine Vorabkontrolle | Einschätzung bestätigt 18.12.2026; Testliste abhaken | Im Test |
 | #22 | [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md): 13 Fragen für die Fachperson | Fachperson bestimmen, gegenlesen lassen, Rückmeldungen nachführen | In Arbeit |
 | #207 | nichts geändert; die Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage durch Projektverantwortliche:r, Antwort in I13 festhalten | Offen |
+| #238 | DB-Standard A7a (leere Hülle, DB-E23), B9 mit Fristen des Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst), KONZEPT-PROTOKOLLIERUNG §3 | Abnahme; Fristen durch die Fachperson (#22); Umsetzung in EduKSX-Core #188 | Im Test |
 
 - DB-Standard 1.6 und API-Standard 1.4 sind **im Test**, nicht beschlossen: Die Richtung stammt vom 28.11.2026 (W1, W3–W5),
   die Ausgestaltung ist EMPFOHLEN.

@@ -5,6 +5,8 @@ Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BE
 **Version 1.6 ist im Test** (#128, #129): Die Richtung ist seit 28.11.2026 beschlossen (W3, W4, W5 in
 [ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) §6); die Ausgestaltung in B2, B11 und E4 ist **EMPFOHLEN**, bis sie
 abgenommen ist. Entschieden am 18.12.2026: Schema der Referenzlisten (E4a) und Recht für das Merkmal (B2a).
+**Nachtrag A7a ist im Test** (#238): Löschung im verketteten Protokoll als leere Hülle, Fristen des
+Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst, DB-E23).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
 Menschen und KI-Agenten. Er enthält nur Regeln, die für jedes Modul gelten. Fachliche Tabellen, Befehle und
@@ -215,6 +217,27 @@ zentrale Tabelle `data_changes`.
   **Sicherheitsprotokoll** (Rollen, Rechte, Anmeldungen, Löschungen) zusätzlich eine Hash-Verkettung, deren Prüfpunkte
   täglich ausserhalb der Datenbank abgelegt werden (Protokollierung im Leitstand). Für fachliche Historie keine
   Hash-Verkettung. BESCHLOSSEN
+
+### A7a Löschung im verketteten Protokoll (Im Test, #238, DB-E23)
+
+Entscheid der Projektverantwortung vom 18.12.2026 (EduKSX-Core #188): Das Sicherheitsprotokoll bleibt **eine** Kette.
+Die Löschung nach Fristablauf (B9) und auf Gesuch (B3, B8) darf die Prüfbarkeit der Kette nicht aufheben, und die
+Verkettung darf die Löschung nicht verhindern.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| 1 | **Leere Hülle:** Ein Eintrag, dessen Frist abgelaufen ist, wird nicht entfernt, sondern geleert. Stehen bleiben nur `id`, der Hash des Eintrags, der Hash des Vorgängers, die Version des Hash-Verfahrens und die Löschmarke `erased_at` (Zeitpunkt der Löschung, UTC). Alle übrigen Spalten werden auf leer gesetzt, auch `event_id`, `occurred_at`, Organisation, Akteur, Ziel, Aktion und Angaben | Im Test |
+| 2 | **Hülle ist kein Personendatum:** Aus der Hülle lässt sich weder die Person noch der Vorgang ableiten. Der Hash wird darum über Felder gebildet, die sich nicht mit vertretbarem Aufwand erraten lassen (er enthält `event_id` und den Hash des Vorgängers); ein Protokoll, das das nicht erfüllt, braucht ein zufälliges Salz je Eintrag, das mit dem Inhalt gelöscht wird | Im Test |
+| 3 | **Prüfung:** Die Prüfung der Kette nimmt eine Hülle als gültig an, wenn ihr gespeicherter Hash zum Verweis des Nachfolgers passt. Der Inhalt einer Hülle wird nicht nachgerechnet. Ein Eintrag mit Löschmarke und Inhalt oder ohne Löschmarke und ohne Inhalt gilt als Fehler. Die Prüfung meldet die Anzahl der Hüllen | Im Test |
+| 4 | **Anfang der Kette:** Hüllen am Anfang der Kette (vor dem ältesten Eintrag mit Inhalt) werden ganz entfernt. Die Prüfung beginnt beim ältesten verbliebenen Eintrag; dessen Verweis auf den entfernten Vorgänger ist gültig. Hüllen mitten in der Kette bleiben, bis sie am Anfang stehen | Im Test |
+| 5 | **Einzige erlaubte Änderung:** Das Leeren ist neben der Pseudonymisierung (A7) die einzige Änderung an einem Protokolleintrag. Es geschieht nur durch den Löschlauf oder durch die Löschung auf Gesuch, nie von Hand, und nur in eine Richtung: Eine Hülle erhält nie wieder Inhalt | Im Test |
+| 6 | **Nachweis:** Jeder Löschlauf schreibt einen eigenen Eintrag in dieselbe Kette: Zeitpunkt, Anzahl geleerter Einträge je Kategorie und Anzahl entfernter Hüllen, ohne `id` oder `event_id` der betroffenen Einträge und ohne Personendaten | Im Test |
+| 7 | **Löschung auf Gesuch:** Wird ein Konto gelöscht, werden Akteur und Ziel in den Einträgen geleert (Pseudonymisierung nach A7). Einträge, in deren freien Angaben das Konto noch steht, werden zur Hülle, auch wenn ihre Frist noch läuft | Im Test |
+| 8 | **Halt:** Läuft ein Sicherheitsvorfall, ein Auskunftsgesuch oder ein Verfahren, nimmt ein Halt eine benannte Auswahl von Einträgen von der Löschung aus. Ein Halt trägt eine Geschäftsnummer, eine verantwortliche Person und ein Datum der Überprüfung; er wird im Protokoll vermerkt und endet ausdrücklich. Einen Halt für eine ganze Organisation gibt es nicht | Im Test |
+| 9 | **Prüfpunkte und Kopien:** Die Prüfpunkte ausserhalb der Datenbank enthalten keine Personendaten und bleiben gültig (B9). Die Kopie im Protokollspeicher und die Sicherungen folgen ihrer eigenen Frist (KONZEPT-PROTOKOLLIERUNG §3, C2); nach einer Wiederherstellung holt der Löschlauf das Leeren nach, bevor das Protokoll wieder gelesen werden kann | Im Test |
+
+Die Regeln gelten für jedes verkettete Protokoll der Plattform. Die fachliche Historie (`data_changes`) ist nicht
+verkettet; dort wird nach B9 gelöscht.
 
 ### A8 Deutsche Beschreibungen (BESCHLOSSEN 20.11.2026, DB-E13)
 
@@ -449,11 +472,24 @@ Tabelle ohne Zweck wird nicht gemergt.
 | Tabelle | Frist |
 | --- | --- |
 | fachliche Historie (`data_changes`, Revisionen) | solange das Objekt besteht; mit dessen **endgültiger** Löschung (nach dem Papierkorb, B3) werden seine Einträge gelöscht |
-| Sicherheitsprotokoll (A7) | 1 Jahr |
+| Sicherheitsprotokoll (A7) | 1 Jahr als Grundfrist; Einträge zur Rollen- und Rechteverwaltung nach den Kategorien des Rollenkonzepts (E40, EduKSX-Core `docs/KONZEPT-ROLLEN.md`), höchstens 5 Jahre. Gelöscht wird als leere Hülle (A7a). **Im Test** (#238) |
 | Prüfpunkte der Hash-Kette (ausserhalb der Datenbank) | 10 Jahre (enthalten keine Personendaten) |
 
 Ein Modul darf begründet länger aufbewahren (z. B. Archivpflicht, #78) – mit Eintrag in B9 und im Verzeichnis der
 Bearbeitungen.
+
+**Fristen des Sicherheitsprotokolls je Kategorie (Im Test, #238):** Version 1.4 nannte für das Sicherheitsprotokoll eine
+einzige Frist von einem Jahr; das Rollenkonzept (E40) verlangt für Vorgänge der Rechteverwaltung bis 5 Jahre. Es gilt:
+
+| Kategorie (Rollenkonzept E40) | Vorgabe ab Werk | Frist läuft ab |
+| --- | --- | --- |
+| Zugriffsentscheidungen und Sicherheitsereignisse, übrige Einträge (Anmeldung, Debug, Systemereignisse) | 1 Jahr | Ereignis |
+| Rollenverwaltung und Zuordnungen; Freigaben und Delegation | 5 Jahre | Eintrag, der das Ende festhält (Entzug, Ablauf, Ablösung); fehlt er, ab Ereignis |
+| Besonders schützenswerte Daten und Bekanntgaben; Notfallzugriff | 5 Jahre | Ereignis |
+
+Die Werte sind Vorgaben ab Werk und keine Rechtsauskunft; die Organisation passt sie vor dem Produktivbetrieb an ihre
+Vorschriften an (ZU PRÜFEN durch die Fachperson, #22). Jede Kategorie und ihre Frist steht im Verzeichnis der
+Bearbeitungen des Moduls. Ein Eintrag ohne Kategorie fällt unter die Grundfrist von einem Jahr.
 
 ### B10 Folgenabschätzung und Vorabkontrolle (BESCHLOSSEN 13.11.2026)
 
@@ -762,12 +798,13 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E13 | Deutsche Beschreibungen zu englischen Namen | je Tabelle Kurzbeschreibung, Geltungsbereich, Herkunft/Verwendung; je Spalte Begriff, Herkunft/Verwendung, Datenklasse; je Enum-Wert Label (A8); gleiche Texte in der API | BESCHLOSSEN 20.11.2026 |
 | DB-E12 | Gemeinsame Tabellen über `eduksx/core` | Core liefert Migrationen für Standardtabellen (z. B. lokale Personenreferenz, Organisationen, Mitgliedschaften, `data_changes`, Einstellungen); jedes Modul installiert sie im eigenen Schema (E2); Stammdaten von Personen und Organisationen führt Ident | BESCHLOSSEN 13.11.2026 |
 | DB-E14 | Pflichtspalten je Tabellenart | Tabelle A3a, geprüft im Konformitätstest | BESCHLOSSEN 22.11.2026 (#73) |
-| DB-E15 | Frist der Historie und Protokolle | fachliche Historie solange das Objekt besteht, Sicherheitsprotokoll 1 Jahr, Prüfpunkte 10 Jahre (B9) | BESCHLOSSEN 22.11.2026 (#73) |
+| DB-E15 | Frist der Historie und Protokolle | fachliche Historie solange das Objekt besteht, Sicherheitsprotokoll 1 Jahr als Grundfrist und je Kategorie bis 5 Jahre (B9), Prüfpunkte 10 Jahre | BESCHLOSSEN 22.11.2026 (#73); Fristen je Kategorie **Im Test** (#238) |
 | DB-E16 | Mehrsprachigkeit präzisiert | Sprachen de/fr/it/en, Abkürzungen übersetzbar, Sprachkennzeichnung beim Rückfall, `translation_status`, maschinell nur mit Hinweis, Oberflächensprache Person → Organisation → `de` (D1) | BESCHLOSSEN 22.11.2026 (#73) |
 | DB-E18 | Sicherung präzisiert | RPO/RTO bleiben, PITR für PostgreSQL im Betrieb; Restore-Test monatlich automatisch mit Prüfprotokoll; Dateien mit Versionierung + restic; Wiederherstellung je Organisation Pflicht für zentrale Module (C2) | BESCHLOSSEN 22.11.2026 (#74) |
 | DB-E19 | Zuordnung der Datenklassen zum Kanton Zürich | Spalte in B2 nach KONZEPT-DATENSCHUTZ-ZH DZ1 | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128); Schema BESCHLOSSEN 18.12.2026: Core liefert, je Modul im eigenen Schema |
+| DB-E23 | Löschung im verketteten Protokoll | eine Kette; abgelaufene Einträge werden zur leeren Hülle (Hash und Löschmarke bleiben), Hüllen am Anfang der Kette werden entfernt, Halt nur auf einer Auswahl mit Geschäftsnummer (A7a) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188); Ausgestaltung **Im Test** (#238) |
 | DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht `*_protected` mit Pflicht zum zweiten Faktor BESCHLOSSEN 18.12.2026 |
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 
@@ -794,3 +831,6 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   (E4, E4a, DB-E17 neu gefasst, #128). Richtung beschlossen am 28.11.2026 (W3–W5); Abnahme offen.
 - 18.12.2026: Entschieden – Referenzlisten liefert `eduksx/core`, jedes Modul installiert sie im eigenen Schema (#128);
   Felder mit Merkmal «erhöhter Schutz» brauchen das eigene Recht `*_protected`, zweiter Faktor Pflicht (#129).
+- 18.12.2026: Nachtrag A7a im Test – Löschung im verketteten Protokoll als leere Hülle (DB-E23), Fristen des
+  Sicherheitsprotokolls je Kategorie (B9, DB-E15 neu gefasst), abgestimmt auf das Rollenkonzept E40 (#238,
+  EduKSX-Core #188).
