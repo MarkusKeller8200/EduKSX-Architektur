@@ -1,7 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 18.12.2026 (Nachtrag 8): Vorschlag zur Abgrenzung von Ident und Core beim Halt im Betrieb mit Ident
-> (KONZEPT-ROLLEN §8a, RO11; EduKSX-Ident #93), durch den `privacy-reviewer` geprüft; Entscheid **offen**.
+> Stand 18.12.2026 (Nachtrag 8): Abgrenzung von Ident und Core beim Halt im Betrieb mit Ident
+> (KONZEPT-ROLLEN §8a, RO11; EduKSX-Ident #93), durch den `privacy-reviewer` geprüft; entschieden am
+> 18.12.2026 (Ablauf im Core, Recht und Person aus Ident). Umsetzung über Folge-Issues (`triage`).
 >
 > Stand 18.12.2026 (Nachtrag 7): Plattformrollen im lokalen Betrieb (RO9) und Übernahme bestehender Rollen (RO10) in
 > KONZEPT-ROLLEN §8, in Arbeit (#254, Anlass EduKSX-Core #292).

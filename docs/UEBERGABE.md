@@ -9,9 +9,9 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| RO11, KONZEPT-ROLLEN §8a | Vorschlag zur Abgrenzung: Ablauf im Core, Recht und Person aus Ident (HI1–HI12), durch den `privacy-reviewer` geprüft | Entscheid durch Projektverantwortliche:r (Abgrenzung, HI6, HI11) | Offen |
-| Folge-Issues (EduKSX-Core, EduKSX-Ident) | in §8a aufgelistet | anlegen mit `triage` nach dem Entscheid | Offen |
-| Core-Konzept F83 a und c | – | Nachführung im Core nach dem Entscheid | Offen |
+| RO11, KONZEPT-ROLLEN §8a | Vorschlag zur Abgrenzung: Ablauf im Core, Recht und Person aus Ident (HI1–HI12), durch den `privacy-reviewer` geprüft | Entschieden am 18.12.2026 (Ablauf im Core; HI6 nur das Schulpräsidium; HI11 Betreiberbefehl mit zweiter Betreiberperson); offen: Abnahme, HI6 und HI8 ZU PRÜFEN (#22) | Im Test |
+| Folge-Issues EduKSX-Core #320, EduKSX-Ident #95 und #96 | angelegt mit `triage` | Freigabe durch Projektverantwortliche:r | Offen |
+| Core-Konzept F83 a und c | – | Nachführung im Core (mit EduKSX-Core #320) | Offen |
 
 ## Nachtrag 18.12.2026 (6): Bestandsabgleich (#245)
 

@@ -7,10 +7,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
-- **Halt im Betrieb mit Ident, Vorschlag (EduKSX-Ident #93):** KONZEPT-ROLLEN §8a und RO11: Antrag und Bestätigung
+- **Halt im Betrieb mit Ident (EduKSX-Ident #93):** KONZEPT-ROLLEN §8a und RO11: Antrag und Bestätigung
   bleiben im Baustein des Core beim Protokoll des Moduls, Ident vergibt das Recht `access.audit.hold`, liefert die
   Kennung der Person und meldet die Mindestbesetzung; Halt auf dem Protokoll von Ident durch den Plattformbetrieb
-  (HI1–HI12). Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entscheid offen.
+  (HI1–HI12). Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entschieden am 18.12.2026; Umsetzung über Folge-Issues.
 - **Schema für den Bestandsabgleich (#258):** `spec/v2/account-status-request.schema.json` und
   `spec/v2/account-status.schema.json` mit Beispielen: Anfrage und Antwort von `POST /api/v1/accounts/status` nach
   KONZEPT-BESTANDSABGLEICH §4.1 (Festlegung SP16); abgenommen am 18.12.2026.
