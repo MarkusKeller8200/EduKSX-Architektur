@@ -4,7 +4,7 @@ Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BE
 (Version 1.4 am 22.11.2026, Version 1.3 am 20.11.2026, Version 1.2 am 13.11.2026, Version 1.0 und 1.1 am 12.11.2026).
 **Version 1.6 ist im Test** (#128, #129): Die Richtung ist seit 28.11.2026 beschlossen (W3, W4, W5 in
 [ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) §6); die Ausgestaltung in B2, B11 und E4 ist **EMPFOHLEN**, bis sie
-abgenommen ist. Punkte mit **OFFEN** entscheidet Projektverantwortliche:r.
+abgenommen ist. Entschieden am 18.12.2026: Schema der Referenzlisten (E4a) und Recht für das Merkmal (B2a).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
 Menschen und KI-Agenten. Er enthält nur Regeln, die für jedes Modul gelten. Fachliche Tabellen, Befehle und
@@ -326,7 +326,7 @@ ein, wechselt das Feld in die Klasse «besonders schützenswert». Im Datenmodel
 | Historie (`changes`) | nur `"changed"` | nur `"changed"` | nur `"changed"` |
 | Beim Löschen der Person | Bezug pseudonymisieren | Bezug pseudonymisieren | sofort löschen |
 | Verschlüsselte Ablage (B6) | nein | nein; für die AHV-Nummer EMPFOHLEN | ja |
-| Recht zum Lesen und Ändern | Recht auf die Person | eigene Feldgruppe, **OFFEN** (KONZEPT-ROLLEN §5) | `<ressource>.read_sensitive` bzw. `write_sensitive` (RO3) |
+| Recht zum Lesen und Ändern | Recht auf die Person | eigene Feldgruppe `<ressource>.read_protected` bzw. `write_protected`, zweiter Faktor Pflicht (BESCHLOSSEN 18.12.2026, KONZEPT-ROLLEN §5) | `<ressource>.read_sensitive` bzw. `write_sensitive` (RO3) |
 | Protokoll der Lesezugriffe (B11) | nein | ja (EMPFOHLEN) | ja |
 | Export, Suche, Schnittstellen | nach Positivliste (API C4) | **standardmässig nicht** (DB-E22) | **standardmässig nicht** (DB-E22) |
 | Folgenabschätzung (B10) | wenn online für viele Personen | wie personenbezogen | immer |
@@ -674,7 +674,7 @@ Der Stand je Liste (Quelle, Version, Datum der Quelle, Zeitpunkt der Übernahme)
   ausgeschaltet hat, steht in `reference_entry_states` (`organization_id`, `list_key`, `entry_id`, `is_active`); ohne
   Zeile gilt die Vorgabe des Eintrags. So sieht in einem zentral betriebenen Modul jede Organisation die mitgelieferten
   und nur ihre eigenen Einträge.
-- **Schema (E2) – EMPFOHLEN, Entscheid OFFEN:** `eduksx/core` liefert die Migrationen und das Datenpaket (wie die
+- **Schema (E2) – BESCHLOSSEN 18.12.2026 (Kachel, #128):** `eduksx/core` liefert die Migrationen und das Datenpaket (wie die
   Standardtabellen nach DB-E12). Jedes Modul, das eine Liste braucht, installiert sie im eigenen Schema und nennt sie
   im Steckbrief; ein gemeinsames Schema gibt es nicht (E2 bleibt). Läuft `connect`, pflegt die Schule eigene Einträge
   und Aktivierung dort, und `connect` verteilt sie im Abgleich (API B6) an die anderen Module; ohne `connect` pflegt
@@ -767,8 +767,8 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E18 | Sicherung präzisiert | RPO/RTO bleiben, PITR für PostgreSQL im Betrieb; Restore-Test monatlich automatisch mit Prüfprotokoll; Dateien mit Versionierung + restic; Wiederherstellung je Organisation Pflicht für zentrale Module (C2) | BESCHLOSSEN 22.11.2026 (#74) |
 | DB-E19 | Zuordnung der Datenklassen zum Kanton Zürich | Spalte in B2 nach KONZEPT-DATENSCHUTZ-ZH DZ1 | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
-| DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128), Schema **OFFEN** |
-| DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht und zweiter Faktor **OFFEN** |
+| DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128); Schema BESCHLOSSEN 18.12.2026: Core liefert, je Modul im eigenen Schema |
+| DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht `*_protected` mit Pflicht zum zweiten Faktor BESCHLOSSEN 18.12.2026 |
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
@@ -792,3 +792,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
 - 18.12.2026: Version 1.6 im Test – Merkmal «erhöhter Schutz» und Ausschluss heikler Felder aus Export, Suche und
   Schnittstellen (B2a, B11, DB-E21, DB-E22, #129); Referenzlisten als Tabellen mit Update-Dienst und eigenen Einträgen
   (E4, E4a, DB-E17 neu gefasst, #128). Richtung beschlossen am 28.11.2026 (W3–W5); Abnahme offen.
+- 18.12.2026: Entschieden – Referenzlisten liefert `eduksx/core`, jedes Modul installiert sie im eigenen Schema (#128);
+  Felder mit Merkmal «erhöhter Schutz» brauchen das eigene Recht `*_protected`, zweiter Faktor Pflicht (#129).

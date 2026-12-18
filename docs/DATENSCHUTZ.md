@@ -15,7 +15,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 > **DSFA bzw. Vorabkontrolle (#169):** Für dieses Repository ist weder eine DSFA noch eine Vorabkontrolle nötig, weil es
 > keine Personendaten bearbeitet. Die Pflicht entsteht je Modul beim öffentlichen Organ, das es einsetzt. Begründung unter
-> [Entscheide](#entscheide); Abnahme durch Projektverantwortliche:r offen.
+> [Entscheide](#entscheide); bestätigt durch Projektverantwortliche:r am 18.12.2026.
 
 ## 1. Datenfluss
 
@@ -68,7 +68,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 | Datum | Punkt | Entscheid | Quelle | Status |
 | ----- | ----- | --------- | ------ | ------ |
-| 2026-12-18 | DSFA bzw. Vorabkontrolle (#169) | Für EduKSX-Architektur **nicht nötig**: Das Repository enthält Konzepte, Schemas und erfundene Beispiele, keine Personendaten. Die DSFA entsteht **je Modul** (DB-Standard B10, API C9); einreichen muss das öffentliche Organ, das ein Modul einsetzt. | IDG ZH § 10, IDV § 24; Merkblatt «Vorabkontrolle» der Datenschutzbeauftragten des Kantons Zürich; DB-Standard B10 | Im Test |
+| 2026-12-18 | DSFA bzw. Vorabkontrolle (#169) | Für EduKSX-Architektur **nicht nötig**: Das Repository enthält Konzepte, Schemas und erfundene Beispiele, keine Personendaten. Die DSFA entsteht **je Modul** (DB-Standard B10, API C9); einreichen muss das öffentliche Organ, das ein Modul einsetzt. | IDG ZH § 10, IDV § 24; Merkblatt «Vorabkontrolle» der Datenschutzbeauftragten des Kantons Zürich; DB-Standard B10; Entscheid Projektverantwortliche:r 18.12.2026 (Kachel) | Im Test |
 
 ### DSFA bzw. Vorabkontrolle (#169)
 

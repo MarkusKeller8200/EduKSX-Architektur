@@ -12,9 +12,9 @@ danach wird er geschlossen.
 | #215 | `spec/v2/oidc-claims` ohne `pupil` und `relation`, zwei ungültige Beispiele, SP15 | Core übernimmt mit `bin/spec.php update`; Abnahme | Im Test |
 | #89 | KONZEPT-DESIGN DS4 mit Marke links oben und abschaltbarer Signatur, neu DS38; PoC-Farben aus `tokens.json`; Vorschaubild Dunkelblau/Orange in `blueprint.toml` | Vorschaubild erzeugen und von Hand hochladen (Projektverantwortliche:r); Register und Schreibweise waren schon nachgeführt | Im Test |
 | #126 | [KONZEPT-CONNECT.md](KONZEPT-CONNECT.md) mit dem Kontaktmodell (K1, K2) | K3 entschieden 18.12.2026 (Auszug nach Bedarf, Abruf für den Rest); Rest von `connect` in #43 | Im Test |
-| #128 | DB-Standard 1.6: E4 neu gefasst, E4a Referenzlisten als Tabellen; Update-Weg in KONZEPT-SELBSTHOSTING §4.2a; Quellen in `third-party.json` | Entscheid Schema (Core liefert, je Modul installiert); Nutzungsbedingungen swisstopo, Länder, Sprachen | Im Test |
-| #129 | DB-Standard B2a (Merkmal, DB-E21, DB-E22), B11; API-Standard 1.4 (C4, API-E39); Abgleich in KONZEPT-ROLLEN §5 und KONZEPT-ANMELDUNG §3 | Entscheid Recht (`*_protected`) und zweiter Faktor; danach Issue im Core; Fachperson sieht die Grenzfälle (#22) | Im Test |
-| #169 | Einschätzung in [DATENSCHUTZ.md](DATENSCHUTZ.md): für dieses Repository keine DSFA und keine Vorabkontrolle | Abnahme durch Projektverantwortliche:r | Im Test |
+| #128 | DB-Standard 1.6: E4 neu gefasst, E4a Referenzlisten als Tabellen; Update-Weg in KONZEPT-SELBSTHOSTING §4.2a; Quellen in `third-party.json` | Schema entschieden 18.12.2026 (Core liefert, je Modul im eigenen Schema); offen: Nutzungsbedingungen swisstopo, Länder, Sprachen | Im Test |
+| #129 | DB-Standard B2a (Merkmal, DB-E21, DB-E22), B11; API-Standard 1.4 (C4, API-E39); Abgleich in KONZEPT-ROLLEN §5 und KONZEPT-ANMELDUNG §3 | Recht `*_protected` mit Pflicht zum zweiten Faktor entschieden 18.12.2026; Nachführung im Core (EduKSX-Core #211, `triage`); Fachperson sieht die Grenzfälle (#22) | Im Test |
+| #169 | Einschätzung in [DATENSCHUTZ.md](DATENSCHUTZ.md): für dieses Repository keine DSFA und keine Vorabkontrolle | Einschätzung bestätigt 18.12.2026; Testliste abhaken | Im Test |
 | #22 | [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md): 13 Fragen für die Fachperson | Fachperson bestimmen, gegenlesen lassen, Rückmeldungen nachführen | In Arbeit |
 | #207 | nichts geändert; die Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage durch Projektverantwortliche:r, Antwort in I13 festhalten | Offen |
 

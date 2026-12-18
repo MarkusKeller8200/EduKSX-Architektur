@@ -98,18 +98,18 @@ Jedes Modul bietet **mindestens** diese drei Rollen an; die Namen sind in allen 
 `<ressource>.read_sensitive` bzw. `<ressource>.write_sensitive` hat. `reader` und `editor` haben es nicht von selbst;
 jeder Lesezugriff wird protokolliert (DB B11).
 
-**Merkmal «erhöhter Schutz» (EMPFOHLEN, Entscheid OFFEN; #129):** Für Felder der Klasse «personenbezogen» mit dem
+**Merkmal «erhöhter Schutz» (BESCHLOSSEN 18.12.2026, Kachel; #129):** Felder der Klasse «personenbezogen» mit dem
 Merkmal ([DB B2a](KONZEPT-DB-GUIDELINE.md): AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht, Nationalität,
-Sprachen) ist zu entscheiden, welches Recht gilt.
+Sprachen) liest und ändert nur, wer das eigene Recht `<ressource>.read_protected` bzw. `<ressource>.write_protected`
+hat.
 
-| Variante | Folge | Status |
+| Punkt | Regel | Status |
 | --- | --- | --- |
-| **Eigene Feldgruppe `<ressource>.read_protected` bzw. `write_protected`** (empfohlen) | `reader` und `editor` haben das Recht nicht von selbst; es wird wie ein normales Recht zugewiesen, ohne Vier-Augen-Antrag, und der Lesezugriff wird protokolliert. Eine Klassenlehrperson kann es für ihre Klasse erhalten | Offen |
-| `read_sensitive` gilt auch für das Merkmal | einfacher, aber im Rollenkonzept des Core erzwingt `sensitive` den Vier-Augen-Antrag und schliesst Vererbung und Delegation aus (E43); Sprachen und Sorgerecht wären im Alltag kaum erreichbar | Offen |
-| Kein eigenes Recht | es gilt nur der Ausschluss aus Export, Suche und Schnittstellen (DB-E22) | Offen |
-
-Nach dem Entscheid wird das Rollenkonzept im Core nachgeführt (eigenes Issue im Core, `triage`); dort steht das
-Berechtigungsmanifest.
+| Zuweisung | `reader` und `editor` haben das Recht nicht von selbst; es wird wie ein normales Recht zugewiesen, **ohne** Vier-Augen-Antrag. Eine Klassenlehrperson kann es für ihre Klasse erhalten | Im Test |
+| Abgrenzung | `*_sensitive` bleibt den Feldern der Klasse «besonders schützenswert» vorbehalten (Vier-Augen-Antrag, keine Vererbung und Delegation, Core E43) | Erledigt 🟢 |
+| Protokoll | jeder Lesezugriff wird protokolliert (DB B11) | Im Test |
+| Zweiter Faktor | wer das Recht hat, gilt als privilegiert: zweiter Faktor Pflicht (KONZEPT-ANMELDUNG §3) | Im Test |
+| Rollenkonzept im Core | Berechtigungsmanifest um die Feldgruppe ergänzen (EduKSX-Core #211, `triage`) | Offen |
 
 **Teilmengen:** Eine Rollenzuweisung hat einen **Geltungsbereich**:
 
@@ -204,4 +204,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 10.12.2026: RO5 und RO6 im Chat entschieden: Personengruppen ergänzt, Werte, Mehrfachzugehörigkeit, Zulassung je Modul (#130).
 - 17.12.2026: An das Rollenkonzept im Core (Version 1.4) angeglichen: RO1 abgelöst, Geltungsbereiche und Stellvertretung
   verweisen auf das Core-Konzept (#195).
-- 18.12.2026: §5 um die offene Frage zum Recht für das Merkmal «erhöhter Schutz» ergänzt (#129).
+- 18.12.2026: §5 um das Recht `*_protected` für das Merkmal «erhöhter Schutz» ergänzt (Entscheid 18.12.2026, #129).

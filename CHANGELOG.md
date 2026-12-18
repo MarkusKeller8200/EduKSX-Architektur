@@ -20,8 +20,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   «personenbezogen» (B2a, DB-E21); heikle Felder stehen standardmässig nicht in Export, Suche und Schnittstellen
   (DB-E22). DBML-Entwurf: Tabelle `reference_entry_states`.
 - **API-Standard 1.4, im Test (#129):** Felder mit `x-eduksx-protected` fehlen in Standardantworten, Suche, Abgleich
-  und MCP (C4, API-E39). `KONZEPT-ROLLEN.md` §5 und `KONZEPT-ANMELDUNG.md` §3 nennen die offenen Entscheide zu Recht
-  und zweitem Faktor.
+  und MCP (C4, API-E39). `KONZEPT-ROLLEN.md` §5 und `KONZEPT-ANMELDUNG.md` §3: eigenes Recht `*_protected` ohne
+  Vier-Augen-Antrag, zweiter Faktor Pflicht (Entscheid 18.12.2026).
 - **DSFA bzw. Vorabkontrolle (#169):** `docs/DATENSCHUTZ.md` hält fest, dass dieses Repository keine Personendaten
   bearbeitet und die Pflicht je Modul beim öffentlichen Organ entsteht.
 - **Token nur mit Plattformrollen (#225):** `spec/v2/oidc-claims` verlangt neu `eduksx_roles` oder `eduksx_platform`
