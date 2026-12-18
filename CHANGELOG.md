@@ -7,6 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Grundrechte des Kontos, fachliche Plattformrollen, selbst gegründete Organisation (#262):** KONZEPT-ROLLEN §8b mit
+  RO12 (GK1–GK10: Recht des Moduls mit Leitplanken), RO13 (FP1–FP10: leichte Stufe der Vergabe nur für Rollen ohne
+  Aussenwirkung) und RO14 (SG1–SG8: geregelte Ausnahme für die leere Organisation), je mit Varianten. Anlass: Umstellung des
+  Glossary auf das Rollenmodell (EduKSX-Glossary #682). Geprüft durch den `privacy-reviewer` («unbedenklich mit
+  Auflagen», eingearbeitet). Entschieden am 18.12.2026; Umsetzung über Folge-Issues.
 - **Konten in Ident sofort endgültig löschen (EduKSX-Ident #81, #84):** KONZEPT-IDENT I15 hält die Abweichung von
   DB-Standard B3 «Konten» fest (kein Papierkorb) und beschreibt den Schutz vor dem Wiederbeleben: verschlüsseltes
   Löschregister, Erkennen einer zurückgespielten Datenbank, Anwenden vor der Annahme von Anfragen. Zugehörigkeiten
