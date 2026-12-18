@@ -392,6 +392,47 @@ Folgearbeiten (Issues mit `triage`, umgesetzt nach Freigabe):
 | EduKSX-Ident #102 | Abfrage der Besetzung als Stufe (EA6 bis EA8) und Regeln der Vergabe (EA1, EA5), mit EduKSX-Ident #36 und #95 | Offen |
 | EduKSX-Core #338 | Reihenfolge der Prüfung nach DB B13 EB7 (DB-E30) und gestufte Fristen des Protokolls im Baustein | Offen |
 
+### 8d. Sicherheitsprotokoll der Plattform lesen (RO16, BESCHLOSSEN 18.12.2026 – EduKSX-Core #333)
+
+**Anlass:** Einträge ohne Organisation (Anmeldungen über die Föderation, Wechsel des Anmeldemodus, Notanmeldung,
+Plattformrollen, Datensicherung, Löschläufe) lassen sich seit EduKSX-Core #329 lesen und in die Auskunft geben. Das
+Recht dafür übergab bisher jedes Modul selbst; Zweck, Rolle und die Trennung vom Plattformbetrieb waren nicht
+festgelegt. Die Einträge zeigen Vorgänge über alle Schulen hinweg und die Arbeit der Betriebspersonen.
+
+Geprüft durch den `privacy-reviewer` am 18.12.2026: «unbedenklich mit Auflagen»; die Auflagen sind unten eingearbeitet
+(PP2, PP3, PP5, PP7, PP9 bis PP12). Entschieden per Kachel am 18.12.2026: «Eine Rolle, drei feste Rechte», «Nur
+Auskunft zu zweit», «Behalten und kennzeichnen», «Abgleich über die Tabelle».
+
+| Variante | Beschreibung | Bewertung |
+| --- | --- | --- |
+| Eine Rolle, drei feste Rechte | Der Core gibt Rechte und Rolle vor | **Gewählt:** gleicher Schutz in jedem Modul; die Auskunft lässt sich später einzeln vergeben |
+| Zwei Rollen ab Werk | Sicherheit liest und exportiert, Datenschutz gibt nur Auskunft | Sauberer getrennt, aber ein kleiner Betreiber müsste zwei Rollen besetzen; mit dem eigenen Recht für die Auskunft später möglich |
+| Recht des Moduls | Jedes Modul bestimmt Recht und Rolle (Stand EduKSX-Core #329) | Schutz je Modul verschieden; verworfen |
+
+Festlegungen (der Status nennt den Stand der Umsetzung):
+
+| Nr. | Punkt | Festlegung | Status |
+| --- | --- | --- | --- |
+| PP1 | Rechte | Drei feste Rechte in der Vorlage der `access.*`-Rechte des Core, Kontext Plattform: `access.platform_audit.read` (Liste), `access.platform_audit.disclose` (Auskunft zu einem Konto), `access.platform_audit.export`. Alle privilegiert mit frischem zweitem Faktor, nicht vererbbar, nicht delegierbar, nur Personen. Ein Modul übergibt kein eigenes Recht | Offen |
+| PP2 | Zweck | Zulässig: Vorfälle und Missbrauch erkennen und aufklären, Auskunft an betroffene Personen, Nachweis gegenüber der Aufsicht. Nicht zulässig: Leistungs- und Verhaltenskontrolle, Auswertungen über Schulen hinweg, Suche nach Personen ohne Anlass. Jede Abfrage trägt eine feste Zweckkategorie und eine Geschäftsnummer ohne Namen; der Export zusätzlich eine Begründung (wie RO7) | Offen |
+| PP3 | Umfang | Das Recht zeigt nur Einträge ohne Organisation, nie Einträge einer Schule. Die Liste bietet keine Suche nach Personen; dafür dient nur die Auskunft. Kennungen, die keine technische ID sind, erscheinen in Liste und Export nur als Art der handelnden Stelle | Liste ohne Organisation: Im Test (EduKSX-Core #329); Rest Offen |
+| PP4 | Rolle ab Werk | Die Plattformrolle «Informationssicherheit der Plattform» trägt die drei Rechte und sonst keines. Vergabe nach Core-Konzept E41 (P3): Antrag, zweite Person des Plattformbetriebs, höchstens 12 Monate, halbjährliche Überprüfung | Offen |
+| PP5 | Funktionstrennung | Wer die Betriebsrolle wirksam hat oder in den letzten 12 Monaten hatte, liest und exportiert nie, und umgekehrt. Geprüft bei der Vergabe und bei jedem Zugriff, je Person. Die Dauer der Karenz ist ZU PRÜFEN (#22, Frage 21) | Zugriff: Im Test (EduKSX-Core #329); Vergabe und Karenz Offen |
+| PP6 | Kleine Betreiber | Die Trennung verlangt eine dritte Person. Fehlt sie, ist nur die Auskunft an eine betroffene Person möglich: Eine Person des Betriebs stellt sie zusammen, die zweite bestätigt jeden Vorgang. Liste und Export bleiben gesperrt; für einen Vorfall vergibt der Betrieb die Rolle befristet an eine dritte, auch externe Person | Offen |
+| PP7 | Kontrolle der lesenden Person | Jeder Export und jede Auskunft wird dem Plattformbetrieb und der auftraggebenden Stelle gemeldet, nur mit Anzahl und Zweckkategorie. Die halbjährliche Überprüfung der Rolle sichtet die Zugriffe | Offen |
+| PP8 | Abgelehnte Entscheide ohne gültige Organisation | Sie bleiben im Protokoll der Plattform und tragen das Merkmal `organization_invalid`. Der ungültige Wert wird nie gespeichert | Offen |
+| PP9 | Auskunft zu Plattformrollen | Die Auskunft nimmt die Einträge `access.platform.*` über die Zuweisungen des Kontos dazu; das Protokoll erhält kein neues Feld. Die Zeile der Zuweisung bleibt mindestens so lange wie die Einträge, und die Auskunft sagt, ob sie vollständig ist. Sie nennt nie die Kennung der beantragenden oder bestätigenden Person | Offen |
+| PP10 | Mit Ident | Vergibt Ident Plattformrollen (P6), setzt es PP5 bei der Vergabe durch; der Core prüft beim Zugriff aus dem Token. Bis dahin weist der Befehl des Betriebs die verbotene Kombination selbst ab | Offen |
+| PP11 | Aufbewahrung | Fristen je Kategorie der Einträge ohne Organisation nach Core-Konzept E40; Frist und Löschung der Exportdatei wie beim Export einer Schule. Festzulegen im Core-Konzept | Offen |
+| PP12 | Voraussetzung für den Einsatz | Produktiv gelesen wird erst, wenn Aufgabe und Grundlage des Lesens durch den Betreiber geklärt sind (Bearbeiten im Auftrag der Schulen, Regelung im Vertrag) und die Folgenabschätzung nachgeführt ist. ZU PRÜFEN (#22, Frage 21), auch die Information der Schulen bei der Sichtung nach einem Vorfall | Offen |
+
+Folgearbeiten (Issues mit `triage`, umgesetzt nach Freigabe):
+
+| Issue | Inhalt | Status |
+| --- | --- | --- |
+| EduKSX-Core #333 | Core-Konzept und Folgenabschätzung nachführen | In Arbeit |
+| EduKSX-Core #343 | Feste Rechte, Zweck und Geschäftsnummer, Prüfung bei der Vergabe, Karenz, Auskunft zu zweit, Meldung, Merkmal `organization_invalid`, Auskunft zu Plattformrollen (PP1 bis PP9) | Offen |
+
 ## 9. Beispielmatrix: Glossary
 
 Übersetzung der heutigen Rechte des Glossary (`docs/KONZEPT-BENUTZER.md` dort) in das Schema; die Umstellung im
@@ -433,6 +474,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO13 | Vergabe fachlicher Plattformrollen (Moderation, Redaktion im Glossary) | E41 ohne Abstriche / leichte Stufe nur ohne Aussenwirkung / leichte Stufe für alle fachlichen Rollen | leichte Stufe nur für Rollen ohne unmittelbare Aussenwirkung; eine Person der Rechteverwaltung vergibt, höchstens 12 Monate, jährliche Überprüfung (§8b, FP1–FP10) | BESCHLOSSEN 18.12.2026 (#262); ändert die Vergabe nach Core-Konzept E41 und E82 für gekennzeichnete Rollen; Ausgestaltung **Im Test** |
 | RO14 | Selbst gegründete Organisation | geregelte Ausnahme / Gründung mit Bestätigung / nur der Plattformbetrieb | gründende Person wird erste Admin der leeren Organisation, ohne Aufnahme fremder Konten (§8b, SG1–SG8) | BESCHLOSSEN 18.12.2026 (#262); SG8 ZU PRÜFEN; Ausgestaltung **Im Test** |
 | RO15 | Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident: wer gilt als Schulpräsidium, wer stellt fest, dass eine zweite Person fehlt | Ident beantwortet dem Modul eine enge Frage zur Besetzung / kein Weg über das Schulpräsidium, die Schule bestimmt eine zweite Person / Erklärung des Schulpräsidiums ohne Prüfung / Auszug aller Zuweisungen im Modul | Ablauf im Core beim Modul, Schulpräsidium aus dem Token, Besetzung als Stufe (keine, eine, mehrere) und Entzug der letzten 30 Tage aus Ident, ohne Kennungen (§8c, EA1–EA10) | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #330); ZU PRÜFEN (#22, Frage 20); Umsetzung offen |
+| RO16 | Sicherheitsprotokoll der Plattform (Einträge ohne Organisation) lesen: Recht, Rolle, Trennung vom Plattformbetrieb | eine Rolle mit drei festen Rechten / zwei Rollen ab Werk / Recht des Moduls | eine Plattformrolle «Informationssicherheit der Plattform» mit festen Rechten für Liste, Auskunft und Export; nie zusammen mit der Betriebsrolle; ohne dritte Person nur Auskunft zu zweit (§8d, PP1–PP12) | BESCHLOSSEN 18.12.2026 (Kacheln, EduKSX-Core #333); ZU PRÜFEN (#22, Frage 21); Umsetzung offen |
 
 ## 11. Verlauf
 
@@ -450,3 +492,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: HI11 verweist auf die Klausel zum Halt im Vertrag über das Bearbeiten im Auftrag (#265).
 - 18.12.2026: RO12 bis RO14 – Grundrechte des Kontos als Recht des Moduls mit Leitplanken, leichte Stufe der Vergabe für fachliche Plattformrollen ohne Aussenwirkung, selbst gegründete Organisation als geregelte Ausnahme (§8b, #262).
 - 18.12.2026: RO15 – Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident: Schulpräsidium aus dem Token, Besetzung als Stufe aus Ident (§8c, EduKSX-Core #330).
+- 18.12.2026: RO16 – Sicherheitsprotokoll der Plattform lesen: feste Rechte, eigene Plattformrolle, Trennung vom Plattformbetrieb (§8d, EduKSX-Core #333).

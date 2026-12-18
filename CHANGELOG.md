@@ -7,6 +7,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Sicherheitsprotokoll der Plattform lesen (EduKSX-Core #333):** KONZEPT-ROLLEN §8d und RO16 (PP1–PP12): drei feste
+  Rechte `access.platform_audit.*`, Plattformrolle «Informationssicherheit der Plattform», nie zusammen mit der
+  Betriebsrolle, ohne dritte Person nur Auskunft zu zweit. Prüfauftrag um Frage 21 ergänzt. Geprüft durch den
+  `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entschieden am 18.12.2026; Umsetzung über Folge-Issues.
 - **Halt auf Sicherheitsprotokollen im Vertrag über das Bearbeiten im Auftrag (#265):** Vorlage
   `docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md` mit Teil E (Klausel HV1–HV15: Anlässe, Verlangen der Schule, Halt aus eigenem
   Anlass der Plattform, Benachrichtigung, Höchstdauer 5 Jahre, Einträge zum Halt bis Ende plus 12 Monate, Zweckbindung,
