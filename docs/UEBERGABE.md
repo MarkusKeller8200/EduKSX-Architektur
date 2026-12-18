@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (7): Halt im Betrieb mit Ident (EduKSX-Ident #93)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO11, KONZEPT-ROLLEN §8a | Vorschlag zur Abgrenzung: Ablauf im Core, Recht und Person aus Ident (HI1–HI12), durch den `privacy-reviewer` geprüft | Entschieden am 18.12.2026 (Ablauf im Core; HI6 nur das Schulpräsidium; HI11 Betreiberbefehl mit zweiter Betreiberperson); offen: Abnahme, HI6 und HI8 ZU PRÜFEN (#22) | Im Test |
+| Folge-Issues EduKSX-Core #320, EduKSX-Ident #95 und #96 | angelegt mit `triage` | Freigabe durch Projektverantwortliche:r | Offen |
+| Core-Konzept F83 a und c | – | Nachführung im Core (mit EduKSX-Core #320) | Offen |
+
 ## Nachtrag 18.12.2026 (6): Bestandsabgleich (#245)
 
 Auftrag aus dem Plan S3 (Fall F7, Entscheid K3). Der `privacy-reviewer` hat den Entwurf als «unbedenklich mit Auflagen»
