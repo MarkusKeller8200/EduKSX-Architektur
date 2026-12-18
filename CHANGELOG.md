@@ -7,6 +7,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Eingeschränkte Bearbeitung: offene Punkte aus der Umsetzung entschieden (EduKSX-Core #346):** DB B13 EB7 ohne
+  Widerspruch: `processing_restricted` erhält, wer den Eintrag sehen oder schreiben darf, also auch ein Konto nur mit
+  Schreibrecht (DB-E31). Beim Löschen des Datensatzes wird seine Referenz in den Protokolleinträgen geleert, die
+  Geschäftsnummer bleibt (DB-E32). Abgewiesene Schreibversuche protokolliert der Core einheitlich als
+  `access.processing.write_refused`, 12 Monate (DB-E33). Der Problemcode heisst in DB- und API-Standard
+  `processing_restricted` (snake_case wie alle Codes). Prüfauftrag: Fragen 18 und 19 ergänzt. Geprüft durch den
+  `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entschieden am 18.12.2026 per Kachel; Umsetzung
+  über EduKSX-Core #372 und #373.
 - **Anmeldung Stufe 2 im Konzept nachgeführt (#270, EduKSX-Core #86 und #95):** KONZEPT-ANMELDUNG mit AN7 bis AN11:
   Passkeys (§3a, PK1–PK8), Notfallkonten im Einzelnen (§2, NK1–NK6), Registrierung mit Einladung, Opt-in und Freigabe
   (§3b, RG1–RG11), Zurücksetzen des zweiten Faktors auch in der Benutzerverwaltung (§3c, ZF1–ZF7; ändert §3), Google und
@@ -27,7 +35,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Vertragsende) und den möglichen Grundlagen nach IDG; KONZEPT-DATENSCHUTZ-ZH §3a mit DZ6 (entschieden am 18.12.2026), Prüfauftrag Frage 21.
   Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Status je Punkt «Offen» bis zur Beurteilung durch die Fachperson (#22).
 - **Eingeschränkte Bearbeitung: Reihenfolge der Prüfung und Betrieb mit Ident (EduKSX-Core #330):** DB-E30 zu
-  DB B13 EB7 (Mandant und Leserecht vor der Antwort `processing-restricted`) und KONZEPT-ROLLEN §8c mit RO15 (EA1–EA10:
+  DB B13 EB7 (Mandant und Leserecht vor der Antwort `processing_restricted`) und KONZEPT-ROLLEN §8c mit RO15 (EA1–EA10:
   Aufheben über das Schulpräsidium im Betrieb mit Ident, Besetzung als Stufe ohne Kennungen). Prüfauftrag um die Fragen 18
   bis 20 ergänzt. Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entschieden am
   18.12.2026; Umsetzung über Folge-Issues.

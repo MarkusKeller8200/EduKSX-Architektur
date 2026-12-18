@@ -1,5 +1,10 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026 (Nachtrag 11): Eingeschränkte Bearbeitung, offene Punkte aus der Umsetzung entschieden
+> (EduKSX-Core #346): Konto nur mit Schreibrecht erhält `processing_restricted` (DB-E31), Datensatz-Referenz im
+> Protokoll wird beim Löschen geleert (DB-E32), der Core protokolliert abgewiesene Schreibversuche (DB-E33); durch den
+> `privacy-reviewer` geprüft. Umsetzung über EduKSX-Core #372 und #373 (`triage`).
+>
 > Stand 18.12.2026 (Nachtrag 10): Klausel zum Halt auf Sicherheitsprotokollen im Vertrag über das Bearbeiten im
 > Auftrag als Vorschlag (Vorlage Teil E, HV1–HV15; KONZEPT-DATENSCHUTZ-ZH §3a, DZ6 entschieden am 18.12.2026; #265), durch den
 > `privacy-reviewer` geprüft; Beurteilung durch die Fachperson offen (#22, Prüfauftrag Frage 21).

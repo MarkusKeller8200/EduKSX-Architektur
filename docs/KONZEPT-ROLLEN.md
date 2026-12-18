@@ -390,7 +390,9 @@ Folgearbeiten (Issues mit `triage`, umgesetzt nach Freigabe):
 | --- | --- | --- |
 | EduKSX-Core #339 | `Access\ProcessingRestrictions` im Betrieb mit Ident (EA2 bis EA6, EA9, EA10); Core-Konzept E84 h und F87 e nachführen | Offen |
 | EduKSX-Ident #102 | Abfrage der Besetzung als Stufe (EA6 bis EA8) und Regeln der Vergabe (EA1, EA5), mit EduKSX-Ident #36 und #95 | Offen |
-| EduKSX-Core #338 | Reihenfolge der Prüfung nach DB B13 EB7 (DB-E30) und gestufte Fristen des Protokolls im Baustein | Offen |
+| EduKSX-Core #338 | Reihenfolge der Prüfung nach DB B13 EB7 (DB-E30) und gestufte Fristen des Protokolls im Baustein | Im Test |
+| EduKSX-Core #372 | Datensatz-Referenz im Protokoll beim Löschen des Datensatzes leeren (DB B13 EB8, DB-E32) | Offen |
+| EduKSX-Core #373 | Abgewiesenen Schreibversuch im Baustein protokollieren (DB B13 EB8, DB-E33) | Offen |
 
 ### 8d. Sicherheitsprotokoll der Plattform lesen (RO16, BESCHLOSSEN 18.12.2026 – EduKSX-Core #333)
 
