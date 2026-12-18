@@ -11,6 +11,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   statt immer `eduksx_roles`; `eduksx_orgs` ist nur mit `eduksx_roles` Pflicht. `eduksx_platform.actor` kennt nur
   `person` und `service`; beide Claims eines Tokens nennen dieselbe Art des Akteurs. Beispiele ergänzt, Festlegung
   SP14. Grundlage: Rollenkonzept im Core, E63 und E64.
+- **Kein einzelnes Kind und keine Beziehung im Token (#215):** `spec/v2/oidc-claims` lässt unter `scopes` die Typen
+  `pupil` und `relation` nicht mehr zu; sie werden nur über den Verweis auf die Zuweisung aufgelöst
+  (`spec/v2/access-assignment`, dort unverändert erlaubt). Zwei ungültige Beispiele ergänzt, Festlegung SP15. Grundlage:
+  Rollenkonzept im Core, E45 und E53. Der Core übernimmt das Schema mit `bin/spec.php update`.
 
 ## [0.5.0] – 2026-12-18
 
