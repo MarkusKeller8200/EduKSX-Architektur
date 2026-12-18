@@ -102,6 +102,13 @@ Brücke prüft diese Signatur, schreibt das Ereignis in ihre Ausgangswarteschlan
 CloudEvent mit `EduKSX-Signature` zu ([event.schema.json](../spec/v1/event.schema.json)). Module sehen das
 Zitadel-Format nie.
 
+Sperren und Entzüge (#213): Ident meldet sie als Art `ident.access.changed`
+([`spec/v2/event`](../spec/v2/event.schema.json)) und bietet zwei Leseschnittstellen an, `GET /api/v1/access/state`
+([`spec/v2/access-state`](../spec/v2/access-state.schema.json)) und `GET /api/v1/access/assignments/{id}`
+([`spec/v2/access-assignment`](../spec/v2/access-assignment.schema.json)). Die Einzelheiten stehen in
+[KONZEPT-PLATTFORM](KONZEPT-PLATTFORM.md) §S4. Pfad, Scope des Dienst-Tokens und Protokoll der Abrufe sind bei der
+Planung von Ident #36 noch festzulegen. Status: Im Test.
+
 ### 2.3 Sicherheitsanforderungen von Edulog an Ident
 
 Nach «Sicherheitsanforderungen für IdP und SP für die Integration in Edulog» (Version 1.2, 5.2023) prüft die
