@@ -34,6 +34,7 @@ zuerst»). Der `privacy-reviewer` hat den Plan als «unbedenklich mit Auflagen»
 | #238 | DB-Standard A7a (leere Hülle, DB-E23), B9 mit Fristen des Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst), KONZEPT-PROTOKOLLIERUNG §3 | Abnahme; Fristen durch die Fachperson (#22); Umsetzung in EduKSX-Core #188 | Im Test |
 | #240 | KONZEPT-ROLLEN §8 und RO7: eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls | Abnahme; Umsetzung in EduKSX-Core #188 (dritter Teil) | Im Test |
 | #243 | KONZEPT-ROLLEN §8 und RO8: eigenes Recht `access.audit.hold` für den Halt, mit zweiter Person | Abnahme; Umsetzung in EduKSX-Core #188 | Im Test |
+| #250 | DB-Standard A7a Regel 8 und B9 (DB-E25): Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate | Abnahme; Umsetzung im Core (EduKSX-Core #188, #287) | Im Test |
 
 - DB-Standard 1.6 und API-Standard 1.4 sind **im Test**, nicht beschlossen: Die Richtung stammt vom 28.11.2026 (W1, W3–W5),
   die Ausgestaltung ist EMPFOHLEN.

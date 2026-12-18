@@ -7,6 +7,7 @@ Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BE
 abgenommen ist. Entschieden am 18.12.2026: Schema der Referenzlisten (E4a) und Recht für das Merkmal (B2a).
 **Nachtrag A7a ist im Test** (#238): Löschung im verketteten Protokoll als leere Hülle, Fristen des
 Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst, DB-E23).
+**Nachtrag zu A7a Regel 8 ist im Test** (#250): Die Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-E25).
 **Nachtrag C2 ist beschlossen** (18.12.2026, #246): Dump aus der Anwendung und Zurückspielen in ein laufendes System (DB-E24).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
@@ -234,7 +235,7 @@ Verkettung darf die Löschung nicht verhindern.
 | 5 | **Einzige erlaubte Änderung:** Das Leeren ist neben der Pseudonymisierung (A7) die einzige Änderung an einem Protokolleintrag. Es geschieht nur durch den Löschlauf oder durch die Löschung auf Gesuch, nie von Hand, und nur in eine Richtung: Eine Hülle erhält nie wieder Inhalt | Im Test |
 | 6 | **Nachweis:** Jeder Löschlauf schreibt einen eigenen Eintrag in dieselbe Kette: Zeitpunkt, Anzahl geleerter Einträge je Kategorie und Anzahl entfernter Hüllen, ohne `id` oder `event_id` der betroffenen Einträge und ohne Personendaten | Im Test |
 | 7 | **Löschung auf Gesuch:** Wird ein Konto gelöscht, werden Akteur und Ziel in den Einträgen geleert (Pseudonymisierung nach A7). Einträge, in deren freien Angaben das Konto noch steht, werden zur Hülle, auch wenn ihre Frist noch läuft | Im Test |
-| 8 | **Halt:** Läuft ein Sicherheitsvorfall, ein Auskunftsgesuch oder ein Verfahren, nimmt ein Halt eine benannte Auswahl von Einträgen von der Löschung aus. Ein Halt trägt eine Geschäftsnummer, eine verantwortliche Person und ein Datum der Überprüfung; er wird im Protokoll vermerkt und endet ausdrücklich. Einen Halt für eine ganze Organisation gibt es nicht | Im Test |
+| 8 | **Halt:** Läuft ein Sicherheitsvorfall, ein Auskunftsgesuch oder ein Verfahren, nimmt ein Halt eine benannte Auswahl von Einträgen von der Löschung aus. Ein Halt trägt eine Geschäftsnummer, eine verantwortliche Person und ein Datum der Überprüfung; er wird im Protokoll vermerkt und endet ausdrücklich. Einen Halt für eine ganze Organisation gibt es nicht. Die Einträge zu einem Halt (Antrag, Bestätigung, Setzen, Verschieben, Meldung, Aufheben) bleiben, solange der Halt läuft, und danach 12 Monate; ihre Frist beginnt mit dem Ende des Halts (Aufhebung oder Höchstdauer). Einträge zu abgelehnten, zurückgezogenen oder verfallenen Anträgen ohne Halt folgen der Grundfrist. Die Löschung auf Gesuch (Regel 7) bleibt unberührt (DB-E25, #250) | Im Test |
 | 9 | **Prüfpunkte und Kopien:** Die Prüfpunkte ausserhalb der Datenbank enthalten keine Personendaten und bleiben gültig (B9). Die Kopie im Protokollspeicher und die Sicherungen folgen ihrer eigenen Frist (KONZEPT-PROTOKOLLIERUNG §3, C2); nach einer Wiederherstellung holt der Löschlauf das Leeren nach, bevor das Protokoll wieder gelesen werden kann. Beim Zurückspielen in ein laufendes System werden Protokoll und Halte nicht überschrieben (C2, #246) | Im Test |
 
 Die Regeln gelten für jedes verkettete Protokoll der Plattform. Die fachliche Historie (`data_changes`) ist nicht
@@ -473,7 +474,7 @@ Tabelle ohne Zweck wird nicht gemergt.
 | Tabelle | Frist |
 | --- | --- |
 | fachliche Historie (`data_changes`, Revisionen) | solange das Objekt besteht; mit dessen **endgültiger** Löschung (nach dem Papierkorb, B3) werden seine Einträge gelöscht |
-| Sicherheitsprotokoll (A7) | 1 Jahr als Grundfrist; Einträge zur Rollen- und Rechteverwaltung nach den Kategorien des Rollenkonzepts (E40, EduKSX-Core `docs/KONZEPT-ROLLEN.md`), höchstens 5 Jahre. Gelöscht wird als leere Hülle (A7a). **Im Test** (#238) |
+| Sicherheitsprotokoll (A7) | 1 Jahr als Grundfrist; Einträge zur Rollen- und Rechteverwaltung nach den Kategorien des Rollenkonzepts (E40, EduKSX-Core `docs/KONZEPT-ROLLEN.md`), höchstens 5 Jahre. Einträge zu einem Halt: bis zu dessen Ende und danach 12 Monate (A7a Regel 8, DB-E25; **Im Test**, #250). Gelöscht wird als leere Hülle (A7a). **Im Test** (#238) |
 | Prüfpunkte der Hash-Kette (ausserhalb der Datenbank) | 10 Jahre (enthalten keine Personendaten) |
 | Einzelsnapshots des Bausteins «Datensicherung» (C2) | Datei für den Download bis zum Versand, sonst höchstens 24 Stunden (als Auftrag erstellt: 1 Stunde); Snapshots auf dem Server höchstens 30 Tage; Manifest einer gelöschten Sicherung 1 Jahr (ohne Personendaten). BESCHLOSSEN 18.12.2026 (#246, SI14); die Fachperson prüft die 30 Tage (#22) |
 
@@ -809,6 +810,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128); Schema BESCHLOSSEN 18.12.2026: Core liefert, je Modul im eigenen Schema |
 | DB-E23 | Löschung im verketteten Protokoll | eine Kette; abgelaufene Einträge werden zur leeren Hülle (Hash und Löschmarke bleiben), Hüllen am Anfang der Kette werden entfernt, Halt nur auf einer Auswahl mit Geschäftsnummer (A7a) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188); Ausgestaltung **Im Test** (#238) |
+| DB-E25 | Frist der Einträge zu einem Halt | Grundfrist ab Ereignis / fest 5 Jahre / bis zum Ende des Halts und danach 12 Monate | bis zum Ende des Halts und danach 12 Monate (A7a Regel 8, B9) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #250); Ausgestaltung **Im Test** |
 | DB-E24 | Dump aus der Anwendung und Zurückspielen | Einzelsnapshot durch den Baustein «Datensicherung» im Core; Schlüssel getrennt vom Server; Protokoll, Halte und Sperrstand gehen beim Zurückspielen nie zurück (C2, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)) | BESCHLOSSEN 18.12.2026 (#246) |
 | DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht `*_protected` mit Pflicht zum zweiten Faktor BESCHLOSSEN 18.12.2026 |
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
@@ -839,6 +841,8 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
 - 18.12.2026: Nachtrag A7a im Test – Löschung im verketteten Protokoll als leere Hülle (DB-E23), Fristen des
   Sicherheitsprotokolls je Kategorie (B9, DB-E15 neu gefasst), abgestimmt auf das Rollenkonzept E40 (#238,
   EduKSX-Core #188).
+- 18.12.2026: Nachtrag zu A7a Regel 8 im Test – Einträge zu einem Halt bleiben bis zu dessen Ende und danach
+  12 Monate (DB-E25, B9; #250, EduKSX-Core #188).
 - 18.12.2026: Nachtrag C2 beschlossen – Dump aus der Anwendung durch den Baustein «Datensicherung» im Core, Zurückspielen
   in ein laufendes System ohne Rückschritt bei Protokoll, Halten und Sperrstand (DB-E24), Fristen der Einzelsnapshots in
   B9 beschlossen (#246, EduKSX-Core #94).
