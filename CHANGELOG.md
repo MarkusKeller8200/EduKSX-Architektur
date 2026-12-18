@@ -10,6 +10,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Schema für den Bestandsabgleich (#258):** `spec/v2/account-status-request.schema.json` und
   `spec/v2/account-status.schema.json` mit Beispielen: Anfrage und Antwort von `POST /api/v1/accounts/status` nach
   KONZEPT-BESTANDSABGLEICH §4.1 (Festlegung SP16); abgenommen am 18.12.2026.
+- **Plattformrollen im lokalen Betrieb, Übernahme bestehender Rollen (#254):** KONZEPT-ROLLEN §8, RO9 (Regeln P1–P6:
+  ohne Ident führt der Core die Plattformrollen mit den Regeln aus E41) und RO10 (Regeln U1–U4: bestehende Rollen
+  werden als Vorschlag übernommen, die Schule bestätigt). Anlass: EduKSX-Core #292.
 - **Bestandsabgleich für verpasste Lösch- und Entzugsereignisse (#245):** `docs/KONZEPT-BESTANDSABGLEICH.md`
   (Plan S3, Fall F7, Entscheid K3): Das Modul fragt täglich mit seinem eigenen Bestand bei Ident an
   (`POST /api/v1/accounts/status`, nur Kennung und Status), wendet Abweichungen in zwei Schritten an (sofort sperren,

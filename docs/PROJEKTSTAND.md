@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026 (Nachtrag 7): Plattformrollen im lokalen Betrieb (RO9) und Übernahme bestehender Rollen (RO10) in
+> KONZEPT-ROLLEN §8, in Arbeit (#254, Anlass EduKSX-Core #292).
+>
 > Stand 18.12.2026 (Nachtrag 6): Konzept «Bestandsabgleich für verpasste Lösch- und Entzugsereignisse» abgenommen
 > (#245, Plan S3 F7): Schnittstelle, Takt und Feldliste, durch den `privacy-reviewer` geprüft, Entscheide BA1–BA16
 > beschlossen. Umsetzung über die Folge-Issues (`triage`). Offene Punkte in [UEBERGABE.md](UEBERGABE.md).
