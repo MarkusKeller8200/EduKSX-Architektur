@@ -18,7 +18,7 @@ API-Standard C4; Verweise in KONZEPT-CONNECT und KONZEPT-ROLLEN §5.
 | Prüfauftrag Datenschutz um die Fragen 15 und 16 ergänzt (#22) | Erledigt |
 | Folgen für `connect`: Katalog der Sperrarten, Einzelabfrage, Frist des Abgleichs, Ressourcen nach Zweckgruppen (KONZEPT-CONNECT §7, #43) | Offen |
 | Rollenkonzept im Core: E77 q und r auf dieses Ergebnis verweisen lassen (EduKSX-Core #293, `triage`) | Offen |
-| DB B13: Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (#253): EB1–EB8, DB-E29 empfohlen; Entscheid durch Projektverantwortliche:n | In Arbeit |
+| DB B13: Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (#253): EB1–EB8, DB-E29, entschieden 18.12.2026 (Kachel «Eigener offener Hinweis»); Fachperson: Prüfauftrag Frage 17; Recht für Setzen und Aufheben: EduKSX-Core #303 (`triage`) | Im Test |
 
 ## Nachtrag 18.12.2026 (4): Datensicherung als Baustein des Core (#246)
 

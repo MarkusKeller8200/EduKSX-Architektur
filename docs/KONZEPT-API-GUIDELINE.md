@@ -580,7 +580,7 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
     (DB B2b SV10); ein Fremdsystem darf das fehlende Feld nicht als gelöscht werten.
   - Abgelehnte Anfragen mit `?fields=` und abgelehnte Schreibversuche stehen im Sicherheitsprotokoll.
   - Art, Zeitraum und Gegenpartei einer Sperre sind selbst Felder mit `x-eduksx-protected`.
-  - Eingeschränkte Bearbeitung (DB B13, EMPFOHLEN, #253) trägt ein eigenes Kennzeichen: `meta.processing_restricted:
+  - Eingeschränkte Bearbeitung (DB B13, Im Test, #253) trägt ein eigenes Kennzeichen: `meta.processing_restricted:
     true`, dazu `meta.withheld` für alle Felder ausser Anzeigename und Personengruppe; Schreibzugriffe `403` mit
     Problemtyp `processing-restricted`.
   - Der Test zu den heiklen Feldern (oben) wird um einen Kontakt mit Sperre ergänzt (DB B2b SV14).

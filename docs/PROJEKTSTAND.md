@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 18.12.2026 (Nachtrag 5): DB-Standard B13 um Anzeige und Kennzeichen bei eingeschränkter Bearbeitung ergänzt
-> (EB1–EB8, DB-E29; #253), empfohlen, Entscheid offen.
+> (EB1–EB8, DB-E29; #253), entschieden am 18.12.2026, im Test.
 >
 > Stand 18.12.2026 (Nachtrag 4): DB-Standard B2b im Test (#247, Anlass EduKSX-Core #211): Sperrvermerke wirken auch
 > ohne Recht (DB-E26, API-E40); Schnitt der Rechte nach Zweck (DB-E27) und Auskunft bei Sperrvermerken (DB-E28) sind
