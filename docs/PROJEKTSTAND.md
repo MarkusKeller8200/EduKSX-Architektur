@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 18.12.2026 (Nachtrag 9): Grundrechte des Kontos (RO12), fachliche Plattformrollen mit leichter Stufe der
+> Vergabe (RO13) und selbst gegründete Organisation (RO14) in KONZEPT-ROLLEN §8b, durch den `privacy-reviewer`
+> geprüft; entschieden am 18.12.2026 (#262, Anlass EduKSX-Glossary #682). Umsetzung über Folge-Issues (`triage`).
+>
 > Stand 18.12.2026 (Nachtrag 8): Abgrenzung von Ident und Core beim Halt im Betrieb mit Ident
 > (KONZEPT-ROLLEN §8a, RO11; EduKSX-Ident #93), durch den `privacy-reviewer` geprüft; entschieden am
 > 18.12.2026 (Ablauf im Core, Recht und Person aus Ident). Umsetzung über Folge-Issues (`triage`).

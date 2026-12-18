@@ -7,6 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Grundrechte des Kontos, fachliche Plattformrollen, selbst gegründete Organisation (#262):** KONZEPT-ROLLEN §8b mit
+  RO12 (GK1–GK10: Recht des Moduls mit Leitplanken), RO13 (FP1–FP10: leichte Stufe der Vergabe nur für Rollen ohne
+  Aussenwirkung) und RO14 (SG1–SG8: geregelte Ausnahme für die leere Organisation), je mit Varianten. Anlass: Umstellung des
+  Glossary auf das Rollenmodell (EduKSX-Glossary #682). Geprüft durch den `privacy-reviewer` («unbedenklich mit
+  Auflagen», eingearbeitet). Entschieden am 18.12.2026; Umsetzung über Folge-Issues.
 - **Halt im Betrieb mit Ident (EduKSX-Ident #93):** KONZEPT-ROLLEN §8a und RO11: Antrag und Bestätigung
   bleiben im Baustein des Core beim Protokoll des Moduls, Ident vergibt das Recht `access.audit.hold`, liefert die
   Kennung der Person und meldet die Mindestbesetzung; Halt auf dem Protokoll von Ident durch den Plattformbetrieb

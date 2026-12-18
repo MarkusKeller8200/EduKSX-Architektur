@@ -248,6 +248,99 @@ Folgearbeiten (Issues mit `triage`, umgesetzt wird nach Freigabe):
 | EduKSX-Ident #95 | Anzeige der bestehenden Berechtigten beim Zuweisen und Meldung der Mindestbesetzung (HI4, HI5), Meldung von Vergabe und Entzug (HI12), mit EduKSX-Ident #36 | Offen |
 | EduKSX-Ident #96 | Halt auf dem eigenen Sicherheitsprotokoll mit zweiter Betreiberperson (HI11); Folgenabschätzung von Ident nachführen (Aufbewahrung über ein Jahr hinaus bei einem Halt, Zugriff des Betriebs auf die Anträge der Module) | Offen |
 
+### 8b. Grundrechte des Kontos, Selbstgründung, fachliche Plattformrollen (RO12–RO14, BESCHLOSSEN 18.12.2026 – #262)
+
+**Anlass:** Das Glossary stellt mit Etappe 6b auf das Rollenmodell um (Modus `hybrid`, Core-Konzept E51,
+EduKSX-Glossary #682). Dabei passen drei Stellen nicht: Die Rechte, die jedes angemeldete Konto hat, haben weder in
+einer Organisation noch auf der Plattform Platz (Core-Konzept E65, R14). Wer eine Organisation gründet, gäbe sich
+selbst die Rolle `org_admin` (Core-Konzept R6, E36, E54). Und Moderation und Redaktion würden als Plattformrollen
+gleich streng vergeben wie der Plattformbetrieb (Core-Konzept E41).
+
+Geprüft durch den `privacy-reviewer` am 18.12.2026: die drei empfohlenen Wege je «unbedenklich mit Auflagen»; die
+Auflagen sind unten eingearbeitet. **Entschieden am 18.12.2026 (Projektverantwortliche:r, drei Kacheln zu #262):** G1, O1 und R2. Bis zur Umstellung
+gilt im Glossary das bisherige Modell (Core-Konzept E32).
+
+**Varianten**
+
+| Frage | Variante | Bewertung | Status |
+| --- | --- | --- | --- |
+| Grundrechte | G1 Recht des Moduls ausserhalb des Manifests, mit Leitplanken | **Entschieden.** Kein Umbau im Core; betroffen sind nur eigene Daten und öffentliche Inhalte | Erledigt ✅ |
+| | G2 eigener Kontext `account` im Manifest des Core | Ein Prüfweg und ein Nachweis, aber mittlerer bis grosser Umbau für ein einziges Modul; neu zu prüfen, sobald ein zweites Modul Grundrechte braucht | Erledigt ✅ |
+| | G3 jetzt G1, später G2 | Zwei Umstellungen im Modul | Erledigt ✅ |
+| | G4 persönliche Organisation je Konto | Verzerrt das Mandantenmodell, zusätzliche Datensätze je Konto, Selbstvergabe; verworfen | Erledigt ✅ |
+| Gründung | O1 geregelte Ausnahme für die leere, selbst gegründete Organisation | **Entschieden.** Bedienung wie heute; niemand erhält Zugriff auf Bestehendes | Erledigt ✅ |
+| | O2 Gründung als Antrag, den die Rechteverwaltung der Plattform bestätigt | Keine Ausnahme, aber strenger als heute; geboten, sobald eine Organisation fremde Konten ohne deren Zutun aufnehmen kann | Erledigt ✅ |
+| | O3 nur der Plattformbetrieb gründet (wie Core-Konzept E54) | Selbstgründung entfiele | Erledigt ✅ |
+| Redaktionsrollen | R1 Core-Konzept E41 ohne Abstriche | Eine Regel, aber für ein Fachgremium deutlich strenger als heute | Erledigt ✅ |
+| | R2 leichte Stufe nur für Rollen ohne unmittelbare Aussenwirkung (Glossary: Moderation) | **Entschieden.** Streng, wo Inhalte amtlich nach aussen wirken; leicht, wo eine weitere Rolle jedes Ergebnis prüft | Erledigt ✅ |
+| | R3 leichte Stufe für alle fachlichen Plattformrollen (auch Redaktion) | Die Integrität der veröffentlichten Inhalte hinge an einer Person; von der Datenschutzprüfung als bedenklich beurteilt | Erledigt ✅ |
+| | R4 E41 mit längerer Frist | Die Hürde bei der Vergabe bliebe; verworfen | Erledigt ✅ |
+
+**RO12 – Grundrechte des Kontos**
+
+| Punkt | Regel | Status |
+| --- | --- | --- |
+| GK1 | Ein Grundrecht des Kontos ist eine Funktion, die jedes aktive Personenkonto eines Moduls ohne Zuweisung hat. Es steht nicht im Berechtigungsmanifest und ist kein Rollenrecht; das Modul prüft es serverseitig selbst. Es ist eine ausdrückliche, abschliessend aufgezählte Ausnahme von «ohne Zuweisung kein Zugriff» (Core-Konzept R14); alles nicht Aufgezählte bleibt verweigert. | Im Test |
+| GK2 | Zulässig ist es nur für Funktionen, die ausschliesslich eigene Daten der Person (eigene Einstellungen, eigene Beiträge ohne Personendaten Dritter im Inhalt) oder öffentliche Inhalte betreffen. Nie für Personendaten Dritter, nie für Daten eines Mandanten, nie für Verwaltung, Technik oder Kontrolle, und nie für eine Funktion, die eine Rolle oder einen Mandanten erzeugt (dafür gilt RO14). | Im Test |
+| GK3 | Gibt ein Grundrecht eine Angabe über die Person weiter (z. B. den Anzeigenamen zu einem Beitrag), nennt das Modul Empfängerkreis und Zweck, weist beim Einreichen darauf hin und bietet einen frei gewählten Anzeigenamen an. | Im Test |
+| GK4 | Es entspricht der Schutzklasse `normal`: kein Grundrecht, wo das Core-Konzept `privileged`, `sensitive`, `elevated`, Freigabe oder zweiten Faktor verlangt. | Im Test |
+| GK5 | Nur Personen mit aktivem Konto (bestätigt, nicht gesperrt). Nie Gäste, nie Servicekonten: Ein Servicekonto braucht für dieselbe Funktion ein Recht im Manifest mit Zuweisung. | Im Test |
+| GK6 | Ein Grundrecht ersetzt keine Zuweisung: Es öffnet nichts, wofür das Manifest ein Recht kennt, und wirkt weder in einer Organisation noch im Plattformkontext (Core-Konzept R45). | Im Test |
+| GK7 | Ausweis: Das Modul führt seine Grundrechte abschliessend im Steckbrief und in `docs/ROLLEN-RECHTE.md` (eigener Abschnitt) mit Bezeichnung und betroffenen Daten; sie sind in der Rechteübersicht der Oberfläche sichtbar. Ein Test hält die Liste fest; sie ist Teil der Datenschutzprüfung des Moduls. | Im Test |
+| GK8 | Die Instanz kann ein Grundrecht für alle Konten abschalten (privilegierte, protokollierte Einstellung). Einzelne Konten schliesst die Sperre des Kontos aus; sie wirkt serverseitig bei jedem Aufruf, auch für laufende Sitzungen und Token (mit Test). | Im Test |
+| GK9 | Die gewöhnliche Nutzung steht nicht im Sicherheitsprotokoll (Datenminimierung). Das Modul begrenzt die Menge (z. B. Beiträge und Exporte je Zeitraum); verweigerte Zugriffe und überschrittene Grenzen stehen im Sicherheitsprotokoll, mit Kennung statt Name, ebenso das Ab- und Einschalten nach GK8. | Im Test |
+| GK10 | Öffentliche Funktionen ohne Anmeldung bleiben davon getrennt (Core-Konzept, «Plattform- und Organisationsmodule»). | Im Test |
+
+**RO14 – Selbst gegründete Organisation**
+
+| Punkt | Regel | Status |
+| --- | --- | --- |
+| SG1 | Ein Modul kann vorsehen, dass ein aktives Personenkonto eine Organisation selbst gründet. Die gründende Person wird deren erste Organisations-Admin. Das ist eine geregelte Ausnahme zum Verbot der Vergabe an sich selbst und zum Verfahren für den ersten Organisations-Admin (Core-Konzept R6, E36, E54); sie ist zulässig, weil die Organisation bei der Gründung leer ist und niemand Zugriff auf Bestehendes erhält. | Im Test |
+| SG2 | Das Modul weist die Selbstgründung im Steckbrief aus. Ein Konto gründet höchstens eine Organisation; nach dem Löschen gilt eine Sperrfrist. Die Gründung verleiht nie eine Kontrollrolle (`governance.*`, Core-Konzept E47) und keine Fachrechte. | Im Test |
+| SG3 | Gründung und erste Zuweisung stehen im Sicherheitsprotokoll und in der Überprüfung der Zuweisungen. Danach gelten alle Regeln unverändert: weitere Admins nur durch Vergabe, Schutz des letzten Admins, jährliche Überprüfung. | Im Test |
+| SG4 | Mitglied wird nur, wer eine Einladung selbst annimmt und vorher sieht, wer einlädt. Einladungen sind in der Menge begrenzt und verfallen nach 14 Tagen. | Im Test |
+| SG5 | Eine selbst gegründete Organisation nimmt keine Konten ohne deren Zutun auf (keine Zuordnung über die E-Mail-Domain, keine automatische Aufnahme). Soll das möglich werden, braucht es vorher eine eigene Prüfung und entweder die Bestätigung der Gründung (O2) oder einen Nachweis über die Domain. | Im Test |
+| SG6 | Der Name ist frei wählbar und kann eine Schule oder Behörde vortäuschen. Selbst gegründete Organisationen sind deshalb als «nicht verifiziert» gekennzeichnet; es gibt eine Meldemöglichkeit, und die Rechteverwaltung der Plattform kann umbenennen oder sperren (protokolliert). | Im Test |
+| SG7 | Die Angabe, wer gegründet hat, wird mit der Löschung des Kontos anonymisiert. | Im Test |
+| SG8 | Betrieb mit Ident: Organisationen kommen dann aus Ident; ob und wie die Selbstgründung dort bleibt, ist ZU PRÜFEN vor dem Anschluss. | Offen |
+
+**RO13 – Fachliche Plattformrolle (leichte Stufe der Vergabe)**
+
+Unverändert bleibt: Jedes Recht der Plattform ist `privileged` und verlangt den zweiten Faktor und Protokoll
+(Core-Konzept E65), Gäste erhalten keine Plattformrechte (E64). Rechteverwaltung, Technik und Betriebsrolle der
+Plattform folgen dem Core-Konzept E41 ohne Abstriche. Die leichte Stufe betrifft nur die **Vergabe** einer Rolle.
+
+| Punkt | Regel | Status |
+| --- | --- | --- |
+| FP1 | Ein Modul kann eine Plattformrolle im Manifest als fachliche Plattformrolle kennzeichnen. Ohne Kennzeichnung gilt E41. | Im Test |
+| FP2 | Zulässig nur, wenn alle Rechte der Rolle fachlich sind (`category: functional`) und keines `sensitive`, `elevated`, mit Freigabe oder `system` ist. Keines öffnet Personendaten Dritter über den Anzeigenamen von Beitragenden hinaus, keines erlaubt Suche, Liste oder Export über Beitragende, keines löscht endgültig, und keines wirkt unmittelbar nach aussen (Veröffentlichen, offizielle Inhalte, Massenimport). Was das Schema prüfen kann, prüft es; den Rest hält die Datenschutzprüfung des Moduls je Rolle fest. | Im Test |
+| FP3 | Vergabe durch eine Person mit dem Plattformrecht der Rechteverwaltung des Moduls (selbst nach E41 vergeben), mit zweitem Faktor. Nie an die eigene Person, nie durch die begünstigte; eine zweite Person ist nicht nötig. Wer vergibt, hat kein Leserecht auf das Sicherheitsprotokoll. | Im Test |
+| FP4 | Die Person kann die Rolle selbst beantragen (Bewerbung mit Begründung). Der Antrag gibt keine Rechte. Die Begründung wird nach dem Entscheid innert einer festen Frist gelöscht; das Sicherheitsprotokoll führt Kennungen, keine Begründungstexte. | Im Test |
+| FP5 | Befristung höchstens 12 Monate, Überprüfung jährlich durch die Rechteverwaltung der Plattform, ohne Bestätigung Sperre nach 30 Tagen. | Im Test |
+| FP6 | Jede Vergabe wird dem Plattformbetrieb gemeldet, der sie nachträglich sichtet; so fällt auf, wenn sich zwei Personen der Rechteverwaltung gegenseitig Rollen geben. | Im Test |
+| FP7 | Vergabe, Verlängerung, Überprüfung, Sperre und Entzug stehen im Sicherheitsprotokoll. | Im Test |
+| FP8 | Servicekonten erhalten eine Plattformrolle immer nach E41, auch eine fachliche. | Im Test |
+| FP9 | Wer vergibt, erhält dadurch keine Fachrechte (Core-Konzept R6). Trägt dieselbe Person Rechteverwaltung und eine fachliche Rolle, hat ihr die fachliche Rolle jemand anderes gegeben. | Im Test |
+| FP10 | Bestehende Rollen werden auch in dieser Stufe nur als Vorschlag mit Ablaufdatum übernommen (RO10). | Im Test |
+
+**Anwendung im Glossary**
+
+| Punkt | Folge | Status |
+| --- | --- | --- |
+| Grundrechte | «Vorschläge einreichen», «Veröffentlichte Begriffe exportieren» und «Eigene Darstellung» sind Grundrechte nach RO12. Der Export enthält keine Angaben über Autorinnen und Autoren. | Offen |
+| Gründung | «Organisation gründen» folgt RO14, nicht RO12. | Offen |
+| Moderation | fachliche Plattformrolle nach RO13. Sie sieht von Einreichenden nur den Anzeigenamen; der Name wird nach Abschluss eines Vorschlags innert einer festen Frist gelöscht oder anonymisiert. | Offen |
+| Redaktion, Benutzerverwaltung, Servicekonten | Plattformrollen nach E41 | Offen |
+| Servicekonten, die Vorschläge einreichen | brauchen ein Recht im Manifest mit Zuweisung (GK5) | Offen |
+
+**Folgearbeiten** (je als Issue mit `triage`)
+
+| Wo | Inhalt | Status |
+| --- | --- | --- |
+| EduKSX-Core, Konzept | R14 um die Ausnahme der Grundrechte ergänzen; R6, E36 und E54 um die Selbstgründung; E41 und E82 um die fachliche Plattformrolle | Offen |
+| EduKSX-Core, Code | Kennzeichnung je Plattformrolle im Manifest; Vergabe, Fristen und Meldung nach FP3 bis FP6 | Offen |
+| EduKSX-Glossary #682 | Grundrechte ausweisen und abschaltbar machen, Mengengrenzen, Selbstgründung nach SG2 bis SG7, Auflage 11 im Register der Datenschutzauflagen anpassen | Offen |
+
 ## 9. Beispielmatrix: Glossary
 
 Übersetzung der heutigen Rechte des Glossary (`docs/KONZEPT-BENUTZER.md` dort) in das Schema; die Umstellung im
@@ -285,6 +378,9 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO9 | Plattformrollen ohne Ident | lokal im Core mit den Regeln aus E41 / erst mit Ident / fest in der Konfiguration | lokal im Core: erste Rolle per Installationsbefehl mit Auftragsreferenz, jede weitere mit zweiter Person, zweitem Faktor, höchstens 12 Monate und halbjährlicher Überprüfung (§8, P1–P6) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #292, #254); Ausgestaltung **In Arbeit** |
 | RO10 | Übernahme bestehender Rollen | als Vorschlag zur Bestätigung / direkt wirksam mit Auftrag / nur Anleitung | als Vorschlag ohne Geltungsbereich; der Organisations-Admin bestätigt und wählt den Geltungsbereich (§8, U1–U4) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #292, #254); Ausgestaltung **In Arbeit** |
 | RO11 | Halt im Betrieb mit Ident: wo liegen Recht, Person und Ablauf | Ablauf im Core, Recht und Person aus Ident / Ablauf zentral in Ident / jedes Modul selbst | Ablauf im Core beim Protokoll des Moduls, Ident vergibt das Recht, liefert die Kennung der Person und meldet die Mindestbesetzung; Halt auf dem Protokoll von Ident durch den Plattformbetrieb mit zweiter Betreiberperson (§8a, HI1–HI12) | BESCHLOSSEN 18.12.2026 (EduKSX-Ident #93), mit HI6 (nur das Schulpräsidium; ZU PRÜFEN #22) und HI11; Umsetzung offen |
+| RO12 | Rechte, die jedes angemeldete Konto hat | Recht des Moduls mit Leitplanken / Kontext `account` im Core / jetzt Modul, später Core | Recht des Moduls ausserhalb des Manifests, eng begrenzt und ausgewiesen (§8b, GK1–GK10) | BESCHLOSSEN 18.12.2026 (#262, Anlass EduKSX-Glossary #682); Ausgestaltung **Im Test** |
+| RO13 | Vergabe fachlicher Plattformrollen (Moderation, Redaktion im Glossary) | E41 ohne Abstriche / leichte Stufe nur ohne Aussenwirkung / leichte Stufe für alle fachlichen Rollen | leichte Stufe nur für Rollen ohne unmittelbare Aussenwirkung; eine Person der Rechteverwaltung vergibt, höchstens 12 Monate, jährliche Überprüfung (§8b, FP1–FP10) | BESCHLOSSEN 18.12.2026 (#262); ändert die Vergabe nach Core-Konzept E41 und E82 für gekennzeichnete Rollen; Ausgestaltung **Im Test** |
+| RO14 | Selbst gegründete Organisation | geregelte Ausnahme / Gründung mit Bestätigung / nur der Plattformbetrieb | gründende Person wird erste Admin der leeren Organisation, ohne Aufnahme fremder Konten (§8b, SG1–SG8) | BESCHLOSSEN 18.12.2026 (#262); SG8 ZU PRÜFEN; Ausgestaltung **Im Test** |
 
 ## 11. Verlauf
 
@@ -299,3 +395,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: RO8 – eigenes Recht `access.audit.hold` für den Halt, mit Bestätigung durch eine zweite Person (§8, #243).
 - 18.12.2026: RO9 und RO10 – Plattformrollen im lokalen Betrieb und Übernahme bestehender Rollen als Vorschlag (§8, #254).
 - 18.12.2026: RO11 – Abgrenzung von Ident und Core beim Halt im Betrieb mit Ident: Ablauf im Core, Recht und Person aus Ident (§8a, EduKSX-Ident #93).
+- 18.12.2026: RO12 bis RO14 – Grundrechte des Kontos als Recht des Moduls mit Leitplanken, leichte Stufe der Vergabe für fachliche Plattformrollen ohne Aussenwirkung, selbst gegründete Organisation als geregelte Ausnahme (§8b, #262).
