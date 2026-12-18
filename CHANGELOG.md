@@ -15,6 +15,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `pupil` und `relation` nicht mehr zu; sie werden nur über den Verweis auf die Zuweisung aufgelöst
   (`spec/v2/access-assignment`, dort unverändert erlaubt). Zwei ungültige Beispiele ergänzt, Festlegung SP15. Grundlage:
   Rollenkonzept im Core, E45 und E53. Der Core übernimmt das Schema mit `bin/spec.php update`.
+- **Design an die Entscheide zur Marke angeglichen (#89):** `KONZEPT-DESIGN.md` DS4 nennt die Marke links oben
+  (EduKSX-Wortmarke oder eigenes Logo der Instanz) und die abschaltbare Signatur (KONZEPT-MARKE M3, M4); neu DS38
+  «Module folgen dem UI-Konzept» (M0). PoC `poc/ident-zitadel` mit Farben aus `tokens.json`; Vorschaubild in
+  Dunkelblau und Orange (M5).
 
 ## [0.5.0] – 2026-12-18
 

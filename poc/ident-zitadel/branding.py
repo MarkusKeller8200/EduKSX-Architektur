@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """PoC (#36): EduKSX-Gestaltung für Login V2 – nur über Einstellungen und API, Zitadel bleibt unverändert (I10).
-Farben aus dem EduKSX-Icon-Set (Orange #FF8A00, Neutral #222222 / #F2F5F8), Logo und Icon aus
+Farben aus EduKSX-UI `tokens/tokens.json` (brand-orange, background, foreground, destructive-foreground; #89), Logo und Icon aus
 EduKSX-UI icons/png (eduksx-tile-light/-dark; einzige Quelle des Icon-Sets, auch im Paket @eduksx/ui). Aufruf: python3 branding.py <png-ordner>
 """
 import pathlib, sys, requests
@@ -13,8 +13,8 @@ json_h = {"Content-Type": "application/json"}
 
 # Farben, kein Zitadel-Wasserzeichen, Hell/Dunkel nach System
 s.put(f"{BASE}/admin/v1/policies/label", headers=json_h, json={
-    "primaryColor": "#FF8A00", "backgroundColor": "#FFFFFF", "warnColor": "#C62828", "fontColor": "#222222",
-    "primaryColorDark": "#FF8A00", "backgroundColorDark": "#1B1F24", "warnColorDark": "#FF6B6B", "fontColorDark": "#F2F5F8",
+    "primaryColor": "#FF8A00", "backgroundColor": "#FFFFFF", "warnColor": "#B71C1C", "fontColor": "#222222",
+    "primaryColorDark": "#FF8A00", "backgroundColorDark": "#151B24", "warnColorDark": "#FF8A80", "fontColorDark": "#F2F5F8",
     "hideLoginNameSuffix": True, "disableWatermark": True, "themeMode": "THEME_MODE_AUTO"}).raise_for_status()
 png = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 if png:
