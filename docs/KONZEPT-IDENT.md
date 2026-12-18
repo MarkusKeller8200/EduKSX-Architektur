@@ -112,12 +112,12 @@ Festlegung bei der Planung von Ident #36 (Vorschlag 18.12.2026, Status: Offen bi
 
 | Nr. | Punkt | Festlegung | Status |
 |---|---|---|---|
-| IA1 | Pfad | Wie in `spec/v2`: `GET /api/v1/access/state` und `GET /api/v1/access/assignments/{id}`, ohne Versionswechsel | Offen |
-| IA2 | Dienst-Token | Dienst-Token der Instanz (#91), Scopes `ident:access.state` und `ident:access.assignments` (wie `ident:accounts.status`). Das Modul kommt immer aus dem Token, nie aus einem Parameter; nur Organisationen, denen die Instanz zugeordnet ist. Fremde Organisationen werden ohne Unterschied in der Antwort abgewiesen | Offen |
-| IA3 | Protokoll `state` | Je Abruf nur Instanz, Organisation, `since`, Anzahl Einträge und Ergebnis; keine Kennungen von Personen | Offen |
-| IA4 | Protokoll `assignments` | Jeder Abruf mit Instanz, Organisation, Zuweisungs-ID und Ergebnis (E53); gleiche Frist wie das Sicherheitsprotokoll von Ident | Offen |
-| IA5 | Häufigkeit | Begrenzung je Instanz; ein Abgleich je Minute und Organisation (R18) liegt deutlich darunter | Offen |
-| IA6 | Verlauf | Aufgehobene Sperren und Einträge gelöschter Konten fallen aus dem Verlauf, sobald kein Token mehr gelten kann (Tokenlaufzeit plus 1 Minute); für ein älteres `since` liefert Ident den vollständigen Stand (`complete=true`) | Offen |
+| IA1 | Pfad | Wie in `spec/v2`: `GET /api/v1/access/state` und `GET /api/v1/access/assignments/{id}`, ohne Versionswechsel | Erledigt |
+| IA2 | Dienst-Token | Dienst-Token der Instanz (#91), Scopes `ident:access.state` und `ident:access.assignments` (wie `ident:accounts.status`). Das Modul kommt immer aus dem Token, nie aus einem Parameter; nur Organisationen, denen die Instanz zugeordnet ist. Fremde Organisationen werden ohne Unterschied in der Antwort abgewiesen | Erledigt |
+| IA3 | Protokoll `state` | Je Abruf nur Instanz, Organisation, `since`, Anzahl Einträge und Ergebnis; keine Kennungen von Personen | Erledigt |
+| IA4 | Protokoll `assignments` | Jeder Abruf mit Instanz, Organisation, Zuweisungs-ID und Ergebnis (E53); gleiche Frist wie das Sicherheitsprotokoll von Ident | Erledigt |
+| IA5 | Häufigkeit | Begrenzung je Instanz; ein Abgleich je Minute und Organisation (R18) liegt deutlich darunter | Erledigt |
+| IA6 | Verlauf | Aufgehobene Sperren und Einträge gelöschter Konten fallen aus dem Verlauf, sobald kein Token mehr gelten kann (Tokenlaufzeit plus 1 Minute); für ein älteres `since` liefert Ident den vollständigen Stand (`complete=true`) | Erledigt |
 | IA7 | Manifest der Rechte (E24, Entscheid Markus 18.12.2026) | Der Steckbrief ([`spec/v1/module-manifest`](../spec/v1/module-manifest.schema.json)) erhält das freiwillige Feld `access` (Berechtigungsmanifest Schema 2, abwärtsverträglich). Ident liest es beim Abruf des Steckbriefs, prüft es mit `Access\AccessManifest` aus eduksx/core und speichert es versioniert (Fingerabdruck F7). Der Core gibt es im Steckbrief aus (EduKSX-Core #344). Ohne `access` vergibt Ident für das Modul keine Funktionsrollen | Erledigt |
 
 Verpasste Löschung und Entzug (#245, BESCHLOSSEN 18.12.2026): dritte Schnittstelle `POST /api/v1/accounts/status`, mit
