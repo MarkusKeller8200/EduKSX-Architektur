@@ -9,7 +9,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Neu
 - **Kontaktmodell für `connect` (#126):** `docs/KONZEPT-CONNECT.md` beschreibt Kontakt, Personengruppe, Verbund,
   Zugehörigkeit, Beziehung, Kommunikationswege, Sperrvermerke und Stammdaten der Person (W1) und den Vorschlag, wie
-  andere Module Namen und Adressen erhalten (Auszug nach Bedarf, Abruf für den Rest; Entscheid offen).
+  andere Module Namen und Adressen erhalten (K3, Entscheid 18.12.2026: Auszug nach Bedarf, Abruf für den Rest).
 - **Prüfauftrag Datenschutz (#22):** `docs/PRUEFAUFTRAG-DATENSCHUTZ.md` sammelt die Fragen an die Fachperson (API C9,
   Fristen, Grenzfälle «erhöhter Schutz», Vorlagen des Kantons).
 

@@ -70,7 +70,7 @@ Massgebend für Tabellen und Felder ist die DBML-Datei; sie bleibt **Entwurf**, 
 - Zusatzfelder der Schule tragen ihre Datenklasse und das Merkmal an der Definition.
 - Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) folgen DB E4a.
 
-## 5. Wie andere Module Namen und Adressen erhalten (K3 – EMPFOHLEN, Entscheid OFFEN)
+## 5. Wie andere Module Namen und Adressen erhalten (K3 – BESCHLOSSEN 18.12.2026)
 
 Zur Wahl stehen der **Abruf** (das Modul fragt `connect` bei jedem Bedarf) und der **Auszug** (das Modul hält eine
 Kopie der Felder, die es braucht).
@@ -82,7 +82,7 @@ Kopie der Felder, die es braucht).
 | Ausfall von `connect` | Modul zeigt keine Namen | Modul arbeitet weiter |
 | Löschen und Berichtigen | ein Ort | jeder Auszug muss nachziehen |
 
-**Empfehlung: Auszug nach Bedarf, Abruf für den Rest.**
+**Entscheid 18.12.2026 (Kachel, #126): Auszug nach Bedarf, Abruf für den Rest.**
 
 1. Jedes Modul nennt im Steckbrief je Personengruppe die Felder, die es dauernd braucht, mit Zweck (`contact_fields`).
    Vorgabe ist der kleinste Satz: Anzeigename und Personengruppe. Mehr (z. B. Adresse für den Versand) nur mit Zweck.
@@ -100,7 +100,7 @@ Kopie der Felder, die es braucht).
 | Konzept | Befund | Status |
 | --- | --- | --- |
 | DB-Standard E2 (Schema je Modul) | kein Widerspruch: Die Tabellen liegen im Schema von `connect`; andere Module greifen nicht darauf zu | Erledigt 🟢 |
-| DB-Standard E3 (Personen nur als Referenz) | kein Widerspruch: Module halten `platform_id` bzw. `issuer` + `subject`; der Auszug nach §5 ist eine zweckgebundene Kopie über die API, kein gemeinsamer Zugriff | Im Test (hängt an K3) |
+| DB-Standard E3 (Personen nur als Referenz) | kein Widerspruch: Module halten `platform_id` bzw. `issuer` + `subject`; der Auszug nach §5 ist eine zweckgebundene Kopie über die API, kein gemeinsamer Zugriff | Erledigt 🟢 |
 | DB-Standard E4 / DB-E17 | nachgeführt: `connect` führt die Stammdaten der Organisation; Ausnahme `registry` und Stand vom 17.12.2026 vermerkt | Erledigt 🟢 |
 | MODULE-UEBERSICHT | Abschnitt `connect` verweist auf dieses Konzept; kein Widerspruch | Erledigt 🟢 |
 | KONZEPT-ROLLEN §2 (Personengruppen ohne Rechte) | kein Widerspruch (W6 übernommen) | Erledigt 🟢 |
@@ -110,7 +110,7 @@ Kopie der Felder, die es braucht).
 
 | Punkt | Wo geklärt | Status |
 | --- | --- | --- |
-| K3 Abruf oder Auszug | Entscheid Projektverantwortliche:r (#126) | Offen |
+| K3 Abruf oder Auszug | entschieden am 18.12.2026: Auszug nach Bedarf, Abruf für den Rest (#126) | Erledigt 🟢 |
 | UUID-Hoheit, ID-Zuordnung, Abgleich mit Fremdsystemen, Abgrenzung zu `licence` | #43 | Offen |
 | Übernahme der Stammdaten aus `registry` | #43 | Offen |
 | Geburtsdatum bei den Stammdaten der Person oder am Kontakt | #43 | Offen |
@@ -124,8 +124,9 @@ Kopie der Felder, die es braucht).
 | --- | --- | --- | --- |
 | K1 | Wer führt die Kontaktdaten | `connect`; Modell nach §3 (W1) | Richtung BESCHLOSSEN 28.11.2026; Beschreibung **Im Test** (#126) |
 | K2 | Datenklassen in `connect` | nichts «besonders schützenswert»; Grenzfälle mit Merkmal «erhöhter Schutz» | Richtung BESCHLOSSEN 28.11.2026 (W4); **Im Test** (#129) |
-| K3 | Wie andere Module Namen und Adressen erhalten | Auszug nach Bedarf, Abruf für den Rest | EMPFOHLEN; **Offen** |
+| K3 | Wie andere Module Namen und Adressen erhalten | Auszug nach Bedarf, Abruf für den Rest | BESCHLOSSEN 18.12.2026; Beschreibung **Im Test** (#126) |
 
 ## 9. Verlauf
 
 - 18.12.2026: Angelegt mit dem Kontaktmodell aus dem Entwurf vom 28.11.2026 (#126); übrige Teile offen (#43).
+- 18.12.2026: K3 entschieden – Auszug nach Bedarf, Abruf für den Rest.
