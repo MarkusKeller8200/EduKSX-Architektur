@@ -1,6 +1,6 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
-Stand: 17.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
+Stand: 18.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
 RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195).
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
 
@@ -163,6 +163,10 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
 - **Jährliche Rezertifizierung:** Der `admin` jeder Organisation bestätigt einmal im Jahr die Liste der Zuweisungen;
   nicht bestätigte Zuweisungen von `admin` und `*_sensitive` laufen nach [30 Tagen] ab. Bestätigung im Protokoll.
 - Die Matrix ist Teil des Nachweises für das ISMS der Schule (KONZEPT-DATENSCHUTZ-ZH §6).
+- **Export des Sicherheitsprotokolls (RO7, Im Test, #240):** Ansehen und Exportieren sind getrennte Rechte. Der
+  Export verlangt das eigene Recht `access.audit.export`; es ist privilegiert (zweiter Faktor), jeder Export steht im
+  Sicherheitsprotokoll, und ab Werk haben es nur Informationssicherheit und Datenschutz, nicht der `org_admin`. Die
+  Vorlage der `access.*`-Rechte führt das Core-Konzept (E27).
 
 ## 9. Beispielmatrix: Glossary
 
@@ -196,6 +200,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO4 | Minderjährige | Freigabe je Modul / vorerst kein Zugang / Eltern auch im Intranet | SuS nur eigene Daten, Eltern nur Kinder und nur über Portal, Freigabe je Modul; löst W7 | BESCHLOSSEN 25.11.2026 |
 | RO5 | Personengruppen | Werte wie Datenmodell / wie Edulog | ein Katalog, ergänzt um `employee` und `board_member`; Werte wie im Datenmodell mit Zuordnung zu Edulog; mehrere Gruppen je Person mit Zeitraum | BESCHLOSSEN 10.12.2026 (#130) |
 | RO6 | Kontakte je Modul | feste Regel / Empfehlung / keine | Modul erhält nur Kontakte der zugelassenen Personengruppen | BESCHLOSSEN 10.12.2026 (#130) |
+| RO7 | Export des Sicherheitsprotokolls | Leserecht genügt / eigenes Recht / eigenes Recht auch für Organisations-Admins | eigenes Recht `access.audit.export`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #240); Ausgestaltung **Im Test** |
 
 ## 11. Verlauf
 
@@ -205,3 +210,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 17.12.2026: An das Rollenkonzept im Core (Version 1.4) angeglichen: RO1 abgelöst, Geltungsbereiche und Stellvertretung
   verweisen auf das Core-Konzept (#195).
 - 18.12.2026: §5 um das Recht `*_protected` für das Merkmal «erhöhter Schutz» ergänzt (Entscheid 18.12.2026, #129).
+- 18.12.2026: RO7 – eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls (§8, #240).
