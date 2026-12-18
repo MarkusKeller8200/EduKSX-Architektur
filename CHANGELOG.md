@@ -6,7 +6,24 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Kontaktmodell für `connect` (#126):** `docs/KONZEPT-CONNECT.md` beschreibt Kontakt, Personengruppe, Verbund,
+  Zugehörigkeit, Beziehung, Kommunikationswege, Sperrvermerke und Stammdaten der Person (W1) und den Vorschlag, wie
+  andere Module Namen und Adressen erhalten (Auszug nach Bedarf, Abruf für den Rest; Entscheid offen).
+- **Prüfauftrag Datenschutz (#22):** `docs/PRUEFAUFTRAG-DATENSCHUTZ.md` sammelt die Fragen an die Fachperson (API C9,
+  Fristen, Grenzfälle «erhöhter Schutz», Vorlagen des Kantons).
+
 ### Geändert
+- **DB-Standard 1.6, im Test (#128, #129):** Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) sind
+  Tabellen mit Herkunft, Aktivierung je Organisation, Gültigkeit und Nachfolger (E4a, DB-E17 neu gefasst); Update-Weg in
+  `KONZEPT-SELBSTHOSTING.md` §4.2a, Quellen in `third-party.json`. Neu das Merkmal «erhöhter Schutz» zur Klasse
+  «personenbezogen» (B2a, DB-E21); heikle Felder stehen standardmässig nicht in Export, Suche und Schnittstellen
+  (DB-E22). DBML-Entwurf: Tabelle `reference_entry_states`.
+- **API-Standard 1.4, im Test (#129):** Felder mit `x-eduksx-protected` fehlen in Standardantworten, Suche, Abgleich
+  und MCP (C4, API-E39). `KONZEPT-ROLLEN.md` §5 und `KONZEPT-ANMELDUNG.md` §3 nennen die offenen Entscheide zu Recht
+  und zweitem Faktor.
+- **DSFA bzw. Vorabkontrolle (#169):** `docs/DATENSCHUTZ.md` hält fest, dass dieses Repository keine Personendaten
+  bearbeitet und die Pflicht je Modul beim öffentlichen Organ entsteht.
 - **Token nur mit Plattformrollen (#225):** `spec/v2/oidc-claims` verlangt neu `eduksx_roles` oder `eduksx_platform`
   statt immer `eduksx_roles`; `eduksx_orgs` ist nur mit `eduksx_roles` Pflicht. `eduksx_platform.actor` kennt nur
   `person` und `service`; beide Claims eines Tokens nennen dieselbe Art des Akteurs. Beispiele ergänzt, Festlegung

@@ -1,0 +1,48 @@
+# Prüfauftrag: Datenschutzregeln rechtlich gegenlesen (#22)
+
+Stand: 18.12.2026 · Verantwortlich: Markus Keller · Status: **ZU PRÜFEN** – die Fragen liegen vor; die Fachperson ist
+noch nicht bestimmt ([KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §7). Keine Rechtsberatung.
+
+Dieses Dokument ist die Unterlage für die Fachperson Datenschutz. Es sammelt alle Punkte, die in den Konzepten mit
+«ZU PRÜFEN (#22)» markiert sind, damit sie in einem Durchgang gelesen werden können. Geprüft wird vor dem ersten
+produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfristen im Glossary (EduKSX-Glossary #278).
+
+## 1. Was die Fachperson erhält
+
+- [API-Standard C9](KONZEPT-API-GUIDELINE.md) (Datenschutz nach DSGVO und IDG) und C4 (Datenklassen)
+- [DB-Standard](KONZEPT-DB-GUIDELINE.md) B2, B2a, B3, B7 bis B14
+- [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) und die Vorlage
+  [AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md)
+- [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) §7 (Minderjährige)
+
+## 2. Fragen
+
+| Nr. | Frage | Fundstelle | Vorschlag im Konzept | Rückmeldung | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Setzen die Regeln zu Zweck, Datenklassen, Verzeichnis, Auskunft (`/me/data-export`), Löschung, Datenort und Folgenabschätzung IDG (Kanton Zürich), DSG und DSGVO richtig um? | API C9 | wie beschrieben | – | Offen |
+| 2 | Frist der API-Protokolle | API C9 | 90 Tage | – | Offen |
+| 3 | Frist der Datenexporte (Download der Auskunft) | API C9 | 7 Tage | – | Offen |
+| 4 | Aufbewahrung der Historie, des Sicherheitsprotokolls und der Prüfpunkte | DB B9, DB-E15 | solange das Objekt besteht, 1 Jahr, 10 Jahre | – | Offen |
+| 5 | Löschen, Wiederherstellungsfrist und «anbieten, dann löschen»: Fristen und zuständiges Archiv je Unterlagenart | DB B3, DATENSCHUTZ-ZH §5 | Erinnerung nach 90 Tagen, nie stillschweigend löschen | – | Offen |
+| 6 | Zuordnung der Datenklassen zu den Stufen des Kantons | DATENSCHUTZ-ZH §2 (DZ1) | personenbezogen = intern, besonders schützenswert = vertraulich | – | Offen |
+| 7 | Grenzfälle mit Merkmal «erhöhter Schutz»: Sind AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht, Nationalität und Heimatort, Sprachen und Dolmetschbedarf, Freitext-Notizen richtig als «personenbezogen» eingestuft, oder sind einzelne besondere Personendaten nach § 3 Abs. 4 IDG? | DB B2a (#129) | personenbezogen mit Merkmal | – | Offen |
+| 8 | Gelten die AGB «Datenbearbeitung durch Dritte» für Gemeinden und Schulgemeinden unverändert? | DATENSCHUTZ-ZH §3 (DZ2) | unverändert übernehmen | – | Offen |
+| 9 | Verschlüsselung der Ablage und Trennung der Schlüssel vom Anbieter: Abgleich mit dem Leitfaden der DSB | DATENSCHUTZ-ZH §4, DB C2 | nach DB C2 | – | Offen |
+| 10 | Cloudflare vor Verwaltungsoberflächen des Betriebs | DATENSCHUTZ-ZH §4 (DZ3) | zulässig, keine Daten der Module | – | Offen |
+| 11 | Minderjährige: Altersgrenzen und Ende der Einsicht der Eltern | KONZEPT-ROLLEN §7 (RO4) | wie beschrieben | – | Offen |
+| 12 | Datenschutz-Folgenabschätzung und Vorabkontrolle: Reicht die Einschätzung je Modul, und wer reicht ein? | DB B10, [DATENSCHUTZ.md](DATENSCHUTZ.md) (#169) | DSFA je Modul, Einreichen durch das öffentliche Organ | – | Offen |
+| 13 | Löschfristen im Glossary | EduKSX-Glossary #278 | siehe dort | – | Offen |
+
+## 3. Ablauf
+
+| Schritt | Wer | Status |
+| --- | --- | --- |
+| Fachperson bestimmen (Datenschutzberatung der Schulgemeinde oder extern) und Termin festlegen | Projektverantwortliche:r | Offen |
+| Unterlagen nach §1 übergeben | Projektverantwortliche:r | Offen |
+| Rückmeldungen in der Spalte «Rückmeldung» festhalten, ohne Namen und ohne Personendaten | Projektverantwortliche:r bzw. Agent | Offen |
+| Standards nachführen (je Änderung ein Issue `konzept-anpassung`) | Agent nach Freigabe | Offen |
+| Vermerk «ZU PRÜFEN (#22)» in den Konzepten entfernen | Agent nach Freigabe | Offen |
+
+## 4. Verlauf
+
+- 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.
