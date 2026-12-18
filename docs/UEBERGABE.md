@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| RO9, KONZEPT-ROLLEN §8a | Vorschlag zur Abgrenzung: Ablauf im Core, Recht und Person aus Ident (HI1–HI12), durch den `privacy-reviewer` geprüft | Entscheid durch Projektverantwortliche:r (Abgrenzung, HI6, HI11) | Offen |
+| RO11, KONZEPT-ROLLEN §8a | Vorschlag zur Abgrenzung: Ablauf im Core, Recht und Person aus Ident (HI1–HI12), durch den `privacy-reviewer` geprüft | Entscheid durch Projektverantwortliche:r (Abgrenzung, HI6, HI11) | Offen |
 | Folge-Issues (EduKSX-Core, EduKSX-Ident) | in §8a aufgelistet | anlegen mit `triage` nach dem Entscheid | Offen |
 | Core-Konzept F83 a und c | – | Nachführung im Core nach dem Entscheid | Offen |
 
@@ -72,6 +72,7 @@ zuerst»). Der `privacy-reviewer` hat den Plan als «unbedenklich mit Auflagen»
 | #240 | KONZEPT-ROLLEN §8 und RO7: eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls | Abnahme; Umsetzung in EduKSX-Core #188 (dritter Teil) | Im Test |
 | #243 | KONZEPT-ROLLEN §8 und RO8: eigenes Recht `access.audit.hold` für den Halt, mit zweiter Person | Abnahme; Umsetzung in EduKSX-Core #188 | Im Test |
 | #250 | DB-Standard A7a Regel 8 und B9 (DB-E25): Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate | Abnahme; Umsetzung im Core (EduKSX-Core #188, #287) | Im Test |
+| #254 | KONZEPT-ROLLEN §8: Plattformrollen im lokalen Betrieb (RO9, P1–P6), Übernahme bestehender Rollen als Vorschlag (RO10, U1–U4) | Umsetzung im Core (EduKSX-Core #292); P6 (Übernahme nach Ident) offen | In Arbeit |
 
 - DB-Standard 1.6 und API-Standard 1.4 sind **im Test**, nicht beschlossen: Die Richtung stammt vom 28.11.2026 (W1, W3–W5),
   die Ausgestaltung ist EMPFOHLEN.
