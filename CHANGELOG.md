@@ -7,6 +7,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Bestandsabgleich für verpasste Lösch- und Entzugsereignisse (#245):** Entwurf `docs/KONZEPT-BESTANDSABGLEICH.md`
+  (Plan S3, Fall F7, Entscheid K3): Das Modul fragt täglich mit seinem eigenen Bestand bei Ident an
+  (`POST /api/v1/accounts/status`, nur Kennung und Status), wendet Abweichungen in zwei Schritten an (sofort sperren,
+  nach Bestätigung entziehen oder löschen) und hält bei auffällig vielen Abweichungen an. Geprüft durch den
+  `privacy-reviewer` («unbedenklich mit Auflagen», A1–A14 eingearbeitet). Entscheide BA1–BA16 noch nicht abgenommen;
+  Verweise in KONZEPT-PLATTFORM S3, KONZEPT-IDENT §2.2 und im Plan S3.
 - **Anzeige bei eingeschränkter Bearbeitung (#253):** DB-Standard B13 (EB1–EB8, DB-E29) und API-Standard C4: Anzeigename
   bleibt sichtbar, eigener offener Hinweis, Kennzeichen `meta.processing_restricted`; entschieden am 18.12.2026, im Test.
 - **Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247):** DB-Standard B2b: Sperrvermerke wirken unabhängig

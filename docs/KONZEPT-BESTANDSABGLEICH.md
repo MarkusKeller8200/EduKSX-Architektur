@@ -1,0 +1,263 @@
+# Konzept: Bestandsabgleich für verpasste Lösch- und Entzugsereignisse (#245)
+
+Stand: 18.12.2026 (Meilenstein 0.7.0) · Verantwortlich: Markus Keller · Status: **ENTWURF** – die Entscheide BA1–BA16
+sind **EMPFOHLEN** bzw. **OFFEN**, bis die projektverantwortliche Person sie abnimmt. BA8 (Frist 30 Tage) ist
+BESCHLOSSEN.
+
+Konkretisiert [Plattform S3 und S4](KONZEPT-PLATTFORM.md) und den Fall F7 aus
+[PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §1.1 (Entscheid K3 vom 18.12.2026). Ergänzt
+[KONZEPT-IDENT.md](KONZEPT-IDENT.md) §2.2. Auslöser ist EduKSX-Core #184; der Core baut den Abgleich erst nach diesem
+Konzept.
+
+**Verbindlichkeit:** Stufen nach [KONZEPT-VORLAGE.md](KONZEPT-VORLAGE.md). **Status je Punkt:** Offen, In Arbeit, Im
+Test, 🟢 Erledigt.
+
+## 1. Ziel
+
+Ein Modul legt ein Konto bei der ersten Anmeldung über Ident an (S3, I8). Sperre, Entzug der Zugehörigkeit und Löschung
+erfährt es danach über Ereignisse (S4). Geht ein Ereignis verloren, bleibt das Konto im Modul liegen:
+
+- Ident gibt die Zustellung nach neun Versuchen in rund 46 Stunden auf (Stand EduKSX-Ident, 18.12.2026).
+- Ein Modul, das beim Entstehen des Ereignisses nicht aktiv oder nicht abonniert war, erhält gar keines.
+- Nach dem Zurückspielen einer Datensicherung des Moduls sind Konten wieder da, deren Löschung Ident längst gemeldet hat.
+- Eine Instanz ohne eingehende Verbindungen (F11) erhält nie ein Ereignis.
+
+Für Sperren schliesst der Abgleich des Sperrstands diese Lücke (Rollenkonzept im Core R18, R38, E52). Für **Löschung**
+und **Entzug** fehlt ein Gegenstück. Dieses Konzept legt es fest: Das Modul prüft regelmässig, ob die Konten, die es
+aus Ident führt, dort noch bestehen und noch zur Organisation gehören, und holt verpasste Löschungen und Entzüge nach.
+
+**Auftrag:** Entscheid K3 vom 18.12.2026, Freigabe des Issues #245 am 18.12.2026. Frist gesperrter Konten im Modul:
+30 Tage (Entscheid vom 18.12.2026, wie in Ident).
+
+**Nichtziele:**
+
+- Kein Ersatz für Ereignisse. Sie bleiben der schnelle Weg; der Abgleich ist das Netz darunter.
+- Kein Abgleich von Profilangaben (Name, E-Mail). Dafür gilt K4 (Freigabeliste je Modul bei der Anmeldung).
+- Kein Abgleich von Rollen und Rechten. Sie kommen mit jedem Token neu, Sperren über den Sperrstand (E52).
+- Ident speichert nicht, welche Konten ein Modul führt oder gelöscht hat (K1 bleibt). Während eines Aufrufs sieht Ident
+  die angefragten Kennungen; mehr nicht.
+- Konten, die ein Modul lokal oder direkt über Entra ID oder Google führt (ohne Ident), sind nicht betroffen. Für sie
+  gibt es keine Stelle, gegen die abgeglichen werden könnte.
+- Kein Nachweis eines Löschbegehrens über alle Module hinweg (Auflage D7 bleibt offen).
+
+## 2. Ablauf
+
+```text
+Modul (Core)                                   Ident (Brücke)
+  │  1. sammelt eigene Paare (Subjekt, Organisation)
+  │     aus identity_links, nur Aussteller = Ident
+  │  2. POST /api/v1/accounts/status  ───────────►  3. prüft Dienst-Token und Scope,
+  │     höchstens 500 Paare je Aufruf                  prüft: Organisation gehört zu dieser Instanz
+  │                                                 4. schlägt jedes Paar nach,
+  │  ◄───────────────────────────────────────────      antwortet mit Status je Paar und Stand-Kennung,
+  │                                                    speichert die Anfrage nicht
+  │  5. prüft Aussteller und Stand-Kennung
+  │  6. Schritt 1 sofort: sperren (umkehrbar)
+  │  7. Schritt 2 nach Bestätigung: entziehen oder löschen, sofern die Notbremse nicht hält
+  │  8. hält jede Wirkung im Sicherheitsprotokoll fest (pseudonym)
+```
+
+1. Der Lauf startet im Modul, einmal täglich zu einer zufällig verschobenen Nachtzeit, dazu als Pflichtlauf nach dem
+   Zurückspielen einer Datensicherung.
+2. Ein Modul, das sich an die Regeln hält, fragt nur nach Paaren, die es selbst führt. Ident kann das nicht prüfen
+   (K1); das Restrisiko steht in §4.4.
+3. Ident antwortet je Paar mit genau einem von vier Werten. Das Modul wendet jede Abweichung in **zwei Schritten** an:
+   Schritt 1 sofort und umkehrbar, Schritt 2 erst, wenn ein weiterer Lauf frühestens 24 Stunden später denselben
+   Status mit derselben Stand-Kennung meldet (BA6).
+
+   | Status | Bedeutung in Ident | Schritt 1 (sofort) | Schritt 2 (nach Bestätigung) |
+   | --- | --- | --- | --- |
+   | `active` | Konto besteht, Zugehörigkeit zur Organisation bestätigt, dem Modul zugewiesen | keine Wirkung; eine Sperre aus Schritt 1 eines früheren Laufs wird aufgehoben | – |
+   | `unassigned` | Konto besteht, Zugehörigkeit bestätigt, aber in Ident keine Zuweisung zum Modul | führt das Modul für die Person eine eigene, lokale Zuweisung: keine Wirkung; sonst wie `removed` (BA10) | wie `removed` |
+   | `removed` | Konto besteht, aber keine bestätigte Zugehörigkeit zu dieser Organisation; ebenso, wenn die Organisation nicht mehr besteht oder nicht zur Instanz gehört | Zugehörigkeit ruht: kein Zugriff auf diese Organisation, Sitzungen dort beendet | wie ein verpasstes `ident.membership.removed`: Zugehörigkeit entfernen; ohne weitere Zugehörigkeit bleibt das Konto gesperrt und wird nach 30 Tagen gelöscht (K2, BA8) |
+   | `unknown` | kein Konto zu Aussteller und Subjekt | Konto gesperrt, alle Sitzungen beendet | wie ein verpasstes `ident.user.deleted`: Löschung nach dem Löschkonzept des Moduls |
+
+4. Ident kann «gelöscht» und «nie gekannt» nicht unterscheiden: Nach der Löschung bleibt dort nur die interne Konto-ID
+   im Löschregister, kein Subjekt. Das ist gewollt (Datenminimierung) und genügt, weil ein Modul jedes Subjekt aus
+   einem geprüften Token von Ident kennt. `unknown` heisst für das Modul darum «gelöscht».
+5. Weichen in einem Lauf ungewöhnlich viele Paare neu ab, hält die Notbremse Schritt 2 zurück und meldet es dem
+   Betrieb. Schritt 1 gilt trotzdem (BA7).
+6. Die Meldung endgültig nicht zugestellter Ereignisse an den Betrieb (K7, EduKSX-Ident #88) bleibt nötig. Der
+   Abgleich ersetzt sie nicht.
+
+## 3. Entscheide
+
+| Nr. | Frage | Optionen | Entscheid | Stufe | Status |
+| --- | --- | --- | --- | --- | --- |
+| BA1 | Richtung | A: Modul fragt mit seinem Bestand an / B: Ident liefert die Liste aller zugewiesenen Personen / C: Ident führt eine Liste der Löschungen und Entzüge seit einem Stand | **A.** B gäbe dem Modul Kennungen von Personen, die sich nie angemeldet haben (gegen D2). C zwänge Ident, Subjekte gelöschter Personen aufzubewahren. A überträgt in beide Richtungen am wenigsten und läuft nur ausgehend (F11) | EMPFOHLEN | Offen |
+| BA2 | Schnittstelle | `GET` mit Kennungen in der Adresse / `POST` mit Kennungen im Inhalt | `POST /api/v1/accounts/status` in Ident. `POST`, obwohl nur gelesen wird: Subjekte dürfen nicht in Adressen und damit nicht in Zugriffsprotokollen stehen (D4). Der Aufruf ändert in Ident nichts und ist beliebig wiederholbar. Feldliste in §4.1 | EMPFOHLEN | Offen |
+| BA3 | Feldliste | – | Abschliessend (D1): Anfrage Aussteller, Subjekt, Organisation; Antwort Aussteller, Stand-Kennung, Zeitpunkt der Antwort, je Paar dieselben Kennungen und der Status. Keine Rollen, keine Namen, keine Zeitpunkte zu Personen, kein Grund | EMPFOHLEN | Offen |
+| BA4 | Takt | stündlich / täglich / wöchentlich | **Täglich**, Startzeit je Instanz zufällig zwischen 01:00 und 05:00 Uhr verschoben. Ein verpasster Lauf wird beim nächsten Start nachgeholt. Für Instanzen ohne eingehende Verbindungen siehe BA13 | EMPFOHLEN | Offen |
+| BA5 | Anmeldung des Moduls | Token der Person / Dienst-Token | Nur **Dienst-Token** gegenüber Ident (S2), eigener Scope `ident:accounts.status`, je **Instanz** eines Moduls ein eigenes Token. Kein Abruf durch Personen, keine Oberfläche. Ident leitet Modul und Instanz aus dem Token ab, nie aus der Anfrage (D4). Ablage als Geheimnis, Ablaufdatum, Wechsel und Sperre wie in S2 | EMPFOHLEN | Offen |
+| BA6 | Wirkung einer Abweichung | sofort ausführen / in zwei Schritten / wie Entzug mit 30 Tagen | **Zwei Schritte** für `unknown`, `removed` und `unassigned`: sofort sperren, ausführen nach Bestätigung frühestens 24 Stunden später. Löschung und Entzug sind nicht umkehrbar; ein falsch eingestellter Aussteller, eine falsche Adresse von Ident, ein Fehler in der Zuordnung oder ein zurückgespielter Stand würden sonst zu Unrecht löschen. 30 Tage wären für eine verlangte Löschung zu lang | EMPFOHLEN | Offen |
+| BA7 | Notbremse | keine / Schwellenwerte | Die Notbremse zählt nur **neue** Abweichungen eines Laufs, `unknown` strenger als die andern: Sie hält, wenn mehr als 2 Paare und mehr als 1 Prozent neu `unknown` sind, oder mehr als 5 Paare und mehr als 5 Prozent neu `removed` oder `unassigned`. Sie hält nur Schritt 2 zurück; die Sperren aus Schritt 1 gelten sofort. Die Werte sind je Modul einstellbar, höchstens bis zum Vierfachen; abschalten lässt sie sich nicht. Die Schwelle ist eine Faustregel, kein Beweis: Kleine Bestände schützt vor allem BA6, grosse zusätzlich die Stand-Kennung (BA15) | EMPFOHLEN | Offen |
+| BA8 | Frist gesperrter Konten ohne Zugehörigkeit | – | **30 Tage**, wie in Ident (K6) | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
+| BA9 | Organisation und Instanz | Ident beantwortet jedes Paar / nur Organisationen der anfragenden Instanz | Ident antwortet anders als `removed` nur für Organisationen, die bei Ident dieser **Instanz** des Moduls zugeordnet sind. «Die Organisation nutzt das Modul» genügt nicht: Sonst könnte die Instanz einer Schule Paare einer andern Schule abfragen, die dasselbe Modul anderswo nutzt. Voraussetzung: Ident führt die Zuordnung Instanz zu Organisation (fehlt heute, auch für E52 nötig) | EMPFOHLEN | Offen |
+| BA10 | Person ohne Zuweisung zum Modul | zählt als `active` / zählt als `removed` / eigener Status, das Modul entscheidet | **Eigener Status `unassigned`.** Nur das Modul weiss, ob es für die Person eine lokale Zuweisung führt (Rollenkonzept im Core). Ohne lokale Zuweisung gilt der Fall wie `removed`: Im Modul liegt kein Konto einer Person, die ihm nicht zugewiesen ist (D2, S3) | EMPFOHLEN | Offen |
+| BA11 | Protokoll | – | Ident protokolliert je Aufruf nur Instanz, Zeitpunkt, Anzahl Paare und Anzahl je Status; keine Subjekte, kein Inhalt der Anfrage, auch nicht in Fehlerantworten, im vorgeschalteten Proxy oder in der Fehlererfassung. Ident speichert nicht, welche Instanz nach welcher Person gefragt hat. Das Modul protokolliert je Lauf die Zahlen und je Wirkung einen Eintrag im Sicherheitsprotokoll mit pseudonymer Kennung, wie beim Ereignis (D3, D4) | EMPFOHLEN | Offen |
+| BA12 | Ident nicht erreichbar, Antwort ungültig | – | Der Lauf ändert nichts und wird wiederholt. Ungültig ist eine Antwort, die nicht genau die gefragten Paare, einen andern Aussteller oder keine Stand-Kennung enthält. Nach drei Tagen ohne erfolgreichen Lauf meldet das Modul es dem Betrieb (Kennzahl, ohne Personendaten); nach sieben Tagen gilt die Eskalation aus BA16 | EMPFOHLEN | Offen |
+| BA13 | Instanz ohne eingehende Verbindungen (F11) | eigener Weg / derselbe Abgleich | Derselbe Abgleich, er läuft nur ausgehend. Weil dort kein Ereignis und kein Back-Channel-Logout ankommt, läuft er **stündlich**; die Bestätigung für Schritt 2 bleibt bei 24 Stunden. Sperre und Sitzungsende wirken damit nach höchstens einer Stunde | EMPFOHLEN | Offen |
+| BA14 | Schema | im Konzept / in `spec/` | Anfrage und Antwort als `spec/v2/account-status-request.schema.json` und `spec/v2/account-status.schema.json` mit Beispielen, sobald BA1–BA3 und BA10 abgenommen sind | EMPFOHLEN | Offen |
+| BA15 | Zurückgespielter oder falscher Stand in Ident | nur Bestätigung nach 24 Stunden / zusätzlich Stand-Kennung | Die Antwort trägt eine **Stand-Kennung** ohne Personenbezug (`state_id`). Ident erzeugt sie bei der Einrichtung und nach jedem Zurückspielen seiner Daten neu. Ändert sie sich, wendet das Modul in diesem Lauf nichts an, hebt auch keine Sperre auf, meldet es dem Betrieb und beginnt die Bestätigungen neu. Ident schaltet den Endpunkt nach einem Zurückspielen erst wieder ein, wenn sein Löschregister angewendet ist (EduKSX-Ident #84) | EMPFOHLEN | Offen |
+| BA16 | Angehaltener Lauf: wer entscheidet, bis wann | Betrieb allein / Betrieb nach Rücksprache mit der Organisation / die Organisation | Vorschlag: Der **Betrieb** gibt frei oder verwirft, nach Rücksprache mit der verantwortlichen Stelle der betroffenen Organisation; er sieht dabei nur Zahlen je Organisation, keine Personen. Frist **7 Tage** ab dem Anhalten, danach Meldung an die projektverantwortliche Person. Freigabe, Verwerfen und jede Änderung der Schwellen stehen mit handelnder Person und Grund im Sicherheitsprotokoll. Ein verworfener Lauf hält dieselben Paare nicht still zurück: Sie zählen beim nächsten Lauf wieder | OFFEN | Offen |
+
+## 4. Umsetzung
+
+### 4.1 Schnittstelle in Ident
+
+`POST /api/v1/accounts/status`, `Authorization: Bearer <Dienst-Token>`, Scope `ident:accounts.status`.
+
+Anfrage:
+
+| Feld | Typ | Inhalt |
+| --- | --- | --- |
+| `issuer` | Adresse | Aussteller, unter dem das Modul die Subjekte führt; muss der Aussteller von Ident sein, sonst `422` |
+| `accounts` | Liste, 1 bis 500 Einträge | je Eintrag `subject` (das `sub` aus dem Token) und `organization_id` (UUID) |
+
+Antwort `200`:
+
+| Feld | Typ | Inhalt |
+| --- | --- | --- |
+| `issuer` | Adresse | Aussteller, für den Ident geantwortet hat; das Modul vergleicht ihn mit dem eigenen |
+| `state_id` | UUID | Stand-Kennung von Ident (BA15), ohne Personenbezug |
+| `generated_at` | Zeitpunkt (UTC) | Zeitpunkt der Antwort, kein Zeitpunkt zu einer Person |
+| `accounts` | Liste | je angefragtes Paar genau ein Eintrag mit `subject`, `organization_id` und `status` (`active`, `unassigned`, `removed`, `unknown`) |
+
+Regeln:
+
+- Zusätzliche Felder sind verboten (`additionalProperties: false`, SP7). Status: Offen.
+- Ident antwortet nur vollständig oder mit einem Fehler nach dem API-Standard (`401`, `403`, `422`, `429`); eine
+  Teilantwort gibt es nicht. Fehlerantworten nennen kein Subjekt und geben den Inhalt der Anfrage nicht zurück.
+  Status: Offen.
+- Mengenbegrenzung je Dienst-Token, ausgerichtet am Bestand der Instanz: Mehr als ein vollständiger Durchgang je
+  Stunde ist nicht nötig. Status: Offen.
+- Ident zählt je Instanz den Anteil `unknown` und warnt den Betrieb bei einem auffällig hohen Wert (Hinweis auf
+  Ausprobieren von Kennungen), ohne Personendaten. Status: Offen.
+- Ein vorläufig angelegtes, nie verknüpftes Konto in Ident hat kein Subjekt und kann nicht angefragt werden. Status:
+  Offen.
+- **Voraussetzungen in Ident, die heute fehlen:** Prüfung von Dienst-Tokens je Instanz (dieselbe wie für
+  `GET /api/v1/access/state`, E52), die Zuordnung Instanz zu Organisation (BA9), die Stand-Kennung (BA15) und das
+  angewendete Löschregister nach einem Zurückspielen (EduKSX-Ident #84). Ohne sie wird der Endpunkt nicht
+  eingeschaltet. Status: Offen.
+
+### 4.2 Lauf im Modul (`eduksx/core`)
+
+- Quelle sind die Verknüpfungen `identity_links` mit dem Aussteller von Ident und die Zugehörigkeiten dieser Konten.
+  Konten anderer Aussteller und lokale Konten bleiben unberührt. Status: Offen.
+- Der Lauf arbeitet in Blöcken von höchstens 500 Paaren, sammelt alle Antworten, prüft Aussteller und Stand-Kennung
+  und wendet erst danach an. Status: Offen.
+- Schritt 1 setzt einen eigenen Vermerk am Konto bzw. an der Zugehörigkeit, mit Status und Zeitpunkt des Laufs. Meldet
+  ein späterer Lauf `active` mit unveränderter Stand-Kennung, hebt das Modul nur diesen Vermerk auf, nie eine andere
+  Sperre. Status: Offen.
+- Schritt 2 nutzt dieselben Wege wie die Ereignisse (Entzug nach K2, Löschung nach dem Löschkonzept des Moduls mit
+  Löschregister, samt Zwischenspeichern, Exporten und der Regel für Sicherungen, D3), damit es nur einen Code für
+  Löschung und Entzug gibt. Status: Offen.
+- Sicherheitsprotokoll: dieselben Ereignisnamen wie beim Ereignis aus Ident, dazu die Herkunft «Bestandsabgleich»;
+  feste Feldliste, nie das Subjekt. Status: Offen.
+- Kennzahlen ohne Personendaten für `/metrics`: Zeitpunkt des letzten erfolgreichen Laufs, Anzahl je Status, «Lauf
+  angehalten seit», Anzahl offener Bestätigungen. Status: Offen.
+- **Pflichtlauf nach dem Zurückspielen** einer Datensicherung des Moduls: Zuerst gilt das Löschregister des Moduls
+  (DB-Standard B3), dann der Lauf. Bis er einmal erfolgreich war, bleibt die Anmeldung über Ident gesperrt;
+  Notfallkonten bleiben. Schritt 1 genügt für die Wiederaufnahme, auch wenn die Notbremse Schritt 2 hält. Status: Offen.
+- Schalter je Modul: Der Lauf ist nur aktiv, wenn die Anmeldung über Ident eingeschaltet und das Dienst-Token
+  hinterlegt ist. Ist die Anmeldung über Ident eingeschaltet, der Lauf aber nicht eingerichtet, meldet es die
+  Systemprüfung. Status: Offen.
+
+### 4.3 Fristen im Überblick
+
+Die Werte gelten für den ungestörten Ablauf. Hält die Notbremse oder ist Ident nicht erreichbar, gelten die Fristen aus
+BA12 und BA16; die Sperre aus Schritt 1 wirkt auch dann.
+
+| Fall | Wirkt im ungestörten Ablauf nach höchstens | Status |
+| --- | --- | --- |
+| Sperre (Ereignis verpasst) | 1 Minute über den Sperrstand (E52), nicht Teil dieses Konzepts | Im Test |
+| Entzug (Ereignis verpasst) | rund 28 Stunden bis zum Ruhen der Zugehörigkeit, rund 52 Stunden bis zum Entzug; Löschung des Kontos ohne Zugehörigkeit 30 Tage danach | Offen |
+| Löschung (Ereignis verpasst) | rund 28 Stunden bis zur Sperre, rund 52 Stunden bis zur Löschung | Offen |
+| Instanz ohne eingehende Verbindungen | 1 Stunde bis zur Sperre, rund 25 Stunden bis zu Entzug oder Löschung | Offen |
+| Zurückgespielte Datensicherung des Moduls | Sperre mit dem Pflichtlauf vor der Wiederaufnahme, Löschung nach der Bestätigung 24 Stunden später | Offen |
+| Angehaltener Lauf | Entscheid innert 7 Tagen, danach Eskalation (BA16) | Offen |
+
+Die Stundenwerte ergeben sich aus dem Tagestakt und dem Fenster von vier Stunden für den Start (BA4).
+
+### 4.4 Sicherheit und Datenschutz
+
+Rechtsgrundlagen, Fristen und die Frage der Vorabkontrolle entscheidet die projektverantwortliche Person; sie sind
+hier nicht geprüft (§4.5).
+
+- **Datenminimierung (D1):** Übertragen werden nur Kennungen, die beide Seiten schon führen. Subjekte sind pseudonym,
+  bleiben aber Personendaten. Status: Offen.
+- **Was Ident neu erfährt:** dass eine Instanz ein Konto zu einem Subjekt führt, die Person sich dort also mindestens
+  einmal angemeldet hat. Ident erfährt das nur für die Dauer des Aufrufs und darf es weder speichern noch
+  protokollieren noch auswerten (BA11). Status: Offen.
+- **Was das Modul neu erfährt:** über eigene Konten, ob sie noch bestehen, zur Organisation gehören und dem Modul
+  zugewiesen sind. BA9 verhindert Rückschlüsse auf fremde Organisationen. Status: Offen.
+- **Restrisiko Abfrage:** Ident kann nicht prüfen, ob eine Instanz ein angefragtes Paar wirklich führt (K1). Wer das
+  Dienst-Token besitzt, kann für Subjekte, die er kennt oder errät, Bestand und Zugehörigkeit in den Organisationen
+  der eigenen Instanz abfragen, auch für Personen, die sich dort nie angemeldet haben. Dagegen stehen: zufällige,
+  nicht erratbare Subjekte, eigener Scope, Token je Instanz als Geheimnis mit Ablaufdatum, Mengenbegrenzung und die
+  Warnung bei hohem Anteil `unknown` (§4.1). Das Restrisiko ist zu tragen oder BA1 neu zu entscheiden. Status: Offen.
+- **Falsche Löschung gegen verspätete Löschung:** zwei Schritte (BA6), Notbremse (BA7) und Stand-Kennung (BA15)
+  schützen vor der falschen Löschung; die Sperre in Schritt 1, die Fristen aus BA12 und BA16 und die Kennzahl «Lauf
+  angehalten seit» verhindern, dass eine Löschung unbemerkt liegen bleibt. Status: Offen.
+- **Wechsel der Kennung einer Person** (D7) ist nicht geregelt: Erhält eine Person in Ident ein neues Subjekt, meldet
+  der Abgleich das alte als `unknown`, und das Modul löscht das Konto. Vor der Umsetzung ist zu klären, ob Zitadel das
+  Subjekt in allen vorgesehenen Abläufen stabil hält. Status: Offen.
+- **Zurückgespielter Stand in Ident:** Die Stand-Kennung wechselt, das Modul wendet nichts an (BA15). Dass Ident nach
+  dem Zurückspielen gelöschte Konten wieder als `active` meldet, verhindert nur sein angewendetes Löschregister
+  (EduKSX-Ident #84); darum ist es Voraussetzung. Status: Offen.
+- **Instanz ohne eingehende Verbindungen (F11):** Der Abgleich schliesst die Lücke aus Auflage D3 für Konten und
+  Sitzungen (BA13). Das Dienst-Token liegt dort ausserhalb unseres Betriebs; darum Token je Instanz (BA5, BA9). Heute
+  gibt es beim Selbst-Hosting kein Ident (Plattform S1). Status: Offen.
+- **Lokale Löschungen im Modul** kennt Ident nicht. Der Abgleich ersetzt das Löschregister des Moduls nicht
+  (DB-Standard B3). Status: Offen.
+- **Betrieb:** Der vorgeschaltete Proxy, eine allfällige Filterstufe und die Fehlererfassung halten den Inhalt der
+  Anfrage nicht fest (Vorgabe für MarKusSX-Operation, mit Test). Status: Offen.
+- **Tests:** nur erfundene Kennungen; Fälle je Status, beide Schritte, Notbremse mit Freigabe und Verwerfen, Wechsel
+  der Stand-Kennung, ungültige Antwort, Ident nicht erreichbar, Pflichtlauf, Aufhebung nur der eigenen Sperre, kein
+  Subjekt in Protokollen, Fehlerantworten und Kennzahlen. Status: Offen.
+
+### 4.5 Auflagen aus der Datenschutzprüfung (18.12.2026)
+
+Der `privacy-reviewer` hat den Entwurf am 18.12.2026 geprüft: **«unbedenklich mit Auflagen»**. Das ist keine
+Rechtsauskunft und keine Freigabe der Umsetzung; die Umsetzungspläne in Ident und Core werden erneut geprüft.
+
+| Nr. | Auflage | Eingearbeitet in | Status |
+| --- | --- | --- | --- |
+| A1 | Notbremse greift bei kleinen und grossen Beständen nicht: `unknown` getrennt und strenger zählen, nur neue Abweichungen | BA7 | Im Test |
+| A2 | Notbremse und Ausfall dürfen Löschungen nicht unbefristet blockieren: Sperre immer sofort, Frist, Eskalation, Kennzahl, Protokoll, Grenzen der Schwellen, Zuständigkeit | BA7, BA12, BA16, §4.3 | Im Test; Zuständigkeit BA16 Offen |
+| A3 | 24 Stunden schützen nicht vor längeren Störungen in Ident: Stand-Kennung, Aussteller in der Antwort | BA15, §4.1 | Im Test |
+| A4 | Zuordnung je Instanz statt je Modul | BA5, BA9 | Im Test |
+| A5 | Abfrage bleibt ein Restrisiko: benennen und entscheiden lassen, Mengenbegrenzung, Warnung, Token als Geheimnis | §2, §4.1, §4.4 | Im Test; Entscheid Offen |
+| A6 | Konto ohne Zuweisung zum Modul darf nicht unbefristet liegen bleiben (D2, S3) | BA10 | Im Test; Entscheid Offen |
+| A7 | Entzug aus dem Abgleich nicht sofort unumkehrbar | BA6 (zwei Schritte auch für `removed`) | Im Test |
+| A8 | Abhängigkeit vom Löschregister in Ident (EduKSX-Ident #84) | BA15, §4.1 | Im Test |
+| A9 | Inhalt der Anfrage ausserhalb der Anwendung (Proxy, Fehlererfassung, `422`) | BA11, §4.1, §4.4 | Im Test |
+| A10 | Pflichtlauf nach dem Zurückspielen: Verhalten bei Ausfall und Notbremse | §4.2 | Im Test |
+| A11 | F11: Sitzungsende auch bei `removed`, kürzerer Takt; D3 umfasst auch Sicherungen, Exporte, Zwischenspeicher | BA13, §2, §4.2 | Im Test |
+| A12 | Widersprüche im Text (Zeitpunkt in der Antwort, «keine Rückmeldung») | BA3, §1, §4.1 | 🟢 Erledigt |
+| A13 | Subjekte bleiben Personendaten | §4.4 | 🟢 Erledigt |
+| A14 | Meldung nicht zugestellter Ereignisse bleibt nötig (K7, EduKSX-Ident #88) | §2 | 🟢 Erledigt |
+
+**Hinweise an die projektverantwortliche Person (ZU PRÜFEN, nicht entschieden):** Aufgabe und Rechtsgrundlage der
+Abfrage, Zweckbindung der Anfragedaten bei Ident, Nachtrag in der Folgenabschätzung je Modul und die Frage der
+Vorabkontrolle. Nicht prüfbar waren der Code von Ident und Core, Proxy- und Protokolleinstellungen im Betrieb, die
+Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel. Status: Offen.
+
+## 5. Issues
+
+| Issue | Inhalt | Status |
+| --- | --- | --- |
+| #245 | dieses Konzept | In Arbeit |
+| #258 | Schema `spec/v2/account-status` (BA14) | Offen (`triage`) |
+| EduKSX-Ident #91 | Dienst-Tokens je Instanz, Zuordnung Instanz zu Organisation (BA5, BA9) | Offen (`triage`) |
+| EduKSX-Ident #92 | Endpunkt `POST /api/v1/accounts/status` | Offen (`triage`) |
+| EduKSX-Ident #84 | Löschregister nach Wiederherstellung anwenden (Voraussetzung, BA15) | Offen (`triage`) |
+| EduKSX-Ident #88 | Nicht zugestellte Ereignisse dem Betrieb melden (K7, bleibt nötig) | Offen |
+| EduKSX-Core #310 | Lauf im Modul: zwei Schritte, Notbremse, Pflichtlauf | Offen (`triage`) |
+| MarKusSX-Operation #212 | Inhalt der Anfragen nirgends festhalten (A9) | Offen (`triage`) |
+
+## 6. Verlauf
+
+- 18.12.2026: Konzept angelegt (#245), BA8 beschlossen. Prüfung durch den `privacy-reviewer`: «unbedenklich mit
+  Auflagen» (A1–A14), eingearbeitet: zwei Schritte für alle Abweichungen, Notbremse neu gefasst, Stand-Kennung,
+  Zuordnung je Instanz, Status `unassigned`, Fristen und Zuständigkeit bei angehaltenem Lauf (BA15, BA16).
