@@ -30,7 +30,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - **Ident, Auflage Z2 (EduKSX-Ident #62):** `docs/VERGLEICH-BRUECKE-AUSFALL-2026-12.md` vergleicht vier Varianten für
   die Anmeldung bei Ausfall der Brücke (zwei Instanzen, Zwischenspeicher, ohne Claims, beides) und legt das Verhalten bei
-  Sperren dar. Empfehlung: zwei Instanzen ohne Zwischenspeicher. Entscheid offen. Status: Im Test.
+  Sperren dar. **Entscheid 18.12.2026: zwei Instanzen ohne Zwischenspeicher**, Massnahmen B1–B8.
 - **Anmeldung, AN6 (EduKSX-Core #162, Entscheid 17.12.2026):** `KONZEPT-ANMELDUNG.md` §4 nennt die Schärfungen der
   föderierten Anmeldung aus dem Plan zum OIDC-Client (einmalige `state`/`nonce`, feste Algorithmen, Prüfung von `tid`,
   Bestätigung der Verknüpfung, Feldliste des Sicherheitsprotokolls, Reihenfolge beim Abmelden).

@@ -1,7 +1,7 @@
 # Ident: Anmeldung bei Ausfall der Brücke (Auflage Z2)
 
 **Stand:** 18.12.2026 (EduKSX-Ident #62, Auflage Z2 aus [VERGLEICH-IDENT-2026-12.md](VERGLEICH-IDENT-2026-12.md), #191).
-**Entscheid:** offen, liegt bei Projektverantwortliche:r. Umgesetzt wird erst danach.
+**Entscheid 18.12.2026:** V1, zwei Instanzen der Brücke ohne Zwischenspeicher (§8). Umsetzung nach den Massnahmen B1–B8.
 
 **Status je Punkt:** Offen, In Arbeit, Im Test, 🟢 Erledigt.
 
@@ -140,7 +140,7 @@ gesperrtes Konto erhält auch dann kein Token») sind mit V1 auf test prüfbar, 
 
 | Punkt | Entscheid | Status |
 | --- | --- | --- |
-| Variante für Z2 | offen (Empfehlung V1) | Offen |
+| Variante für Z2 | **V1: zwei Instanzen der Brücke, kein Zwischenspeicher; stehen beide, gibt es keine Anmeldung** (Entscheid Projektverantwortliche:r, 18.12.2026). V2, V3 und V4 sind verworfen | 🟢 Erledigt |
 
 ## 9. Quellen
 

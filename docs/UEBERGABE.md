@@ -45,8 +45,8 @@ danach wird er geschlossen.
 ## Nachtrag 18.12.2026: Brücke bei Ausfall (EduKSX-Ident #62, Z2)
 
 - [VERGLEICH-BRUECKE-AUSFALL-2026-12.md](VERGLEICH-BRUECKE-AUSFALL-2026-12.md): vier Varianten, Empfehlung zwei Instanzen
-  ohne Zwischenspeicher, Massnahmen B1–B8. Entscheid von Projektverantwortliche:r offen; Umsetzung erst danach.
-  Status: Im Test.
+  ohne Zwischenspeicher, Massnahmen B1–B8. **Entscheid 18.12.2026: V1.** Umsetzung in EduKSX-Ident #62 (B2, B4, B5,
+  B6) und im Betrieb mit Z3 (B1, B7). Status: In Arbeit.
 
 ## Nachtrag 17.12.2026 (4): Vergleich Ident (#191)
 
