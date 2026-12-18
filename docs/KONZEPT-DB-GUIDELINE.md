@@ -475,7 +475,7 @@ Tabelle ohne Zweck wird nicht gemergt.
 | fachliche Historie (`data_changes`, Revisionen) | solange das Objekt besteht; mit dessen **endgültiger** Löschung (nach dem Papierkorb, B3) werden seine Einträge gelöscht |
 | Sicherheitsprotokoll (A7) | 1 Jahr als Grundfrist; Einträge zur Rollen- und Rechteverwaltung nach den Kategorien des Rollenkonzepts (E40, EduKSX-Core `docs/KONZEPT-ROLLEN.md`), höchstens 5 Jahre. Gelöscht wird als leere Hülle (A7a). **Im Test** (#238) |
 | Prüfpunkte der Hash-Kette (ausserhalb der Datenbank) | 10 Jahre (enthalten keine Personendaten) |
-| Einzelsnapshots des Bausteins «Datensicherung» (C2) | Datei für den Download bis zum Versand, sonst höchstens 24 Stunden (als Auftrag erstellt: 1 Stunde); Snapshots auf dem Server höchstens 30 Tage; Manifest einer gelöschten Sicherung 1 Jahr (ohne Personendaten). **OFFEN** (#246, SI14) |
+| Einzelsnapshots des Bausteins «Datensicherung» (C2) | Datei für den Download bis zum Versand, sonst höchstens 24 Stunden (als Auftrag erstellt: 1 Stunde); Snapshots auf dem Server höchstens 30 Tage; Manifest einer gelöschten Sicherung 1 Jahr (ohne Personendaten). BESCHLOSSEN 18.12.2026 (#246, SI14); die Fachperson prüft die 30 Tage (#22) |
 
 Ein Modul darf begründet länger aufbewahren (z. B. Archivpflicht, #78) – mit Eintrag in B9 und im Verzeichnis der
 Bearbeitungen.
@@ -809,7 +809,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128); Schema BESCHLOSSEN 18.12.2026: Core liefert, je Modul im eigenen Schema |
 | DB-E23 | Löschung im verketteten Protokoll | eine Kette; abgelaufene Einträge werden zur leeren Hülle (Hash und Löschmarke bleiben), Hüllen am Anfang der Kette werden entfernt, Halt nur auf einer Auswahl mit Geschäftsnummer (A7a) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188); Ausgestaltung **Im Test** (#238) |
-| DB-E24 | Dump aus der Anwendung und Zurückspielen | Einzelsnapshot durch den Baustein «Datensicherung» im Core; Schlüssel getrennt vom Server; Protokoll, Halte und Sperrstand gehen beim Zurückspielen nie zurück (C2, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)) | **Im Test** (#246); Fristen OFFEN |
+| DB-E24 | Dump aus der Anwendung und Zurückspielen | Einzelsnapshot durch den Baustein «Datensicherung» im Core; Schlüssel getrennt vom Server; Protokoll, Halte und Sperrstand gehen beim Zurückspielen nie zurück (C2, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)) | **Im Test** (#246); Fristen BESCHLOSSEN 18.12.2026 |
 | DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht `*_protected` mit Pflicht zum zweiten Faktor BESCHLOSSEN 18.12.2026 |
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 
@@ -841,4 +841,4 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   EduKSX-Core #188).
 - 18.12.2026: Nachtrag C2 im Test – Dump aus der Anwendung durch den Baustein «Datensicherung» im Core, Zurückspielen
   in ein laufendes System ohne Rückschritt bei Protokoll, Halten und Sperrstand (DB-E24), Fristen der Einzelsnapshots in
-  B9 offen (#246, EduKSX-Core #94).
+  B9 beschlossen (#246, EduKSX-Core #94).

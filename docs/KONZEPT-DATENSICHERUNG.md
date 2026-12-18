@@ -1,8 +1,8 @@
 # Konzept: Datensicherung als Baustein von `eduksx/core` (#246)
 
 Stand: 18.12.2026 (Meilenstein 0.6.0) · Verantwortlich: Markus Keller · Status: **ENTWURF** – der Umfang ist
-**BESCHLOSSEN** (18.12.2026), die Ausgestaltung ist **EMPFOHLEN**, bis sie abgenommen ist. Punkte mit **OFFEN** werden
-vor der Umsetzung entschieden.
+**BESCHLOSSEN** (18.12.2026), die Ausgestaltung ist **EMPFOHLEN**, bis sie abgenommen ist. Die offenen Punkte
+SI4, SI8, SI10, SI13, SI14 und SI19–SI21 sind am 18.12.2026 entschieden.
 
 Ergänzt [DB-Standard B3, B9 und C2](KONZEPT-DB-GUIDELINE.md), [KONZEPT-CORE.md](KONZEPT-CORE.md),
 [KONZEPT-NOTFALL.md](KONZEPT-NOTFALL.md), [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md) und
@@ -59,20 +59,20 @@ Modul wieder Anfragen an.
 | SI5 | Datenbanken | SQLite und PostgreSQL / zusätzlich MySQL | SQLite und PostgreSQL (DB-Standard C1) | EMPFOHLEN |
 | SI6 | Werkzeug und Format | PHP mit JSONL / `pg_dump` | PHP, Tabellen als JSONL, streamend; ein konsistenter Schnappschuss je Datenbank (PostgreSQL: eine Lesetransaktion `REPEATABLE READ, READ ONLY`; SQLite: aus der `VACUUM INTO`-Kopie). Übernommen aus Glossary, in beide Datenbanken einspielbar | EMPFOHLEN |
 | SI7 | Liste | Manifest je Sicherung ausserhalb der Datenbank / Tabelle / nur Verzeichnis | Manifest ausserhalb der Datenbank, Vorgänge im Sicherheitsprotokoll. Eine Tabelle ginge beim Wiederherstellen selbst zurück | EMPFOHLEN |
-| SI8 | Zeigt die Liste auch die Stände des Betriebs? | ja, nur lesend / nein | ja: Der Ordner des Betriebs wird nur lesend eingebunden (wie heute in Registry) | OFFEN |
+| SI8 | Zeigt die Liste auch die Stände des Betriebs? | ja, nur lesend / nein | ja: Der Ordner des Betriebs wird nur lesend eingebunden (wie heute in Registry) | BESCHLOSSEN 18.12.2026 |
 | SI9 | Schalter je Modul | – | `list` an; `create`, `download`, `restore_command` aus. `download` setzt nur der Betrieb in der Konfiguration, nie die Oberfläche. Module mit besonders schützenswerten Personendaten brauchen für `download` einen zweiten, bewusst gesetzten Schalter | EMPFOHLEN |
 | SI10 | Zweck des Downloads | Umzug einer Instanz / kein Download auf `produktion` | `download` ist ab Werk aus; der Betrieb schaltet ihn nur für den Umzug einer Instanz ein. Der Zweck steht im Verzeichnis der Bearbeitungen. In Registry bleibt er aus. Im Verzeichnis zu begründen bleibt, wozu der Betrieb mit Serverzugang den Weg über die Oberfläche braucht. Die Übergabe an eine einzelne Organisation gehört zum Vorhaben «Export je Organisation», nicht hierher | BESCHLOSSEN 18.12.2026 |
 | SI11 | Wer darf erstellen und herunterladen? | Plattformkontext / Organisations-Admin | nur Plattformkontext (mindestens `privileged`, zweiter Faktor, Protokoll), weil ein Dump alle Organisationen enthält; nie Organisations-Admin, keine Gäste. Rechte `backups.read`, `backups.create`, `backups.download`; Einordnung im Rollenkonzept des Core | EMPFOHLEN |
 | SI12 | Download | – | zweiter Faktor höchstens 10 Minuten alt, Pflichtgrund aus einer Auswahl mit Geschäftsnummer (keine Personendaten), einmaliger kurzlebiger Link, Obergrenze je Zeitraum, Protokoll auch bei Abbruch, Alarm bei jedem Download und jedem abgelehnten Versuch (KONZEPT-PROTOKOLLIERUNG §8) | EMPFOHLEN |
-| SI13 | Dump im Aufruf oder als Auftrag? | im Aufruf / als Auftrag mit späterem Download | als Auftrag; die fertige Datei liegt höchstens 1 Stunde bereit | OFFEN |
-| SI14 | Fristen | – | Datei für den Download: bis zum Versand, sonst höchstens 24 Stunden (bei Auftrag 1 Stunde, SI13). Snapshots auf dem Server: höchstens 30 Tage. Manifest einer gelöschten Sicherung: 1 Jahr | OFFEN |
+| SI13 | Dump im Aufruf oder als Auftrag? | im Aufruf / als Auftrag mit späterem Download | als Auftrag; die fertige Datei liegt höchstens 1 Stunde bereit | BESCHLOSSEN 18.12.2026 |
+| SI14 | Fristen | – | Datei für den Download: bis zum Versand, sonst höchstens 24 Stunden (bei Auftrag 1 Stunde, SI13). Snapshots auf dem Server: höchstens 30 Tage. Manifest einer gelöschten Sicherung: 1 Jahr | BESCHLOSSEN 18.12.2026 |
 | SI15 | Wiederherstellen im laufenden System | alles aus dem Dump / Behalten-Liste | Sicherheitsprotokoll, Halte und Sperrstand der Zugriffe gehen nie zurück; sie bleiben aus dem laufenden System. Danach Migrationen, Löschregister (B3), Löschlauf (A7a Regel 9), Abgleich des Sperrstands mit Ident, erst dann Anfragen. **Leeres Zielsystem (Umzug):** Protokoll und Halte kommen aus dem Dump; der Löschlauf läuft, bevor das Protokoll lesbar ist, und der Sperrstand wird vor der ersten Anfrage abgeglichen | EMPFOHLEN |
 | SI16 | Ohne Löschregister | – | kein Wiederherstellen; der Befehl bricht ab (B3 Regel 3, Notfallweg N3 bleibt der einzige Ausweg) | BESCHLOSSEN (B3) |
 | SI17 | Stand des Schemas | gleicher Stand / auch älterer | erste Stufe: nur bei gleichem Migrationsstand. Später: älterer Stand, wenn er ein Anfangsstück des heutigen ist. Neuere und abweichende Stände werden immer abgewiesen | EMPFOHLEN |
 | SI18 | Umgebungen | – | Erlaubnisliste. Ein nicht anonymisierter Dump von `produktion` wird auf `dev` und `test` abgewiesen (B12), ebenso ein Dump ohne Vermerk zu Herkunft und Anonymisierung im Manifest; «staging» zählt nicht zur Entwicklung | EMPFOHLEN |
-| SI19 | Dateien ausserhalb der Datenbank | im Dump / nicht im Dump | nicht im Dump; Dateien sichert der Betrieb (C2 «Dateien»). Das Manifest nennt, dass sie fehlen. Beim Zurückspielen gilt der Dateistand zum Zeitpunkt des Dumps aus der Sicherung des Betriebs | OFFEN |
-| SI20 | Heruntergeladene Kopien | – | Regel des Betriebs: Ablageort, Frist höchstens 30 Tage, Vernichtungsnachweis. Der Schlüsselwechsel stützt das nur zusätzlich: Alte Kopien werden erst unlesbar, wenn der alte private Schlüssel samt Notfallkopie vernichtet ist | OFFEN |
-| SI21 | Austritt einer Organisation | – | Snapshots enthalten sie bis zu ihrem Ablauf (SI14); heruntergeladene Kopien fallen unter SI20. Im Vertrag über das Bearbeiten im Auftrag festhalten | OFFEN |
+| SI19 | Dateien ausserhalb der Datenbank | im Dump / nicht im Dump | nicht im Dump; Dateien sichert der Betrieb (C2 «Dateien»). Das Manifest nennt, dass sie fehlen. Beim Zurückspielen gilt der Dateistand zum Zeitpunkt des Dumps aus der Sicherung des Betriebs | BESCHLOSSEN 18.12.2026 |
+| SI20 | Heruntergeladene Kopien | – | Regel des Betriebs: Ablageort, Frist höchstens 30 Tage, Vernichtungsnachweis. Der Schlüsselwechsel stützt das nur zusätzlich: Alte Kopien werden erst unlesbar, wenn der alte private Schlüssel samt Notfallkopie vernichtet ist | BESCHLOSSEN 18.12.2026 |
+| SI21 | Austritt einer Organisation | – | Snapshots enthalten sie bis zu ihrem Ablauf (SI14); heruntergeladene Kopien fallen unter SI20. Im Vertrag über das Bearbeiten im Auftrag festhalten | BESCHLOSSEN 18.12.2026 |
 
 ## 4. Umsetzung
 
@@ -156,6 +156,8 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
 
 ## 6. Verlauf
 
+- 18.12.2026: SI8, SI13, SI14, SI19, SI20 und SI21 beschlossen (Fristen 24 Stunden, 30 Tage, 1 Jahr; übrige nach
+  Empfehlung). Offen bleibt nur, was die Fachperson prüft (§4.3).
 - 18.12.2026: SI10 beschlossen – Download auf `produktion` nur für den Umzug einer Instanz, ab Werk aus.
 - 18.12.2026: SI4 beschlossen – den privaten Schlüssel hält im Plattformbetrieb der Betrieb, getrennt von der Person, die
   herunterlädt.

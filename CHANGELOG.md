@@ -11,8 +11,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   SI1–SI21: Einzelsnapshot neben der Sicherung des Betriebs, Verschlüsselung mit öffentlichem Schlüssel, Liste aus
   Manifesten, Schalter je Modul, Download nur im Plattformkontext mit zweitem Faktor, Wiederherstellen per Befehl ohne
   Rückschritt bei Protokoll, Halten und Sperrstand. Nachträge in DB-Standard C2, A7a, B9 (DB-E24), KONZEPT-CORE,
-  KONZEPT-NOTFALL, KONZEPT-SELBSTHOSTING und KONZEPT-PROTOKOLLIERUNG; im Test, Schlüsselhalter, Zweck des Downloads und
-  Fristen offen.
+  KONZEPT-NOTFALL, KONZEPT-SELBSTHOSTING und KONZEPT-PROTOKOLLIERUNG; im Test. Schlüsselhalter, Zweck des Downloads und
+  Fristen am 18.12.2026 entschieden.
 - **Recht für den Halt im Sicherheitsprotokoll (#243):** KONZEPT-ROLLEN §8 und RO8: eigenes Recht
   `access.audit.hold`, privilegiert, ab Werk nur Informationssicherheit und Datenschutz, Bestätigung durch eine
   zweite Person; im Test.
