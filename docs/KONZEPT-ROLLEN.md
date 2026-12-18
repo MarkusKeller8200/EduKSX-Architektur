@@ -167,6 +167,13 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
   Export verlangt das eigene Recht `access.audit.export`; es ist privilegiert (zweiter Faktor), jeder Export steht im
   Sicherheitsprotokoll, und ab Werk haben es nur Informationssicherheit und Datenschutz, nicht der `org_admin`. Die
   Vorlage der `access.*`-Rechte führt das Core-Konzept (E27).
+- **Halt auf Einträge des Sicherheitsprotokolls (RO8, Im Test, #243):** Einen Halt (Löschsperre für eine benannte
+  Auswahl bei Vorfall, Gesuch oder Verfahren; DB-Standard A7a Regel 8) setzt, verlängert und hebt auf, wer das eigene
+  Recht `access.audit.hold` hat. Es ist getrennt von `access.audit.read` und `access.audit.export`, privilegiert
+  (zweiter Faktor), und ab Werk haben es nur Informationssicherheit und Datenschutz, nicht der `org_admin`. Jeder
+  Schritt wirkt erst, wenn eine **zweite Person** mit demselben Recht ihn bestätigt hat; niemand bestätigt den eigenen
+  Schritt. Antrag, Bestätigung und Ablehnung stehen im Sicherheitsprotokoll. Ein Halt dauert höchstens 5 Jahre; ist
+  seine Überprüfung 30 Tage überfällig, wird das Schulpräsidium benachrichtigt (Core-Konzept F78).
 
 ## 9. Beispielmatrix: Glossary
 
@@ -201,6 +208,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO5 | Personengruppen | Werte wie Datenmodell / wie Edulog | ein Katalog, ergänzt um `employee` und `board_member`; Werte wie im Datenmodell mit Zuordnung zu Edulog; mehrere Gruppen je Person mit Zeitraum | BESCHLOSSEN 10.12.2026 (#130) |
 | RO6 | Kontakte je Modul | feste Regel / Empfehlung / keine | Modul erhält nur Kontakte der zugelassenen Personengruppen | BESCHLOSSEN 10.12.2026 (#130) |
 | RO7 | Export des Sicherheitsprotokolls | Leserecht genügt / eigenes Recht / eigenes Recht auch für Organisations-Admins | eigenes Recht `access.audit.export`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #240); Ausgestaltung **Im Test** |
+| RO8 | Halt auf Einträge des Sicherheitsprotokolls | mit dem Exportrecht / eigenes Recht, eine Person / eigenes Recht, zweite Person | eigenes Recht `access.audit.hold`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz; eine zweite Person mit demselben Recht bestätigt (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #243); Ausgestaltung **Im Test** |
 
 ## 11. Verlauf
 
@@ -211,3 +219,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
   verweisen auf das Core-Konzept (#195).
 - 18.12.2026: §5 um das Recht `*_protected` für das Merkmal «erhöhter Schutz» ergänzt (Entscheid 18.12.2026, #129).
 - 18.12.2026: RO7 – eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls (§8, #240).
+- 18.12.2026: RO8 – eigenes Recht `access.audit.hold` für den Halt, mit Bestätigung durch eine zweite Person (§8, #243).
