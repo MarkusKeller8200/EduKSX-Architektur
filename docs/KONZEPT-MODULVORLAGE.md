@@ -61,6 +61,9 @@ Modulregister eingetragen ist – ohne Fachcode.
 | `database/migrations` | erste Migration mit `StrictSchema`, Schema = Modulschlüssel | DB A4, E2 |
 | `app/Data/Purposes.php` | Zweck, Rechtsgrundlage, Geltungsbereich, Löschfrist je Tabelle | DB B9 |
 | `tests/` | Konformitätstest (Core), Mandantentest mit zwei Organisationen (DB B1 Regel 5), Export «alle Daten einer Person» (DB B8) als Gerüst | DB C3, API D7 |
+| Seite `/sitemap` | Baustein `Sitemap` aus `@eduksx/ui` (`EDX-UI:sitemap`), Daten aus den Menüdaten des Moduls (`NavGroup[]`) plus Liste der Seiten ohne Menüpunkt; Link im Benutzermenü der Seitenleiste («Sitemap», zwischen «Hilfe» und «Abmelden») | neu: Sitemap S1–S4 |
+| `/sitemap.xml`, `/robots.txt` | nur öffentliche Seiten (ohne Anmeldung, ohne Token, ohne Parameter); absolute Adressen aus `APP_URL`; `robots.txt` nennt `Sitemap: <APP_URL>/sitemap.xml` | neu: Sitemap S5–S6 |
+| `tests/` | Vollständigkeitstest: jede GET-Route, die eine Seite zeigt, steht in der Sitemap oder in einer begründeten Ausnahmeliste | neu: Sitemap S7 |
 | `.spectral.yaml` | erweitert den Regelsatz `eduksx` aus Core | API D3 |
 | `Dockerfile` | aus dem Blueprint; Rollen web/worker/scheduler | Plattform §6 «Betrieb» |
 | `docs/DATENSCHUTZ-VERZEICHNIS.md`, `docs/DATENSCHUTZ-FOLGENABSCHAETZUNG.md` | aus `docs/vorlagen/` | DB B9, B10; API C9 |
@@ -89,6 +92,19 @@ Die Vorlagen sind Arbeitshilfen, keine Rechtsberatung; die Prüfung durch eine F
 - Workflow im Blueprint (M5): Probe-Modul erzeugen, `composer test`, Konformitätstest, Steckbrief gegen das Schema.
 - Dieses Repo prüft nur, dass die Vorlagen und Verweise vorhanden sind (`tests/`).
 
+### 4.5 Sitemap
+
+Status: **OFFEN** bis zur Freigabe durch Projektverantwortliche:r (#177); danach «BESCHLOSSEN (Datum)». Den Baustein
+liefert EduKSX-UI (EduKSX-UI#206).
+
+- **S1 Pflicht:** Jedes Modul mit Oberfläche hat die Seite `/sitemap`. Ausgenommen sind Module ohne eigene Oberfläche (reine Dienste, z. B. Core).
+- **S2 Aus den Menüdaten, nicht von Hand:** Die Sitemap wird aus denselben Daten gebaut wie die Seitenleiste (`NavGroup[]`). Von Hand gepflegt wird nur die Liste der Seiten **ohne** eigenen Menüpunkt (Detailseiten, Abläufe, Links aus Mails), direkt neben den Menüdaten im selben Ordner, mit dem Menüpunkt, unter dem sie liegen, und dem Weg dorthin (`über Seite`, `Ablauf`, `Mail/Brief`).
+- **S3 Rechte:** Die Sitemap zeigt einer Person nur Seiten, die sie mit ihren Rechten öffnen darf. Massgebend ist dasselbe Recht wie im Menü bzw. auf der Route; geprüft wird das Recht, nie der Rollenname. Seiten unter einem Menüpunkt erben dessen Sichtbarkeit; hat eine Unterseite ein strengeres Recht, trägt sie es selbst. Öffentliche Seiten sehen alle. Bereiche mit Zugang ohne Konto (z. B. Link mit Code) erscheinen nur bei Rollen, die diese Personen betreuen; das Modul nennt die Wahl in seinem Konzept.
+- **S4 Darstellung:** Seiten mit Menüpunkt sind Links. Seiten mit Platzhalter in der Adresse (z. B. `{id}`) sind kein Link, sondern Text mit Kennzeichen «ohne Menüpunkt» und dem Weg dorthin. Keine Personendaten, keine Zahlen aus dem Betrieb.
+- **S5 `sitemap.xml` nur öffentlich:** Nur Seiten, die ohne Anmeldung und ohne Token lesbar sind (Startseite, Info-, Hilfe- und Rechtsseiten). Nie: angemeldete Seiten, Seiten mit Token oder Code (Eltern- oder Lehrpersonenzugang), Anmeldung, Demo, Adressen mit Parametern, Downloads. Grund: Suchmaschinen können angemeldete Seiten ohnehin nicht lesen; deren Adressen zu veröffentlichen würde nur Aufbau und Zugänge der Anwendung verraten (Informationssicherheit, IDG ZH).
+- **S6 Nur Produktion wird indexiert:** In den Umgebungen «entwicklung» und «test» liefert `robots.txt` `Disallow: /`, alle Antworten tragen `X-Robots-Tag: noindex, nofollow`, und `sitemap.xml` antwortet 404. Nur «produktion» erlaubt das Indexieren der öffentlichen Seiten. Mandantenfähig: die Adressen kommen aus `APP_URL` der Instanz, nie fest im Code.
+- **S7 Vollständigkeit wird geprüft:** Ein Test im Modul geht alle GET-Routen durch und verlangt, dass jede Seiten-Route in der Sitemap steht oder in einer Ausnahmeliste mit Grund (Weiterleitung, Download, JSON). Eine neue Seite ohne Eintrag lässt die CI scheitern.
+
 ## 5. Issues
 
 | Issue | Inhalt | Status |
@@ -99,6 +115,7 @@ Die Vorlagen sind Arbeitshilfen, keine Rechtsberatung; die Prüfung durch eine F
 
 ## 6. Verlauf
 
+- 18.12.2026: Sitemap-Regel S1–S7 als §4.5 aufgenommen, Status OFFEN bis zur Freigabe (#177).
 - 25.11.2026: Stack, Mindestversionen und `ci:check` aus [KONZEPT-STACK.md](KONZEPT-STACK.md) aufgenommen (#79).
 - 13.11.2026: Abgenommen, M1–M5 beschlossen; Probe-Modul nach #37 abgespalten.
 - 13.11.2026: Konzept angelegt mit Ablauf, Inhalt und Datenschutz-Vorlagen.
