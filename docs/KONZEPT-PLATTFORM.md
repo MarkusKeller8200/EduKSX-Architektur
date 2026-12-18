@@ -194,7 +194,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 ### S7 · Modulwechsel und Navigation
 
 - `GET /api/v1/me/modules` in Ident: Module, auf die die Person Zugriff hat (Name, URL, Symbol) – Grundlage für die
-  gemeinsame Kopfzeile in allen Modulen.
+  gemeinsame Kopfzeile in allen Modulen. Anfrage mit dem Access-Token der Person aus Zitadel (Entscheid 18.12.2026,
+  Ident #64), Antwort nach `spec/v1/me-modules.schema.json`, Symbol aus `icon` im Steckbrief.
 - **Umsetzungsplan (17.12.2026, #190):** zuerst Liste aus der Konfiguration, danach aus Ident, in
   [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §3.
 

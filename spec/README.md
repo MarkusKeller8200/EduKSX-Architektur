@@ -21,6 +21,7 @@ für einzelne Module.
 | [v1/signature.schema.json](v1/signature.schema.json) | S4 | Kopfzeile `EduKSX-Signature` |
 | [v1/module-manifest.schema.json](v1/module-manifest.schema.json) | S5 | Steckbrief `/.well-known/eduksx-module.json`, mit Abschnitt `ui` für Plugins ([KONZEPT-PLUGINS.md](../docs/KONZEPT-PLUGINS.md)) |
 | [v1/health.schema.json](v1/health.schema.json) | S5 | Antwort von `/health` |
+| [v1/me-modules.schema.json](v1/me-modules.schema.json) | S7 | Antwort von `GET /api/v1/me/modules` in Ident: Module der angemeldeten Person in der gewählten Organisation (Schlüssel, Name, Adresse, Symbol; keine Rollen, Auflage D5). Anfrage mit dem Access-Token der Person (Ident #64) |
 | [v1/connector.schema.json](v1/connector.schema.json) | Connectors | Beschreibung einer Fremd-API unter `/plugin.json` (Ist-Vertrag der EduKSX-Connectors, #188): Endpunkte, Anmeldung, Einstellungen; optional die Vertragsversion `x-eduksx.vertrag` |
 | [v1/connector-problem.schema.json](v1/connector-problem.schema.json) | Connectors | Fehlerantwort der Connectors als `application/problem+json` mit `request_id` (#188) |
 | [v1/connector-profile-escola-dossier.schema.json](v1/connector-profile-escola-dossier.schema.json) | Connectors | Profil «Dokument ins Escola-Dossier legen» (#211): sieben Operationen, Fehlercodes je Status, Feldnamen der Antworten |
@@ -32,8 +33,9 @@ erfunden; Adressen nur unter `.example`. Der Steckbrief des Glossary bleibt ein 
 Ereignisse) übernimmt das Glossary mit Glossary #189.
 
 S2 (Client Credentials, JWT) und S3 (SCIM 2.0) sind Standards ohne eigene Erweiterung; ihre Profile folgen mit dem
-Konzept Ident ([KONZEPT-IDENT.md](../docs/KONZEPT-IDENT.md)). S7 (`/api/v1/me/modules`) und S8 (Daten-APIs) beschreibt
-jeweils das anbietende Modul in seiner eigenen OpenAPI-Datei (API D3).
+Konzept Ident ([KONZEPT-IDENT.md](../docs/KONZEPT-IDENT.md)). S8 (Daten-APIs) beschreibt das anbietende Modul in
+seiner eigenen OpenAPI-Datei (API D3); für S7 (`/api/v1/me/modules`) steht die Antwort als Schema hier, den Endpunkt
+beschreibt Ident in seiner OpenAPI-Datei.
 
 ## Lizenz
 
