@@ -59,7 +59,7 @@ Für das ISMS der Schule (Leitfaden Informationssicherheit in Volksschulen). Je 
 
 ## Teil E · Halt auf Sicherheitsprotokollen
 
-Vorschlag nach [KONZEPT-DATENSCHUTZ-ZH.md](../KONZEPT-DATENSCHUTZ-ZH.md) §3a (DZ6, #265). **Status: Offen**, bis die
+Vorschlag nach [KONZEPT-DATENSCHUTZ-ZH.md](../KONZEPT-DATENSCHUTZ-ZH.md) §3a (DZ6, entschieden am 18.12.2026, #265). **Status: Offen**, bis die
 Fachperson Datenschutz die Grundlage beurteilt hat (#22, [Prüfauftrag](../PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 21). Keine
 Rechtsberatung.
 

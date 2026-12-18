@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 18.12.2026 (Nachtrag 10): Klausel zum Halt auf Sicherheitsprotokollen im Vertrag über das Bearbeiten im
-> Auftrag als Vorschlag (Vorlage Teil E, HV1–HV15; KONZEPT-DATENSCHUTZ-ZH §3a, DZ6 offen; #265), durch den
+> Auftrag als Vorschlag (Vorlage Teil E, HV1–HV15; KONZEPT-DATENSCHUTZ-ZH §3a, DZ6 entschieden am 18.12.2026; #265), durch den
 > `privacy-reviewer` geprüft; Beurteilung durch die Fachperson offen (#22, Prüfauftrag Frage 21).
 >
 > Stand 18.12.2026 (Nachtrag 9): Grundrechte des Kontos (RO12), fachliche Plattformrollen mit leichter Stufe der
