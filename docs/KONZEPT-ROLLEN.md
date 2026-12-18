@@ -178,6 +178,53 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
   seine Überprüfung 30 Tage überfällig, wird das Schulpräsidium benachrichtigt (Core-Konzept F78). Die
   Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-Standard A7a Regel 8, DB-E25, #250).
 
+### 8a. Halt im Betrieb mit Ident (RO9, EMPFOHLEN, Entscheid offen – EduKSX-Ident #93)
+
+**Anlass:** Der Core setzt die zweite Person beim Halt heute nur im lokalen Betrieb durch (Core-Konzept E76, F83 a);
+`Access\AuditHolds` und die Seite «Halt» verweigern mit Ident, und das Modul müsste den Ablauf selbst bauen. Zwei
+Konten derselben Person verhindert nichts (F83 c). Damit der Halt in beiden Betriebsarten gleich geschützt ist
+(Core-Konzept R44), braucht es eine Abgrenzung.
+
+Geprüft durch den `privacy-reviewer` am 18.12.2026: «unbedenklich mit Auflagen»; die acht Auflagen sind unten eingearbeitet
+(HI3, HI4, HI6, HI7, HI8, HI11, HI12 und die Bewertung von V1).
+
+**Grundsatz:** Ident vergibt das Recht und kennt die Person. Der Ablauf mit Antrag und Bestätigung bleibt beim
+Protokoll, also im Baustein des Core im Modul. Ident erfährt von einem Halt nichts.
+
+| Variante | Beschreibung | Bewertung |
+| --- | --- | --- |
+| V1 Ablauf im Core, Recht und Person aus Ident | `Access\AuditHolds` erhält einen Weg für den Betrieb mit Ident: Recht und Person aus dem geprüften Token, Anträge wie lokal in der Datenbank des Moduls | **Empfohlen:** ein Ablauf für beide Betriebsarten (R44); Geschäftsnummer, Anlass und Auswahl verlassen das Modul nicht (Datenminimierung); keine Angaben zum Halt an Ident, keine neue Schnittstelle. Neu sind in Ident nur die Anzeige (HI4) und die Meldung (HI5) |
+| V2 Ablauf zentral in Ident | Ident führt Anträge und Bestätigungen und meldet dem Modul den bestätigten Halt | Ident erhielte Geschäftsnummern und die Auswahl (wer betroffen ist) aus allen Modulen und Schulen; widerspricht dem Nichtziel «keine Inhalte der Module»; Ident hat keine Oberfläche; ein Ausfall von Ident verhindert den Halt |
+| V3 Jedes Modul baut den Ablauf selbst (heute F83 a) | Das Modul prüft das Recht und ruft `Security\SecurityHolds` | Schutz je Modul verschieden, zweite Person leicht vergessen; widerspricht R44 |
+
+Festlegungen zu V1:
+
+| Nr. | Punkt | Liegt bei | Festlegung | Status |
+| --- | --- | --- | --- | --- |
+| HI1 | Vergabe des Rechts | Ident | `access.audit.hold` ist Teil der Vorlage der `access.*`-Rechte (Core E27) und hängt ab Werk an den Rollen für Informationssicherheit und Datenschutz. Ident weist diese Funktionsrollen zu (EduKSX-Ident #36), mit den Regeln für privilegierte Vergaben (Core E26, E43, R15). Das Recht kommt wie jedes andere im Claim `eduksx_roles` mit Geltungsbereich «ganze Organisation» ins Modul; es gibt keinen eigenen Claim | Offen |
+| HI2 | Antrag, Bestätigung, Ablehnung | Core (im Modul) | Ein Ablauf für beide Betriebsarten in `Access\AuditHolds`, Anträge in `security_hold_requests` des Moduls. Mit Ident prüft der Baustein das Recht bei jedem Schritt aus dem geprüften Token und dem Sperrstand (Core E52), nicht aus lokalen Zuweisungen. Ident erhält weder Geschäftsnummer noch Anlass noch Auswahl, auch nicht als Ereignis | Offen |
+| HI3 | «Eine andere Person» | Core, Kennung aus Ident | Verglichen wird die Kennung des Kontos aus Ident (Aussteller und `subject`, Plattform S4), zeichengenau und ohne Umschreiben in Kleinbuchstaben (Core E58), nie ein Anzeigename. Dieselbe Form gilt für die Kennung im Antrag, in der Auswahl, im Protokoll und beim Vergessen. Beantragen und bestätigen kann nur eine Person, nie ein Gast, ein Servicekonto, eine Stellvertretung oder eine Plattformrolle | Offen |
+| HI4 | Zwei Konten derselben Person | Ident (Vergabe), Schule (Organisation) | Technisch erkennt Ident dieselbe Person nur am selben Konto bzw. an derselben Edulog-Kennung. Deshalb ist die Zuweisung einer Rolle mit `access.audit.hold` ein Antrag mit zweiter Person (Freigabe wie Core E43; im Manifest des Core nachzuführen), niemand weist sie sich selbst zu. Ident zeigt dabei, welche Konten das Recht in der Organisation schon haben, nur der vergebenden und der genehmigenden Stelle; diese bestätigt, dass es eine andere Person ist. Die jährliche Rezertifizierung (§8) prüft es erneut. Restrisiko: Eine Person mit zwei bestätigten Konten bleibt möglich; es ist in der Folgenabschätzung zu nennen | Offen |
+| HI5 | Mindestbesetzung | Ident | Haben in einer Organisation weniger als zwei Konten das Recht, ist kein Halt möglich und Einträge können während eines Verfahrens ablaufen. Ident meldet das der Organisation (Organisations-Admin, Informationssicherheit, Datenschutz) und nennt dabei nur die Anzahl der Konten, keine Namen. Ident weist das Recht nie von selbst zu | Offen |
+| HI6 | Nur eine berechtigte Person | Schule | Vorschlag wie beim Aufheben der eingeschränkten Bearbeitung (Core E84 h): Fehlt die zweite berechtigte Person, bestätigt ausschliesslich das Schulpräsidium, nie der Organisations-Admin und nie die ADV (Core E76 nimmt den Organisations-Admin vom Halt aus). Es sieht Anlass, Art der Auswahl und Datum der Überprüfung, nicht die Einträge. Gilt in beiden Betriebsarten. ZU PRÜFEN durch die Fachperson Datenschutz (#22), zusammen mit E84 h; bis zum Entscheid bleibt ein solcher Antrag offen | Offen (eigene Kachel) |
+| HI7 | Zweiter Faktor | Zitadel, geprüft im Core | Jeder Schritt verlangt eine frische Bestätigung des zweiten Faktors aus dem Token (`acr`, `auth_time`; Plattform S1), höchstens 15 Minuten alt (Core R7); die Seite darf 10 Minuten verlangen und schickt die Person dafür erneut zur Anmeldung. Das Modul prüft keinen eigenen zweiten Faktor. Liefert der Anbieter `acr` und `auth_time` nicht verlässlich (im Plan zur Anmeldung noch offen), ist kein Schritt möglich; es gibt kein Ausweichen auf einen schwächeren Nachweis | Offen |
+| HI8 | Entzug und Löschung während eines offenen Antrags | Ident meldet, Core wendet an | Verliert die antragstellende Person das Recht (Ereignis oder Sperrstand), lässt sich ihr Antrag nur noch ablehnen; bei veraltetem Sperrstand wird jeder Schritt verweigert. Meldet Ident die Löschung eines Kontos, wirkt das wie das Vergessen im lokalen Betrieb (F83): offene Anträge fallen weg, in entschiedenen wird die Kennung entfernt. Verpasste Löschungen holt der Bestandsabgleich nach (KONZEPT-BESTANDSABGLEICH). ZU PRÜFEN (#22): ob ein offener Antrag wegfallen darf, wenn das Konto aus seiner Auswahl gelöscht wird (ein Halt liesse sich so vereiteln); gilt gleich im lokalen Betrieb | Offen |
+| HI9 | Protokoll | Core (im Modul); Ident nur für die Vergabe | Antrag, Bestätigung, Ablehnung und abgewiesene Versuche stehen im Sicherheitsprotokoll des Moduls wie lokal, mit der Kennung aus HI3 und ohne Geschäftsnummer. Ident protokolliert nur die Zuweisung und den Entzug des Rechts | Offen |
+| HI10 | Direkter Aufruf von `Security\SecurityHolds` | Core | Oberflächen und Schnittstellen eines Moduls gehen in beiden Betriebsarten nur über `Access\AuditHolds`. `Security\SecurityHolds` bleibt dem Core und dem täglichen Befehl vorbehalten; der Satz «mit Ident Sache des Moduls» (F83 a) entfällt | Offen |
+| HI11 | Halt auf dem Protokoll von Ident selbst | Plattformbetrieb | Ident führt ein eigenes Sicherheitsprotokoll (Betreiberbefehle) und prüft keine Rechte einer Schule. Ein Halt dort ist Sache des Plattformbetriebs: per Betreiberbefehl, bestätigt durch eine zweite Betreiberperson (Muster Core E41), mit Geschäftsnummer, Anlass, Datum der Überprüfung und Höchstdauer wie in DB-Standard A7a Regel 8; die Auswahl ist auf eine Organisation begrenzt. Eine Schule verlangt ihn über den Betrieb (Bearbeiten im Auftrag); setzt der Betrieb ihn aus eigenem Anlass, meldet er ihn der betroffenen Schule. Wer von der Auswahl erfasst ist, beantragt und bestätigt nicht. Voraussetzung für eine technisch durchgesetzte zweite Person ist eine persönliche, angemeldete Betreiberkennung mit zweitem Faktor (EduKSX-Ident #36); bis dahin ist sie eine organisatorische Massnahme, das Restrisiko steht in der Folgenabschätzung von Ident (I8) | Offen (eigene Kachel) |
+| HI12 | Vergabe durch den Plattformbetrieb | Plattformbetrieb, Schule | Solange Ident nur Betreiberbefehle kennt, vergibt und entzieht der Plattformbetrieb das Recht nur auf schriftlichen Auftrag der Schule (wie beim ersten Organisations-Admin, Core E25). Jede Vergabe und jeder Entzug wird den übrigen Berechtigten und dem Schulpräsidium gemeldet, nur mit Kennung und Rolle: Ein Entzug bei einer von zwei Personen verhindert jeden Halt (HI5, HI8) | Offen |
+
+Nicht Teil dieser Abgrenzung: Fristen und Dauer des Halts (DB-Standard A7a Regel 8, DB-E25) und die Frage, was einen
+Antrag auslöst (Betriebskonzept der Organisation, im Core-Konzept offen).
+
+Folgearbeiten (je ein Issue mit `triage`, erst nach dem Entscheid):
+
+| Repository | Inhalt | Status |
+| --- | --- | --- |
+| EduKSX-Core | `Access\AuditHolds` und Seite «Halt» im Betrieb mit Ident (HI2, HI3, HI7, HI8, HI10); Freigabe bei der Zuweisung (HI4); Core-Konzept F83 a und c und die Folgenabschätzung (F83 f) nachführen | Offen |
+| EduKSX-Ident | Anzeige der bestehenden Berechtigten beim Zuweisen und Meldung der Mindestbesetzung (HI4, HI5), Meldung von Vergabe und Entzug (HI12), mit EduKSX-Ident #36 | Offen |
+| EduKSX-Ident | Halt auf dem eigenen Sicherheitsprotokoll mit zweiter Betreiberperson (HI11); Folgenabschätzung von Ident nachführen (Aufbewahrung über ein Jahr hinaus bei einem Halt, Zugriff des Betriebs auf die Anträge der Module) | Offen |
+
 ## 9. Beispielmatrix: Glossary
 
 Übersetzung der heutigen Rechte des Glossary (`docs/KONZEPT-BENUTZER.md` dort) in das Schema; die Umstellung im
@@ -212,6 +259,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO6 | Kontakte je Modul | feste Regel / Empfehlung / keine | Modul erhält nur Kontakte der zugelassenen Personengruppen | BESCHLOSSEN 10.12.2026 (#130) |
 | RO7 | Export des Sicherheitsprotokolls | Leserecht genügt / eigenes Recht / eigenes Recht auch für Organisations-Admins | eigenes Recht `access.audit.export`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #240); Ausgestaltung **Im Test** |
 | RO8 | Halt auf Einträge des Sicherheitsprotokolls | mit dem Exportrecht / eigenes Recht, eine Person / eigenes Recht, zweite Person | eigenes Recht `access.audit.hold`, privilegiert mit zweitem Faktor, ab Werk nur Informationssicherheit und Datenschutz; eine zweite Person mit demselben Recht bestätigt (§8) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188, #243); Ausgestaltung **Im Test** |
+| RO9 | Halt im Betrieb mit Ident: wo liegen Recht, Person und Ablauf | Ablauf im Core, Recht und Person aus Ident / Ablauf zentral in Ident / jedes Modul selbst | Empfehlung: Ablauf im Core beim Protokoll des Moduls, Ident vergibt das Recht, liefert die Kennung der Person und meldet die Mindestbesetzung; Halt auf dem Protokoll von Ident durch den Plattformbetrieb mit zweiter Betreiberperson (§8a, HI1–HI12) | **OFFEN** (EduKSX-Ident #93) |
 
 ## 11. Verlauf
 
@@ -224,3 +272,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: RO7 – eigenes Recht `access.audit.export` für den Export des Sicherheitsprotokolls (§8, #240).
 - 18.12.2026: §5 verweist für Sperrvermerke und den Schnitt der Rechte nach Zweck auf DB B2b (#247).
 - 18.12.2026: RO8 – eigenes Recht `access.audit.hold` für den Halt, mit Bestätigung durch eine zweite Person (§8, #243).
+- 18.12.2026: RO9 – Vorschlag zur Abgrenzung von Ident und Core beim Halt im Betrieb mit Ident (§8a, EduKSX-Ident #93).
