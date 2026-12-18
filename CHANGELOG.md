@@ -12,7 +12,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Datenschutzprüfung, Glossary-Einbindung, Lizenzübersicht, Anmeldung).
 - **Sitemap-Pflicht für Module (#177):** KONZEPT-MODULVORLAGE §4.1 und neuer §4.5 «Sitemap» mit S1–S7 (Seite `/sitemap`,
   `sitemap.xml` nur öffentlich, Produktion allein indexiert, Vollständigkeitstest); Vermerk in MODULE-UEBERSICHT und
-  KONZEPT-DATENSCHUTZ-ZH. Status OFFEN bis zur Freigabe.
+  KONZEPT-DATENSCHUTZ-ZH. Status BESCHLOSSEN 18.12.2026.
 
 ### Geändert
 - **Token nur mit Plattformrollen (#225):** `spec/v2/oidc-claims` verlangt neu `eduksx_roles` oder `eduksx_platform`

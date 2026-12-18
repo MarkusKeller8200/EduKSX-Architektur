@@ -94,7 +94,7 @@ Die Vorlagen sind Arbeitshilfen, keine Rechtsberatung; die Prüfung durch eine F
 
 ### 4.5 Sitemap
 
-Status: **OFFEN** bis zur Freigabe durch Projektverantwortliche:r (#177); danach «BESCHLOSSEN (Datum)». Den Baustein
+Status: **BESCHLOSSEN** am 18.12.2026 (Freigabe Projektverantwortliche:r, #177). Den Baustein
 liefert EduKSX-UI (EduKSX-UI#206).
 
 - **S1 Pflicht:** Jedes Modul mit Oberfläche hat die Seite `/sitemap`. Ausgenommen sind Module ohne eigene Oberfläche (reine Dienste, z. B. Core).
@@ -115,7 +115,7 @@ liefert EduKSX-UI (EduKSX-UI#206).
 
 ## 6. Verlauf
 
-- 18.12.2026: Sitemap-Regel S1–S7 als §4.5 aufgenommen, Status OFFEN bis zur Freigabe (#177).
+- 18.12.2026: Sitemap-Regel S1–S7 als §4.5 aufgenommen, Status BESCHLOSSEN (#177).
 - 25.11.2026: Stack, Mindestversionen und `ci:check` aus [KONZEPT-STACK.md](KONZEPT-STACK.md) aufgenommen (#79).
 - 13.11.2026: Abgenommen, M1–M5 beschlossen; Probe-Modul nach #37 abgespalten.
 - 13.11.2026: Konzept angelegt mit Ablauf, Inhalt und Datenschutz-Vorlagen.
