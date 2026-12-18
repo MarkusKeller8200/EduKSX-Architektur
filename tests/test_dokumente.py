@@ -43,6 +43,12 @@ class Dokumente(unittest.TestCase):
         ]
         self.assertEqual([], [d for d in pflicht if not (ROOT / d).is_file()], "Dokumente fehlen")
 
+    def test_modulvorlage_hat_sitemap_regeln(self) -> None:
+        text = (ROOT / "docs/KONZEPT-MODULVORLAGE.md").read_text(encoding="utf-8")
+        self.assertIn("### 4.5 Sitemap", text)
+        fehlend = [f"S{n}" for n in range(1, 8) if f"**S{n} " not in text]
+        self.assertEqual([], fehlend, "Sitemap-Regeln fehlen")
+
     def test_keine_geheimnisse(self) -> None:
         treffer = []
         for doc in DOCS:

@@ -39,6 +39,10 @@ um `connect`.
 Personendaten hält. Es führt Lernende, Klassen und Lehrpersonen selbst und läuft ohne `connect`; `connect` entsteht
 später aus dem, was die Registry schon hat. Wann und wie `connect` die Stammdaten übernimmt, klärt #43.
 
+**Sitemap (BESCHLOSSEN 18.12.2026, #177):** Jedes Modul mit Oberfläche braucht eine Seite `/sitemap` und eine
+`sitemap.xml` nur mit öffentlichen Seiten ([KONZEPT-MODULVORLAGE](KONZEPT-MODULVORLAGE.md) §4.5). Stand: `registry` in
+Arbeit; `glossary`, `ident` und alle übrigen Module mit Oberfläche offen; `core` ohne Oberfläche ausgenommen.
+
 ## 2. Gruppen
 
 ```text

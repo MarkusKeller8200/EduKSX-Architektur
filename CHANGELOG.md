@@ -12,6 +12,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   andere Module Namen und Adressen erhalten (K3, Entscheid 18.12.2026: Auszug nach Bedarf, Abruf für den Rest).
 - **Prüfauftrag Datenschutz (#22):** `docs/PRUEFAUFTRAG-DATENSCHUTZ.md` sammelt die Fragen an die Fachperson (API C9,
   Fristen, Grenzfälle «erhöhter Schutz», Vorlagen des Kantons).
+- **Entscheide zu den Prüfpunkten #132–#140:** `docs/ENTSCHEIDE-PRUEFPUNKTE-2026-12.md` hält die neun Entscheide vom
+  18.12.2026 mit Zielkonzept und Folgearbeit fest (Administration, Fremd-APIs, Stammdaten, Datenklasse und DSFA,
+  Datenschutzprüfung, Glossary-Einbindung, Lizenzübersicht, Anmeldung).
+- **Sitemap-Pflicht für Module (#177):** KONZEPT-MODULVORLAGE §4.1 und neuer §4.5 «Sitemap» mit S1–S7 (Seite `/sitemap`,
+  `sitemap.xml` nur öffentlich, Produktion allein indexiert, Vollständigkeitstest); Vermerk in MODULE-UEBERSICHT und
+  KONZEPT-DATENSCHUTZ-ZH. Status BESCHLOSSEN 18.12.2026.
 
 ### Geändert
 - **DB-Standard 1.6, im Test (#128, #129):** Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) sind
