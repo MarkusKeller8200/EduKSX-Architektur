@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.5.0] – 2026-12-18
+
 ### Neu
 - **Plattformkontext in den Schemas (#218):** `spec/v2/oidc-claims` kennt den eigenen Claim `eduksx_platform` (Rollen der
   Plattform je Modul, ohne Organisation und Geltungsbereiche); `spec/v2/access-state` und `ident.access.changed` in

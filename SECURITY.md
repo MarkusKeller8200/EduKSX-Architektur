@@ -5,10 +5,12 @@
 Sicherheitskorrekturen gibt es für die jeweils **neueste Version** bzw. den aktuellen Stand auf `main`.
 
 <!-- blueprint:versionen -->
+
 | Version | Unterstützt |
 | ------- | ----------- |
-| 0.4.x   | ✅          |
-| < 0.4   | ❌          |
+| 0.5.x   | ✅          |
+| < 0.5   | ❌          |
+
 <!-- /blueprint:versionen -->
 
 ## Sicherheitslücke melden
