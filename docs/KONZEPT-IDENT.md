@@ -118,6 +118,7 @@ Festlegung bei der Planung von Ident #36 (Vorschlag 18.12.2026, Status: Offen bi
 | IA4 | Protokoll `assignments` | Jeder Abruf mit Instanz, Organisation, Zuweisungs-ID und Ergebnis (E53); gleiche Frist wie das Sicherheitsprotokoll von Ident | Offen |
 | IA5 | Häufigkeit | Begrenzung je Instanz; ein Abgleich je Minute und Organisation (R18) liegt deutlich darunter | Offen |
 | IA6 | Verlauf | Aufgehobene Sperren und Einträge gelöschter Konten fallen aus dem Verlauf, sobald kein Token mehr gelten kann (Tokenlaufzeit plus 1 Minute); für ein älteres `since` liefert Ident den vollständigen Stand (`complete=true`) | Offen |
+| IA7 | Manifest der Rechte (E24) | Der Steckbrief ([`spec/v1/module-manifest`](../spec/v1/module-manifest.schema.json)) erhält das freiwillige Feld `access` (Berechtigungsmanifest Schema 2, abwärtsverträglich). Ident liest es beim Abruf des Steckbriefs, prüft es mit `Access\AccessManifest` aus eduksx/core und speichert es versioniert (Fingerabdruck F7). Der Core gibt es im Steckbrief aus (eigenes Core-Issue). Ohne `access` vergibt Ident für das Modul keine Funktionsrollen | Offen |
 
 Verpasste Löschung und Entzug (#245, BESCHLOSSEN 18.12.2026): dritte Schnittstelle `POST /api/v1/accounts/status`, mit
 der ein Modul seinen eigenen Bestand prüft ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md); Schemas
