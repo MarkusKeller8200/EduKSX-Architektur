@@ -123,6 +123,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   «Module folgen dem UI-Konzept» (M0). PoC `poc/ident-zitadel` mit Farben aus `tokens.json`; Vorschaubild in
   Dunkelblau und Orange (M5).
 
+### Behoben
+- **Beispiel `mit-berechtigungsmanifest.json` (Steckbrief mit `access`, IA7):** `function_roles` nannte die Wurzel
+  `person`, die der Baustein des Core abweist (S2); jetzt `pedagogy.teacher`. Gefunden beim Einlesen in Ident (#36).
+
 ## [0.5.0] – 2026-12-18
 
 ### Neu
