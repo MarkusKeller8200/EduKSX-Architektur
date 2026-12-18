@@ -86,6 +86,9 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 4. Ein Format nach eCH-0160 (Ablieferungspaket) folgt, wenn ein Archiv es verlangt.
 - ZU PRÜFEN (#22): Fristen und Zuständigkeit (Gemeindearchiv bzw. Staatsarchiv) je Unterlagenart.
 
+Öffentliche Sitemap (Modulvorlage §4.5, S5, BESCHLOSSEN 18.12.2026, #177): `sitemap.xml` enthält nur Seiten, die ohne
+Anmeldung und ohne Token lesbar sind; Adressen angemeldeter Bereiche oder Zugänge mit Code werden nie veröffentlicht.
+
 ## 6. Nachweis für das ISMS der Schule (BESCHLOSSEN, DZ5)
 
 Schulen im Kanton Zürich führen ein ISMS (Leitfaden Informationssicherheit in Volksschulen). Jedes Modul liefert dazu
