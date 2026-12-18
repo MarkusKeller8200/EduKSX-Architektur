@@ -7,6 +7,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Anmeldung Stufe 2 im Konzept nachgeführt (#270, EduKSX-Core #86 und #95):** KONZEPT-ANMELDUNG mit AN7 bis AN11:
+  Passkeys (§3a, PK1–PK8), Notfallkonten im Einzelnen (§2, NK1–NK6), Registrierung mit Einladung, Opt-in und Freigabe
+  (§3b, RG1–RG11), Zurücksetzen des zweiten Faktors auch in der Benutzerverwaltung (§3c, ZF1–ZF7; ändert §3), Google und
+  Faktor des Anbieters (§4, FA1–FA7). KONZEPT-CORE 4.3 nennt die geprüfte WebAuthn-Bibliothek. Plan geprüft durch den
+  `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet, mit Abweichung AN10: eine Person genügt). Entschieden
+  am 18.12.2026; Umsetzung über die Issues im Core.
 - **Ident-Schnittstellen `access/state` und `access/assignments` festgelegt (EduKSX-Ident #36):** KONZEPT-IDENT
   §2.2 IA1–IA6 (Pfad wie `spec/v2`, Scopes `ident:access.state` und `ident:access.assignments`, Protokoll der Abrufe,
   Begrenzung, Bereinigung des Verlaufs). IA7: freiwilliges Feld `access` (Berechtigungsmanifest Schema 2) im
