@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.5.0] – 2026-12-18
+
 ### Neu
 - **S7 Modulliste (EduKSX-Ident #64):** `spec/v1/me-modules.schema.json` beschreibt die Antwort von
   `GET /api/v1/me/modules` (Schlüssel, Name, Adresse, Symbol; keine Rollen, Auflage D5); der Steckbrief kennt neu das
