@@ -126,8 +126,8 @@ Antwort `200`:
 Regeln:
 
 - Schemas: [`spec/v2/account-status-request`](../spec/v2/account-status-request.schema.json) und
-  [`spec/v2/account-status`](../spec/v2/account-status.schema.json) (#258). Status: Im Test.
-- Zusätzliche Felder sind verboten (`additionalProperties: false`, SP7). Status: Im Test.
+  [`spec/v2/account-status`](../spec/v2/account-status.schema.json) (#258). Status: 🟢 Erledigt.
+- Zusätzliche Felder sind verboten (`additionalProperties: false`, SP7). Status: 🟢 Erledigt.
 - Ident antwortet nur vollständig oder mit einem Fehler nach dem API-Standard (`401`, `403`, `422`, `429`); eine
   Teilantwort gibt es nicht. Fehlerantworten nennen kein Subjekt und geben den Inhalt der Anfrage nicht zurück.
   Status: Offen.
@@ -250,8 +250,8 @@ Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel. Status: Offen
 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
-| #245 | dieses Konzept | Im Test |
-| #258 | Schema `spec/v2/account-status` (BA14) | Im Test |
+| #245 | dieses Konzept, abgenommen 18.12.2026 | 🟢 Erledigt |
+| #258 | Schema `spec/v2/account-status` (BA14), abgenommen 18.12.2026 | 🟢 Erledigt |
 | EduKSX-Ident #91 | Dienst-Tokens je Instanz, Zuordnung Instanz zu Organisation (BA5, BA9) | Offen (`_1 bereit` seit 18.12.2026) |
 | EduKSX-Ident #92 | Endpunkt `POST /api/v1/accounts/status` | Offen (`_1 bereit` seit 18.12.2026) |
 | EduKSX-Ident #84 | Löschregister nach Wiederherstellung anwenden (Voraussetzung, BA15) | Offen (`triage`) |

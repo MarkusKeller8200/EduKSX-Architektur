@@ -16,7 +16,7 @@ beurteilt (A1–A14, eingearbeitet).
 | Entscheide BA1–BA16 abgenommen am 18.12.2026 (Kachel «Mergen, alles wie empfohlen»), darunter BA10 (`unassigned`), BA16 (Betrieb gibt frei, 7 Tage) und das getragene Restrisiko der Abfrage (§4.4) | Erledigt |
 | Stabilität des Subjekts in Zitadel bei einem Wechsel der Kennung (D7) klären | Offen |
 | Fachperson: Rechtsgrundlage der Abfrage, Nachtrag der Folgenabschätzung je Modul, Vorabkontrolle | Offen |
-| #258: Schemas `spec/v2/account-status-request` und `spec/v2/account-status` mit Beispielen, SP16 | Im Test |
+| #258: Schemas `spec/v2/account-status-request` und `spec/v2/account-status` mit Beispielen, SP16, abgenommen 18.12.2026 | Erledigt |
 | Folge-Issues, freigegeben am 18.12.2026 (`_1 bereit`): EduKSX-Ident #91 und #92, EduKSX-Core #310, MarKusSX-Operation #212; EduKSX-Ident #84 (Voraussetzung) noch `triage` | Offen |
 
 ## Nachtrag 18.12.2026 (5): Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247)
