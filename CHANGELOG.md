@@ -19,6 +19,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   IA8 und `spec/v2/access-staffing-request` bzw. `access-staffing`: Antwort nur als Stufe (keine, eine, mehrere) und
   Entzug der letzten 30 Tage, ohne Kennungen (KONZEPT-ROLLEN EA6–EA8, HI6). Geprüft durch den `privacy-reviewer`
   (Plan, «mit Auflagen», C1–C11 eingearbeitet).
+- **Core: Tests aufteilen und Paketzuschnitt (#273):** `docs/VERGLEICH-CORE-PAKETE-2026-12.md` mit Befunden zum Nachtlauf, vier
+  Varianten und der Einschätzung zur Aufteilung des Core in Pakete. Entschieden am 18.12.2026: Nachtlauf in Teile je
+  Bereich (Variante A); der Core bleibt ein Paket, die Aufteilung wird bei Core 1.0 neu geprüft.
 - **Anmeldung Stufe 2 im Konzept nachgeführt (#270, EduKSX-Core #86 und #95):** KONZEPT-ANMELDUNG mit AN7 bis AN11:
   Passkeys (§3a, PK1–PK8), Notfallkonten im Einzelnen (§2, NK1–NK6), Registrierung mit Einladung, Opt-in und Freigabe
   (§3b, RG1–RG11), Zurücksetzen des zweiten Faktors auch in der Benutzerverwaltung (§3c, ZF1–ZF7; ändert §3), Google und
