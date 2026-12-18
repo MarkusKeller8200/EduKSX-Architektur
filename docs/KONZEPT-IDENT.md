@@ -106,8 +106,18 @@ Sperren und Entzüge (#213): Ident meldet sie als Art `ident.access.changed`
 ([`spec/v2/event`](../spec/v2/event.schema.json)) und bietet zwei Leseschnittstellen an, `GET /api/v1/access/state`
 ([`spec/v2/access-state`](../spec/v2/access-state.schema.json)) und `GET /api/v1/access/assignments/{id}`
 ([`spec/v2/access-assignment`](../spec/v2/access-assignment.schema.json)). Die Einzelheiten stehen in
-[KONZEPT-PLATTFORM](KONZEPT-PLATTFORM.md) §S4. Pfad, Scope des Dienst-Tokens und Protokoll der Abrufe sind bei der
-Planung von Ident #36 noch festzulegen. Status: Im Test.
+[KONZEPT-PLATTFORM](KONZEPT-PLATTFORM.md) §S4. Status: Im Test.
+
+Festlegung bei der Planung von Ident #36 (Vorschlag 18.12.2026, Status: Offen bis zum Merge):
+
+| Nr. | Punkt | Festlegung | Status |
+|---|---|---|---|
+| IA1 | Pfad | Wie in `spec/v2`: `GET /api/v1/access/state` und `GET /api/v1/access/assignments/{id}`, ohne Versionswechsel | Offen |
+| IA2 | Dienst-Token | Dienst-Token der Instanz (#91), Scopes `ident:access.state` und `ident:access.assignments` (wie `ident:accounts.status`). Das Modul kommt immer aus dem Token, nie aus einem Parameter; nur Organisationen, denen die Instanz zugeordnet ist. Fremde Organisationen werden ohne Unterschied in der Antwort abgewiesen | Offen |
+| IA3 | Protokoll `state` | Je Abruf nur Instanz, Organisation, `since`, Anzahl Einträge und Ergebnis; keine Kennungen von Personen | Offen |
+| IA4 | Protokoll `assignments` | Jeder Abruf mit Instanz, Organisation, Zuweisungs-ID und Ergebnis (E53); gleiche Frist wie das Sicherheitsprotokoll von Ident | Offen |
+| IA5 | Häufigkeit | Begrenzung je Instanz; ein Abgleich je Minute und Organisation (R18) liegt deutlich darunter | Offen |
+| IA6 | Verlauf | Aufgehobene Sperren und Einträge gelöschter Konten fallen aus dem Verlauf, sobald kein Token mehr gelten kann (Tokenlaufzeit plus 1 Minute); für ein älteres `since` liefert Ident den vollständigen Stand (`complete=true`) | Offen |
 
 Verpasste Löschung und Entzug (#245, BESCHLOSSEN 18.12.2026): dritte Schnittstelle `POST /api/v1/accounts/status`, mit
 der ein Modul seinen eigenen Bestand prüft ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md); Schemas

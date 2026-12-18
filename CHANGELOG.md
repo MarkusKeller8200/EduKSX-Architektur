@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Ident-Schnittstellen `access/state` und `access/assignments` festgelegt (EduKSX-Ident #36):** KONZEPT-IDENT
+  §2.2 IA1–IA6 (Pfad wie `spec/v2`, Scopes `ident:access.state` und `ident:access.assignments`, Protokoll der Abrufe,
+  Begrenzung, Bereinigung des Verlaufs).
 - **Eingeschränkte Bearbeitung: Reihenfolge der Prüfung und Betrieb mit Ident (EduKSX-Core #330):** DB-E30 zu
   DB B13 EB7 (Mandant und Leserecht vor der Antwort `processing-restricted`) und KONZEPT-ROLLEN §8c mit RO15 (EA1–EA10:
   Aufheben über das Schulpräsidium im Betrieb mit Ident, Besetzung als Stufe ohne Kennungen). Prüfauftrag um die Fragen 18
