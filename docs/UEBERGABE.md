@@ -5,6 +5,19 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (6): Bestandsabgleich (#245)
+
+Auftrag aus dem Plan S3 (Fall F7, Entscheid K3). Der `privacy-reviewer` hat den Entwurf als «unbedenklich mit Auflagen»
+beurteilt (A1–A14, eingearbeitet).
+
+| Punkt | Status |
+| --- | --- |
+| [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md): Schnittstelle, Takt und Feldliste | Erledigt |
+| Entscheide BA1–BA16 abgenommen am 18.12.2026 (Kachel «Mergen, alles wie empfohlen»), darunter BA10 (`unassigned`), BA16 (Betrieb gibt frei, 7 Tage) und das getragene Restrisiko der Abfrage (§4.4) | Erledigt |
+| Stabilität des Subjekts in Zitadel bei einem Wechsel der Kennung (D7) klären | Offen |
+| Fachperson: Rechtsgrundlage der Abfrage, Nachtrag der Folgenabschätzung je Modul, Vorabkontrolle | Offen |
+| Folge-Issues (alle `triage`): #258 Schema, EduKSX-Ident #91 und #92, EduKSX-Core #310, MarKusSX-Operation #212 | Offen |
+
 ## Nachtrag 18.12.2026 (5): Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247)
 
 Auftrag aus der Datenschutzprüfung zu EduKSX-Core #211 (Rollenkonzept 1.22, E77 q und r). Regeln in DB-Standard B2b,

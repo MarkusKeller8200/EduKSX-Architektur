@@ -32,6 +32,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Aufbewahrungsfrist je Datenart (gesetzliche Grundlage bzw. Archivpflicht).
 - Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
 - Umgang mit Daten ausgetretener Personen und mit Testdaten.
+- Bestandsabgleich (#245, [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)): Höchstfrist für angehaltene
+  Läufe (7 Tage), Zuständigkeit für Freigabe und Verwerfen (Betrieb nach Rücksprache, BA16) und das Restrisiko der
+  Abfrage mit dem Dienst-Token (getragen) sind am 18.12.2026 entschieden. Nachtrag der Folgenabschätzung je Modul und
+  Fragen an die Fachperson: OFFEN.
 
 ## 3. Zugriffskonzept
 

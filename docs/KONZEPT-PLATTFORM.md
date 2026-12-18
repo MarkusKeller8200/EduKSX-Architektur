@@ -152,6 +152,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 - Nur die für die Instanz freigegebenen Personen werden übertragen.
 - **Umsetzungsplan (17.12.2026, #189):** Fälle von der ersten Anmeldung bis zur Löschung, Reihenfolge und Folge-Issues in
   [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §1. SCIM bleibt zurückgestellt (I8).
+- **Verpasste Löschung und Entzug (BESCHLOSSEN 18.12.2026, #245):** Das Modul gleicht seinen Bestand regelmässig mit
+  Ident ab ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)). Umsetzung offen. Status: Offen.
 
 ### S4 · Ereignisse (Ident → Module)
 
