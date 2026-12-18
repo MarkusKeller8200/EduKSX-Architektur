@@ -7,6 +7,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Konten in Ident sofort endgültig löschen (EduKSX-Ident #81, #84):** KONZEPT-IDENT I15 hält die Abweichung von
+  DB-Standard B3 «Konten» fest (kein Papierkorb) und beschreibt den Schutz vor dem Wiederbeleben: verschlüsseltes
+  Löschregister, Erkennen einer zurückgespielten Datenbank, Anwenden vor der Annahme von Anfragen. Zugehörigkeiten
+  und Rollen stehen nicht im Register; Ausgleich über Wächterkennung und Bestandsabgleich.
 - **Halt im Betrieb mit Ident (EduKSX-Ident #93):** KONZEPT-ROLLEN §8a und RO11: Antrag und Bestätigung
   bleiben im Baustein des Core beim Protokoll des Moduls, Ident vergibt das Recht `access.audit.hold`, liefert die
   Kennung der Person und meldet die Mindestbesetzung; Halt auf dem Protokoll von Ident durch den Plattformbetrieb
