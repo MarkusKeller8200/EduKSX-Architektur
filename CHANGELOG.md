@@ -7,6 +7,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Besetzung einer Modulrolle oder des Rechts für den Halt (EduKSX-Ident #102, #95; Core #339, #320):** KONZEPT-IDENT
+  IA8 und `spec/v2/access-staffing-request` bzw. `access-staffing`: Antwort nur als Stufe (keine, eine, mehrere) und
+  Entzug der letzten 30 Tage, ohne Kennungen (KONZEPT-ROLLEN EA6–EA8, HI6). Geprüft durch den `privacy-reviewer`
+  (Plan, «mit Auflagen», C1–C11 eingearbeitet).
 - **Anmeldung Stufe 2 im Konzept nachgeführt (#270, EduKSX-Core #86 und #95):** KONZEPT-ANMELDUNG mit AN7 bis AN11:
   Passkeys (§3a, PK1–PK8), Notfallkonten im Einzelnen (§2, NK1–NK6), Registrierung mit Einladung, Opt-in und Freigabe
   (§3b, RG1–RG11), Zurücksetzen des zweiten Faktors auch in der Benutzerverwaltung (§3c, ZF1–ZF7; ändert §3), Google und
