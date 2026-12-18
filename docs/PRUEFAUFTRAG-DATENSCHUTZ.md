@@ -32,6 +32,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 11 | Minderjährige: Altersgrenzen und Ende der Einsicht der Eltern | KONZEPT-ROLLEN §7 (RO4) | wie beschrieben | – | Offen |
 | 12 | Datenschutz-Folgenabschätzung und Vorabkontrolle: Reicht die Einschätzung je Modul, und wer reicht ein? | DB B10, [DATENSCHUTZ.md](DATENSCHUTZ.md) (#169) | DSFA je Modul, Einreichen durch das öffentliche Organ | – | Offen |
 | 13 | Löschfristen im Glossary | EduKSX-Glossary #278 | siehe dort | – | Offen |
+| 14 | Baustein «Datensicherung» im Core: Erweitert er die Vorabkontrolle? Genügen 30 Tage Verbleib gelöschter Daten in Einzelsnapshots? Meldepflicht nach IDG bei abhandengekommener Datei oder Schlüssel | [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md) SI14, §4.3 (#246) | 30 Tage; Nachtrag der Folgenabschätzung je Modul | – | Offen |
 
 ## 3. Ablauf
 
@@ -45,4 +46,5 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 
 ## 4. Verlauf
 
+- 18.12.2026: Frage 14 zum Baustein «Datensicherung» ergänzt (#246).
 - 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.

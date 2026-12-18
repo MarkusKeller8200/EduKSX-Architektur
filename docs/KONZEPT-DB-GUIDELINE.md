@@ -7,6 +7,7 @@ Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BE
 abgenommen ist. Entschieden am 18.12.2026: Schema der Referenzlisten (E4a) und Recht für das Merkmal (B2a).
 **Nachtrag A7a ist im Test** (#238): Löschung im verketteten Protokoll als leere Hülle, Fristen des
 Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst, DB-E23).
+**Nachtrag C2 ist beschlossen** (18.12.2026, #246): Dump aus der Anwendung und Zurückspielen in ein laufendes System (DB-E24).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
 Menschen und KI-Agenten. Er enthält nur Regeln, die für jedes Modul gelten. Fachliche Tabellen, Befehle und
@@ -234,7 +235,7 @@ Verkettung darf die Löschung nicht verhindern.
 | 6 | **Nachweis:** Jeder Löschlauf schreibt einen eigenen Eintrag in dieselbe Kette: Zeitpunkt, Anzahl geleerter Einträge je Kategorie und Anzahl entfernter Hüllen, ohne `id` oder `event_id` der betroffenen Einträge und ohne Personendaten | Im Test |
 | 7 | **Löschung auf Gesuch:** Wird ein Konto gelöscht, werden Akteur und Ziel in den Einträgen geleert (Pseudonymisierung nach A7). Einträge, in deren freien Angaben das Konto noch steht, werden zur Hülle, auch wenn ihre Frist noch läuft | Im Test |
 | 8 | **Halt:** Läuft ein Sicherheitsvorfall, ein Auskunftsgesuch oder ein Verfahren, nimmt ein Halt eine benannte Auswahl von Einträgen von der Löschung aus. Ein Halt trägt eine Geschäftsnummer, eine verantwortliche Person und ein Datum der Überprüfung; er wird im Protokoll vermerkt und endet ausdrücklich. Einen Halt für eine ganze Organisation gibt es nicht | Im Test |
-| 9 | **Prüfpunkte und Kopien:** Die Prüfpunkte ausserhalb der Datenbank enthalten keine Personendaten und bleiben gültig (B9). Die Kopie im Protokollspeicher und die Sicherungen folgen ihrer eigenen Frist (KONZEPT-PROTOKOLLIERUNG §3, C2); nach einer Wiederherstellung holt der Löschlauf das Leeren nach, bevor das Protokoll wieder gelesen werden kann | Im Test |
+| 9 | **Prüfpunkte und Kopien:** Die Prüfpunkte ausserhalb der Datenbank enthalten keine Personendaten und bleiben gültig (B9). Die Kopie im Protokollspeicher und die Sicherungen folgen ihrer eigenen Frist (KONZEPT-PROTOKOLLIERUNG §3, C2); nach einer Wiederherstellung holt der Löschlauf das Leeren nach, bevor das Protokoll wieder gelesen werden kann. Beim Zurückspielen in ein laufendes System werden Protokoll und Halte nicht überschrieben (C2, #246) | Im Test |
 
 Die Regeln gelten für jedes verkettete Protokoll der Plattform. Die fachliche Historie (`data_changes`) ist nicht
 verkettet; dort wird nach B9 gelöscht.
@@ -474,6 +475,7 @@ Tabelle ohne Zweck wird nicht gemergt.
 | fachliche Historie (`data_changes`, Revisionen) | solange das Objekt besteht; mit dessen **endgültiger** Löschung (nach dem Papierkorb, B3) werden seine Einträge gelöscht |
 | Sicherheitsprotokoll (A7) | 1 Jahr als Grundfrist; Einträge zur Rollen- und Rechteverwaltung nach den Kategorien des Rollenkonzepts (E40, EduKSX-Core `docs/KONZEPT-ROLLEN.md`), höchstens 5 Jahre. Gelöscht wird als leere Hülle (A7a). **Im Test** (#238) |
 | Prüfpunkte der Hash-Kette (ausserhalb der Datenbank) | 10 Jahre (enthalten keine Personendaten) |
+| Einzelsnapshots des Bausteins «Datensicherung» (C2) | Datei für den Download bis zum Versand, sonst höchstens 24 Stunden (als Auftrag erstellt: 1 Stunde); Snapshots auf dem Server höchstens 30 Tage; Manifest einer gelöschten Sicherung 1 Jahr (ohne Personendaten). BESCHLOSSEN 18.12.2026 (#246, SI14); die Fachperson prüft die 30 Tage (#22) |
 
 Ein Modul darf begründet länger aufbewahren (z. B. Archivpflicht, #78) – mit Eintrag in B9 und im Verzeichnis der
 Bearbeitungen.
@@ -561,11 +563,13 @@ Migrationen in der CI gegen SQLite **und** PostgreSQL laufen – nicht erst beim
 | Laufend | SQLite: Litestream in einen S3-kompatiblen Speicher (z. B. Swiss Backup). PostgreSQL: Base Backup + WAL-Archivierung (z. B. WAL-G oder pgBackRest nach S3; Werkzeug legt der Betrieb fest) | BESCHLOSSEN |
 | Zeitpunkt wählbar | Wiederherstellung auf jeden Zeitpunkt der Aufbewahrung (PITR) – `pg_dump` allein genügt dafür nicht | BESCHLOSSEN |
 | Einzelsnapshot | vor jedem Update, jeder Migration, grossen Importen; Dateiname mit Zeitstempel und Version; Prüfsumme und Zeilen je Tabelle | BESCHLOSSEN |
+| Dump aus der Anwendung | Der Baustein «Datensicherung» von `eduksx/core` ([KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)) erstellt den Einzelsnapshot: Tabellen als JSONL aus **einem** konsistenten Schnappschuss (PostgreSQL: eine Lesetransaktion; SQLite: Kopie mit `VACUUM INTO`), Manifest ohne Personendaten, verschlüsselt mit einem öffentlichen Schlüssel, dessen privater Teil nicht dauerhaft auf dem Server liegt. Er ersetzt die laufende Sicherung nicht | BESCHLOSSEN 18.12.2026 (#246, DB-E24) |
 | Verschlüsselt | alle Sicherungen verschlüsselt; Schlüssel getrennt vom gesicherten System und von der Sicherung aufbewahrt (Geheimnisspeicher), Notfallkopie offline | BESCHLOSSEN |
 | Getestet | Wiederherstellung **monatlich automatisch** auf einer Kopie, Dauer messen und mit RTO vergleichen; Prüfprotokoll (Zeitpunkt, Sicherung, Dauer, Ergebnis, Zeilen je Tabelle) – bei uns sichtbar in Operation bzw. Leitstand, beim Selbst-Hosting auf der Seite «System»; nicht Teil von `/health` | BESCHLOSSEN, präzisiert 22.11.2026 |
 | Dateien | Objektversionierung im Object Storage **und** restic-Snapshot direkt nach der DB-Sicherung mit gemeinsamem Zeitstempel; beim Zurückspielen gilt die Dateiversion zum Zeitpunkt der Datenbank | BESCHLOSSEN 22.11.2026 |
 | Eine Organisation | **zentrale Module:** Wiederherstellung einer einzelnen Organisation – Sicherung in eine temporäre Datenbank, Export der Organisation (Mandantenscope B1), Einspielen ins produktive System mit Konfliktprüfung (`lock_version`), Historie mit `source = restore`, Löschregister angewendet; Test je Modul (C3) | BESCHLOSSEN 22.11.2026 |
 | Nach dem Zurückspielen | Migrationen, Löschregister (B3), Löschfristen – erst dann Anfragen annehmen | BESCHLOSSEN |
+| Zurückspielen in ein laufendes System | Sicherheitsprotokoll, Halte (A7a) und Sperrstand der Zugriffe kommen **nicht** aus der Sicherung, sondern bleiben aus dem laufenden System; der Sperrstand wird danach mit Ident abgeglichen. In der ersten Stufe nur bei gleichem Migrationsstand (SI17); ohne Löschregister kein Zurückspielen | BESCHLOSSEN 18.12.2026 (#246, DB-E24) |
 
 **RPO und RTO (BESCHLOSSEN 12.11.2026):** verbindliche Ziele je Dienstart:
 
@@ -805,6 +809,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128); Schema BESCHLOSSEN 18.12.2026: Core liefert, je Modul im eigenen Schema |
 | DB-E23 | Löschung im verketteten Protokoll | eine Kette; abgelaufene Einträge werden zur leeren Hülle (Hash und Löschmarke bleiben), Hüllen am Anfang der Kette werden entfernt, Halt nur auf einer Auswahl mit Geschäftsnummer (A7a) | Richtung BESCHLOSSEN 18.12.2026 (EduKSX-Core #188); Ausgestaltung **Im Test** (#238) |
+| DB-E24 | Dump aus der Anwendung und Zurückspielen | Einzelsnapshot durch den Baustein «Datensicherung» im Core; Schlüssel getrennt vom Server; Protokoll, Halte und Sperrstand gehen beim Zurückspielen nie zurück (C2, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)) | BESCHLOSSEN 18.12.2026 (#246) |
 | DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht `*_protected` mit Pflicht zum zweiten Faktor BESCHLOSSEN 18.12.2026 |
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 
@@ -834,3 +839,6 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
 - 18.12.2026: Nachtrag A7a im Test – Löschung im verketteten Protokoll als leere Hülle (DB-E23), Fristen des
   Sicherheitsprotokolls je Kategorie (B9, DB-E15 neu gefasst), abgestimmt auf das Rollenkonzept E40 (#238,
   EduKSX-Core #188).
+- 18.12.2026: Nachtrag C2 beschlossen – Dump aus der Anwendung durch den Baustein «Datensicherung» im Core, Zurückspielen
+  in ein laufendes System ohne Rückschritt bei Protokoll, Halten und Sperrstand (DB-E24), Fristen der Einzelsnapshots in
+  B9 beschlossen (#246, EduKSX-Core #94).
