@@ -12,6 +12,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Aussenwirkung) und RO14 (SG1–SG8: geregelte Ausnahme für die leere Organisation), je mit Varianten. Anlass: Umstellung des
   Glossary auf das Rollenmodell (EduKSX-Glossary #682). Geprüft durch den `privacy-reviewer` («unbedenklich mit
   Auflagen», eingearbeitet). Entschieden am 18.12.2026; Umsetzung über Folge-Issues.
+- **Konten in Ident sofort endgültig löschen (EduKSX-Ident #81, #84):** KONZEPT-IDENT I15 hält die Abweichung von
+  DB-Standard B3 «Konten» fest (kein Papierkorb) und beschreibt den Schutz vor dem Wiederbeleben: verschlüsseltes
+  Löschregister, Erkennen einer zurückgespielten Datenbank, Anwenden vor der Annahme von Anfragen. Zugehörigkeiten
+  und Rollen stehen nicht im Register; Ausgleich über Wächterkennung und Bestandsabgleich.
 - **Halt im Betrieb mit Ident (EduKSX-Ident #93):** KONZEPT-ROLLEN §8a und RO11: Antrag und Bestätigung
   bleiben im Baustein des Core beim Protokoll des Moduls, Ident vergibt das Recht `access.audit.hold`, liefert die
   Kennung der Person und meldet die Mindestbesetzung; Halt auf dem Protokoll von Ident durch den Plattformbetrieb
