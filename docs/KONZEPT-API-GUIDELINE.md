@@ -582,7 +582,8 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
   - Art, Zeitraum und Gegenpartei einer Sperre sind selbst Felder mit `x-eduksx-protected`.
   - Eingeschränkte Bearbeitung (DB B13, Im Test, #253) trägt ein eigenes Kennzeichen: `meta.processing_restricted:
     true`, dazu `meta.withheld` für alle Felder ausser Anzeigename und Personengruppe; Schreibzugriffe `403` mit
-    Problemtyp `processing-restricted`.
+    Problemtyp `processing-restricted`. Reihenfolge der Prüfung: DB B13 EB7 (DB-E30, beschlossen 18.12.2026): wer den
+    Eintrag nicht sehen darf, erhält die Antwort wie ohne Einschränkung (C2, C3), nie `processing-restricted`.
   - Der Test zu den heiklen Feldern (oben) wird um einen Kontakt mit Sperre ergänzt (DB B2b SV14).
 
 ### C5 Abruflimits und Missbrauch (BESCHLOSSEN 120/Min., Glossary; Rest EMPFOHLEN)

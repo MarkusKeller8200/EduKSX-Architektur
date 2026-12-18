@@ -60,7 +60,7 @@ Für das ISMS der Schule (Leitfaden Informationssicherheit in Volksschulen). Je 
 ## Teil E · Halt auf Sicherheitsprotokollen
 
 Vorschlag nach [KONZEPT-DATENSCHUTZ-ZH.md](../KONZEPT-DATENSCHUTZ-ZH.md) §3a (DZ6, #265). **Status: Offen**, bis die
-Fachperson Datenschutz die Grundlage beurteilt hat (#22, [Prüfauftrag](../PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 18). Keine
+Fachperson Datenschutz die Grundlage beurteilt hat (#22, [Prüfauftrag](../PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 21). Keine
 Rechtsberatung.
 
 Ein **Halt** nimmt eine benannte Auswahl von Einträgen eines Sicherheitsprotokolls von der fristgerechten Löschung aus,

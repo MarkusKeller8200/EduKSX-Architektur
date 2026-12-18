@@ -77,7 +77,7 @@ möglichen Grundlagen. Die Klausel ändert weder Technik noch Fristen der Standa
 | Zweckbindung, Zugriff, Sicherungen | Verwendung nur für den Anlass, auch bei Kopien; keine neue Einsicht, keine Bekanntgabe durch die Plattform; ein Halt wirkt nicht auf Sicherungen und die Kopie im Protokollspeicher | HV11, HV13 | Offen |
 | Rechte der Person, Nachweis, Vertragsende | Über ein Löschgesuch während eines Halts entscheidet die Schule; Liste der Halte für die Schule ohne Namen; beim Ende Übergabe der Einträge der eigenen Organisation, dann Löschung | HV12, HV14, HV15 | Offen |
 
-- ZU PRÜFEN (#22, [Prüfauftrag](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 18): die Grundlage der längeren Aufbewahrung und die
+- ZU PRÜFEN (#22, [Prüfauftrag](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 21): die Grundlage der längeren Aufbewahrung und die
   Spalte «Fachperson» in Teil E. Bis dahin bleibt jeder Punkt «Offen»; ein Vertrag mit einer Schule wird erst nach
   dieser Prüfung geschlossen (§7). Status: Offen.
 - Verweise aus den Modulen: Folgenabschätzung und `docs/DATENSCHUTZ.md` von Ident (EduKSX-Ident #96, I7 und I8) und der

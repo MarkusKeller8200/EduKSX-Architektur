@@ -10,7 +10,7 @@ danach wird er geschlossen.
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | Vorlage Teil E (HV1–HV15), KONZEPT-DATENSCHUTZ-ZH §3a | Klausel und mögliche Grundlagen als Vorschlag, durch den `privacy-reviewer` geprüft | Entscheid DZ6 durch Projektverantwortliche:r; Werte in Klammern (Fristen für Setzen, Meldung, Aufhebung) | Offen |
-| Prüfauftrag Frage 18 | Fragen an die Fachperson zusammengestellt | Beurteilung durch die Fachperson (#22) | Offen |
+| Prüfauftrag Frage 21 | Fragen an die Fachperson zusammengestellt | Beurteilung durch die Fachperson (#22) | Offen |
 | Verweise aus Ident | – | EduKSX-Ident `docs/DATENSCHUTZ.md` und Folgenabschätzung (I7, I8) verweisen nach dem Merge auf Teil E (EduKSX-Ident #96) | Offen |
 
 ## Nachtrag 18.12.2026 (7): Halt im Betrieb mit Ident (EduKSX-Ident #93)
