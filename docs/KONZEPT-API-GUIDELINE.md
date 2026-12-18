@@ -1,7 +1,8 @@
 # Konzept: API-Standard der EduKSX-Plattform (#15, #18)
 
-Stand: 22.11.2026 (Version 1.3) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.3 (G4 API-First)
-beschlossen am 22.11.2026 (Version 1.2 am 20.11.2026, Version 1.1 am 13.11.2026, Version 1.0 am 12.11.2026)
+Stand: 18.12.2026 (Version 1.4) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.3 (G4 API-First)
+beschlossen am 22.11.2026 (Version 1.2 am 20.11.2026, Version 1.1 am 13.11.2026, Version 1.0 am 12.11.2026).
+**Version 1.4 ist im Test** (#129): heikle Felder standardmässig nicht in Antworten, Suche und Abgleich (C4, API-E39).
 
 Verbindlicher Standard für **alle** Schnittstellen der EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan,
 Ident …) – für Menschen und KI-Agenten. Er enthält nur Regeln, die für jedes Modul gelten. Endpunkte, Felder und
@@ -548,6 +549,22 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
 - **MCP und externe KI:** Ein MCP-Werkzeug übernimmt die Datenklassen seiner Operation. An externe KI-Anbieter dürfen
   `public` und `internal`; `personal` nur mit Vertrag zur Auftragsbearbeitung **und** Freigabe je Werkzeug;
   `sensitive` und `secret` nie – auch nicht zusammengefasst oder umschrieben (Intranet KONZEPT-MCP, IDG ZH).
+- **Heikle Felder standardmässig nicht enthalten (API-E39; Richtung BESCHLOSSEN 28.11.2026, DB-E22; Ausgestaltung im
+  Test, #129):** Felder der Klasse «besonders schützenswert» und Felder der Klasse «personenbezogen» mit dem Merkmal
+  «erhöhter Schutz» ([DB B2a](KONZEPT-DB-GUIDELINE.md)) tragen in der Beschreibung `x-eduksx-protected: true`. Für sie
+  gilt:
+  - Sie fehlen in Standardantworten, Listen, Exporten, Ereignissen und im Change-Feed. Eine Antwort enthält sie nur mit
+    `?fields=` und dem Recht dazu; ohne Recht antwortet die API mit `403`, nicht mit einer stillschweigend gekürzten
+    Antwort.
+  - Sie sind weder mit `q`/`search` noch mit Sortierung oder Teilfiltern erreichbar. Erlaubt ist nur der genaue Treffer
+    über eine eigene Operation mit Recht.
+  - Im Abgleich (B6) mit anderen Modulen und mit Fremdsystemen ist jedes solche Feld je Schnittstelle einzeln
+    freizugeben; die Vorgabe ist «aus».
+  - Über MCP gehen sie nie an externe KI-Anbieter, auch wenn die Klasse `personal` für das Werkzeug freigegeben ist.
+  - Jede Lieferung steht im Sicherheitsprotokoll (DB B11). Ausnahme bleibt die Auskunft an die betroffene Person
+    (`/me/data-export`, C9).
+  - Der Linter verlangt ab Stufe 2 für jedes Feld mit `x-eduksx-protected` einen Presenter, der es nur auf Anfrage
+    liefert.
 
 ### C5 Abruflimits und Missbrauch (BESCHLOSSEN 120/Min., Glossary; Rest EMPFOHLEN)
 
@@ -602,7 +619,8 @@ befristetes Debug, Maskierung in Core, `traceparent`, Alarme, Support (#76).
 ### C9 Datenschutz nach DSGVO und IDG (BESCHLOSSEN 13.11.2026, API-E26–API-E29)
 
 Die API ist so gebaut, dass ein Modul die Pflichten nach DSGVO und IDG (Kanton Zürich) erfüllen kann, ohne sie nachzurüsten.
-Vor dem ersten produktiven Release liest die bzw. der Datenschutzverantwortliche diese Regeln gegen (ZU PRÜFEN, #22).
+Vor dem ersten produktiven Release liest die bzw. der Datenschutzverantwortliche diese Regeln gegen (ZU PRÜFEN, #22;
+Fragen in [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md)).
 
 | Pflicht | Regel |
 | --- | --- |
@@ -785,6 +803,7 @@ markierten Punkte (⚙) automatisch ab.
 - [ ] `Idempotency-Key` für anlegende `POST`; Löschen über Papierkorb, Tombstone im Feed (B3, B4)
 - [ ] Scope und Recht geprüft, Organisation aus dem Token, fremde Objekte `404` (C2, C3)
 - [ ] Presenter mit Positivliste, schreibbare Felder als Positivliste, Datenklassen und Zweck je Operation (C4, C9)
+- [ ] Heikle Felder mit `x-eduksx-protected`; nicht in Standardantwort, Suche, Export und Abgleich (C4, API-E39)
 - [ ] OWASP-Abgleich für neue Endpunkte (C8), insbesondere externe URLs (SSRF) und fremde Antworten
 - [ ] Abruflimit, CORS, keine Personendaten in URL oder Protokoll (C5–C7)
 - [ ] Nichts entfernt oder umbenannt in einer bestehenden Version; sonst `v2` mit Deprecation (D1)
@@ -835,6 +854,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E35 | Rechtssammlung | gehört zum Modul `codex` | G2 |
 | API-E37 | Deutsche Beschreibungen zu englischen Namen | `title`/`description` je Schema, Feld, Parameter; `x-eduksx-labels` je Aufzählung; Texte gleich wie im Datenmodell (DB-E13) | A8 |
 | API-E38 | API-First | Stufen A (Vertrag zuerst) und B (jede Fachfunktion als API, gleicher Service und gleiche Policy) verbindlich, C (headless) erlaubt; automatische Prüfung Route ↔ `operationId`; interne APIs mit `x-eduksx-internal` (22.11.2026, #72) | G4 |
+| API-E39 | Heikle Felder in Antworten, Suche und Abgleich | `x-eduksx-protected: true` am Feld; standardmässig nicht enthalten, nur mit `?fields=`, Recht und Protokoll; nie über MCP an externe KI (Richtung 28.11.2026, Ausgestaltung im Test, #129) | C4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
 | – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
 | – | DPoP/mTLS für Dienst-zu-Dienst | mit Ident prüfen (#16); empfohlen: kurze JWT mit `private_key_jwt` ab Stufe 1, DPoP vor mTLS sobald Ident es kann ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md)); Entscheid #35 | C1 – ZU PRÜFEN |
@@ -906,3 +926,5 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 - 20.11.2026: Version 1.2 abgenommen – A8 deutsche Beschreibungen in der OpenAPI-Beschreibung (API-E37), verbindlich für
   alle EduKSX-Projekte (#65).
 - 22.11.2026: Version 1.3 beschlossen – G4 API-First mit Stufen A/B/C, automatische Prüfung, interne APIs (API-E38, #72).
+- 18.12.2026: Version 1.4 im Test – heikle Felder standardmässig nicht in Antworten, Suche und Abgleich (C4, API-E39,
+  #129); Verweis auf den Prüfauftrag Datenschutz (#22).

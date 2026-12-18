@@ -5,6 +5,8 @@
 // gelten für jede Tabelle und sind hier der Lesbarkeit halber NICHT ausgeschrieben.
 // Entscheide vom 28.11.2026 (W1–W8) und offene Anpassungen: siehe docs/ENTWURF-DATENMODELL.md §6.
 // Die Tabellen gehören nach W1 fachlich zu connect; Referenzdaten werden nach W3 als Tabellen geliefert.
+// Merkmal «erhöhter Schutz»: DB-Standard B2a (#129). Referenzlisten: DB-Standard E4a (#128); mitgelieferte Einträge
+// sind global, eigene Einträge tragen organization_id, die Aktivierung je Organisation steht in reference_entry_states.
 
 Project eduksx_kontakt_kern {
   database_type: 'PostgreSQL'
@@ -223,12 +225,12 @@ Table external_identifiers {
 }
 
 Table contact_restrictions {
-  id uuid [pk, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  contact_id uuid [not null, ref: > contacts.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  restriction_type restriction_type [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  towards_contact_id uuid [ref: > contacts.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). optional: Sperre gegenüber dieser Person']
-  valid_from date [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  valid_until date [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). leer = offen']
+  id uuid [pk, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  contact_id uuid [not null, ref: > contacts.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  restriction_type restriction_type [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  towards_contact_id uuid [ref: > contacts.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz. optional: Sperre gegenüber dieser Person']
+  valid_from date [note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  valid_until date [note: 'Datenklasse: personenbezogen, erhöhter Schutz. leer = offen']
   Note: 'Bereich: connect: Kontakte. Datenart: Stammdaten.'
 }
 
@@ -262,10 +264,10 @@ Table person_details {
   born_on date [note: 'Datenklasse: personenbezogen. Geburtsdatum']
   place_of_birth text [note: 'Datenklasse: personenbezogen. Geburtsort']
   gender gender [note: 'Datenklasse: personenbezogen']
-  nationality_country_id bigint [ref: > countries.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
+  nationality_country_id bigint [ref: > countries.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
   correspondence_language_id bigint [ref: > languages.id, note: 'Datenklasse: personenbezogen']
-  has_interpreter_need boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  ahv_number text [unique, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
+  has_interpreter_need boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  ahv_number text [unique, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
   occupation text [note: 'Datenklasse: personenbezogen. Beruf, freiwillig']
   civil_status civil_status [note: 'Datenklasse: personenbezogen']
   civil_status_on date [note: 'Datenklasse: personenbezogen']
@@ -273,10 +275,10 @@ Table person_details {
 }
 
 Table person_languages {
-  id bigint [pk, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  contact_id uuid [not null, ref: > persons.contact_id, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  language_id bigint [not null, ref: > languages.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  language_type language_type [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
+  id bigint [pk, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  contact_id uuid [not null, ref: > persons.contact_id, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  language_id bigint [not null, ref: > languages.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  language_type language_type [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
   indexes {
     (contact_id, language_id, language_type) [unique]
   }
@@ -316,11 +318,11 @@ Table contact_addresses {
 }
 
 Table relationship_custody {
-  relationship_id uuid [pk, ref: - relationships.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag)']
-  has_custody boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). Sorgerecht']
-  has_information_right boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). Auskunftsrecht']
-  is_living_with boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). wohnt bei']
-  is_pickup_allowed boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). abholberechtigt']
+  relationship_id uuid [pk, ref: - relationships.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
+  has_custody boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz. Sorgerecht']
+  has_information_right boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz. Auskunftsrecht']
+  is_living_with boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz. wohnt bei']
+  is_pickup_allowed boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz. abholberechtigt']
   Note: 'Bereich: connect: Stammdaten der Person. Datenart: Stammdaten.'
 }
 
@@ -346,7 +348,7 @@ Table contact_notes {
   id uuid [pk, note: 'Datenklasse: personenbezogen']
   contact_id uuid [not null, ref: > contacts.id, note: 'Datenklasse: personenbezogen']
   contact_person_group_id uuid [ref: > contact_person_groups.id, note: 'Datenklasse: personenbezogen. optional']
-  note text [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz (Vorschlag). Freitext; Risiko für heikle Inhalte']
+  note text [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz. Freitext; Risiko für heikle Inhalte']
   Note: 'Bereich: connect: Stammdaten der Person. Datenart: Betriebsdaten.'
 }
 
@@ -382,7 +384,7 @@ Table countries {
   nationality_name text [note: 'Datenklasse: öffentlich. Staatsangehörigkeit']
   valid_until date [note: 'Datenklasse: öffentlich. leer = gültig']
   entry_source entry_source [not null, note: 'Datenklasse: öffentlich. mitgeliefert oder eigener Eintrag der Schule']
-  is_active boolean [not null, note: 'Datenklasse: öffentlich. von der Schule aktiviert oder deaktiviert']
+  is_active boolean [not null, note: 'Datenklasse: öffentlich. Vorgabe; je Organisation übersteuert in reference_entry_states']
   Note: 'Bereich: Referenzdaten (mitgeliefert). Datenart: Referenzdaten.'
 }
 
@@ -392,7 +394,7 @@ Table cantons {
   name text [not null, note: 'Datenklasse: öffentlich']
   country_id bigint [not null, ref: > countries.id, note: 'Datenklasse: öffentlich']
   entry_source entry_source [not null, note: 'Datenklasse: öffentlich. mitgeliefert oder eigener Eintrag der Schule']
-  is_active boolean [not null, note: 'Datenklasse: öffentlich. von der Schule aktiviert oder deaktiviert']
+  is_active boolean [not null, note: 'Datenklasse: öffentlich. Vorgabe; je Organisation übersteuert in reference_entry_states']
   Note: 'Bereich: Referenzdaten (mitgeliefert). Datenart: Referenzdaten.'
 }
 
@@ -401,7 +403,7 @@ Table languages {
   iso_code text [unique, not null, note: 'Datenklasse: öffentlich. Sprachcode nach Norm']
   name text [not null, note: 'Datenklasse: öffentlich']
   entry_source entry_source [not null, note: 'Datenklasse: öffentlich. mitgeliefert oder eigener Eintrag der Schule']
-  is_active boolean [not null, note: 'Datenklasse: öffentlich. von der Schule aktiviert oder deaktiviert']
+  is_active boolean [not null, note: 'Datenklasse: öffentlich. Vorgabe; je Organisation übersteuert in reference_entry_states']
   Note: 'Bereich: Referenzdaten (mitgeliefert). Datenart: Referenzdaten.'
 }
 
@@ -413,7 +415,7 @@ Table municipalities {
   valid_until date [note: 'Datenklasse: öffentlich. leer = gültig']
   successor_id bigint [ref: > municipalities.id, note: 'Datenklasse: öffentlich. Nachfolger nach Fusion']
   entry_source entry_source [not null, note: 'Datenklasse: öffentlich. mitgeliefert oder eigener Eintrag der Schule']
-  is_active boolean [not null, note: 'Datenklasse: öffentlich. von der Schule aktiviert oder deaktiviert']
+  is_active boolean [not null, note: 'Datenklasse: öffentlich. Vorgabe; je Organisation übersteuert in reference_entry_states']
   Note: 'Bereich: Referenzdaten (mitgeliefert). Datenart: Referenzdaten.'
 }
 
@@ -425,8 +427,16 @@ Table localities {
   municipality_id bigint [ref: > municipalities.id, note: 'Datenklasse: öffentlich. optional']
   valid_until date [note: 'Datenklasse: öffentlich. leer = gültig']
   entry_source entry_source [not null, note: 'Datenklasse: öffentlich. mitgeliefert oder eigener Eintrag der Schule']
-  is_active boolean [not null, note: 'Datenklasse: öffentlich. von der Schule aktiviert oder deaktiviert']
+  is_active boolean [not null, note: 'Datenklasse: öffentlich. Vorgabe; je Organisation übersteuert in reference_entry_states']
   Note: 'Bereich: Referenzdaten (mitgeliefert). Datenart: Referenzdaten.'
+}
+
+Table reference_entry_states {
+  id bigint [pk, note: 'Datenklasse: intern']
+  list_key text [not null, note: 'Datenklasse: intern. welche Liste']
+  entry_id bigint [not null, note: 'Datenklasse: intern. Eintrag der Liste']
+  is_active boolean [not null, note: 'Datenklasse: intern. von der Organisation ein- oder ausgeschaltet; ohne Zeile gilt die Vorgabe des Eintrags']
+  Note: 'Bereich: Referenzdaten. Datenart: Schulkatalog. Aktivierung je Organisation (organization_id nach A3a).'
 }
 
 Table reference_releases {

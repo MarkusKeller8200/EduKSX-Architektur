@@ -57,9 +57,9 @@ Massgebend sind die Datenklassen nach [KONZEPT-DB-GUIDELINE.md](KONZEPT-DB-GUIDE
 [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §2. Im Entwurf gilt:
 
 - Der Kontakt-Kern und People enthalten **kein** Feld der Klasse «besonders schützenswert».
-- Grenzfälle sind in der DBML-Datei als «personenbezogen, erhöhter Schutz (Vorschlag)» markiert: Sperrvermerke, Sorge-
-  und Auskunftsrecht, Nationalität, Sprachen, Dolmetschbedarf, AHV-Nummer, Freitext der Notizen. Diese Stufe gibt es in
-  B2 nicht (Widerspruch W4).
+- Grenzfälle sind in der DBML-Datei als «personenbezogen, erhöhter Schutz» markiert: Sperrvermerke, Sorge-
+  und Auskunftsrecht, Nationalität, Sprachen, Dolmetschbedarf, AHV-Nummer, Freitext der Notizen. Das Merkmal steht seit
+  18.12.2026 im DB-Standard B2a (W4, #129); die Einstufung sieht die Fachperson (#22).
 - Zusatzfelder tragen ihre Datenklasse an der Definition (`data_class`).
 
 ## 5. Gegenprobe
@@ -73,7 +73,8 @@ Konto, Abgleich, Nachrichten, Finanzen).
 
 Die Projektverantwortliche hat am 28.11.2026 im Chat je Widerspruch die **Richtung** entschieden. Die beschlossenen
 Konzepte werden über je ein Issue `konzept-anpassung` geändert. **Übernommen am 10.12.2026:** W2 und W7 (#127, #151), W6
-(#130). Noch nicht übernommen: W1 (#126), W3 (#128), W4 und W5 (#129).
+(#130). **Am 18.12.2026 in die Konzepte geschrieben, Abnahme offen (Im Test):** W1 (#126,
+[KONZEPT-CONNECT.md](KONZEPT-CONNECT.md)), W3 (#128, DB-Standard E4a), W4 und W5 (#129, DB-Standard B2a, API C4).
 
 | Nr. | Widerspruch | Entscheid 28.11.2026 | Issue |
 | --- | --- | --- | --- |
@@ -99,7 +100,8 @@ Nicht abgeglichen wurden KONZEPT-CORE, KONZEPT-IDENT, KONZEPT-ANMELDUNG und KONZ
   eine eigene Personengruppe (`teacher`, RO5); die Lehrperson einer Klasse führt `registry` (#151).
 - Notizen am Kontakt beibehalten oder in die Fachmodule verlegen (Freitext umgeht den Schutz).
 - Heimatort als Freitext ohne zuordenbare Gemeinde.
-- Nutzungsbedingungen der Quellen für Referenzdaten prüfen.
+- ~~Nutzungsbedingungen der Quellen für Referenzdaten prüfen.~~ Stand je Quelle im DB-Standard E4a (#128); offen sind
+  Ortschaften (swisstopo), Länder und Sprachen.
 - Einstufung der Grenzfälle durch die Fachperson Datenschutz (#22).
 
 ## 8. Ansichten ausserhalb des Repositories
@@ -117,3 +119,5 @@ Abbilder des Entwurfs; private Arbeitsflächen der Projektverantwortlichen. Mass
 - 28.11.2026: Entwurf aus dem Chat abgelegt (#124).
 - 28.11.2026: Richtungsentscheide W1–W8; DBML angepasst; Issues #126–#130 angelegt.
 - 10.12.2026: W2, W6 und W7 in die Konzepte übernommen (#127, #130, #151).
+- 18.12.2026: W1, W3, W4 und W5 in die Konzepte geschrieben (#126, #128, #129); DBML: Merkmal ohne «Vorschlag»,
+  neue Tabelle `reference_entry_states`.

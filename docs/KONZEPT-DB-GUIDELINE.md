@@ -1,7 +1,10 @@
 # Konzept: DB-Standard der EduKSX-Plattform (#9, #11, #20)
 
-Stand: 25.11.2026 (Version 1.5) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.5 beschlossen am 25.11.2026
-(Version 1.4 am 22.11.2026, Version 1.3 am 20.11.2026, Version 1.2 am 13.11.2026, Version 1.0 und 1.1 am 12.11.2026)
+Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.5 beschlossen am 25.11.2026
+(Version 1.4 am 22.11.2026, Version 1.3 am 20.11.2026, Version 1.2 am 13.11.2026, Version 1.0 und 1.1 am 12.11.2026).
+**Version 1.6 ist im Test** (#128, #129): Die Richtung ist seit 28.11.2026 beschlossen (W3, W4, W5 in
+[ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) §6); die Ausgestaltung in B2, B11 und E4 ist **EMPFOHLEN**, bis sie
+abgenommen ist. Punkte mit **OFFEN** entscheidet Projektverantwortliche:r.
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
 Menschen und KI-Agenten. Er enthält nur Regeln, die für jedes Modul gelten. Fachliche Tabellen, Befehle und
@@ -296,6 +299,57 @@ Die letzte Spalte ist die Zuordnung zu den vier Stufen des Kantons Zürich ([KON
 Damit enthält die Historie keine Personendaten mehr, die beim Löschen gesucht werden müssten – auch nicht der «letzte
 Stand» bei `deleted`. Abbilder (Revisionen, Snapshots als JSON) enthalten nur Felder der Klassen öffentlich und intern.
 
+#### B2a Merkmal «erhöhter Schutz» (Richtung BESCHLOSSEN 28.11.2026, W4 und W5; DB-E21, DB-E22; #129)
+
+B2 behält fünf Klassen. Ein Feld der Klasse **personenbezogen** kann zusätzlich das Merkmal **«erhöhter Schutz»** tragen.
+Es ist für Angaben gedacht, die keine besonderen Personendaten nach § 3 Abs. 4 IDG sind, deren Bekanntwerden eine Person
+aber besonders treffen kann. Die Stufe des Kantons bleibt «intern» (DB-E19).
+
+| Grenzfall | Warum erhöhter Schutz | Status |
+| --- | --- | --- |
+| AHV-Nummer | eindeutiger Personenidentifikator über alle Behörden | Im Test |
+| Sperrvermerke (Auskunfts- und Adresssperre) | Schutz vor einer bestimmten Person | Im Test |
+| Sorge- und Auskunftsrecht, «wohnt bei», «abholberechtigt» | Familienverhältnisse, Folgen bei falscher Auskunft | Im Test |
+| Nationalität, Heimatort | lässt auf Herkunft schliessen | Im Test |
+| Sprachen, Dolmetschbedarf | lässt auf Herkunft schliessen | Im Test |
+| Freitext-Notizen zur Person | kann heikle Inhalte aufnehmen | Im Test |
+
+Die Liste ist ein Vorschlag; die Einstufung der Grenzfälle sieht die Fachperson Datenschutz (#22,
+[PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Punkt 7). Stuft sie einen Grenzfall als besondere Personendaten
+ein, wechselt das Feld in die Klasse «besonders schützenswert». Im Datenmodell steht das Merkmal an der Spalte
+(«Datenklasse: personenbezogen, erhöhter Schutz»), in der API am Feld (`x-eduksx-protected: true`, API C4).
+
+**Folgen** – beschlossene Regeln werden nicht wiederholt, nur zugeordnet:
+
+| Folge | personenbezogen | personenbezogen mit Merkmal | besonders schützenswert |
+| --- | --- | --- | --- |
+| Historie (`changes`) | nur `"changed"` | nur `"changed"` | nur `"changed"` |
+| Beim Löschen der Person | Bezug pseudonymisieren | Bezug pseudonymisieren | sofort löschen |
+| Verschlüsselte Ablage (B6) | nein | nein; für die AHV-Nummer EMPFOHLEN | ja |
+| Recht zum Lesen und Ändern | Recht auf die Person | eigene Feldgruppe, **OFFEN** (KONZEPT-ROLLEN §5) | `<ressource>.read_sensitive` bzw. `write_sensitive` (RO3) |
+| Protokoll der Lesezugriffe (B11) | nein | ja (EMPFOHLEN) | ja |
+| Export, Suche, Schnittstellen | nach Positivliste (API C4) | **standardmässig nicht** (DB-E22) | **standardmässig nicht** (DB-E22) |
+| Folgenabschätzung (B10) | wenn online für viele Personen | wie personenbezogen | immer |
+| Kopien für Entwicklung und Test (B12) | anonymisiert | anonymisiert | anonymisiert |
+
+**Standardmässig nicht in Export, Suche und Schnittstellen (DB-E22, W5).** Für Felder mit dem Merkmal und für Felder der
+Klasse «besonders schützenswert» gilt:
+
+- **Export:** Listen- und Tabellenexporte (CSV, Excel, PDF, Druck) enthalten diese Felder nicht. Wer sie braucht, wählt
+  sie ausdrücklich an, hat das Recht dazu und bestätigt mit frischem zweitem Faktor (KONZEPT-ANMELDUNG §3 «Heikle
+  Aktionen»); das Sicherheitsprotokoll hält fest, wer welche Felder für wie viele Personen exportiert hat.
+- **Suche:** Die Felder stehen in keiner Suchspalte (D3), keinem Volltextindex und nicht in der Befehlssuche. Erlaubt ist
+  nur der genaue Treffer über eine eigene Operation mit Recht (z. B. Person zur AHV-Nummer finden), mit Eintrag im
+  Protokoll; Teiltreffer und Vorschlagslisten gibt es nicht.
+- **Schnittstellen:** Die Felder fehlen in Standardantworten und Ereignissen. Eine Antwort liefert sie nur auf
+  ausdrückliche Anfrage (`?fields=`) und mit Recht (API C4). Im Abgleich mit anderen Modulen und mit Fremdsystemen ist
+  jedes solche Feld je Schnittstelle einzeln freizugeben; die Vorgabe ist «aus». Über MCP gehen sie nie an externe
+  KI-Anbieter.
+- **Ausnahmen:** Die Auskunft an die betroffene Person (B8, «alle Daten einer Person») enthält alles. Sicherungen (C2) und
+  das Archivangebot (B3) folgen ihren eigenen Regeln.
+- Ein Test füllt die Felder mit erkennbaren Werten und prüft, dass sie in keinem Standardexport, keinem Suchtreffer und
+  keiner Standardantwort erscheinen (Ergänzung zum Test in API C4).
+
 ### B3 Löschen, Wiederherstellungsfrist und Löschregister
 
 **Papierkorb (BESCHLOSSEN 12.11.2026, Geltung präzisiert in 1.1):** Hauptobjekte der Fachdaten und
@@ -415,6 +469,10 @@ Bearbeitungen.
 Zugriffe auf Felder der Klasse **besonders schützenswert** werden auch beim **Lesen** protokolliert (wer, wann,
 welcher Datensatz, welcher Zweck; nicht der Inhalt) – im Sicherheitsprotokoll (A7) mit Aufbewahrung nach Löschkonzept.
 Für die übrigen Klassen genügt das Protokoll der Änderungen.
+
+**Merkmal «erhöhter Schutz» (EMPFOHLEN, #129):** Auch das Lesen von Feldern mit dem Merkmal (B2a) wird protokolliert.
+Weil diese Felder nur auf ausdrückliche Anfrage geliefert werden (DB-E22), entsteht je Anfrage ein Eintrag mit den
+betroffenen Datensätzen, nicht je Feld.
 
 ### B12 Kopien für Entwicklung und Test (BESCHLOSSEN 13.11.2026)
 
@@ -577,14 +635,68 @@ UUID v7 für Fachobjekte (A3) und `event_id` für alles Modulübergreifende; for
 Rollen und Einstellungen gelten je Modul und werden beim Zusammenlegen nicht vermischt. Gemeinsame Stammdaten (z. B.
 Sprachen, Schulstufen) werden nicht in mehreren Modulen gepflegt, sondern – wenn nötig – als Plattformdienst angeboten.
 
-**Wo sie leben (BESCHLOSSEN 22.11.2026, DB-E17):** Feste **Codelisten** – Sprachen (ISO 639-1), Schulstufen und Zyklen
-(Werte wie Edulog `EdulogPersonLevel`, `EdulogPersonCycle`), Kantone – liegen versioniert in `eduksx/core` (Code, keine
-Tabelle; deutsche Labels nach A8). **Stammdaten einer Organisation** – Schulhäuser, Klassen, Fächer, Zuordnung von
-Personen – führt `connect` und bietet sie über seine API an; andere Module halten nur Verweise (`platform_id`, E3).
+**Wo sie leben (DB-E17, Fassung 18.12.2026; ersetzt die Fassung vom 22.11.2026 nach dem Entscheid W3 vom 28.11.2026,
+#128):** Gemeinsame Daten gibt es in drei Arten (Datenarten nach [ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) §3).
+
+| Art | Inhalt | Wo | Status |
+| --- | --- | --- | --- |
+| **Referenzlisten** | Länder, Kantone, Gemeinden, Ortschaften mit PLZ, Sprachen | **Tabellen** nach E4a, aktualisiert über den Update-Dienst der Suite | Im Test |
+| **Systemkatalog** | Werte, an denen Programmlogik hängt: Schulstufen und Zyklen (Werte wie Edulog `EdulogPersonLevel`, `EdulogPersonCycle`), Personengruppen, Beziehungsarten | Enums im Code (A4); in `eduksx/core`, wenn mehrere Module sie brauchen; deutsche Labels nach A8 | Erledigt 🟢 (unverändert) |
+| **Stammdaten einer Organisation** | Schulhäuser, Klassen, Fächer, Zuordnung von Personen | führt `connect` und bietet sie über seine API an; andere Module halten nur Verweise (`platform_id`, E3). Bis `connect` so weit ist, führt `registry` sie selbst (#183, #43) | Erledigt 🟢 (unverändert) |
+
+#### E4a Referenzlisten als Tabellen (Richtung BESCHLOSSEN 28.11.2026, W3; Ausgestaltung EMPFOHLEN, #128)
+
+**Aufbau jeder Liste**
+
+| Spalte | Bedeutung |
+| --- | --- |
+| `id` | Schlüssel im Modul (A3) |
+| amtlicher Code (`iso_code`, `bfs_number`, `code`) | stabiler Schlüssel der Quelle; eindeutig; eigene Einträge tragen einen Code mit Präfix `x-`, damit er nie mit einem späteren amtlichen Code zusammenfällt |
+| `name` | Bezeichnung; Übersetzungen nach D1 |
+| `entry_source` | `delivered` (mitgeliefert) oder `own` (eigener Eintrag der Schule) |
+| `is_active` | Vorgabe der Lieferung bzw. Zustand des eigenen Eintrags |
+| `valid_from`, `valid_until` | Gültigkeit; leer = offen |
+| `successor_id` | Nachfolger, z. B. nach einer Gemeindefusion |
+
+Der Stand je Liste (Quelle, Version, Datum der Quelle, Zeitpunkt der Übernahme) steht in `reference_releases`.
+
+**Regeln**
+
+- **Mitgelieferte Einträge sind schreibgeschützt.** Die Schule ändert weder Code noch Bezeichnung; sie kann sie nur
+  aktivieren oder deaktivieren.
+- **Eigene Einträge** legt die Schule an (Recht `reference.write`), z. B. einen Ort im Ausland. Ein Update überschreibt
+  oder löscht sie nie. Liefert die Quelle später einen Eintrag gleicher Bedeutung, schlägt das Update vor, den eigenen
+  Eintrag mit `successor_id` auf den amtlichen zu verweisen; die Schule entscheidet.
+- **Gelöscht wird nichts.** Ein aufgehobener Eintrag erhält `valid_until` und, wo es einen gibt, den Nachfolger.
+  Verweise bleiben gültig und lesbar; Auswahllisten zeigen nur aktive und am Stichtag gültige Einträge.
+- **Aktivierung je Organisation:** Mitgelieferte Einträge sind global (Geltungsbereich «global», B1, ohne
+  `organization_id`). Eigene Einträge tragen `organization_id`. Ob eine Organisation einen Eintrag ein- oder
+  ausgeschaltet hat, steht in `reference_entry_states` (`organization_id`, `list_key`, `entry_id`, `is_active`); ohne
+  Zeile gilt die Vorgabe des Eintrags. So sieht in einem zentral betriebenen Modul jede Organisation die mitgelieferten
+  und nur ihre eigenen Einträge.
+- **Schema (E2) – EMPFOHLEN, Entscheid OFFEN:** `eduksx/core` liefert die Migrationen und das Datenpaket (wie die
+  Standardtabellen nach DB-E12). Jedes Modul, das eine Liste braucht, installiert sie im eigenen Schema und nennt sie
+  im Steckbrief; ein gemeinsames Schema gibt es nicht (E2 bleibt). Läuft `connect`, pflegt die Schule eigene Einträge
+  und Aktivierung dort, und `connect` verteilt sie im Abgleich (API B6) an die anderen Module; ohne `connect` pflegt
+  sie das Modul selbst (heute `registry`).
+- **Update-Weg:** [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md) §4.2a.
+
+**Quellen und Nutzungsbedingungen** (Stand 18.12.2026; eingetragen in [third-party.json](third-party.json))
+
+| Liste | Quelle | Nutzungsbedingungen | Status |
+| --- | --- | --- | --- |
+| Gemeinden, Kantone | Bundesamt für Statistik: Amtliches Gemeindeverzeichnis der Schweiz (historisiert, mit Fusionen) | «Freie Nutzung. Quellenangabe ist Pflicht.» Kommerzielle Nutzung erlaubt ([Nutzungsbedingungen BFS](https://www.bfs.admin.ch/de/nutzungsbedingungen), gelesen 18.12.2026) | Erledigt 🟢 |
+| Ortschaften mit PLZ | swisstopo: Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (monatlich) | kostenlos; der Eintrag auf opendata.swiss verweist auf die Bedingung «Quellenangabe Pflicht, kommerzielle Nutzung mit Bewilligung». Ob EduKSX im Betrieb für Schulen als kommerzielle Nutzung gilt, ist bei swisstopo zu klären (ZU PRÜFEN) | Offen |
+| Länder, Staatsangehörigkeit | Bundesamt für Statistik: Staaten- und Gebietsverzeichnis (BFS-Ländercode, für die Bildungsstatistik nötig), mit ISO-3166-Code | wie Gemeindeverzeichnis; am Datensatz zu bestätigen (ZU PRÜFEN) | Offen |
+| Sprachen | ISO 639 (Codes); Bezeichnungen aus Unicode CLDR | Codes frei verwendbar, CLDR unter Unicode-Lizenz; vor der ersten Lieferung an den Lizenztexten zu bestätigen (ZU PRÜFEN) | Offen |
+
+Die Quellenangabe erscheint in der Anwendung (Seite «Über» bzw. Lizenzen) und in `reference_releases`.
 
 **Ausnahme `registry` (BESCHLOSSEN 06.12.2026, #127, #151):** Die Zuteilung der Lernenden zu Klassen und die Lehrperson der
 Klasse führt `registry` in eigenen Tabellen, mit Verweisen auf Personen und Klassen aus `connect`. Klassen und Schulhäuser
-selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist möglich.
+selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist möglich. Seit 17.12.2026 (#183) führt
+`registry` auch Klassen und Schulhäuser vorerst selbst; wann `connect` sie übernimmt, klärt #43
+([KONZEPT-CONNECT.md](KONZEPT-CONNECT.md)).
 
 ### E5 Versionsbindung und Konformitätstests
 
@@ -627,6 +739,8 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 - [ ] Sicherung vor der Migration, Wiederherstellung geprüft
 - [ ] Tabelle im Schema des Moduls; Zweck, Rechtsgrundlage, Geltungsbereich und Löschfrist im Code (B9, E2)
 - [ ] Personenbezug für Auskunft/Export erfasst (B8); Felder «besonders schützenswert» mit Lese-Protokoll (B11)
+- [ ] Merkmal «erhöhter Schutz» geprüft (B2a); solche Felder und «besonders schützenswert» nicht in Standardexport, Suche und Standardantwort (DB-E22)
+- [ ] Referenzlisten als Tabellen nach E4a; mitgelieferte Einträge schreibgeschützt, nichts gelöscht
 - [ ] Anonymisierung deckt neue personenbezogene Felder ab (B12)
 - [ ] Modulübergreifende Bezüge nur über Plattform-IDs (E3); Konformitätstests aus `eduksx/core` grün (E5)
 
@@ -653,7 +767,9 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E18 | Sicherung präzisiert | RPO/RTO bleiben, PITR für PostgreSQL im Betrieb; Restore-Test monatlich automatisch mit Prüfprotokoll; Dateien mit Versionierung + restic; Wiederherstellung je Organisation Pflicht für zentrale Module (C2) | BESCHLOSSEN 22.11.2026 (#74) |
 | DB-E19 | Zuordnung der Datenklassen zum Kanton Zürich | Spalte in B2 nach KONZEPT-DATENSCHUTZ-ZH DZ1 | BESCHLOSSEN 25.11.2026 (#78) |
 | DB-E20 | Archiv vor dem Löschen | «anbieten, dann löschen», Export PDF/A + CSV (B3) | BESCHLOSSEN 25.11.2026 (#78) |
-| DB-E17 | Gemeinsame Stammdaten | Codelisten in `eduksx/core`, Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151) |
+| DB-E17 | Gemeinsame Stammdaten | Referenzlisten als Tabellen mit Herkunft, Aktivierung, Gültigkeit und Nachfolger, aktualisiert über den Update-Dienst (E4a); Systemkatalog als Enums im Code; Stammdaten der Organisation in `connect` (E4); Klassenzuteilung und Lehrperson der Klasse in `registry` | BESCHLOSSEN 22.11.2026 (#73), ergänzt 06.12.2026 (#151); Referenzlisten als Tabellen: Richtung BESCHLOSSEN 28.11.2026 (W3), Ausgestaltung **Im Test** (#128), Schema **OFFEN** |
+| DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht und zweiter Faktor **OFFEN** |
+| DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.
@@ -673,3 +789,6 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   Mehrsprachigkeit präzisiert (D1, DB-E16), gemeinsame Stammdaten (E4, DB-E17) (#73); Sicherung präzisiert (C2, DB-E18, #74).
 - 25.11.2026: Version 1.5 beschlossen – Zuordnung der Datenklassen zu den Stufen des Kantons Zürich (B2, DB-E19) und
   «anbieten, dann löschen» (B3, DB-E20) (#78).
+- 18.12.2026: Version 1.6 im Test – Merkmal «erhöhter Schutz» und Ausschluss heikler Felder aus Export, Suche und
+  Schnittstellen (B2a, B11, DB-E21, DB-E22, #129); Referenzlisten als Tabellen mit Update-Dienst und eigenen Einträgen
+  (E4, E4a, DB-E17 neu gefasst, #128). Richtung beschlossen am 28.11.2026 (W3–W5); Abnahme offen.
