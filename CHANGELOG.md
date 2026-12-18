@@ -11,6 +11,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   §2.2 IA1–IA6 (Pfad wie `spec/v2`, Scopes `ident:access.state` und `ident:access.assignments`, Protokoll der Abrufe,
   Begrenzung, Bereinigung des Verlaufs). IA7: freiwilliges Feld `access` (Berechtigungsmanifest Schema 2) im
   Steckbrief `spec/v1/module-manifest`, damit Ident das Register der Rechte führen kann (E24).
+- **Sicherheitsprotokoll der Plattform lesen (EduKSX-Core #333):** KONZEPT-ROLLEN §8d und RO16 (PP1–PP12): drei feste
+  Rechte `access.platform_audit.*`, Plattformrolle «Informationssicherheit der Plattform», nie zusammen mit der
+  Betriebsrolle, ohne dritte Person nur Auskunft zu zweit. Prüfauftrag um Frage 21 ergänzt. Geprüft durch den
+  `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Entschieden am 18.12.2026; Umsetzung über Folge-Issues.
+- **Halt auf Sicherheitsprotokollen im Vertrag über das Bearbeiten im Auftrag (#265):** Vorlage
+  `docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md` mit Teil E (Klausel HV1–HV15: Anlässe, Verlangen der Schule, Halt aus eigenem
+  Anlass der Plattform, Benachrichtigung, Höchstdauer 5 Jahre, Einträge zum Halt bis Ende plus 12 Monate, Zweckbindung,
+  Vertragsende) und den möglichen Grundlagen nach IDG; KONZEPT-DATENSCHUTZ-ZH §3a mit DZ6 (entschieden am 18.12.2026), Prüfauftrag Frage 21.
+  Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Status je Punkt «Offen» bis zur Beurteilung durch die Fachperson (#22).
 - **Eingeschränkte Bearbeitung: Reihenfolge der Prüfung und Betrieb mit Ident (EduKSX-Core #330):** DB-E30 zu
   DB B13 EB7 (Mandant und Leserecht vor der Antwort `processing-restricted`) und KONZEPT-ROLLEN §8c mit RO15 (EA1–EA10:
   Aufheben über das Schulpräsidium im Betrieb mit Ident, Besetzung als Stufe ohne Kennungen). Prüfauftrag um die Fragen 18

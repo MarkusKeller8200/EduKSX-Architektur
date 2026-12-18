@@ -1,6 +1,6 @@
 # Konzept: Datenschutz nach Vorgaben des Kantons Zürich (0.4.0, #78)
 
-Stand: 25.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5);
+Stand: 18.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5); DZ6 **BESCHLOSSEN** 18.12.2026 (#265), ZU PRÜFEN (#22);
 Punkte mit **ZU PRÜFEN** klärt die Fachperson (#22). Keine Rechtsberatung.
 
 Ergänzt den [DB-Standard](KONZEPT-DB-GUIDELINE.md) (B2, B3, B7–B14), den [API-Standard](KONZEPT-API-GUIDELINE.md)
@@ -51,6 +51,42 @@ braucht es dafür einen **schriftlichen Vertrag**.
   «Informationssicherheitsmassnahmen», Anhang 3 «Kriterien für die Vertragsprüfung»), damit die Schule ihn nicht selbst
   erarbeiten muss.
 - ZU PRÜFEN (#22): ob die AGB für Gemeinden und Schulgemeinden unverändert gelten oder eine Gemeindefassung nötig ist.
+
+### 3a. Halt auf Sicherheitsprotokollen im Vertrag (DZ6, BESCHLOSSEN 18.12.2026 – #265)
+
+**Anlass:** Ein Halt verlängert die Aufbewahrung ausgewählter Einträge des Sicherheitsprotokolls über die Frist hinaus
+(DB-Standard A7a Regel 8, DB-E25; KONZEPT-ROLLEN §8a). Nach der Recherche vom 18.12.2026 regeln IDG, IDV und IVSV einen
+solchen Halt nicht ausdrücklich.
+Die Schule bleibt verantwortlich, die Plattform bearbeitet im Auftrag. Der Halt auf dem Protokoll der Plattform (Ident)
+liegt beim Betrieb (HI11); ohne Regel im Vertrag fehlt dafür nach heutiger Einschätzung die Weisung der Schule (ZU PRÜFEN).
+
+Geprüft durch den `privacy-reviewer` am 18.12.2026: «unbedenklich mit Auflagen» (als Vorschlag, keine Rechtsauskunft);
+die Auflagen 1–10 sind eingearbeitet.
+
+**Entscheid der Projektverantwortung vom 18.12.2026:** Die Plattform darf einen Halt aus eigenem Anlass nur bei einem
+Sicherheitsvorfall der Plattform und bei verbindlicher Anordnung einer Behörde setzen, mit Meldung an die Schule (HV6–HV8).
+Die rechtliche Beurteilung durch die Fachperson bleibt offen.
+
+**Vorschlag:** Die Vorlage erhält den [Teil E](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) mit der Klausel HV1–HV15 und den
+möglichen Grundlagen. Die Klausel ändert weder Technik noch Fristen der Standards; sie übernimmt sie in den Vertrag.
+
+| Punkt | Festlegung | Klausel | Status |
+| --- | --- | --- | --- |
+| Ort der Regel | Teil E der Vorlage zum Bearbeiten im Auftrag, kein eigenes Nutzungsreglement; die AGB des Kantons gehen vor | Teil A, E | Offen |
+| Anlässe | abschliessend: Sicherheitsvorfall, Gesuch der betroffenen Person, Verfahren bzw. behördliche Anordnung; kein Halt auf Vorrat | HV3 | Offen |
+| Wer verlangt | im Modul die berechtigten Personen der Schule selbst; auf dem Protokoll der Plattform die Kontaktstelle der Schule schriftlich über den Betrieb | HV4, HV5 | Offen |
+| Eigener Anlass der Plattform | nur bei einem Sicherheitsvorfall der Plattform und bei verbindlicher Anordnung einer Behörde; die Klausel ist die Weisung im Voraus; die Schule kann die Aufhebung verlangen | HV2, HV6, HV8 | Im Test (entschieden 18.12.2026; Fachperson offen) |
+| Benachrichtigung der Schule | schriftlich, unverzüglich, spätestens innert 5 Arbeitstagen (Wert je Vertrag), ohne Namen; auch bei Verschieben und Aufheben; an das Schulpräsidium, wenn die Kontaktstelle betroffen ist; Aufschub nur bei behördlichem Verbot | HV7 | Offen |
+| Fristen | Höchstdauer 5 Jahre je Halt, Überprüfung mindestens jährlich; Einträge zum Halt bis zu dessen Ende und danach 12 Monate | HV9, HV10 | Offen |
+| Zweckbindung, Zugriff, Sicherungen | Verwendung nur für den Anlass, auch bei Kopien; keine neue Einsicht, keine Bekanntgabe durch die Plattform; ein Halt wirkt nicht auf Sicherungen und die Kopie im Protokollspeicher | HV11, HV13 | Offen |
+| Rechte der Person, Nachweis, Vertragsende | Über ein Löschgesuch während eines Halts entscheidet die Schule; Liste der Halte für die Schule ohne Namen; beim Ende Übergabe der Einträge der eigenen Organisation, dann Löschung | HV12, HV14, HV15 | Offen |
+
+- ZU PRÜFEN (#22, [Prüfauftrag](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 21): die Grundlage der längeren Aufbewahrung und die
+  Spalte «Fachperson» in Teil E. Bis dahin bleibt jeder Punkt «Offen»; ein Vertrag mit einer Schule wird erst nach
+  dieser Prüfung geschlossen (§7). Status: Offen.
+- Verweise aus den Modulen: Folgenabschätzung und `docs/DATENSCHUTZ.md` von Ident (EduKSX-Ident #96, I7 und I8) und der
+  Module mit dem Baustein des Core verweisen auf Teil E; die längere Aufbewahrung gehört in die Folgenabschätzung je Modul.
+  Status: Offen.
 
 ## 4. Anbieter und Cloud (BESCHLOSSEN, DZ3)
 
@@ -111,6 +147,7 @@ und die Vorlage. ZU PRÜFEN: wer (z. B. Datenschutzberatung der Schulgemeinde od
 | DZ3 | Cloudflare | nur öffentliche Inhalte / mit Risikoanalyse / gar nicht | öffentliche Inhalte und Zugangsschutz (Tunnel, Access) vor Verwaltungsoberflächen des Betriebs; keine Personendaten der Module | BESCHLOSSEN 25.11.2026, angeglichen an Operation E31 am 17.12.2026 (#185) |
 | DZ4 | Format Archivexport | eCH-0160 / PDF/A + CSV / offen | PDF/A + CSV; eCH-0160 bei Bedarf | BESCHLOSSEN 25.11.2026 |
 | DZ5 | Nachweis für das ISMS | je Modul | `docs/NACHWEIS-ISMS.md` je Modul nach Vorlage | BESCHLOSSEN 25.11.2026 |
+| DZ6 | Halt auf Sicherheitsprotokollen: Grundlage im Vertrag | Klausel im Vertrag (Teil E) / eigenes Nutzungsreglement / keine Regel | Vorschlag: Klausel HV1–HV15 in Teil E der Vorlage (§3a); Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung an die Schule | BESCHLOSSEN 18.12.2026 (#265); ZU PRÜFEN (#22) |
 
 ## 9. Quellen
 
@@ -124,3 +161,5 @@ und die Vorlage. ZU PRÜFEN: wer (z. B. Datenschutzberatung der Schulgemeinde od
 ## 10. Verlauf
 
 - 25.11.2026: Konzept angelegt (#78), DZ1–DZ5 im Chat entschieden.
+- 18.12.2026: DZ6 entschieden – Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung.
+- 18.12.2026: §3a und DZ6 – Vorschlag für die Klausel zum Halt auf Sicherheitsprotokollen im Vertrag (Vorlage Teil E, #265).

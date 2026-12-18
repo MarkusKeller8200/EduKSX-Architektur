@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (8): Halt im Vertrag über das Bearbeiten im Auftrag (#265)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Vorlage Teil E (HV1–HV15), KONZEPT-DATENSCHUTZ-ZH §3a | Klausel und mögliche Grundlagen als Vorschlag, durch den `privacy-reviewer` geprüft | DZ6 entschieden am 18.12.2026 (eigener Anlass nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung); offen: Werte in Klammern (Fristen für Setzen, Meldung, Aufhebung) | Offen |
+| Prüfauftrag Frage 21 | Fragen an die Fachperson zusammengestellt | Beurteilung durch die Fachperson (#22) | Offen |
+| Verweise aus Ident | – | EduKSX-Ident `docs/DATENSCHUTZ.md` und Folgenabschätzung (I7, I8) verweisen nach dem Merge auf Teil E (EduKSX-Ident #96) | Offen |
+
 ## Nachtrag 18.12.2026 (7): Halt im Betrieb mit Ident (EduKSX-Ident #93)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

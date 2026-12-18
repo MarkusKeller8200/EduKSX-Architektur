@@ -12,8 +12,8 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 - [API-Standard C9](KONZEPT-API-GUIDELINE.md) (Datenschutz nach DSGVO und IDG) und C4 (Datenklassen)
 - [DB-Standard](KONZEPT-DB-GUIDELINE.md) B2, B2a, B2b, B3, B7 bis B14 (B13 mit EB1–EB8)
 - [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) und die Vorlage
-  [AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md)
-- [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) §7 (Minderjährige), §8a HI6 und §8c (zweite Person an kleinen Schulen)
+  [AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md), darin Teil E (Halt auf Sicherheitsprotokollen)
+- [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) §7 (Minderjährige), §8a HI6 und §8c (zweite Person an kleinen Schulen), §8d (Protokoll der Plattform)
 
 ## 2. Fragen
 
@@ -39,6 +39,8 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 18 | Eingeschränkte Bearbeitung, Reihenfolge der Prüfung: Darf eine Person, die den Eintrag nicht sehen darf, an der Antwort auf einen Schreibversuch erkennen, dass die Bearbeitung eingeschränkt ist? | DB B13 EB7, DB-E30 (EduKSX-Core #330) | nein: Mandant und Leserecht zuerst, die Antwort ist dieselbe wie ohne Einschränkung | – | Offen |
 | 19 | Eingeschränkte Bearbeitung, Protokoll: Sind 5 Jahre für die Einträge zu Setzen, Überprüfen, Antrag, Bestätigung, Ablehnung des Antrags, Verfall und Einsicht angemessen (Kategorie «Besonders schützenswerte Daten und Bekanntgaben», DB B9) und 12 Monate für abgewiesene Versuche und Erinnerungen? Dürfen Datensatz-Referenz und Geschäftsnummer in diesen Einträgen bleiben, nachdem der Datensatz gelöscht ist? | DB B9, DB B13 EB8; Core-Konzept E84 g, F87 d (EduKSX-Core #330) | gestuft, entschieden am 18.12.2026 (Kachel): 5 Jahre bzw. 12 Monate; der Eintrag zum Entfernen beim Löschen nennt nur die Einschränkung und die Ressource, nicht den Datensatz | – | Offen |
 | 20 | Eingeschränkte Bearbeitung, kleine Schulen: Genügt die Bestätigung der Aufhebung durch das Schulpräsidium, wenn keine zweite Person das Recht hat, und darf Ident dem Modul dafür die Besetzung als Stufe (keine, eine, mehrere Personen) ohne Kennungen melden? Zusammen mit dem Halt (HI6) | KONZEPT-ROLLEN §8a HI6, §8c (RO15); Core-Konzept E84 h | nur das Schulpräsidium, ohne Einsicht in Datensatz und Inhalt | – | Offen |
+| 21 | Sicherheitsprotokoll der Plattform: Auf welche Aufgabe und Grundlage stützt sich das Lesen schulübergreifender Einträge durch den Betreiber (Bearbeiten im Auftrag), und was muss der Vertrag regeln? Genügt eine Karenz von 12 Monaten nach dem Ende der Betriebsrolle? Müssen Schulen informiert werden, wenn Konten ihrer Angehörigen nach einem Vorfall gesichtet werden? Ist die Auskunft zu zweit bei Betreibern ohne dritte Person vertretbar? | KONZEPT-ROLLEN §8d (RO16), EduKSX-Core #333 | eigene Rolle, nie zusammen mit der Betriebsrolle, Karenz 12 Monate; kein produktives Lesen vor der Klärung | – | Offen |
+| 21 | Halt auf Sicherheitsprotokollen: Tragen § 5, § 7, § 8, § 9 und § 20 f. IDG, § 13 IVSV und das Verfahrensrecht eine Aufbewahrung über die Frist hinaus (höchstens 5 Jahre je Halt, Einträge zum Halt bis zu dessen Ende und danach 12 Monate)? Genügt dafür eine Klausel im Vertrag über das Bearbeiten im Auftrag, oder braucht die Schule eine eigene Grundlage (Reglement)? Darf die Plattform als Auftragsbearbeiterin aus eigenem Anlass halten, wenn die Klausel das als Weisung im Voraus vorsieht und sie die Schule benachrichtigt? Ist die Schule für das Protokoll der Plattform (Betreiberbefehle) überhaupt verantwortlich? Braucht es eine Obergrenze je Geschäftsfall (mehrere Halte nacheinander)? Verlangt die längere Aufbewahrung einen Nachtrag der Folgenabschätzung bzw. der Vorabkontrolle (§ 10 IDG)? Genügt die Geheimhaltungspflicht des Betriebspersonals? Dazu die Punkte der Spalte «Fachperson» in Teil E (HV2–HV12, HV14, HV15), darunter die Meldung, wenn die Kontaktstelle betroffen ist, und die Berichtigung im unveränderbaren Protokoll | DATENSCHUTZ-ZH §3a (DZ6), Vorlage Teil E, DB A7a Regel 8, KONZEPT-ROLLEN §8a HI11 (#265) | Klausel HV1–HV15; eigener Anlass nur bei Sicherheitsvorfall der Plattform und behördlicher Anordnung | – | Offen |
 
 ## 3. Ablauf
 
@@ -52,6 +54,8 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 
 ## 4. Verlauf
 
+- 18.12.2026: Frage 21 zum Sicherheitsprotokoll der Plattform ergänzt (EduKSX-Core #333).
+- 18.12.2026: Frage 21 zum Halt auf Sicherheitsprotokollen im Vertrag ergänzt (#265).
 - 18.12.2026: Fragen 18 bis 20 zur eingeschränkten Bearbeitung ergänzt (EduKSX-Core #330).
 - 18.12.2026: Frage 14 zum Baustein «Datensicherung» ergänzt (#246).
 - 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.
