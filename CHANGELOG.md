@@ -7,6 +7,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Ident-Schnittstellen `access/state` und `access/assignments` festgelegt (EduKSX-Ident #36):** KONZEPT-IDENT
+  §2.2 IA1–IA6 (Pfad wie `spec/v2`, Scopes `ident:access.state` und `ident:access.assignments`, Protokoll der Abrufe,
+  Begrenzung, Bereinigung des Verlaufs). IA7: freiwilliges Feld `access` (Berechtigungsmanifest Schema 2) im
+  Steckbrief `spec/v1/module-manifest`, damit Ident das Register der Rechte führen kann (E24).
 - **Sicherheitsprotokoll der Plattform lesen (EduKSX-Core #333):** KONZEPT-ROLLEN §8d und RO16 (PP1–PP12): drei feste
   Rechte `access.platform_audit.*`, Plattformrolle «Informationssicherheit der Plattform», nie zusammen mit der
   Betriebsrolle, ohne dritte Person nur Auskunft zu zweit. Prüfauftrag um Frage 21 ergänzt. Geprüft durch den
