@@ -55,7 +55,7 @@ Modul wieder Anfragen an.
 | SI1 | Umfang und Ort | Core / je Modul | Baustein im Core, je Modul einstellbar: Liste, verschlüsselter Dump, Wiederherstellen per Befehl, Download mit zweitem Faktor | BESCHLOSSEN 18.12.2026 |
 | SI2 | Verhältnis zur Sicherung des Betriebs | ersetzen / ergänzen | ergänzen (Einzelsnapshot nach C2); laufende Sicherung und Wiederherstellungstest bleiben beim Betrieb | EMPFOHLEN |
 | SI3 | Verschlüsselung | öffentlicher Schlüssel / Passwort je Download / age | öffentlicher Schlüssel des Betriebs (libsodium: Zufallsschlüssel versiegelt, Inhalt als Strom), wie das Protokollpaket. Passwort je Download ist für `test` und `produktion` ausgeschlossen. Ohne gültigen Schlüssel weder Erstellen noch Download; es gibt keine unverschlüsselte Rückfallstufe | EMPFOHLEN |
-| SI4 | Wer hält den privaten Schlüssel? | Betrieb im Geheimnisspeicher mit Notfallkopie offline / zweite Person (Vier-Augen) / Schule | **Plattformbetrieb:** der Betrieb, getrennt vom Server; wer herunterlädt und wer den Schlüssel hält, sind verschiedene Personen. **Selbst-Hosting:** die Schule, auf dem Wiederherstellungsblatt (KONZEPT-NOTFALL §2); weil dort die Trennung fehlt, bleibt `download` aus | OFFEN |
+| SI4 | Wer hält den privaten Schlüssel? | Betrieb im Geheimnisspeicher mit Notfallkopie offline / zweite Person (Vier-Augen) / Schule | **Plattformbetrieb:** der Betrieb, getrennt vom Server; wer herunterlädt und wer den Schlüssel hält, sind verschiedene Personen. **Selbst-Hosting:** die Schule, auf dem Wiederherstellungsblatt (KONZEPT-NOTFALL §2); weil dort die Trennung fehlt, bleibt `download` aus | BESCHLOSSEN 18.12.2026 |
 | SI5 | Datenbanken | SQLite und PostgreSQL / zusätzlich MySQL | SQLite und PostgreSQL (DB-Standard C1) | EMPFOHLEN |
 | SI6 | Werkzeug und Format | PHP mit JSONL / `pg_dump` | PHP, Tabellen als JSONL, streamend; ein konsistenter Schnappschuss je Datenbank (PostgreSQL: eine Lesetransaktion `REPEATABLE READ, READ ONLY`; SQLite: aus der `VACUUM INTO`-Kopie). Übernommen aus Glossary, in beide Datenbanken einspielbar | EMPFOHLEN |
 | SI7 | Liste | Manifest je Sicherung ausserhalb der Datenbank / Tabelle / nur Verzeichnis | Manifest ausserhalb der Datenbank, Vorgänge im Sicherheitsprotokoll. Eine Tabelle ginge beim Wiederherstellen selbst zurück | EMPFOHLEN |
@@ -156,4 +156,6 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
 
 ## 6. Verlauf
 
+- 18.12.2026: SI4 beschlossen – den privaten Schlüssel hält im Plattformbetrieb der Betrieb, getrennt von der Person, die
+  herunterlädt.
 - 18.12.2026: Konzept angelegt nach dem Entscheid zu EduKSX-Core #94 (SI1) und der Freigabe «Konzept zuerst».

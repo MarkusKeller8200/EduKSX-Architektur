@@ -28,7 +28,7 @@ ohne dass gelöschte Personendaten zurückkommen und ohne dass jemand an der Dat
 **Dump aus der Anwendung (EMPFOHLEN, #246):** Der Baustein «Datensicherung» von `eduksx/core` ([KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md))
 liefert zusätzlich Einzelsnapshots, verschlüsselt mit einem öffentlichen Schlüssel. Beim Selbst-Hosting steht der
 private Schlüssel dazu auf dem Wiederherstellungsblatt. Im Plattformbetrieb enthält ein Dump alle Organisationen;
-den privaten Schlüssel hält dort der Betrieb, nie eine einzelne Schule (SI4, OFFEN). Fehlt der private Schlüssel,
+den privaten Schlüssel hält dort der Betrieb, nie eine einzelne Schule (SI4, BESCHLOSSEN 18.12.2026). Fehlt der private Schlüssel,
 sind die Dumps nicht lesbar: neuer Schlüssel und neue Sicherung; die Sicherung des Betriebs bleibt gültig (wie N5).
 
 Der Installer erzeugt alle Schlüssel, zeigt das Wiederherstellungsblatt **einmal** an und verlangt die Bestätigung, dass
