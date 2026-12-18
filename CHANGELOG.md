@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Plan S3, Entscheide K1–K7 (#189, EduKSX-Core #184):** `docs/PLAN-S3-S6-S7-2026-12.md` §1.4 hält die Entscheide vom
+  18.12.2026 zu Rückmeldung der Löschung, Entzug, Bestandsabgleich (#245), Profilabgleich, `subject` in
+  Zugehörigkeits-Ereignissen (EduKSX-Ident #87), Frist gesperrter Konten und nicht zugestellten Ereignissen (EduKSX-Ident #88) fest.
 - **Recht für den Export des Sicherheitsprotokolls (#240):** KONZEPT-ROLLEN §8 und RO7: eigenes Recht
   `access.audit.export`, privilegiert, ab Werk nur Informationssicherheit und Datenschutz; im Test.
 - **Löschung im verketteten Protokoll (#238):** DB-Standard A7a (leere Hülle, DB-E23) und Fristen des
