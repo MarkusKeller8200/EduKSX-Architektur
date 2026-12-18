@@ -162,7 +162,9 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   `ident.membership.removed`, `ident.role.changed`. Ereignisse anderer Module: [API-Standard](KONZEPT-API-GUIDELINE.md) B7.
 - Daten nur als IDs: `ident.user.*` mit `user_id` und `subject`, `ident.membership.*` und `ident.role.changed` mit
   `user_id` und, sobald das Konto mit einer Anmeldung verknüpft ist, `subject` (`sub` aus dem ID-Token). Über Aussteller
-  und `subject` ordnet das Modul die Person seinem Konto zu (Plan S3 K5, EduKSX-Ident #87, 18.12.2026). Status: Im Test.
+  und `subject` ordnet das Modul die Person seinem Konto zu (Plan S3 K5, EduKSX-Ident #87, 18.12.2026). Ereignisse zu
+  einer Person, die das Modul nicht kennt, verwirft es, ohne sie zu speichern (Zweckbindung, Auflage Datenschutz).
+  Status: Im Test.
 - Module verarbeiten idempotent (Ereignis-ID), weisen Ereignisse älter als 5 Minuten ab.
 - **Sperren und Entzüge (Rollenkonzept im Core, E52, #213):** zusätzliche Art `ident.access.changed` mit fortlaufender
   Sicherheitsversion ([`spec/v2/event`](../spec/v2/event.schema.json)). Daneben holt der Core den Stand mindestens jede
