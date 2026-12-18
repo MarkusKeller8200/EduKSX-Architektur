@@ -9,7 +9,7 @@ abgenommen ist. Entschieden am 18.12.2026: Schema der Referenzlisten (E4a) und R
 Sicherheitsprotokolls je Kategorie (DB-E15 neu gefasst, DB-E23).
 **Nachtrag zu A7a Regel 8 ist im Test** (#250): Die Einträge zu einem Halt bleiben bis zu dessen Ende und danach 12 Monate (DB-E25).
 **Nachtrag B2b ist im Test** (#247): Sperrvermerke wirken auch ohne Recht (DB-E26); Schnitt der Rechte nach Zweck (DB-E27) und
-Auskunft bei Sperrvermerken (DB-E28): Schnitt EMPFOHLEN, Entscheid offen; Auskunft entschieden am 18.12.2026, ZU PRÜFEN (#22).
+Auskunft bei Sperrvermerken (DB-E28): beide entschieden am 18.12.2026; Auskunft ZU PRÜFEN (#22).
 **Nachtrag C2 ist beschlossen** (18.12.2026, #246): Dump aus der Anwendung und Zurückspielen in ein laufendes System (DB-E24).
 
 Verbindlicher Datenbank-Standard für **alle** EduKSX-Module (Glossary, Rechtssammlung, Intranet, Stundenplan …) – für
@@ -392,7 +392,7 @@ Recht der handelnden Person.
 | SV1 | **Durchsetzung auf dem Server.** Das Modul, das die Angaben führt oder als Auszug hält, wendet die Sperre bei jeder Lieferung an: Antwort, Liste, Suche, Sortierung, Filter, Export, Druck, Serienbrief, Ereignis, Abgleich. Ausblenden in der Oberfläche allein genügt nicht | Im Test |
 | SV2 | **Deckung.** Der Katalog der Sperrarten legt je Art zwei Umfänge fest: was intern unterdrückt wird (SV3) und was nicht weitergegeben wird (SV7, SV8). Adresssperre: Adressen und Angaben, aus denen sich der Aufenthalt ergibt, auch «wohnt bei». Auskunftssperre: intern wie die Adresssperre, in der Weitergabe alle Angaben zur Person. Der Katalog liegt vor dem ersten produktiven Einsatz vor; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege des Kontakts | Im Test; Katalog Offen (#43) |
 | SV3 | **Ohne Recht keine gedeckte Angabe.** Wer das Recht nicht hat, erhält die gedeckten Angaben nicht: weder angezeigt noch über Suche, Sortierung, Filter oder Zähler. Das gilt auch für Mitarbeitende mit dem Recht auf die Person, weil sie sonst gutgläubig Auskunft geben könnten | Im Test |
-| SV4 | **Neutraler Hinweis.** An der Stelle der Angabe steht in der Bearbeitungsansicht ein Hinweis, der weder Grund noch Art noch Gegenpartei nennt. Zusätzlich zeigt die Personenansicht allen, die das Recht auf die Person haben: «Auskünfte an Dritte nur über die zuständige Stelle». So gilt die Angabe nicht als fehlend, wird nicht neu erfasst, und niemand gibt mündlich Auskunft. Die **Tatsache** einer Einschränkung ist damit für alle mit Recht auf die Person erkennbar; das ist eine ausdrückliche Ausnahme zu DB-E22 und zum Rollenkonzept im Core (E77 m). Art, Gegenpartei und Zeitraum bleiben dem Recht vorbehalten. In der API: API C4 (`meta.withheld`) | Im Test; Erkennbarkeit Offen (Entscheid) |
+| SV4 | **Neutraler Hinweis.** An der Stelle der Angabe steht in der Bearbeitungsansicht ein Hinweis, der weder Grund noch Art noch Gegenpartei nennt. Zusätzlich zeigt die Personenansicht allen, die das Recht auf die Person haben: «Auskünfte an Dritte nur über die zuständige Stelle». So gilt die Angabe nicht als fehlend, wird nicht neu erfasst, und niemand gibt mündlich Auskunft. Die **Tatsache** einer Einschränkung ist damit für alle mit Recht auf die Person erkennbar; das ist eine ausdrückliche Ausnahme zu DB-E22 und zum Rollenkonzept im Core (E77 m). Art, Gegenpartei und Zeitraum bleiben dem Recht vorbehalten. In der API: API C4 (`meta.withheld`) | Im Test; Erkennbarkeit entschieden 18.12.2026 (Kachel) |
 | SV5 | **Schreiben.** Ohne das Recht `write_protected` lassen sich gedeckte Angaben weder ändern noch überschreiben noch neu erfassen. Die Antwort ist dieselbe wie bei fehlendem Recht, damit sich aus ihr nicht ablesen lässt, ob eine Angabe vorhanden ist. Dublettenprüfung und eingehender Abgleich sprechen nicht auf gedeckte Angaben an; in Fremdsystemen gilt ein nicht geliefertes Feld nie als gelöscht | Im Test |
 | SV6 | **Mit Recht.** Auch wer das Recht hat, erhält gedeckte Angaben und Vermerk nur auf ausdrückliche Anfrage (DB-E22, API C4), deutlich gekennzeichnet («Sperre – nicht weitergeben», bei einer Sperre gegenüber einer bestimmten Person mit deren Namen). Je Anfrage entsteht ein Eintrag im Protokoll der Lesezugriffe (B11) | Im Test |
 | SV7 | **Weitergabe.** In Ausgaben, die für andere bestimmt sind (Listen, Exporte, Druck, Serienbriefe mit Angaben weiterer Personen, Schnittstellen, Portale für Eltern und Lernende), fehlen gedeckte Angaben immer, auch wenn die auslösende Person das Recht hat. Die Angabe erscheint dort wie nicht erfasst, ohne Hinweis. Eine Ausnahme gibt es nur ausdrücklich nach DB-E22 (anwählen, Recht, Angabe des Zwecks, frischer zweiter Faktor, Eintrag im Sicherheitsprotokoll); die Ausgabe trägt dann den Vermerk sichtbar | Im Test |
@@ -404,28 +404,28 @@ Recht der handelnden Person.
 | SV13 | **Protokoll.** Das Unterdrücken in einer Standardantwort erzeugt keinen Eintrag, weil nichts geliefert wird. Protokolliert werden die Einsicht mit Recht (B11), abgelehnte ausdrückliche Anfragen und Schreibversuche (Rollenkonzept im Core, E77 k), die Ausnahme nach SV7, die Einzelabfrage nach SV10 (wer, wann, welcher Kontakt, Empfängerin, Ergebnis; ohne Art und Grund der Sperre) und jede Änderung an einem Sperrvermerk. Einträge zur Einzelabfrage tragen selbst das Merkmal, auch im Export des Sicherheitsprotokolls | Im Test |
 | SV14 | **Test.** Ein Konformitätstest legt einen Kontakt mit einer allgemeinen Sperre und einen mit einer Sperre gegenüber einer bestimmten Person an, füllt die gedeckten Angaben mit erkennbaren Werten und prüft für eine handelnde Person ohne Recht: Die Werte erscheinen in keiner Antwort, Liste, Suche, Sortierung, keinem Export, keinem Ereignis und keinem Auszug eines anderen Moduls; der Hinweis nennt weder Art noch Gegenpartei; Schreibversuche antworten wie bei fehlendem Recht | Im Test |
 
-Restrisiko (Entscheid offen, [DATENSCHUTZ.md](DATENSCHUTZ.md) §3): Wer das Recht auf die Person hat, erkennt, dass für
+Restrisiko (akzeptiert am 18.12.2026, Kachel «Tatsache erkennbar, Details nicht»; [DATENSCHUTZ.md](DATENSCHUTZ.md) §3): Wer das Recht auf die Person hat, erkennt, dass für
 diesen Kontakt eine Einschränkung besteht, nicht aber welche und gegenüber wem. Das ist nötig, weil eine still fehlende
 Angabe zu Doppelerfassung führt und weil eine Auskunftssperre sonst mündlich nicht wirkt. Verworfen ist die Variante
 «Angabe mit Warnhinweis für alle, die das Recht auf die Person haben»: Sie würde auch die gesperrte Angabe selbst allen
 zeigen und dem Merkmal (B2a) widersprechen. Was bei eingeschränkter Bearbeitung nach B13 angezeigt wird, ist dort noch
 nicht festgelegt und folgt mit einem eigenen Issue.
 
-**2. Schnitt der Rechte nach Zweck (DB-E27; EMPFOHLEN, Entscheid offen).** Ein Recht je Ressource würde alle Felder mit
+**2. Schnitt der Rechte nach Zweck (DB-E27; BESCHLOSSEN 18.12.2026, Kachel «Verbindlich nach Zweck»).** Ein Recht je Ressource würde alle Felder mit
 dem Merkmal bündeln: Wer die Abholberechtigung sehen muss, sähe auch AHV-Nummer und Herkunft. Massstab ist der Zweck je
 Tabelle (B9).
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| RS1 | **Ein Recht, ein Zweck.** Ein Recht `<ressource>.read_protected` bzw. `write_protected` deckt nur Felder, die demselben Zweck dienen und die dieselben Rollen brauchen. Felder mit dem Merkmal für verschiedene Zwecke liegen in verschiedenen Ressourcen, je mit eigenem Recht | Offen |
-| RS2 | **Prüffrage im Steckbrief.** Das Modul nennt je Recht `*_protected` in einem Satz den Zweck, die Felder und die Modulrollen, die es ab Werk erhalten. Braucht nicht jede dieser Rollen jedes dieser Felder, wird die Ressource geteilt | Offen |
-| RS3 | **Kein Umbau im Core.** Die Schlüsselform und die Eigenschaft `elevated` bleiben (Rollenkonzept im Core, E77 a und b). Der Schnitt entsteht allein durch die Wahl der Ressourcen im Manifest des Moduls | Offen |
-| RS4 | **Rollen bündeln, Rechte nicht.** Eine Modulrolle kann mehrere dieser Rechte enthalten; jedes steht ausdrücklich in der Rolle (E77 e). Eine Delegation, etwa an eine Stellvertretung, umfasst nur die einzeln gewählten Rechte, befristet und mit zweiter Person (E77 f). Rechte zum Export solcher Felder (E77 d) sind gleich geschnitten; Zusatzfelder der Schule mit dem Merkmal werden bei der Definition einer Zweckgruppe zugeordnet | Offen |
-| RS5 | **Gruppen, nicht Einzelfelder.** Geschnitten wird nach Zweck, nicht je Feld, damit die Rechte-Matrix bedienbar bleibt | Offen |
-| RS6 | **Geltung.** Die Regel gilt für jede Ressource, die neu Felder mit dem Merkmal erhält. Stand heute sieht nur `connect` solche Felder vor (KONZEPT-CONNECT §4) | Offen |
+| RS1 | **Ein Recht, ein Zweck.** Ein Recht `<ressource>.read_protected` bzw. `write_protected` deckt nur Felder, die demselben Zweck dienen und die dieselben Rollen brauchen. Felder mit dem Merkmal für verschiedene Zwecke liegen in verschiedenen Ressourcen, je mit eigenem Recht | Im Test |
+| RS2 | **Prüffrage im Steckbrief.** Das Modul nennt je Recht `*_protected` in einem Satz den Zweck, die Felder und die Modulrollen, die es ab Werk erhalten. Braucht nicht jede dieser Rollen jedes dieser Felder, wird die Ressource geteilt | Im Test |
+| RS3 | **Kein Umbau im Core.** Die Schlüsselform und die Eigenschaft `elevated` bleiben (Rollenkonzept im Core, E77 a und b). Der Schnitt entsteht allein durch die Wahl der Ressourcen im Manifest des Moduls | Im Test |
+| RS4 | **Rollen bündeln, Rechte nicht.** Eine Modulrolle kann mehrere dieser Rechte enthalten; jedes steht ausdrücklich in der Rolle (E77 e). Eine Delegation, etwa an eine Stellvertretung, umfasst nur die einzeln gewählten Rechte, befristet und mit zweiter Person (E77 f). Rechte zum Export solcher Felder (E77 d) sind gleich geschnitten; Zusatzfelder der Schule mit dem Merkmal werden bei der Definition einer Zweckgruppe zugeordnet | Im Test |
+| RS5 | **Gruppen, nicht Einzelfelder.** Geschnitten wird nach Zweck, nicht je Feld, damit die Rechte-Matrix bedienbar bleibt | Im Test |
+| RS6 | **Geltung.** Die Regel gilt für jede Ressource, die neu Felder mit dem Merkmal erhält. Stand heute sieht nur `connect` solche Felder vor (KONZEPT-CONNECT §4) | Im Test |
 
 Vorschlag für die Zweckgruppen in `connect` (Namen der Ressourcen legt #43 fest; die letzte Spalte ist ein Beispiel,
-keine Zuweisung ab Werk):
+keine Zuweisung ab Werk). Die Gruppen selbst bleiben ein Vorschlag bis #43:
 
 | Zweckgruppe | Felder (B2a) | Wer sie typischerweise braucht | Status |
 | --- | --- | --- | --- |
@@ -442,7 +442,7 @@ keine Zuweisung ab Werk):
 | --- | --- | --- |
 | Kein Schnitt: ein Recht je Ressource | wenige Rechte | Stellvertretung und Betreuung erhalten Identifikator und Herkunft mit; widerspricht der Datenminimierung |
 | Schnitt als Empfehlung, das Modul entscheidet | flexibel | uneinheitlich, bei der Prüfung nicht einforderbar |
-| **Schnitt nach Zweck verbindlich (Empfehlung)** | jede Rolle erhält nur, was ihr Zweck verlangt; im Steckbrief prüfbar | mehr Rechte in der Matrix; gemildert durch Rollen (RS4) und Gruppen (RS5) |
+| **Schnitt nach Zweck verbindlich (gewählt)** | jede Rolle erhält nur, was ihr Zweck verlangt; im Steckbrief prüfbar | mehr Rechte in der Matrix; gemildert durch Rollen (RS4) und Gruppen (RS5) |
 
 **3. Auskunft an Betroffene und Sperrvermerke (DB-E28; Entscheid 18.12.2026, Kachel: Regel gilt jetzt, ZU PRÜFEN #22).** B8 liefert «alle Daten einer
 Person». Ein Sperrvermerk, der eine Person vor einer bestimmten anderen schützt, verweist auf diese andere Person. Die
@@ -904,8 +904,8 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E24 | Dump aus der Anwendung und Zurückspielen | Einzelsnapshot durch den Baustein «Datensicherung» im Core; Schlüssel getrennt vom Server; Protokoll, Halte und Sperrstand gehen beim Zurückspielen nie zurück (C2, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)) | BESCHLOSSEN 18.12.2026 (#246) |
 | DB-E21 | Merkmal «erhöhter Schutz» | Merkmal zur Klasse «personenbezogen», B2 behält fünf Klassen (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W4); Ausgestaltung **Im Test** (#129); Recht `*_protected` mit Pflicht zum zweiten Faktor BESCHLOSSEN 18.12.2026 |
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
-| DB-E26 | Wirkung von Sperrvermerken ohne Recht | Wirkung und Einsicht getrennt: gedeckte Angaben ohne Recht unterdrückt, neutraler Hinweis, Durchsetzung auf dem Server (B2b Ziffer 1) | **Im Test** (#247) |
-| DB-E27 | Schnitt der Rechte `*_protected` | EMPFOHLEN: verbindlich nach Zweck, ohne Umbau im Core (B2b Ziffer 2) | **Offen** (Entscheid, #247) |
+| DB-E26 | Wirkung von Sperrvermerken ohne Recht | Wirkung und Einsicht getrennt: gedeckte Angaben ohne Recht unterdrückt, neutraler Hinweis, Durchsetzung auf dem Server; die Tatsache einer Einschränkung ist erkennbar, Art und Gegenpartei nicht (B2b Ziffer 1) | Erkennbarkeit BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#247) |
+| DB-E27 | Schnitt der Rechte `*_protected` | verbindlich nach Zweck, ohne Umbau im Core (B2b Ziffer 2) | BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#247) |
 | DB-E28 | Auskunft an Betroffene und Sperrvermerke | EMPFOHLEN: automatische Auskunft ohne Sperren zum Schutz Dritter, fester Satz, Einzelfall bei der Verwaltung (B2b Ziffer 3) | Entschieden 18.12.2026 (Kachel): Regel gilt, bis die Fachperson geantwortet hat; **Im Test**, ZU PRÜFEN (#22; #247) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
@@ -940,4 +940,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   in ein laufendes System ohne Rückschritt bei Protokoll, Halten und Sperrstand (DB-E24), Fristen der Einzelsnapshots in
   B9 beschlossen (#246, EduKSX-Core #94).
 - 18.12.2026: Nachtrag B2b im Test – Sperrvermerke wirken auch ohne Recht (DB-E26); Schnitt der Rechte nach Zweck
-  (DB-E27) und Auskunft bei Sperrvermerken (DB-E28) empfohlen, Entscheid offen (#247, EduKSX-Core #211).
+  (DB-E27) und Auskunft bei Sperrvermerken (DB-E28) am 18.12.2026 per Kachel entschieden, Auskunft ZU PRÜFEN (#22)
+  (#247, EduKSX-Core #211).

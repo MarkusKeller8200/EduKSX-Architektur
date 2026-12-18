@@ -9,8 +9,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Neu
 - **Sperrvermerke, Schnitt der Rechte nach Zweck, Auskunft (#247):** DB-Standard B2b: Sperrvermerke wirken unabhängig
   vom Recht der handelnden Person, gedeckte Angaben werden ohne Recht unterdrückt und neutral gekennzeichnet (DB-E26,
-  API-Standard C4 mit `meta.withheld`, API-E40); im Test. Empfohlen, Entscheid offen: Rechte `*_protected` je Zweck
-  schneiden (DB-E27) und Sperrvermerke zum Schutz Dritter aus der automatischen Auskunft ausnehmen (DB-E28, B8).
+  API-Standard C4 mit `meta.withheld`, API-E40). Rechte `*_protected` sind je Zweck zu schneiden (DB-E27).
+  Sperrvermerke zum Schutz Dritter stehen nicht in der automatischen Auskunft (DB-E28, B8; ZU PRÜFEN #22). Entscheide
+  vom 18.12.2026, Ausgestaltung im Test.
   Nachträge in KONZEPT-CONNECT, KONZEPT-ROLLEN §5 und im Prüfauftrag Datenschutz (Fragen 15 und 16).
 - **Frist der Einträge zu einem Halt (#250):** DB-Standard A7a Regel 8 und B9 (DB-E25): Die Protokolleinträge zu einem
   Halt bleiben, solange er läuft, und danach 12 Monate. Nachtrag in KONZEPT-PROTOKOLLIERUNG §3 und KONZEPT-ROLLEN §8.

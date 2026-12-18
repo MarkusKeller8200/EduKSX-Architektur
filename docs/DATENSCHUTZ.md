@@ -41,7 +41,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Anmeldung, Mehrfaktor, Protokollierung der Zugriffe.
 - Administratorzugänge und Notfallzugriff.
 - Sperrvermerke: Die Tatsache einer Einschränkung ist für Mitarbeitende mit Recht auf die Person erkennbar, Art und
-  Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert? Status: OFFEN.
+  Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
 
 ## 4. Drittanbieter und KI-Dienste
 

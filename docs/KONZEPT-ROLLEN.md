@@ -111,7 +111,7 @@ hat.
 | Zweiter Faktor | wer das Recht hat, gilt als privilegiert: zweiter Faktor Pflicht (KONZEPT-ANMELDUNG §3) | Im Test |
 | Rollenkonzept im Core | Berechtigungsmanifest um die Feldgruppe ergänzt: Eigenschaft `elevated` (Core-Konzept 1.22, E77; EduKSX-Core #211); Umsetzung im Code in EduKSX-Core #282 | Im Test |
 | Sperrvermerke | Die Sperre wirkt auch ohne das Recht; nur ihre Einzelheiten brauchen es (DB B2b Ziffer 1, DB-E26; #247) | Im Test |
-| Schnitt nach Zweck | Ein Recht `*_protected` deckt nur Felder eines Zwecks; Module schneiden ihre Ressourcen danach (DB B2b Ziffer 2, DB-E27; #247). EMPFOHLEN, Entscheid offen | Offen |
+| Schnitt nach Zweck | Ein Recht `*_protected` deckt nur Felder eines Zwecks; Module schneiden ihre Ressourcen danach (DB B2b Ziffer 2, DB-E27; #247). BESCHLOSSEN 18.12.2026 (Kachel) | Im Test |
 
 **Teilmengen:** Eine Rollenzuweisung hat einen **Geltungsbereich**:
 

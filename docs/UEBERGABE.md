@@ -12,12 +12,13 @@ API-Standard C4; Verweise in KONZEPT-CONNECT und KONZEPT-ROLLEN §5.
 
 | Punkt | Status |
 | --- | --- |
-| 1 Wirkung von Sperrvermerken ohne Recht: DB B2b Ziffer 1 (SV1–SV14, DB-E26), API C4 (`meta.withheld`, API-E40) | Im Test |
-| 2 Schnitt der Rechte `*_protected` nach Zweck: DB B2b Ziffer 2 (RS1–RS6, DB-E27), empfohlen; Entscheid durch Projektverantwortliche:n | Offen |
+| 1 Wirkung von Sperrvermerken ohne Recht: DB B2b Ziffer 1 (SV1–SV14, DB-E26), API C4 (`meta.withheld`, API-E40); Erkennbarkeit der Tatsache einer Einschränkung entschieden 18.12.2026 (Kachel «Tatsache erkennbar, Details nicht») | Im Test |
+| 2 Schnitt der Rechte `*_protected` nach Zweck: DB B2b Ziffer 2 (RS1–RS6, DB-E27), verbindlich; entschieden 18.12.2026 (Kachel «Verbindlich nach Zweck») | Im Test |
 | 3 Auskunft an Betroffene und Sperrvermerke: DB B2b Ziffer 3 (AS1–AS6, DB-E28), B8; entschieden 18.12.2026 (Kachel «Regel jetzt, Fachperson prüft»); Fachperson: Prüfauftrag Frage 16 | Im Test |
 | Prüfauftrag Datenschutz um die Fragen 15 und 16 ergänzt (#22) | Erledigt |
 | Folgen für `connect`: Katalog der Sperrarten, Einzelabfrage, Frist des Abgleichs, Ressourcen nach Zweckgruppen (KONZEPT-CONNECT §7, #43) | Offen |
-| Rollenkonzept im Core: E77 q und r auf dieses Ergebnis verweisen lassen (Issue im Core mit `triage`) | Offen |
+| Rollenkonzept im Core: E77 q und r auf dieses Ergebnis verweisen lassen (EduKSX-Core #293, `triage`) | Offen |
+| DB B13: Anzeige und Kennzeichen bei eingeschränkter Bearbeitung (#253, `triage`) | Offen |
 
 ## Nachtrag 18.12.2026 (4): Datensicherung als Baustein des Core (#246)
 

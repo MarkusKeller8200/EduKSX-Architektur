@@ -121,7 +121,7 @@ Kopie der Felder, die es braucht).
 | Heimatort als Freitext ohne zuordenbare Gemeinde | #43 | Offen |
 | Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | Offen |
 | Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | #43 | Offen |
-| Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | Entscheid zu #247, danach #43 | Offen |
+| Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | #43 (Schnitt verbindlich seit 18.12.2026, #247) | Offen |
 
 ## 8. Entscheide
 
