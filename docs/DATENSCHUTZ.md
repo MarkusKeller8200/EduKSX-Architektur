@@ -48,6 +48,12 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
 - Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
   ZU PRÜFEN (Prüfauftrag Frage 17). Status: OFFEN.
+- Eingeschränkte Bearbeitung, Konto nur mit Schreibrecht (DB B13 EB7, DB-E31, EduKSX-Core #346): Es erkennt die
+  Einschränkung am abgewiesenen Schreibzugriff (Restrisiko: Ablesen an gesendeten IDs; Gegenmittel Protokoll und
+  Abruflimits). Entschieden am 18.12.2026 (Kachel); ZU PRÜFEN (Prüfauftrag Frage 18). Status: OFFEN.
+- Eingeschränkte Bearbeitung, Protokoll (DB B13 EB8, DB-E32 und DB-E33): Datensatz-Referenz wird beim Löschen geleert
+  (Mechanismus im verketteten Protokoll offen, EduKSX-Core #372); abgewiesene Schreibversuche protokolliert der Core,
+  nicht zur Auswertung von Verhalten oder Leistung (EduKSX-Core #373). ZU PRÜFEN (Prüfauftrag Frage 19). Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 

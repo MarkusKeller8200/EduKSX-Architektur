@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 18.12.2026 (10): Eingeschränkte Bearbeitung, offene Punkte aus der Umsetzung (EduKSX-Core #346)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| DB B13 EB7, DB-E31: Konto nur mit Schreibrecht | Widerspruch bereinigt, entschieden per Kachel am 18.12.2026 («processing_restricted wie heute»); Konformitätstest im Core (EduKSX-Core #346) | Beurteilung durch die Fachperson (#22, Frage 18); Restrisiko in der Folgenabschätzung des Core | Im Test |
+| Problemcode `processing_restricted` | DB-Standard EB3 und EB7, API-Standard C4 und CHANGELOG auf snake_case | – | Erledigt |
+| DB B13 EB8, DB-E32: Datensatz-Referenz nach dem Löschen | entschieden per Kachel am 18.12.2026 (leeren, Geschäftsnummer bleibt), durch den `privacy-reviewer` geprüft | Umsetzung EduKSX-Core #372 (`triage`); Fachperson (#22, Frage 19) | Offen |
+| DB B13 EB8, DB-E33: Protokoll des abgewiesenen Schreibversuchs | entschieden per Kachel am 18.12.2026 (Core protokolliert einheitlich), durch den `privacy-reviewer` geprüft | Umsetzung EduKSX-Core #373 (`triage`); Fachperson (#22, Frage 19) | Offen |
+
 ## Nachtrag 18.12.2026 (9): Anmeldung Stufe 2 (#270, EduKSX-Core #86 und #95)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

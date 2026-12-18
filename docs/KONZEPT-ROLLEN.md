@@ -378,7 +378,7 @@ Festlegungen zu W1 (der Status nennt den Stand der Umsetzung):
 | EA7 | Entzug in den letzten 30 Tagen | Ident | Ja, wenn in den letzten 30 Tagen ein Konto der Organisation eine dieser Modulrollen verloren hat: Zuweisung beendet oder gesperrt, Konto gesperrt oder gelöscht, oder Zuordnung der Schule geändert. Dann ist der Weg gesperrt (Core E84 h) | Offen |
 | EA8 | Was Ident erfährt und liefert | Ident | Die Anfrage enthält keine Kennung eines Kontos, keine Ressource, keinen Datensatz und keine Geschäftsnummer; die Antwort keine Kennungen und keine genaue Zahl über «mehrere» hinaus. Ein Modul fragt nur nach eigenen Modulrollen und nur für Organisationen, in denen es eingesetzt ist. Ident protokolliert die Abfrage (Modul, Organisation, Zeitpunkt), höchstens 12 Monate und ohne Auswertung, und begrenzt die Häufigkeit. Restrisiko für die Folgenabschätzung: Aus dem Zeitpunkt lässt sich schliessen, dass in diesem Modul eine Aufhebung über das Schulpräsidium läuft, und die Stufe «eine» ist an kleinen Schulen einer Person zuzuordnen | Offen |
 | EA9 | Was das Schulpräsidium sieht | Core (im Modul) | Wie lokal (E84 h): nur den Antrag mit Geschäftsnummer und Datum, nie Ressource, Datensatz oder Inhalt; den eigenen Antrag bestätigt es nie | Offen |
-| EA10 | Protokoll | Core (im Modul); Ident nur für Vergabe und Abfrage | Alle Schritte und abgewiesenen Versuche stehen im Sicherheitsprotokoll des Moduls (`access.processing.*`), mit der Kennung aus EA3; bei der Bestätigung durch das Schulpräsidium zusätzlich die Stufe aus EA6. Ident protokolliert Zuweisung, Entzug und die Abfrage nach EA8 | Offen |
+| EA10 | Protokoll | Core (im Modul); Ident nur für Vergabe und Abfrage | Alle Schritte und abgewiesenen Versuche stehen im Sicherheitsprotokoll des Moduls (`access.processing.*`), mit der Kennung aus EA3; bei der Bestätigung durch das Schulpräsidium zusätzlich die Stufe aus EA6. Ident protokolliert Zuweisung, Entzug und die Abfrage nach EA8. «Abgewiesene Versuche» meint hier die Schritte des Ablaufs (Setzen, Antrag, Bestätigung, Einsicht); abgewiesene Schreibversuche auf den Datensatz regelt DB B13 EB8 (DB-E33) | Offen |
 
 ZU PRÜFEN durch die Fachperson Datenschutz (#22, Frage 20): die Bestätigung durch das Schulpräsidium an sich (mit HI6)
 und die Meldung der Besetzung als Stufe. Bis zur Umsetzung gilt der heutige Stand: Mit Ident bestätigt nur eine zweite
@@ -390,7 +390,9 @@ Folgearbeiten (Issues mit `triage`, umgesetzt nach Freigabe):
 | --- | --- | --- |
 | EduKSX-Core #339 | `Access\ProcessingRestrictions` im Betrieb mit Ident (EA2 bis EA6, EA9, EA10); Core-Konzept E84 h und F87 e nachführen | Offen |
 | EduKSX-Ident #102 | Abfrage der Besetzung als Stufe (EA6 bis EA8) und Regeln der Vergabe (EA1, EA5), mit EduKSX-Ident #36 und #95 | Offen |
-| EduKSX-Core #338 | Reihenfolge der Prüfung nach DB B13 EB7 (DB-E30) und gestufte Fristen des Protokolls im Baustein | Offen |
+| EduKSX-Core #338 | Reihenfolge der Prüfung nach DB B13 EB7 (DB-E30) und gestufte Fristen des Protokolls im Baustein | Im Test |
+| EduKSX-Core #372 | Datensatz-Referenz im Protokoll beim Löschen des Datensatzes leeren (DB B13 EB8, DB-E32) | Offen |
+| EduKSX-Core #373 | Abgewiesenen Schreibversuch im Baustein protokollieren (DB B13 EB8, DB-E33) | Offen |
 
 ### 8d. Sicherheitsprotokoll der Plattform lesen (RO16, BESCHLOSSEN 18.12.2026 – EduKSX-Core #333)
 
