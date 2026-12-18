@@ -12,7 +12,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 - [API-Standard C9](KONZEPT-API-GUIDELINE.md) (Datenschutz nach DSGVO und IDG) und C4 (Datenklassen)
 - [DB-Standard](KONZEPT-DB-GUIDELINE.md) B2, B2a, B2b, B3, B7 bis B14 (B13 mit EB1–EB8)
 - [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) und die Vorlage
-  [AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md)
+  [AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md), darin Teil E (Halt auf Sicherheitsprotokollen)
 - [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) §7 (Minderjährige)
 
 ## 2. Fragen
@@ -36,6 +36,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 15 | Sperrvermerke: Genügt es, gesperrte Angaben für alle ohne eigenes Recht zu unterdrücken und nur einen neutralen Hinweis zu zeigen? Ist der Schnitt der Rechte nach Zweck (Identifikator, Sorge und Auskunft, Abholung, Verständigung, Herkunft, gesperrte Angaben, Sperrvermerke, Notizen) angemessen? Darf die Tatsache einer Einschränkung für alle mit Recht auf die Person erkennbar sein? | DB B2b Ziffer 1 und 2 (#247) | unterdrücken mit neutralem Hinweis, Tatsache erkennbar, Art und Gegenpartei nicht; Schnitt nach Zweck verbindlich | – | Offen |
 | 16 | Auskunft und Sperrvermerke: Darf die automatische Auskunft Sperrvermerke zum Schutz Dritter und die gedeckten Angaben ohne Mitteilung im Einzelfall weglassen, wenn jede Auskunft denselben festen Hinweis trägt? Wie verhält sich das zur Begründungspflicht bei eingeschränktem Zugang nach IDG, und wer entscheidet im Einzelfall? | DB B2b Ziffer 3, DB B8 (#247) | automatisch filtern, fester Satz, Einzelfall beim öffentlichen Organ | – | Offen |
 | 17 | Eingeschränkte Bearbeitung: Verlangt das IDG ein vollständiges Ausblenden, oder genügt ein Bestreitungsvermerk an der strittigen Angabe? Ist das Ausblenden mit der Aufgabe der Schule vereinbar (Unterricht, Notfallkontakt)? Dürfen Löschfristen während eines strittigen Verfahrens weiterlaufen? | DB B13 EB1–EB8 (#253) | Anzeigename bleibt, übrige Angaben ausgeblendet, offener Hinweis; Fristen laufen weiter, ausser ein Halt gilt | – | Offen |
+| 18 | Halt auf Sicherheitsprotokollen: Tragen § 5, § 7, § 8, § 9 und § 20 f. IDG, § 13 IVSV und das Verfahrensrecht eine Aufbewahrung über die Frist hinaus (höchstens 5 Jahre je Halt, Einträge zum Halt bis zu dessen Ende und danach 12 Monate)? Genügt dafür eine Klausel im Vertrag über das Bearbeiten im Auftrag, oder braucht die Schule eine eigene Grundlage (Reglement)? Darf die Plattform als Auftragsbearbeiterin aus eigenem Anlass halten, wenn die Klausel das als Weisung im Voraus vorsieht und sie die Schule benachrichtigt? Ist die Schule für das Protokoll der Plattform (Betreiberbefehle) überhaupt verantwortlich? Braucht es eine Obergrenze je Geschäftsfall (mehrere Halte nacheinander)? Verlangt die längere Aufbewahrung einen Nachtrag der Folgenabschätzung bzw. der Vorabkontrolle (§ 10 IDG)? Genügt die Geheimhaltungspflicht des Betriebspersonals? Dazu die Punkte der Spalte «Fachperson» in Teil E (HV2–HV12, HV14, HV15), darunter die Meldung, wenn die Kontaktstelle betroffen ist, und die Berichtigung im unveränderbaren Protokoll | DATENSCHUTZ-ZH §3a (DZ6), Vorlage Teil E, DB A7a Regel 8, KONZEPT-ROLLEN §8a HI11 (#265) | Klausel HV1–HV15; eigener Anlass nur bei Sicherheitsvorfall der Plattform und behördlicher Anordnung | – | Offen |
 
 ## 3. Ablauf
 
@@ -49,5 +50,6 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 
 ## 4. Verlauf
 
+- 18.12.2026: Frage 18 zum Halt auf Sicherheitsprotokollen im Vertrag ergänzt (#265).
 - 18.12.2026: Frage 14 zum Baustein «Datensicherung» ergänzt (#246).
 - 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.

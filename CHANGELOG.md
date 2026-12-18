@@ -7,6 +7,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Halt auf Sicherheitsprotokollen im Vertrag über das Bearbeiten im Auftrag (#265):** Vorlage
+  `docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md` mit Teil E (Klausel HV1–HV15: Anlässe, Verlangen der Schule, Halt aus eigenem
+  Anlass der Plattform, Benachrichtigung, Höchstdauer 5 Jahre, Einträge zum Halt bis Ende plus 12 Monate, Zweckbindung,
+  Vertragsende) und den möglichen Grundlagen nach IDG; KONZEPT-DATENSCHUTZ-ZH §3a mit DZ6 (offen), Prüfauftrag Frage 18.
+  Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet). Status je Punkt «Offen» bis zur Beurteilung durch die Fachperson (#22).
 - **Grundrechte des Kontos, fachliche Plattformrollen, selbst gegründete Organisation (#262):** KONZEPT-ROLLEN §8b mit
   RO12 (GK1–GK10: Recht des Moduls mit Leitplanken), RO13 (FP1–FP10: leichte Stufe der Vergabe nur für Rollen ohne
   Aussenwirkung) und RO14 (SG1–SG8: geregelte Ausnahme für die leere Organisation), je mit Varianten. Anlass: Umstellung des
