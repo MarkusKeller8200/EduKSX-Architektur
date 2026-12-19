@@ -11,8 +11,8 @@ danach wird er geschlossen.
 | --- | --- | --- | --- |
 | DB B13 EB7, DB-E31: Konto nur mit Schreibrecht | Widerspruch bereinigt, entschieden per Kachel am 18.12.2026 («processing_restricted wie heute»); Konformitätstest im Core (EduKSX-Core #346) | Beurteilung durch die Fachperson (#22, Frage 18); Restrisiko in der Folgenabschätzung des Core | Im Test |
 | Problemcode `processing_restricted` | DB-Standard EB3 und EB7, API-Standard C4 und CHANGELOG auf snake_case | – | Erledigt |
-| DB B13 EB8, DB-E32: Datensatz-Referenz nach dem Löschen | entschieden per Kachel am 18.12.2026 (leeren, Geschäftsnummer bleibt), durch den `privacy-reviewer` geprüft | Umsetzung EduKSX-Core #372 (`triage`); Fachperson (#22, Frage 19) | Offen |
-| DB B13 EB8, DB-E33: Protokoll des abgewiesenen Schreibversuchs | entschieden per Kachel am 18.12.2026 (Core protokolliert einheitlich), durch den `privacy-reviewer` geprüft | Umsetzung EduKSX-Core #373 (`triage`); Fachperson (#22, Frage 19) | Offen |
+| DB B13 EB8, DB-E32: Datensatz-Referenz nach dem Löschen | entschieden per Kachel am 18.12.2026 (leeren, Geschäftsnummer bleibt), durch den `privacy-reviewer` geprüft | Umsetzung EduKSX-Core #372 (`_1 bereit`); Mechanismus: A7a Regel 10, Verweis mit Salz (DB-E34, Kachel 19.12.2026); Fachperson (#22, Frage 19) | In Arbeit |
+| DB B13 EB8, DB-E33: Protokoll des abgewiesenen Schreibversuchs | entschieden per Kachel am 18.12.2026 (Core protokolliert einheitlich), durch den `privacy-reviewer` geprüft | Umsetzung EduKSX-Core #373 (`_1 bereit`); Fachperson (#22, Frage 19) | In Arbeit |
 
 ## Nachtrag 18.12.2026 (9): Anmeldung Stufe 2 (#270, EduKSX-Core #86 und #95)
 

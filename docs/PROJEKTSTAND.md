@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 19.12.2026 (Nachtrag 12): DB-Standard A7a Regel 10 – eine einzelne Angabe im verketteten Protokoll wird
+> über einen Verweis mit Salz geleert (DB-E34, Kachel vom 19.12.2026, EduKSX-Core #372); im Test.
+>
 > Stand 18.12.2026 (Nachtrag 11): Eingeschränkte Bearbeitung, offene Punkte aus der Umsetzung entschieden
 > (EduKSX-Core #346): Konto nur mit Schreibrecht erhält `processing_restricted` (DB-E31), Datensatz-Referenz im
 > Protokoll wird beim Löschen geleert (DB-E32), der Core protokolliert abgewiesene Schreibversuche (DB-E33); durch den
