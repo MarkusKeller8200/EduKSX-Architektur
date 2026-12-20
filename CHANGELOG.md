@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Übersichtsseite auf GitHub Pages nachgeführt (#291):** Stand 20.12.2026 mit Release 0.5.0 und Version 0.6.0 in
+  Arbeit, DB-Standard 1.6 und API-Standard 1.4 (je im Test), Entscheide seit 17.12.2026, neue Konzepte und der Stand
+  der Versionen 0.6.0 bis 0.8.0 anstelle der Tabelle zur Erweiterungsrunde 0.4.0.
 - **Entscheide zu den Prüfpunkten eingearbeitet (#229, #132–#140):** KONZEPT-MODULVORLAGE §4.6 (MV1–MV7:
   Administration getrennt, Übersicht nur mit Zahlen, keine Rohprotokolle, Sicherungen als Liste, Datenklasse im
   Steckbrief, Glossary-Einbindung, Lizenzübersicht), KONZEPT-DATENSCHUTZ-ZH §6a (DZ7–DZ10), KONZEPT-PLATTFORM 4.2

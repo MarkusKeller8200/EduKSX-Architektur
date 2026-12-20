@@ -206,12 +206,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 <div class="wrap hero" id="top">
   <span class="eyebrow">Plattform-Architektur</span>
   <h1>Der beschlossene Stack der EduKSX-Plattform</h1>
-  <p class="lead">Eigenständige Laravel-Module, ein Image je Modul, Betrieb über MarKusSX-Operation. Diese Seite zeigt, was im Konzept 0.3.0 und in den Entscheiden der Erweiterungsrunde 0.4.0 festgelegt ist – und was noch offen ist.</p>
+  <p class="lead">Eigenständige Laravel-Module, ein Image je Modul, Betrieb über MarKusSX-Operation. Diese Seite zeigt den Stand nach dem Release 0.5.0 vom 18.12.2026 und die Nachführung der Version 0.6.0, die in Arbeit ist – und was noch offen ist.</p>
   <div class="facts">
     <span><b>5</b>Schichten</span>
     <span><b>3</b>Umgebungen</span>
     <span><b>10</b>Module mit Repo</span>
-    <span><b>Stand</b>25.11.2026</span>
+    <span><b>Version</b>0.5.0 · 0.6.0 in Arbeit</span>
+    <span><b>Stand</b>20.12.2026</span>
   </div>
 </div>
 
@@ -232,7 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
             <div class="chip"><strong>Website</strong>öffentliche Seiten und Administration</div>
             <div class="chip"><strong>Erweiterung</strong>Browser, Manifest V3</div>
             <div class="chip"><strong>Einbindung</strong>Web-Komponenten</div>
-            <div class="chip"><strong>{{icon:api}} REST /api/v1</strong>OpenAPI 3.1, Vertrag zuerst (Stufe B)</div>
+            <div class="chip"><strong>{{icon:api}} REST /api/v1</strong>OpenAPI 3.1, Vertrag zuerst (Stufe B); API-Standard 1.4 (im Test); auch interne APIs unter <code>/api/v&lt;n&gt;</code></div>
             <div class="chip"><strong>{{icon:mcp}} MCP /mcp</strong>für KI-Assistenten</div>
             <div class="chip"><strong>Ereignisse S4</strong>CloudEvents, signiert</div>
           </div>
@@ -250,9 +251,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
           </div>
         </div>
         <div class="layer">
-          <div><h3>Daten und Sicherung</h3><p>DB-Standard 1.3, Schema je Modul.</p></div>
+          <div><h3>Daten und Sicherung</h3><p>DB-Standard 1.6 (im Test), Schema je Modul.</p></div>
           <div class="chips">
-            <div class="chip"><strong>SQLite / PostgreSQL</strong>je nach Dienstart</div>
+            <div class="chip"><strong>PostgreSQL / SQLite</strong>PostgreSQL für zentrale Module und jedes Modul mit Personendaten; SQLite nur für Selbst-Hosting und Module ohne nennenswerte Personendaten</div>
             <div class="chip"><strong>Schema je Modul</strong><code>organization_id</code>, UUID v7</div>
             <div class="chip"><strong>Historie</strong><code>data_changes</code>, unveränderlich</div>
             <div class="chip"><strong>Sicherung</strong>Litestream · WAL (PITR) · Restore-Test monatlich</div>
@@ -299,9 +300,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
             <li><strong>Node 26 LTS · PostgreSQL 18</strong>Prüfbefehl <code>composer ci:check</code> in jedem Modul</li>
           </ul>
         </div>
+        <div class="panel">
+          <h3>Entscheide seit 17.12.2026</h3>
+          <ul>
+            <li><strong>Registry eigenständig</strong>läuft ohne <code>connect</code> und führt ihre Stammdaten vorerst selbst (#183)</li>
+            <li><strong>PostgreSQL für Personendaten</strong>jedes Modul mit Personendaten läuft im Betrieb auf PostgreSQL (ST6, #184)</li>
+            <li><strong>Zitadel bleibt</strong>Identity-Provider von Ident, mit Auflagen (KONZEPT-IDENT)</li>
+            <li><strong>Sign über Connectors</strong>Anbieter für Unterschriften nur über EduKSX-Connectors (#134)</li>
+          </ul>
+        </div>
         <div class="panel open">
           <h3>Noch offen <span class="badge open">◌ offen</span></h3>
           <ul>
+            <li><strong>Version 0.6.0</strong>Abnahmen und Umsetzung im Core, siehe <a href="#offen">Stand der Versionen</a></li>
             <li><strong>Abgleich der Module (#83)</strong>Stack, Rollen und Protokollierung in den Modul-Repos umsetzen</li>
           </ul>
         </div>
@@ -403,22 +414,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 
 <section id="offen">
   <div class="wrap">
-    <h2>Offen in der Erweiterungsrunde 0.4.0</h2>
-    <p class="sub">Umgesetzt wird jeweils erst nach Freigabe.</p>
+    <h2>Stand der Versionen</h2>
+    <p class="sub">Version 0.5.0 ist seit 18.12.2026 veröffentlicht. Umgesetzt wird jeweils erst nach Freigabe.</p>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>Issue</th><th>Thema</th><th>Status</th></tr></thead>
+      <thead><tr><th>Version</th><th>Thema</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td>#83</td><td>Folgeprojekte mit den Entscheiden 0.4.0 abgleichen</td><td><span class="badge open">◌ offen</span></td></tr>
-        <tr><td>#73</td><td>DB-Standard 1.4: Pflichtspalten, Frist der Historie, Mehrsprachigkeit</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#72</td><td>API-First: Begriff und Stufen</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#74</td><td>Sicherung: RPO/RTO, WAL-Archivierung, Restore-Test</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#75</td><td>Design-System und Themes</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#80</td><td>Qualitätsziele: p95 300/800 ms, Verfügbarkeit 99–99,9 %, Wartbarkeit</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#76</td><td>Protokollierung und Fehlersuche: Fristen, Debug, Maskierung</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#77</td><td>Rollen und Rechte: reader, editor, admin; Rechte und Geltungsbereiche</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#78</td><td>Datenschutz Kanton Zürich: Klassifizierung, Auftragsbearbeitung, Archiv</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
-        <tr><td>#79</td><td>Technologie-Stack, Versionen, Prüfbefehl, Feature-Schalter</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
+        <tr><td>0.5.0</td><td>veröffentlicht am 18.12.2026</td><td><span class="badge ok">✓ erledigt</span></td></tr>
+        <tr><td>0.6.0</td><td>Konzept-Nachführung: Entscheide zu den Prüfpunkten, Datensicherung, Halt im Vertrag, Zugang ohne Konto, Servicekonten. Offen sind noch Abnahmen (#265, #273, #285), die Umsetzung im Core (#233, #235) und der Blueprint-Teil (#137, #139)</td><td><span class="badge open">◌ in Arbeit</span></td></tr>
+        <tr><td>0.7.0</td><td>Module und Plattform: Modulvorlage mit Probe-Modul (#37), Konzept <code>connect</code> (#43), Suite (#51), Plugins (#52)</td><td><span class="badge open">◌ offen</span></td></tr>
+        <tr><td>0.8.0</td><td>Entscheide nach Prototypen: Ident-PoC mit Zitadel (#36), DPoP/mTLS (#35), Row-Level Security (#34), Datenschutzregeln des API-Standards gegenlesen (#22), Edulog (#207)</td><td><span class="badge open">◌ offen</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Neue Konzepte seit 25.11.2026</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Konzept</th><th>Inhalt</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DATENSICHERUNG.md">Datensicherung</a></td><td>Baustein von <code>eduksx/core</code>: Sicherung und Wiederherstellung aus der Anwendung (SI1–SI21)</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
+        <tr><td><a href="https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-BESTANDSABGLEICH.md">Bestandsabgleich</a></td><td>verpasste Lösch- und Entzugsereignisse nachholen (BA1–BA16)</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
+        <tr><td><a href="https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-ANMELDUNG.md">Anmeldung Stufe 2</a></td><td>Passkeys, Notfallkonten, Google und Entra, zweiten Faktor zurücksetzen (AN7–AN11); Stufen der Anmeldung (AN12)</td><td><span class="badge ok">✓ beschlossen</span></td></tr>
+        <tr><td><a href="https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-CONNECT.md">Kontaktmodell <code>connect</code></a></td><td>Kontaktmodell im Test; alles Übrige zu <code>connect</code> ist Entwurf (#43)</td><td><span class="badge open">◌ im Test</span></td></tr>
       </tbody>
     </table>
     </div>
@@ -429,7 +446,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 <footer>
   <div class="wrap">
     <span>Massgebend sind die Konzepte im Repo <a href="https://github.com/MarkusKeller8200/EduKSX-Architektur">EduKSX-Architektur</a>; diese Seite ist eine Übersicht.</span>
-    <span>Stand 25.11.2026 · <span class="wm" role="img" aria-label="MarKusSXCH" translate="no"><span class="v" aria-hidden="true">M</span><span class="n" aria-hidden="true">ar</span><span class="o" aria-hidden="true">K</span><span class="n" aria-hidden="true">us</span><span class="b" aria-hidden="true">SXCH</span></span></span>
+    <span>Stand 20.12.2026 · <span class="wm" role="img" aria-label="MarKusSXCH" translate="no"><span class="v" aria-hidden="true">M</span><span class="n" aria-hidden="true">ar</span><span class="o" aria-hidden="true">K</span><span class="n" aria-hidden="true">us</span><span class="b" aria-hidden="true">SXCH</span></span></span>
   </div>
 </footer>
 <script>
