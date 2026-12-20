@@ -11,7 +11,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   W1 bis W13 an (Version in Einfacher Sprache, API-Beschreibung, Entwicklerhinweise, KI-Hinweise, Hilfe, Datenschutz,
   Rechtliches, Impressum, Quellcode mit Lizenz, Datenlizenz, GitHub Pages, Ko-fi, Fehler melden) und verlinkt sie
   vorerst in der Fusszeile wie im Glossary. Keine allgemeine Datenlizenz: jedes Modul legt sie fest und zeigt sie an
-  (Entscheide vom 20.12.2026). Offen: Geltung für reine Testoberflächen (MV8-O1). Folge-Issues: EduKSX-UI #236,
+  (Entscheide vom 20.12.2026). Für reine Testoberflächen gilt MV8 verkürzt mit fünf Links (MV8-O1). Folge-Issues: EduKSX-UI #236,
   EduKSX-Glossary #767, EduKSX-Registry #397, EduKSX-Connectors #299.
 - **Übersichtsseite auf GitHub Pages nachgeführt (#291):** Stand 20.12.2026 mit Release 0.5.0 und Version 0.6.0 in
   Arbeit, DB-Standard 1.6 und API-Standard 1.4 (je im Test), Entscheide seit 17.12.2026, neue Konzepte und der Stand

@@ -12,7 +12,7 @@ danach wird er geschlossen.
 | MV8, W1–W13 | KONZEPT-MODULVORLAGE §4.7: Pflichtseiten, gemeinsame Regeln (Einfache Sprache, externe Links, Adressen aus Einstellungen), Stand der Module | Abnahme (#294) | Im Test |
 | Ort der Links (K5) | Fusszeile wie im Glossary plus Ko-fi, «vorerst» (Antwort im Chat 20.12.2026) | GUIDELINE §4.1 und `AppFooter`: EduKSX-UI #236 (`triage`) | Offen |
 | Datenlizenz (K6) | keine allgemeine Regel, jedes Modul legt sie fest und zeigt sie an (Kachel 20.12.2026) | Entscheid je Modul; Registry in EduKSX-Registry #397 | Offen |
-| MV8-O1 | Frage und Empfehlung «verkürzt» im Konzept | Entscheid per Kachel; danach EduKSX-Connectors #299 | Offen |
+| MV8-O1 | entschieden per Kachel am 20.12.2026: Testoberflächen verkürzt mit fünf Links (W1, W6, W8, W9, W13) | Umsetzung EduKSX-Connectors #299 (`triage`) | Im Test |
 | Module | Abgleich aus dem Quellcode | EduKSX-Glossary #767, EduKSX-Registry #397, EduKSX-Connectors #299 (alle `triage`) | Offen |
 
 - Nach der Regel vom 20.12.2026 (K4) arbeitet ein Konzept-Thread nur hier; für andere Repositorys legt er Issues an.
