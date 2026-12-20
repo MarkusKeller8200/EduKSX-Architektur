@@ -5,6 +5,19 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 20.12.2026 (2): Pflichtseiten eines Moduls, MV8 (#294)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| MV8, W1–W13 | KONZEPT-MODULVORLAGE §4.7: Pflichtseiten, gemeinsame Regeln (Einfache Sprache, externe Links, Adressen aus Einstellungen), Stand der Module | Abnahme (#294) | Im Test |
+| Ort der Links (K5) | Fusszeile wie im Glossary plus Ko-fi, «vorerst» (Antwort im Chat 20.12.2026) | GUIDELINE §4.1 und `AppFooter`: EduKSX-UI #236 (`triage`) | Offen |
+| Datenlizenz (K6) | keine allgemeine Regel, jedes Modul legt sie fest und zeigt sie an (Kachel 20.12.2026) | Entscheid je Modul; Registry in EduKSX-Registry #397 | Offen |
+| MV8-O1 | Frage und Empfehlung «verkürzt» im Konzept | Entscheid per Kachel; danach EduKSX-Connectors #299 | Offen |
+| Module | Abgleich aus dem Quellcode | EduKSX-Glossary #767, EduKSX-Registry #397, EduKSX-Connectors #299 (alle `triage`) | Offen |
+
+- Nach der Regel vom 20.12.2026 (K4) arbeitet ein Konzept-Thread nur hier; für andere Repositorys legt er Issues an.
+- «KI-Hinweise» (W4) ist nach dem Vorbild «Mit KI recherchieren» im Glossary ausgelegt. Status: Offen bis zur Abnahme.
+
 ## Nachtrag 20.12.2026: Meilenstein «0.6.0 – Konzept-Nachführung», Planung und zweiter Block (#229, #230, #232, #233, #235, #237)
 
 Planung per Kachel am 20.12.2026: Alle seit 0.5.0 geschlossenen und im Test stehenden Issues stehen im Meilenstein

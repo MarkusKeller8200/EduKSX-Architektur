@@ -1,6 +1,6 @@
 # Konzept: Vorlage für neue Module (#28)
 
-Stand: 20.12.2026 (Meilenstein 0.2.0) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – abgenommen am 13.11.2026 (#28); Blueprint-Profil und
+Stand: 20.12.2026 (Meilenstein 0.2.0; §4.7 mit #294) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – abgenommen am 13.11.2026 (#28); Blueprint-Profil und
 Probe-Modul folgen mit #37
 
 Ein neues Modul soll nicht bei null beginnen und vom ersten Commit an die [Prüfliste der Plattform](KONZEPT-PLATTFORM.md)
@@ -122,6 +122,81 @@ Modul mit Begründung.
 | MV6 | **Glossary-Einbindung:** eine Zeile, feste Version mit SRI, `async`, Herkunft nur aus einer festen Liste. In Produktion erst, wenn die Auflagen des Datenschutzes erfüllt sind (Betreiberin genannt, Datenschutzerklärung nachgeführt). | #138 | Im Test |
 | MV7 | **Lizenzübersicht:** `docs/LIZENZEN.md` und `docs/third-party.json` mit dem Feld `vermarkten` (`frei`, `bedingungen`, `klaeren`); die Mechanik kommt aus dem Blueprint. | #139 | Im Test |
 
+### 4.7 Pflichtseiten eines Moduls (MV8)
+
+Status: **BESCHLOSSEN** am 20.12.2026 (Kacheln und Antwort von Projektverantwortliche:r zum Vorschlag «Regeln für
+Versionen, Issues, Threads und Module», #294). Der Ort der Links gilt **vorerst** und kann später neu entschieden
+werden. Ein Punkt ist **OFFEN** (MV8-O1).
+
+**MV8:** Jedes Modul mit eigener Weboberfläche bietet die Seiten und Angaben W1 bis W13 an und verlinkt sie in der
+Fusszeile jeder Seite. Der Beschluss vom 07.12.2026 mit sechs Pflichtlinks (EduKSX-UI `docs/GUIDELINE.md` §4.1,
+EduKSX-UI#123) wird damit erweitert; die sechs bisherigen Links bleiben Pflicht.
+
+**Geltung:**
+
+- Massgebend ist dieselbe Abgrenzung wie bei der Sitemap (S1): Module ohne eigene Oberfläche sind ausgenommen. Das
+  sind heute Core, Ident, Connectors-Client und die Bibliothek EduKSX-UI.
+- Die Regel gilt auch für eigenständige Module ohne Ident, Connect oder Leitstand.
+- Fehlt ein Punkt, vermerkt das Modul die Abweichung mit Begründung (wie bei MV1–MV7 und im Abweichungsregister nach
+  EduKSX-UI `docs/KONZEPT-MARKE.md` §8). Geprüft wird das vor jedem Meilenstein.
+
+| Nr. | Pflicht | Was verlangt ist | Entscheid | Status |
+| --- | --- | --- | --- | --- |
+| W1 | **Version** | Seite in der Anwendung mit Versionshinweisen in Einfacher Sprache je Version («Das ist neu»). Die vollständigen Release Notes (`CHANGELOG.md`) sind wahlweise auf derselben Seite oder verlinkt. Der Link in der Fusszeile zeigt die laufende Versionsnummer. Ein Link allein auf `CHANGELOG.md` bei GitHub genügt nicht. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W2 | **API-Beschreibung** | Link auf `/api/docs` nach [API-Standard](KONZEPT-API-GUIDELINE.md) D4 (dort schon Pflicht, API-E16). Die Beschreibung nennt auch die Lizenz der Daten. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W3 | **Entwicklerhinweise** | Öffentliche Seite für Personen, die das Modul anbinden oder weiterentwickeln: Aufbau, Einstieg, Verweise auf Quellcode und API. Keine Geheimnisse, keine internen Adressen, keine Personendaten. Die Entwicklerseite der Administration (MV3) ersetzt sie nicht. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W4 | **KI-Hinweise** | Seite, die erklärt, wie sich das Modul und seine Daten mit KI-Werkzeugen nutzen lassen und welche Daten nicht in einen KI-Dienst gehören (keine Personendaten). Vorbild: «Mit KI recherchieren» im Glossary. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W5 | **Hilfe** | Hilfe in Einfacher Sprache mit Bildschirmfotos und Links auf die beschriebenen Seiten. Bildschirmfotos zeigen nur erfundene Daten (AGENTS.md). Nach Rolle gegliedert ([Plattform](KONZEPT-PLATTFORM.md) §6). | BESCHLOSSEN 20.12.2026 | Im Test |
+| W6 | **Datenschutzhinweise** | Eigene Seite mit der Datenschutzerklärung der Instanz, aktuell zur laufenden Version. Ein Link auf Arbeitsdokumente im Repository genügt nicht. Geändert wird sie im selben Pull Request wie die Funktion, die eine Bearbeitung ändert (siehe auch MV6, DZ10). | BESCHLOSSEN 20.12.2026 | Im Test |
+| W7 | **Rechtliches** | Eigene Seite mit Nutzungsbedingungen und Lizenzangaben, aktuell zur laufenden Version. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W8 | **Impressum** | Eigene Seite, nicht nur ein Abschnitt unter «Rechtliches». Die Angaben zur Betreiberin (Name, Anschrift, Kontakt, Kontakt für den Datenschutz) werden in der Administration der Instanz gepflegt, nie fest im Code. Fehlen sie, zeigt die Seite einen Hinweis statt leerer Felder. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W9 | **Quellcode mit Lizenz** | Link auf den Quellcode der laufenden Version (Tag) mit dem Namen der Lizenz im Linktext, z. B. «Quellcode (AGPL-3.0)» (AGPL-3.0 §13). | BESCHLOSSEN 20.12.2026 | Im Test |
+| W10 | **Datenlizenz** | Es gibt keine allgemeine Datenlizenz für die Plattform. Jedes Modul legt die Lizenz seiner Daten selbst fest und zeigt sie sichtbar an (Fusszeile und «Rechtliches»). Gibt ein Modul keine Daten zur Weiternutzung frei, sagt es das ebenso sichtbar. Der Entscheid je Modul steht im Konzept des Moduls. | BESCHLOSSEN 20.12.2026 (Kachel, K6) | Im Test |
+| W11 | **GitHub Pages** | Link auf die Übersichtsseite des Repositorys. Die Adresse ist eine Einstellung der Instanz. | BESCHLOSSEN 20.12.2026 | Im Test |
+| W12 | **Ko-fi** | Link auf die Sponsorseite `https://ko-fi.com/markussxch` ([UNTERSTUETZEN.md](UNTERSTUETZEN.md)). Nur ein einfacher Link: kein eingebetteter Knopf, kein Skript und kein Bild von einem fremden Server. Die Adresse ist eine Einstellung der Instanz. | BESCHLOSSEN 20.12.2026 (Antwort im Chat, K5) | Im Test |
+| W13 | **Fehler melden** | Link auf das Issue-Formular des Moduls (bleibt Pflicht, Entscheid vom 07.12.2026). Die Adresse ist eine Einstellung der Instanz. | BESCHLOSSEN 20.12.2026 | Im Test |
+
+**Ort der Links (K5, BESCHLOSSEN 20.12.2026, vorerst):**
+
+- Alle Punkte W1 bis W13 stehen als Links in der Fusszeile, wie heute im Glossary; neu dazu kommt Ko-fi.
+- Auf dem Handy ist die Fusszeile eingeklappt (Kurzversion und Ausklapp-Knopf), ab Tablet immer ausgeklappt.
+- Texte, Reihenfolge und Baustein (`AppFooter`) legt EduKSX-UI `docs/GUIDELINE.md` §4.1 fest. Die Nachführung dort
+  läuft über EduKSX-UI#236. Bis dahin gilt die Reihenfolge des Glossary.
+- Modulspezifische Links (im Glossary «Administration» und «Text prüfen») bleiben zusätzlich erlaubt.
+
+**Datenlizenz (K6, BESCHLOSSEN 20.12.2026):** Bestehende Festlegungen bleiben: Glossary CC BY 4.0
+([Plattform](KONZEPT-PLATTFORM.md) S8). Für die anderen Module ist die Datenlizenz noch nicht festgelegt.
+
+**Gemeinsame Regeln:**
+
+- **Einfache Sprache** heisst hier: kurze Sätze, eine Aussage je Satz, bekannte Wörter, Fachwörter erklärt, keine
+  internen Nummern von Entscheiden oder Issues im Text. Gemeint ist nicht die geprüfte «Leichte Sprache».
+- **Externe Ziele** (Quellcode, Datenlizenz, GitHub Pages, Ko-fi, Fehler melden) sind einfache Links, die in einem
+  neuen Tab öffnen. Die Anwendung lädt dafür nichts von fremden Servern; es fliessen keine Daten ab, solange niemand
+  klickt (Datenminimierung, IDG ZH).
+- **Adressen aus Einstellungen:** Ist eine Adresse leer, entfällt der Link. Das Modul vermerkt das als Abweichung.
+  Wer das Modul selbst betreibt, kann so die Links auf GitHub Pages und Ko-fi ausblenden.
+- **Öffentlich lesbar:** Die Seiten W1 bis W8 sind ohne Anmeldung lesbar und stehen in `sitemap.xml` (S5).
+- **Aktuell halten:** Versionshinweise, Hilfe, Datenschutzhinweise und Rechtliches werden vor jedem Release geprüft
+  und nachgeführt. Die Abhakliste dafür kommt über den Blueprint (my-github-blueprint#210, #211).
+- **Pfade (Empfehlung, keine Pflicht):** `/versionen`, `/api/docs`, `/entwickler`, `/hilfe`, `/datenschutz`,
+  `/rechtliches`, `/impressum`. Bestehende Pfade müssen nicht umziehen.
+
+**Offen:**
+
+| Nr. | Frage | Optionen | Empfehlung | Status |
+| --- | --- | --- | --- | --- |
+| MV8-O1 | Gilt MV8 für Oberflächen, die nur Entwickler:innen zum Testen dienen (heute die Testplattform in EduKSX-Connectors)? | voll / verkürzt (Version, Datenschutz, Impressum, Quellcode, Fehler melden) / gar nicht | verkürzt: Die Testplattform ist kein Modul für Schulen, läuft aber auf einem öffentlich erreichbaren Server | OFFEN |
+
+**Stand der Module am 20.12.2026** (aus dem Quellcode gelesen, laufende Instanzen nicht geprüft):
+
+| Modul | Erfüllt | Fehlt oder nur teilweise | Folge-Issue | Status |
+| --- | --- | --- | --- | --- |
+| Glossary | W1–W11, W13 | W12 Ko-fi; eigene Fusszeile statt `AppFooter` | EduKSX-Glossary#767 | Offen |
+| Registry | W7, W9, W13 | W1 (nur Link auf `CHANGELOG.md`), W2 (nur JSON), W3 (nur Administration), W4, W5 (ohne Bildschirmfotos), W6 (keine eigene Seite), W8 (nur Abschnitt, Teil fest im Code), W10, W11, W12 | EduKSX-Registry#397 | Offen |
+| Connectors (Testplattform) | – | alle Punkte; Geltung nach MV8-O1 offen | EduKSX-Connectors#299 | Offen |
+| Core, Ident, Connectors-Client, UI | ausgenommen (keine eigene Oberfläche) | – | – | Erledigt 🟢 |
+
 ## 5. Issues
 
 | Issue | Inhalt | Status |
@@ -129,9 +204,11 @@ Modul mit Begründung.
 | #28 | Dieses Konzept und die Datenschutz-Vorlagen | `_3 Beta-Test` |
 | #37 (0.3.0) | Profil `eduksx-modul` im my-github-blueprint und Probe-Modul (M1, M5) | `triage` |
 | (folgt, EduKSX-Core) | Befehl `eduksx:module-init` (4.2) | mit dem ersten neuen Modul |
+| #294 | Pflichtseiten eines Moduls (§4.7, MV8) | `_2 in Arbeit` |
 
 ## 6. Verlauf
 
+- 20.12.2026: §4.7 mit MV8 «Pflichtseiten eines Moduls» (W1–W13), Ort der Links (Fusszeile, vorerst) und Regel zur Datenlizenz (#294).
 - 20.12.2026: §4.6 mit den Pflichtregeln MV1–MV7 aus den Prüfpunkten #132, #133, #136, #138, #139 und den Auslegungen aus #232 (#229).
 - 18.12.2026: Sitemap-Regel S1–S7 als §4.5 aufgenommen, Status BESCHLOSSEN (#177).
 - 25.11.2026: Stack, Mindestversionen und `ci:check` aus [KONZEPT-STACK.md](KONZEPT-STACK.md) aufgenommen (#79).
