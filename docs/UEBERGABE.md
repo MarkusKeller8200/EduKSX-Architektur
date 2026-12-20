@@ -16,7 +16,7 @@ Planung per Kachel am 20.12.2026: Alle seit 0.5.0 geschlossenen und im Test steh
 | #232 | Sieben Punkte entschieden (Kacheln 18. und 20.12.2026), eingetragen als RO17–RO20, MV3, MV5, DZ8, DZ9 | Folge-Issues (`triage`): EduKSX-Glossary #764, #765, #766, EduKSX-Core #389, #390; Glossary-Pläne nachführen | Im Test |
 | #233 | RO21: E70 bestätigt, Zugangscode nur mit Einmalcode je Sitzung (ändert Core-Konzept E71) | EduKSX-Core #391 (`triage`): zweiter Kanal der Eltern, Kontaktdaten, Weg ohne zweiten Kanal; Musterinformation und Folgenabschätzung im Core; EduKSX-Registry #322 | In Arbeit |
 | #235 | RO22: drei Entscheide festgehalten | Kontolöschung im Core-Konzept (F39) mit dem Zugriffsprotokoll; E80 und E81 im Core im Test; Fachperson (#22) | In Arbeit |
-| #230 | API-E41: interne APIs unter `/api/v<n>`, Beispiel in G4 angepasst | Entscheid durch Projektverantwortliche:n (EMPFOHLEN) | Im Test |
+| #230 | API-E41: interne APIs unter `/api/v<n>`, Beispiel in G4 angepasst | BESCHLOSSEN 20.12.2026 (Kachel); offen nur die Abnahme | Im Test |
 | #237 | SP17: `source_role` bei Servicekonten, Schema und Beispiele | Entscheid durch Projektverantwortliche:n (EMPFOHLEN); Übernahme im Core mit `bin/spec.php update` | Im Test |
 | #291 | Issue angelegt und freigegeben | Übersichtsseite (GitHub Pages) auf den Stand 0.6.0 bringen | Offen |
 | #265, #273, #285 | – | Abnahme per Kachel | Im Test |

@@ -22,7 +22,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   EduKSX-Core #391).
 - **Entscheide aus der Folgenabschätzung zum Rollenmodell (#235):** RO22 – nicht rückführbare Referenz nach einer
   Kontolöschung, `pupil` und `relation` dauerhaft besonders schützenswert, Lernende vorerst ohne eigenen Zugang.
-- **Interne APIs unter `/api/v<n>` (#230):** KONZEPT-API-GUIDELINE G4, API-E41 (EMPFOHLEN, im Test); das Beispiel
+- **Interne APIs unter `/api/v<n>` (#230):** KONZEPT-API-GUIDELINE G4, API-E41 (BESCHLOSSEN 20.12.2026, im Test); das Beispiel
   heisst `/api/v1/sync`.
 - **Quellrolle bei Servicekonten (#237):** `spec/v2/oidc-claims` – bei `actor: service` nennt `source_role` die direkt
   zugewiesene Modulrolle; solche Einträge sind nie geerbt und nie delegiert (SP17, EMPFOHLEN, im Test). Ein gültiges
