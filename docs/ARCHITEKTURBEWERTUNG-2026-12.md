@@ -1,6 +1,6 @@
 # Architekturbewertung der EduKSX-Plattform (Dezember 2026)
 
-Stand: 17.12.2026 · Verantwortlich: Markus Keller · Status: **ANALYSE** – keine Konzeptänderung, nichts umgesetzt. Vorschläge werden erst nach Freigabe als Issue je Repository umgesetzt.
+Stand: 17.12.2026 (Kapitel 1 bis 11), Stand der Umsetzung in Kapitel 12: 20.12.2026 · Verantwortlich: Markus Keller · Status: **ANALYSE** – die Kapitel 1 bis 10 halten den Befund vom 17.12.2026 fest und ändern kein Konzept. Was seither umgesetzt wurde, steht in Kapitel 12.
 
 > **Gekürzte Fassung.** Dieses Repository ist öffentlich. Einzelheiten zu Befunden der Sicherheit und des Datenschutzes (betroffene Dateien, Einstellungen, Wege) stehen deshalb nicht hier, sondern im vollständigen Bericht bei Projektverantwortliche:r. Betroffene Stellen sind mit «Einzelheiten nicht öffentlich» gekennzeichnet.
 
@@ -315,3 +315,119 @@ Die Zahlen zum Umfang sind gemessen (Dateigrössen). Die Umrechnung in Tokens is
 - Rechtliche Würdigung nach IDG: Die Hinweise zum Datenschutz sind technische Beobachtungen, keine Rechtsauskunft.
 
 **Aus den Berichten der Agenten übernommen, ohne eigene Nachprüfung:** Kennzahlen zum Umfang (Zeilen, Anzahl Controller, Modelle, Tests), Einzelheiten der Ident-Brücke, Einzelheiten der Komodo-Wartung und der Sicherung, Einzelheiten zu `@eduksx/ui`.
+
+## 11. Bewertung der Kommentare vom 17.12.2026
+
+Deine Kommentare im Text bleiben stehen. Hier steht je Kommentar meine Antwort oder Einschätzung. Wo ich meine frühere Aussage zurücknehme, steht das ausdrücklich.
+
+### Antworten auf deine Fragen
+
+**Weshalb «nur geeignet» bei Laravel, React und Tailwind?** Das war missverständlich. «Geeignet» war in dieser Tabelle die beste Note, die anderen Stufen heissen «fraglich», «verbesserbar», «offen» und «Ausnahme». Ich kenne für formularlastige Fachanwendungen in einem kleinen Team kein besseres Gespann. Bei Tailwind ist auch die Ausführung gut: eine Quelle für die Tokens, und die Regel «nur Tokens» wird getestet.
+
+**Immer auf die letzte Version nachziehen.** Einverstanden, und ich nehme die Bemerkung als Mangel zurück. Kleine Schritte sind billiger als grosse, solange sie automatisch vorgeschlagen und automatisch geprüft werden. Das ist mit Renovate und der CI gegeben. Die Voraussetzung dafür sind Tests, die einen Bruch auch zeigen, siehe Oberflächentests unten.
+
+**SQLite oder PostgreSQL, auch für Dev und Test?** Teuer ist nicht die eine oder die andere Datenbank, sondern beide im selben Modul. Meine Empfehlung:
+
+| Frage | SQLite | PostgreSQL |
+| --- | --- | --- |
+| Aufwand im Betrieb | kein eigener Dienst, eine Datei, Litestream | eigener Container je Instanz, rund 100 bis 200 MB Arbeitsspeicher, Image rund 150 MB gepackt |
+| Image des Moduls | gleich | gleich (der Treiber macht wenige MB aus) |
+| Geschwindigkeit der Tests | am schnellsten (im Speicher) | in der CI rund 15 bis 30 Sekunden mehr für den Dienst, Tests selbst etwas langsamer |
+| Sicherheit | keine Netzfläche, aber auch keine Rollen und keine zweite Schranke; Schutz allein über Dateirechte und die Anwendung | Rollen je Dienst, Row Level Security als zweite Schranke für die Mandantentrennung möglich |
+| Datenschutz | zulässig, wenn die Platte verschlüsselt ist; Wiederherstellung über Litestream im Sekundenbereich | Wiederherstellung auf einen Zeitpunkt, Nachweis der RPO einfacher zu führen |
+| Gleichzeitiges Schreiben | ein Schreiber | viele Schreiber |
+
+Daraus folgt: kleine Module ohne besonders schützenswerte Daten (Glossary) bleiben ganz auf SQLite und testen nur dort. Module mit Personendaten (Registry) laufen in allen Umgebungen auf PostgreSQL, auch in Dev und Test, und SQLite fällt dort weg. Das entspricht deinem Entscheid ST6. Lokal reicht dafür ein Compose-Dienst. Ganz auf PostgreSQL umzustellen würde dem Glossary nur Betriebslast bringen.
+
+**Image: Konzept oder Ausführung?** Nur die Ausführung. «Ein Image je Modul» ist richtig. Zu verbessern sind die Härtung des Containers (Einzelheiten nicht öffentlich) und die kopierten Dateien. Die Lösung ist ein gemeinsames Basis-Image.
+
+**Python bei den Connectors: was ist mit «Ausnahme» gemeint?** Der Stack-Standard im Architektur-Repo legt PHP und Laravel für alle Module fest und verlangt, dass Abweichungen im Ausnahmeregister stehen. Die Connectors nutzen Python, was sachlich richtig ist, aber der Eintrag fehlt. Zu tun ist nur der Eintrag, am Code ändert sich nichts.
+
+**Core teilen: bleibt es ein Paket, das die Module einbinden?** Ja. Niemand soll etwas doppelt bauen. Die Frage ist nur, ob ein Modul alles laden muss. Ich schlage den leichteren Weg vor: Core bleibt vorerst ein Paket, aber die Bereiche Mail, Archiv und Rollenanträge werden einzeln zuschaltbar und als «Zusatz» gekennzeichnet. Eigene Pakete lohnen sich erst mit Core 1.0.
+
+**Was hilft gegen Brüche in Core und UI?** Vier Dinge, in dieser Reihenfolge: öffentliche Schnittstelle kennzeichnen (stabil, experimentell, intern); in der CI gegen das letzte Release vergleichen (für PHP ein Vergleich der öffentlichen Klassen, für UI ein Vergleich der Typdateien); die Module jede Nacht gegen den neuesten Core und die neueste UI testen (für Core gibt es den Nachtlauf schon); Entferntes eine Version lang als veraltet führen. Dein Hinweis stimmt: die UI wird ruhiger, sobald alle Bausteine einmal im Einsatz sind. Bis dahin genügt die Stufe «experimentell» für Neues.
+
+**Oberflächentests nur als Endtest.** Einverstanden. Vorschlag: bei jedem Push nur Lint, Typen und Unit-Tests (Minuten). Die schweren Prüfungen laufen erst an der Schwelle zu Beta und Release: fünf bis acht Hauptabläufe je Modul im echten Browser, Abdeckung, Barrierefreiheit. So bleiben Dev- und Test-Stände schnell.
+
+**S1, Vorschlag.** Ein allgemeiner OIDC-Client in Core, der zuerst gegen Entra ID und Edulog eingesetzt wird und später gegen Ident. Passkeys als zweiter Schritt über WebAuthn. Lokale Anmeldung bleibt der Standard.
+
+**S2 auf den Stand der Technik bringen.** Deine zwei Kommentare passen zusammen: modul-eigene Tokens werden der Standard, JWT ist der Zusatz mit Ident. Zu verbessern sind Ablaufdatum und Wechsel der Tokens, ein erkennbares Präfix (damit Geheimnis-Scanner sie finden), «zuletzt verwendet» und Sperren. Die JWT-Prüfung über JWKS kommt in Core, sobald Ident Tokens ausstellt.
+
+### Deine Entscheide und was sich an meiner Bewertung ändert
+
+| Thema | Dein Kommentar | Meine Bewertung |
+| --- | --- | --- |
+| Registry | eigenes Modul, überall anpassen | In der Architektur am 17.12. nachgeführt (PR 182). Es fehlen noch der DB-Standard E17 und die Texte in der Registry selbst. |
+| Neue Repos | nur noch für eigenständige Module | Gute Regel, sie löst Befund 4 zum grössten Teil. Gehört als Entscheid ins Modulregister. Offen bleibt, was mit den bestehenden leeren Repos geschieht. |
+| Ident | wird gerade hochgezogen | Ich nehme «Ident zurückstellen» zurück. Neu gelesen: Version 0.1.0 ist veröffentlicht, Blueprint 0.12.0 und Renovate sind übernommen, das Rollenkonzept ist geplant (Issues 36 bis 38), 20 Issues sind offen. Weiterhin offen: Core 0.1 statt 0.8 (Issue 24), kein Versand von Ereignissen (Issues 9 und 10), kein Image. Mein Hinweis bleibt: Ident und die Registry im Januar brauchen dieselbe Zeit. |
+| Zitadel | Konzept überarbeiten, wenn nötig eigene Lösung | Vor einer eigenen Lösung rate ich zu einem Vergleich von drei Wegen: Zitadel behalten, ein schlankerer fertiger Dienst (Pocket ID läuft bereits im Betrieb), oder eigene Lösung auf Laravel. Einen eigenen Identitätsdienst zu bauen und sicher zu halten ist die teuerste der drei Möglichkeiten. |
+| Schnittstellen | Konzept vorantreiben, S5 zwingend überall | Einverstanden. S5 (/metrics) gehört in Core, dann haben es alle Module. Für S3, S6 und S7 lege ich Pläne an, rate aber dazu, sie hinter Registry und Connectors einzureihen. |
+| API-First | persönliches Anliegen, Registry nach Prod-Stand | Einverstanden. Bis dahin wird der Vertrag der Registry als Entwurf gekennzeichnet, damit er nicht als gültig gelesen wird. |
+| Connectors-Vertrag | hohe Priorität, Plan | Einverstanden, das ist die erste Schnittstelle, die wirklich gebraucht wird. |
+| Glossary | auf aktuellen Core heben, ohne Funktionsverlust | Einverstanden. Weil das Modul produktiv ist, in kleinen Schritten je Baustein, jeweils mit Test vor und nach dem Umzug. |
+| Registry | entschlacken, gemeinsam, Januar live | Das ist aus meiner Sicht jetzt das wichtigste Vorhaben. Ich lege ein Inventar als ersten Schritt an: was ist gebaut, was braucht die Januar-Fassung, was kann weg. |
+| Architektur | nachziehen, Abweichungen nur über die Architektur | Einverstanden. Die Regel gehört in den AGENTS-Block des Blueprints, damit sie in jedem Repo gilt. |
+| Cloudflare | gilt als datenschutzkonform, später erneut prüfen | Zur Kenntnis genommen, ich führe es nicht mehr als offenen Punkt. |
+
+### Connectors, neu bewertet
+
+Seit dem ersten Bericht hat sich viel geändert, darum ist die Bewertung besser:
+
+- README und AGENTS.md beschreiben den Umgang mit Daten jetzt richtig. Du hast festgehalten, dass nie mit echten Daten getestet wurde.
+- Die Prüfung des API-Schlüssels ist vereinheitlicht und läuft in konstanter Zeit. Der Server bindet APIs ohne Schlüssel nicht mehr ein (PR 241, gemergt).
+- Es bleiben: neun von zehn Anbindungen sind nur gegen nachgebaute Systeme geprüft; der Vertrag liegt nicht im Architektur-Repo und weicht vom API-Standard ab; der Eintrag im Ausnahmeregister fehlt; `docs/DATENSCHUTZ.md` ist nicht ausgefüllt; der Zuschnitt auf eine Schule.
+
+Die drei Befunde unter «Sofort klären» (Abschnitt 7) sind damit erledigt: Befund 1 geklärt, Befund 2 mit PR 334 und Befund 3 mit PR 241 umgesetzt, dazu der Ereignisempfang in Core mit PR 160.
+
+### Was daraus entsteht
+
+Aus den Kommentaren lege ich je Repo einen Meilenstein mit Issues an. Die Übersicht mit Links folgt in Abschnitt 12.
+
+## 12. Umsetzungsplan und Stand der Umsetzung
+
+Der vollständige Plan mit jedem einzelnen Issue steht in [UMSETZUNGSPLAN-2026-12.md](UMSETZUNGSPLAN-2026-12.md). Je Repository gibt es einen Meilenstein; neue Issues beginnen auf `triage` und werden je Issue nach Freigabe umgesetzt.
+
+| Nr. | Vorhaben | Stand | Repo und Meilenstein | Issues | Bemerkung |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Registry für den Echtbetrieb im Januar | Erledigt | Registry, [Entschlackung vor dem Echtbetrieb](https://github.com/MarkusKeller8200/EduKSX-Registry/milestone/10) | 332, 333, 336 bis 341, 343 bis 347, 350 | Alle 14 Issues sind geschlossen. Offen ist das Folge-Issue 371 (Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen). |
+| 2 | Connectors: Vertrag nach Plattform-Standard | In Arbeit | Connectors, [Vertrag nach Plattform-Standard](https://github.com/MarkusKeller8200/EduKSX-Connectors/milestone/20) | 239, 242 bis 245, 247 bis 251, 263 | Erledigt: 239, 242, 244, 245, 247 bis 250 (Vertrag 2.0 mit englischen Pfaden). In Arbeit: 243 (PHP-Client). Offen: 251 (nach dem Echtbetrieb der Registry) und 263 (Webhook Deepsign). |
+| 3 | Architektur nachführen | Erledigt | Architektur, [Nachführen nach Architekturbewertung 12/2026](https://github.com/MarkusKeller8200/EduKSX-Architektur/milestone/10) | 183 bis 193, 207 | 183 bis 193 sind geschlossen. Offen ist das Folge-Issue 207 (Edulog: OIDC statt SAML klären). |
+| 4 | Core: Schnittstelle stabil, S1, S2, S5 | Erledigt | Core, [Stabile Schnittstelle und Plattform-Bausteine](https://github.com/MarkusKeller8200/EduKSX-Core/milestone/12) | 158, 161 bis 166, 184, 185, 187, 188 | Alle 11 Issues sind geschlossen, auch die Folge-Issues 184, 185, 187 und 188. `eduksx/core` liegt auf Packagist. |
+| 5 | Glossary auf Core und UI heben | Im Test | Glossary, [Auf Core und UI heben](https://github.com/MarkusKeller8200/EduKSX-Glossary/milestone/30) | 681 bis 684, 692 bis 704, 708 | 17 von 18 Issues sind geschlossen. 682 (Rechte über die Rechte-Matrix aus Core) ist umgesetzt und wartet auf das Abhaken. |
+| 6 | UI: Stufen und Verteilung | Erledigt | UI, [Stabile Schnittstelle und Verteilung](https://github.com/MarkusKeller8200/EduKSX-UI/milestone/19) | 222 bis 224, 231 | 222 bis 224 sind geschlossen. Offen ist das Folge-Issue 231 (ModuleSwitcher gegen den Vertrag von S7 prüfen). |
+| 7 | Lieferkette im Betrieb | In Arbeit | Operation, [Lieferkette schliessen](https://github.com/MarkusKeller8200/MarKusSX-Operation/milestone/11) | 173 bis 176, 186, 189 | Erledigt: 173, 174, 175, 186. In Arbeit: 176 (Wiederanlauf des Wächters; die Übung macht Projektverantwortliche:r). Offen: 189. |
+| 8 | Blueprint: Referenz statt Kopie | Erledigt | Blueprint, [Referenz statt Kopie](https://github.com/MarkusKeller8200/my-github-blueprint/milestone/26) | 165 bis 167 | Alle drei sind geschlossen. |
+| 9 | Ident | Erledigt | Ident, bestehende Meilensteine | 54, 24, 9, 10, 62 bis 64 | 54, 24, 9, 10, 62 und 64 sind geschlossen. Offen ist das Folge-Issue 63 (PoC nachholen). |
+
+### Stand der Umsetzung
+
+Stand 20.12.2026: Von 83 Issues aus der Bewertung und ihren Folgen sind 73 erledigt und geschlossen, 1 im Test, 2 in Arbeit und 7 offen. «Im Test» heisst: umgesetzt, wartet auf das Abhaken. Alle 83 tragen in ihrem Repo das Label `architekturbewertung`.
+
+| Stand | Repo | Issues | Bemerkung |
+| --- | --- | --- | --- |
+| Erledigt | Registry | 332, 333, 336 bis 341, 343 bis 347, 350 | 14 Issues |
+| Erledigt | Architektur | 183 bis 193 | 11 Issues |
+| Erledigt | Connectors | 239, 242, 244, 245, 247 bis 250 | 8 Issues |
+| Erledigt | Core | 158, 161 bis 166, 184, 185, 187, 188 | 11 Issues |
+| Erledigt | Glossary | 681, 683, 684, 692 bis 704, 708 | 17 Issues |
+| Erledigt | UI | 222 bis 224 | 3 Issues |
+| Erledigt | Blueprint | 165 bis 167 | 3 Issues |
+| Erledigt | Operation | 174, 175, 186 | 3 Issues |
+| Erledigt | Ident | 54, 62, 64 | 3 Issues |
+| Im Test | Glossary | 682 | Rechte über die Rechte-Matrix aus Core: umgesetzt, wartet auf das Abhaken |
+| In Arbeit | Connectors | 243 | PHP-Client als Paket |
+| In Arbeit | Operation | 176 | Wiederanlauf des Wächters: Anleitung steht, die Übung fehlt |
+| Offen | Registry | 371 | Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen |
+| Offen | Architektur | 207 | Edulog: OIDC statt SAML klären |
+| Offen | Connectors | 251, 263 | Schlüssel je Abnehmer (nach dem Echtbetrieb der Registry), Webhook Deepsign |
+| Offen | UI | 231 | ModuleSwitcher gegen den Vertrag von S7 prüfen |
+| Offen | Operation | 189 | Zustand der Module in die Lagekarte holen |
+| Offen | Ident | 63 | PoC nachholen (Entra ID, Google, Passkeys) |
+
+### Abhängigkeiten
+
+- Connectors-Vertrag: zuerst der Plan in den Connectors, dann das Schema in der Architektur, dann der PHP-Client, dann die Umstellung der Registry.
+- `/metrics`, OIDC-Client und Dienst-Tokens entstehen in Core und erreichen die Module mit dem Core-Update.
+- Glossary: fehlt ein Baustein in Core, entsteht zuerst dort ein Issue.
+- Digest und Signaturprüfung im Betrieb setzen signierte Images voraus (Registry seit Issue 332, Glossary bereits).
+- S3, S6 und S7 hängen an Ident und am Leitstand und stehen darum am Schluss.
