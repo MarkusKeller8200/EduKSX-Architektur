@@ -126,7 +126,7 @@ Modul mit Begründung.
 
 Status: **BESCHLOSSEN** am 20.12.2026 (Kacheln und Antwort von Projektverantwortliche:r zum Vorschlag «Regeln für
 Versionen, Issues, Threads und Module», #294). Der Ort der Links gilt **vorerst** und kann später neu entschieden
-werden. Ein Punkt ist **OFFEN** (MV8-O1).
+werden. MV8-O1 (Testoberflächen) ist seit dem 20.12.2026 entschieden.
 
 **MV8:** Jedes Modul mit eigener Weboberfläche bietet die Seiten und Angaben W1 bis W13 an und verlinkt sie in der
 Fusszeile jeder Seite. Der Beschluss vom 07.12.2026 mit sechs Pflichtlinks (EduKSX-UI `docs/GUIDELINE.md` §4.1,
@@ -182,11 +182,14 @@ EduKSX-UI#123) wird damit erweitert; die sechs bisherigen Links bleiben Pflicht.
 - **Pfade (Empfehlung, keine Pflicht):** `/versionen`, `/api/docs`, `/entwickler`, `/hilfe`, `/datenschutz`,
   `/rechtliches`, `/impressum`. Bestehende Pfade müssen nicht umziehen.
 
-**Offen:**
+**Testoberflächen (MV8-O1, BESCHLOSSEN 20.12.2026, Kachel):** Für Oberflächen, die nur Entwickler:innen zum Testen
+dienen (heute die Testplattform in EduKSX-Connectors), gilt MV8 verkürzt. Pflicht sind dort fünf Links in der
+Fusszeile: Version (W1, ein Link auf die Release Notes genügt), Datenschutzhinweise (W6), Impressum (W8), Quellcode
+mit Lizenz (W9) und Fehler melden (W13). Die gemeinsamen Regeln gelten auch hier. Die übrigen Punkte sind freiwillig.
 
-| Nr. | Frage | Optionen | Empfehlung | Status |
+| Nr. | Frage | Optionen | Entscheid | Status |
 | --- | --- | --- | --- | --- |
-| MV8-O1 | Gilt MV8 für Oberflächen, die nur Entwickler:innen zum Testen dienen (heute die Testplattform in EduKSX-Connectors)? | voll / verkürzt (Version, Datenschutz, Impressum, Quellcode, Fehler melden) / gar nicht | verkürzt: Die Testplattform ist kein Modul für Schulen, läuft aber auf einem öffentlich erreichbaren Server | OFFEN |
+| MV8-O1 | Gilt MV8 für Oberflächen, die nur Entwickler:innen zum Testen dienen? | voll / verkürzt / gar nicht | **verkürzt** (fünf Links): Die Testplattform ist kein Modul für Schulen, läuft aber auf einem öffentlich erreichbaren Server | BESCHLOSSEN 20.12.2026, Im Test |
 
 **Stand der Module am 20.12.2026** (aus dem Quellcode gelesen, laufende Instanzen nicht geprüft):
 
@@ -194,7 +197,7 @@ EduKSX-UI#123) wird damit erweitert; die sechs bisherigen Links bleiben Pflicht.
 | --- | --- | --- | --- | --- |
 | Glossary | W1–W11, W13 | W12 Ko-fi; eigene Fusszeile statt `AppFooter` | EduKSX-Glossary#767 | Offen |
 | Registry | W7, W9, W13 | W1 (nur Link auf `CHANGELOG.md`), W2 (nur JSON), W3 (nur Administration), W4, W5 (ohne Bildschirmfotos), W6 (keine eigene Seite), W8 (nur Abschnitt, Teil fest im Code), W10, W11, W12 | EduKSX-Registry#397 | Offen |
-| Connectors (Testplattform) | – | alle Punkte; Geltung nach MV8-O1 offen | EduKSX-Connectors#299 | Offen |
+| Connectors (Testplattform) | – | die fünf Links nach MV8-O1 (W1, W6, W8, W9, W13) | EduKSX-Connectors#299 | Offen |
 | Core, Ident, Connectors-Client, UI | ausgenommen (keine eigene Oberfläche) | – | – | Erledigt 🟢 |
 
 ## 5. Issues
@@ -208,6 +211,7 @@ EduKSX-UI#123) wird damit erweitert; die sechs bisherigen Links bleiben Pflicht.
 
 ## 6. Verlauf
 
+- 20.12.2026: MV8-O1 entschieden: Testoberflächen verkürzt mit fünf Links (#294).
 - 20.12.2026: §4.7 mit MV8 «Pflichtseiten eines Moduls» (W1–W13), Ort der Links (Fusszeile, vorerst) und Regel zur Datenlizenz (#294).
 - 20.12.2026: §4.6 mit den Pflichtregeln MV1–MV7 aus den Prüfpunkten #132, #133, #136, #138, #139 und den Auslegungen aus #232 (#229).
 - 18.12.2026: Sitemap-Regel S1–S7 als §4.5 aufgenommen, Status BESCHLOSSEN (#177).
