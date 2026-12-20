@@ -7,6 +7,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Architekturbewertung nachgeführt (#289):** `docs/ARCHITEKTURBEWERTUNG-2026-12.md` enthält neu Kapitel 11 (Bewertung der
+  Kommentare vom 17.12.2026) und Kapitel 12 mit dem Stand der Umsetzung je Vorhaben und Repository (20.12.2026).
 - **Externer Sicherheitstest bestätigt (#285):** KONZEPT-API-GUIDELINE C10 Nr. 3 (API-E30) gilt für Registry, Ident
   und Core vor dem ersten Einsatz mit echten Daten (Entscheid vom 20.12.2026 per Kachel). Die Abweichung des Glossary
   (nur Selbsttest) ist als offen vermerkt und wird mit Umfang und Kosten des Tests entschieden.
