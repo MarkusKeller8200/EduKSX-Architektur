@@ -105,6 +105,23 @@ liefert EduKSX-UI (EduKSX-UI#206).
 - **S6 Nur Produktion wird indexiert:** In den Umgebungen «entwicklung» und «test» liefert `robots.txt` `Disallow: /`, alle Antworten tragen `X-Robots-Tag: noindex, nofollow`, und `sitemap.xml` antwortet 404. Nur «produktion» erlaubt das Indexieren der öffentlichen Seiten. Mandantenfähig: die Adressen kommen aus `APP_URL` der Instanz, nie fest im Code.
 - **S7 Vollständigkeit wird geprüft:** Ein Test im Modul geht alle GET-Routen durch und verlangt, dass jede Seiten-Route in der Sitemap steht oder in einer Ausnahmeliste mit Grund (Weiterleitung, Download, JSON). Eine neue Seite ohne Eintrag lässt die CI scheitern.
 
+### 4.6 Pflichtregeln aus den Prüfpunkten (MV1–MV7)
+
+Status: **BESCHLOSSEN** am 18.12.2026 (Kacheln zu #132, #133, #136, #138, #139, festgehalten in
+[ENTSCHEIDE-PRUEFPUNKTE-2026-12.md](ENTSCHEIDE-PRUEFPUNKTE-2026-12.md)), Auslegungen vom 20.12.2026 (#232). Die Regeln
+gelten für jedes Modul, auch für eigenständige Module ohne Ident, Connect oder Leitstand. Abweichungen dokumentiert das
+Modul mit Begründung.
+
+| Nr. | Regel | Herkunft | Status |
+| --- | --- | --- | --- |
+| MV1 | **Administration getrennt:** Die Administration liegt unter `/admin`, mit Anmeldung, zweitem Faktor und dem Recht `administration.access`; der Fachprozess hat einen eigenen Pfad. Das Recht steht im Manifest (KONZEPT-ROLLEN RO17). | #132, #232 Punkt 7 | Im Test |
+| MV2 | **Übersicht nur mit Zahlen:** Die Übersicht der Administration zeigt Zahlen, keine Namen. | #133 | Im Test |
+| MV3 | **Keine Rohprotokolle:** Entwickler- und Systemseiten zeigen keine Rohprotokolle. Ein Rohprotokoll ist ein ungefiltertes Log (Anwendung, Server, Warteschlange) oder die ungefilterte Ansicht einer Protokolltabelle. Aufbereitete Protokolle bleiben erlaubt: Mail-Protokoll, Verlauf der Updates, letzte Änderungen der Einstellungen. Felder mit Personendaten darin (z. B. die Empfängeradresse) zeigt nur ein eigenes Recht; ohne das Recht liefert auch die Schnittstelle sie nicht. | #133, #232 Punkt 5; EduKSX-Core #390 | Im Test |
+| MV4 | **Sicherungen nur als Liste:** Die Oberfläche zeigt Sicherungen als Liste, ohne Download und ohne Wiederherstellen. Den Download für den Umzug einer Instanz regelt [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md) SI10. | #133 | Im Test |
+| MV5 | **Datenklasse im Steckbrief:** Das Feld `classification` (höchste Stufe des Moduls, KONZEPT-DATENSCHUTZ-ZH §2) ist Pflicht. Ab «vertraulich» (`confidential`) ist die Folgenabschätzung bzw. Vorabkontrolle ein fester Schritt vor dem Echtbetrieb; daneben gilt der zweite Auslöser aus DB B10 (KONZEPT-DATENSCHUTZ-ZH DZ8). Das Schema `module-manifest` verlangt das Feld ab der nächsten Schemaversion; bis dahin prüft es der Konformitätstest. | #136, #232 Punkt 6 | Im Test |
+| MV6 | **Glossary-Einbindung:** eine Zeile, feste Version mit SRI, `async`, Herkunft nur aus einer festen Liste. In Produktion erst, wenn die Auflagen des Datenschutzes erfüllt sind (Betreiberin genannt, Datenschutzerklärung nachgeführt). | #138 | Im Test |
+| MV7 | **Lizenzübersicht:** `docs/LIZENZEN.md` und `docs/third-party.json` mit dem Feld `vermarkten` (`frei`, `bedingungen`, `klaeren`); die Mechanik kommt aus dem Blueprint. | #139 | Im Test |
+
 ## 5. Issues
 
 | Issue | Inhalt | Status |
@@ -115,6 +132,7 @@ liefert EduKSX-UI (EduKSX-UI#206).
 
 ## 6. Verlauf
 
+- 20.12.2026: §4.6 mit den Pflichtregeln MV1–MV7 aus den Prüfpunkten #132, #133, #136, #138, #139 und den Auslegungen aus #232 (#229).
 - 18.12.2026: Sitemap-Regel S1–S7 als §4.5 aufgenommen, Status BESCHLOSSEN (#177).
 - 25.11.2026: Stack, Mindestversionen und `ci:check` aus [KONZEPT-STACK.md](KONZEPT-STACK.md) aufgenommen (#79).
 - 13.11.2026: Abgenommen, M1–M5 beschlossen; Probe-Modul nach #37 abgespalten.

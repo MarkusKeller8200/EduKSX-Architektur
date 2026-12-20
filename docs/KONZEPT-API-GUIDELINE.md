@@ -124,9 +124,11 @@ Routen-Attribut `eduksx.operation`). Ein Test aus `eduksx/core` (Konformitätste
 Web-Route keine Operation nennt, die Operation in der Beschreibung fehlt oder Route und Operation einen anderen Service
 bzw. eine andere Policy aufrufen. Reine Anzeige-Seiten brauchen keine Operation.
 
-**Interne APIs** (z. B. `/api/sync`, Administration, Dienst zu Dienst) folgen denselben Regeln und stehen in der
+**Interne APIs** (z. B. `/api/v1/sync`, Administration, Dienst zu Dienst) folgen denselben Regeln und stehen in der
 OpenAPI-Beschreibung, markiert mit `x-eduksx-internal: true`. Die öffentliche Doku (D4) und Postman blenden sie aus; der
-Linter und die Tests prüfen sie wie alle anderen.
+Linter und die Tests prüfen sie wie alle anderen. Auch interne APIs liegen unter `/api/v<n>` (A1): Die Regel
+`eduksx-path-version` und der Konformitätstest aus `eduksx/core` kennen keine Ausnahme für `x-eduksx-internal`
+(API-E41, **EMPFOHLEN** 20.12.2026, #230; Status: Im Test).
 
 **Ausnahmen** nur mit Eintrag im Ausnahmeregister (D8), z. B. Assistenten über mehrere Schritte, deren Zwischenschritte
 keine eigene Fachfunktion sind.
@@ -886,6 +888,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E38 | API-First | Stufen A (Vertrag zuerst) und B (jede Fachfunktion als API, gleicher Service und gleiche Policy) verbindlich, C (headless) erlaubt; automatische Prüfung Route ↔ `operationId`; interne APIs mit `x-eduksx-internal` (22.11.2026, #72) | G4 |
 | API-E39 | Heikle Felder in Antworten, Suche und Abgleich | `x-eduksx-protected: true` am Feld; standardmässig nicht enthalten, nur mit `?fields=`, Recht und Protokoll; nie über MCP an externe KI (Richtung 28.11.2026, Ausgestaltung im Test, #129) | C4 |
 | API-E40 | Sperrvermerke in Antworten | gedeckte Felder ohne Recht nicht geliefert, neutral gekennzeichnet in `meta.withheld`; in Export, Ereignis, Abgleich und MCP immer ohne (Im Test, #247) | C4 |
+| API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle / Linter und Konformitätstest für `x-eduksx-internal` lockern | unter `/api/v<n>`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703) | EMPFOHLEN 20.12.2026; **Im Test** |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
 | – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
 | – | DPoP/mTLS für Dienst-zu-Dienst | mit Ident prüfen (#16); empfohlen: kurze JWT mit `private_key_jwt` ab Stufe 1, DPoP vor mTLS sobald Ident es kann ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md)); Entscheid #35 | C1 – ZU PRÜFEN |
@@ -962,3 +965,4 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 - 18.12.2026: Nachtrag zu C4 im Test – von Sperrvermerken gedeckte Felder ohne Recht nicht geliefert, neutrales
   Kennzeichen `meta.withheld` (API-E40, #247).
 - 20.12.2026: C10 Nr. 3 bestätigt für Registry, Ident und Core; Abweichung des Glossary als offen vermerkt (#285).
+- 20.12.2026: G4 – interne APIs liegen unter `/api/v<n>`, Beispiel angepasst (API-E41, EMPFOHLEN, #230).

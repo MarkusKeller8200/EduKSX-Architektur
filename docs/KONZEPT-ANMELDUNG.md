@@ -206,6 +206,7 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 | AN9 | Registrierung | RG1–RG11 (§3b): Einladung, Selbstregistrierung nur mit Opt-in, Freigabe über `accounts.approve`; Konto erst nach Annahme bzw. Freigabe | BESCHLOSSEN 18.12.2026; RG11 ZU PRÜFEN |
 | AN10 | Zweiten Faktor zurücksetzen | auch in der Benutzerverwaltung, eine Person genügt, mit ZF1–ZF7 (§3c); ändert §3 «nur per Befehl» | BESCHLOSSEN 18.12.2026 |
 | AN11 | Google und Faktor des Anbieters | FA1–FA7 (§4) | BESCHLOSSEN 18.12.2026; FA7 ZU PRÜFEN |
+| AN12 | Stufen der Anmeldung eines Moduls | Stufe 1: lokales Login mit Pflicht zum zweiten Faktor (TOTP). Stufe 2, vor dem Echtbetrieb: OIDC mit dem Mandanten der Schule (Entra ID) und MFA. Stufe 3: Ident als weiterer Anbieter. Eigenständige Module laufen ohne Ident | BESCHLOSSEN 18.12.2026 (#140); Einarbeitung **Im Test** (#229) |
 
 ## 7. Quellen
 
@@ -221,3 +222,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 - 18.12.2026: AN7 bis AN11 beschlossen (#270, Plan «Anmeldung Stufe 2», EduKSX-Core #86 und #95): Passkeys (§3a),
   Notfallkonten (§2), Registrierung (§3b), Zurücksetzen des zweiten Faktors (§3c, ändert §3), Google und Faktor des
   Anbieters (§4). Plan und Konzepttext geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet, mit Abweichung AN10).
+- 20.12.2026: AN12 – Stufen der Anmeldung eines Moduls aus dem Prüfpunkt #140 eingetragen (#229).

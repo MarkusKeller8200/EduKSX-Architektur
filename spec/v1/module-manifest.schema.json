@@ -241,7 +241,7 @@
         "confidential",
         "highly_sensitive"
       ],
-      "description": "Höchste Stufe nach Kanton Zürich (KONZEPT-DATENSCHUTZ-ZH §2): public, internal, confidential. highly_sensitive ist veraltet und gilt als confidential."
+      "description": "Höchste Stufe nach Kanton Zürich (KONZEPT-DATENSCHUTZ-ZH §2): public, internal, confidential. highly_sensitive ist veraltet und gilt als confidential. Pflichtangabe nach KONZEPT-MODULVORLAGE MV5; das Schema verlangt das Feld ab der nächsten Schemaversion."
     },
     "urls": {
       "type": "object",

@@ -5,6 +5,27 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 20.12.2026: Meilenstein «0.6.0 – Konzept-Nachführung», Planung und zweiter Block (#229, #230, #232, #233, #235, #237)
+
+Planung per Kachel am 20.12.2026: Alle seit 0.5.0 geschlossenen und im Test stehenden Issues stehen im Meilenstein
+0.6.0, dazu #229, #230, #232, #233, #235, #237, #285, #289 und #291.
+
+| Issue | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #229 (#132–#140) | Regeln eingetragen: KONZEPT-MODULVORLAGE §4.6 (MV1–MV7), KONZEPT-DATENSCHUTZ-ZH §6a (DZ7–DZ10), KONZEPT-PLATTFORM 4.2, DB B10 und E3, KONZEPT-ANMELDUNG AN12; Modulkarte `sign` | Abnahme; danach #132–#140 abhaken und schliessen; Regeln zu #137 und #139 kommen in `docs/GITHUB-ABLAUF.md` über den Blueprint | Im Test |
+| #232 | Sieben Punkte entschieden (Kacheln 18. und 20.12.2026), eingetragen als RO17–RO20, MV3, MV5, DZ8, DZ9 | Folge-Issues (`triage`): EduKSX-Glossary #764, #765, #766, EduKSX-Core #389, #390; Glossary-Pläne nachführen | Im Test |
+| #233 | RO21: E70 bestätigt, Zugangscode nur mit Einmalcode je Sitzung (ändert Core-Konzept E71) | EduKSX-Core #391 (`triage`): zweiter Kanal der Eltern, Kontaktdaten, Weg ohne zweiten Kanal; Musterinformation und Folgenabschätzung im Core; EduKSX-Registry #322 | In Arbeit |
+| #235 | RO22: drei Entscheide festgehalten | Kontolöschung im Core-Konzept (F39) mit dem Zugriffsprotokoll; E80 und E81 im Core im Test; Fachperson (#22) | In Arbeit |
+| #230 | API-E41: interne APIs unter `/api/v<n>`, Beispiel in G4 angepasst | Entscheid durch Projektverantwortliche:n (EMPFOHLEN) | Im Test |
+| #237 | SP17: `source_role` bei Servicekonten, Schema und Beispiele | Entscheid durch Projektverantwortliche:n (EMPFOHLEN); Übernahme im Core mit `bin/spec.php update` | Im Test |
+| #291 | Issue angelegt und freigegeben | Übersichtsseite (GitHub Pages) auf den Stand 0.6.0 bringen | Offen |
+| #265, #273, #285 | – | Abnahme per Kachel | Im Test |
+
+- MV5: Das Feld `classification` im Steckbrief ist Pflicht nach Konzept; das Schema `module-manifest` verlangt es erst
+  ab der nächsten Schemaversion, damit bestehende Steckbriefe gültig bleiben. Status: Offen.
+- AN12 nennt für Stufe 1 den zweiten Faktor als TOTP, wie im Entscheid zu #140; das Verhältnis zu Passkeys (§3a) ist
+  dort nicht eigens geregelt. Status: Offen.
+
 ## Nachtrag 18.12.2026 (10): Eingeschränkte Bearbeitung, offene Punkte aus der Umsetzung (EduKSX-Core #346)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

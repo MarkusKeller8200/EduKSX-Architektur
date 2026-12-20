@@ -26,7 +26,7 @@ verweisen direkt dorthin; dieses Repo hält keine Kopien mehr (seit 22.11.2026).
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-flow-color.svg" width="32" alt=""> | EduKSX-Flow | `flow` | fachliche Abläufe: Schritte, Zuständigkeiten und Fristen, die Vorgänge in den anderen Modulen aufrufen | viele | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-time-color.svg" width="32" alt=""> | EduKSX-Time | `time` | Zeiterfassung für Mitarbeitende und Lehrpersonen bzw. Anbindung externer Systeme | viele | aktiv (Repo EduKSX-Time) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-shop-color.svg" width="32" alt=""> | EduKSX-Shop | `shop` | interner Shop für Hard- und Software, Schwerpunkt Klassenbestellungen | mittel | aktiv (Repo EduKSX-Shop) |
-| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-sign-color.svg" width="32" alt=""> | EduKSX-Sign | `sign` | Dokumente unterschreiben über Anbieter wie Deepsign oder SwissSign | mittel | geplant |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-sign-color.svg" width="32" alt=""> | EduKSX-Sign | `sign` | Dokumente unterschreiben; Anbieter wie Deepsign über EduKSX-Connectors | mittel | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-portal-color.svg" width="32" alt=""> | EduKSX-Portal | `portal` | Self-Service-Portal für Eltern, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und alle Externen | viele | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-intranet-color.svg" width="32" alt=""> | EduKSX-Intranet | `intranet` | interne Plattform, die Module, Schnittstellen, Wissen und Links zusammenbringt | viele | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-services-color.svg" width="32" alt=""> | EduKSX-Services | `services` | reserviert, noch nicht definiert | – | reserviert |
@@ -183,9 +183,10 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
   bleibt extern, angebunden über `connect`).
 
 ### sign – Unterschriften
-- **Macht:** Dokumente zur Unterschrift senden, Status verfolgen, signierte Dokumente zurückgeben – über Anbieter wie
-  Deepsign oder SwissSign. Dienst für andere Module (z. B. `codex`, `portal`, `intranet`) über API.
-- **Nicht:** keine eigene Dokumentablage, keine eigene Signatur-Infrastruktur, keine Abläufe über die Unterschrift
+- **Macht:** Dokumente zur Unterschrift senden, Status verfolgen, signierte Dokumente zurückgeben. `sign` ist ein
+  Oberflächenmodul: Den Anbieter (z. B. Deepsign) spricht es nie direkt an, sondern über EduKSX-Connectors
+  (`apis/deepsign`, Entscheid 18.12.2026, #134). Dienst für andere Module (z. B. `codex`, `portal`, `intranet`) über API.
+- **Nicht:** keine eigene Dokumentablage, keine eigene Signatur-Infrastruktur, keine eigene Anbindung an Anbieter, keine Abläufe über die Unterschrift
   hinaus (→ `flow` ruft `sign` als Schritt auf).
 
 ### portal – Self-Service für Externe
