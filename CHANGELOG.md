@@ -25,7 +25,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Interne APIs unter `/api/v<n>` (#230):** KONZEPT-API-GUIDELINE G4, API-E41 (BESCHLOSSEN 20.12.2026, im Test); das Beispiel
   heisst `/api/v1/sync`.
 - **Quellrolle bei Servicekonten (#237):** `spec/v2/oidc-claims` – bei `actor: service` nennt `source_role` die direkt
-  zugewiesene Modulrolle; solche Einträge sind nie geerbt und nie delegiert (SP17, EMPFOHLEN, im Test). Ein gültiges
+  zugewiesene Modulrolle; solche Einträge sind nie geerbt und nie delegiert (SP17, BESCHLOSSEN 20.12.2026, im Test). Ein gültiges
   und zwei ungültige Beispiele.
 - **Architekturbewertung nachgeführt (#289):** `docs/ARCHITEKTURBEWERTUNG-2026-12.md` enthält neu Kapitel 11 (Bewertung der
   Kommentare vom 17.12.2026) und Kapitel 12 mit dem Stand der Umsetzung je Vorhaben und Repository (20.12.2026).

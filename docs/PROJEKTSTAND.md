@@ -3,7 +3,7 @@
 > Stand 20.12.2026 (Nachtrag 13): Meilenstein 0.6.0 geplant und zweiter Block der Konzept-Nachführung im Test:
 > Entscheide zu den Prüfpunkten #132–#140 eingearbeitet (#229; MV1–MV7, DZ7–DZ10, AN12), Auslegungen aus dem Glossary
 > entschieden (#232; RO17–RO20), Zugang ohne Konto neu entschieden (#233; RO21, Umsetzung EduKSX-Core #391),
-> Entscheide aus der Folgenabschätzung festgehalten (#235; RO22), API-E41 (#230) beschlossen, SP17 (#237) als Empfehlung.
+> Entscheide aus der Folgenabschätzung festgehalten (#235; RO22), API-E41 (#230) beschlossen, SP17 (#237) beschlossen.
 >
 > Stand 19.12.2026 (Nachtrag 12): DB-Standard A7a Regel 10 – eine einzelne Angabe im verketteten Protokoll wird
 > über einen Verweis mit Salz geleert (DB-E34, Kachel vom 19.12.2026, EduKSX-Core #372); im Test.
