@@ -7,6 +7,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Externer Sicherheitstest bestätigt (#285):** KONZEPT-API-GUIDELINE C10 Nr. 3 (API-E30) gilt für Registry, Ident
+  und Core vor dem ersten Einsatz mit echten Daten (Entscheid vom 20.12.2026 per Kachel). Die Abweichung des Glossary
+  (nur Selbsttest) ist als offen vermerkt und wird mit Umfang und Kosten des Tests entschieden.
 - **Eingeschränkte Bearbeitung: offene Punkte aus der Umsetzung entschieden (EduKSX-Core #346):** DB B13 EB7 ohne
   Widerspruch: `processing_restricted` erhält, wer den Eintrag sehen oder schreiben darf, also auch ein Konto nur mit
   Schreibrecht (DB-E31). Beim Löschen des Datensatzes wird seine Referenz in den Protokolleinträgen geleert, die
