@@ -1,6 +1,6 @@
 # Konzept: API-Standard der EduKSX-Plattform (#15, #18)
 
-Stand: 18.12.2026 (Version 1.4) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.3 (G4 API-First)
+Stand: 20.12.2026 (Version 1.4) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.3 (G4 API-First)
 beschlossen am 22.11.2026 (Version 1.2 am 20.11.2026, Version 1.1 am 13.11.2026, Version 1.0 am 12.11.2026).
 **Version 1.4 ist im Test** (#129): heikle Felder standardmässig nicht in Antworten, Suche und Abgleich (C4, API-E39).
 **Nachtrag zu C4 ist im Test** (#247): Sperrvermerke wirken ohne Recht, neutrales Kennzeichen `meta.withheld` (API-E40).
@@ -888,7 +888,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E38 | API-First | Stufen A (Vertrag zuerst) und B (jede Fachfunktion als API, gleicher Service und gleiche Policy) verbindlich, C (headless) erlaubt; automatische Prüfung Route ↔ `operationId`; interne APIs mit `x-eduksx-internal` (22.11.2026, #72) | G4 |
 | API-E39 | Heikle Felder in Antworten, Suche und Abgleich | `x-eduksx-protected: true` am Feld; standardmässig nicht enthalten, nur mit `?fields=`, Recht und Protokoll; nie über MCP an externe KI (Richtung 28.11.2026, Ausgestaltung im Test, #129) | C4 |
 | API-E40 | Sperrvermerke in Antworten | gedeckte Felder ohne Recht nicht geliefert, neutral gekennzeichnet in `meta.withheld`; in Export, Ereignis, Abgleich und MCP immer ohne (Im Test, #247) | C4 |
-| API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle / Linter und Konformitätstest für `x-eduksx-internal` lockern | unter `/api/v<n>`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703) | EMPFOHLEN 20.12.2026; **Im Test** |
+| API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle, nicht mit einer Ausnahme im Linter für `x-eduksx-internal`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703). EMPFOHLEN 20.12.2026, **Im Test**. Ältere Dokumente (STACK-GLOSSARY, Lückenanalyse 0.4.0) nennen noch `/api/sync` | G4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
 | – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
 | – | DPoP/mTLS für Dienst-zu-Dienst | mit Ident prüfen (#16); empfohlen: kurze JWT mit `private_key_jwt` ab Stufe 1, DPoP vor mTLS sobald Ident es kann ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md)); Entscheid #35 | C1 – ZU PRÜFEN |

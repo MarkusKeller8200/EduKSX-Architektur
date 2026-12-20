@@ -76,9 +76,11 @@ Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über K
 **Fremdsysteme und Stammdaten (BESCHLOSSEN 18.12.2026, #134, #135):**
 
 - Ein Modul spricht Fremdsysteme mit Personendaten nur über EduKSX-Connectors an. Erlaubt bleiben Aufrufe ohne
-  Personendaten (z. B. der KI-Aufruf im Glossary) und befristete Webhooks direkt ans Modul. Status: Im Test.
+  Personendaten (z. B. der KI-Aufruf im Glossary) und befristete Webhooks direkt ans Modul, mit geprüfter Signatur
+  und festem Enddatum. Status: Im Test.
 - Ein eigenständiges Modul darf Stammdaten befristet selbst führen, bis `connect` produktiv ist. Jede dieser Tabellen
-  trägt `platform_id` (DB E3) für den späteren Wechsel. Status: Im Test.
+  trägt `platform_id` (DB E3) für den späteren Wechsel und hat Zweck und Frist (DB B9); beim Wechsel zu `connect`
+  wird die eigene Kopie gelöscht. Status: Im Test.
 
 ### 4.3 Gemeinsamer Unterbau «eduksx/core»
 

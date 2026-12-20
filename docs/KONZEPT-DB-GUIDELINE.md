@@ -1,6 +1,6 @@
 # Konzept: DB-Standard der EduKSX-Plattform (#9, #11, #20)
 
-Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.5 beschlossen am 25.11.2026
+Stand: 20.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.5 beschlossen am 25.11.2026
 (Version 1.4 am 22.11.2026, Version 1.3 am 20.11.2026, Version 1.2 am 13.11.2026, Version 1.0 und 1.1 am 12.11.2026).
 **Version 1.6 ist im Test** (#128, #129): Die Richtung ist seit 28.11.2026 beschlossen (W3, W4, W5 in
 [ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) §6); die Ausgestaltung in B2, B11 und E4 ist **EMPFOHLEN**, bis sie
@@ -595,7 +595,8 @@ Bearbeitungen des Moduls. Ein Eintrag ohne Kategorie fällt unter die Grundfrist
   neuen Bekanntgabe nachgeführt.
 - **Nachtrag 20.12.2026 (#136, #232 Punkt 6; Im Test):** Beide Auslöser gelten nebeneinander. Die höchste Datenklasse
   des Moduls steht als Pflichtfeld `classification` im Steckbrief (KONZEPT-MODULVORLAGE MV5); sie ersetzt den Auslöser
-  «online für viele Personen» nicht. Ohne Auslöser entfällt der Schritt (KONZEPT-DATENSCHUTZ-ZH DZ8).
+  «online für viele Personen» nicht. Ohne Auslöser entfällt der Schritt im Ablauf des Moduls; die Pflichten der
+  Schule nach § 10 IDG bleiben (KONZEPT-DATENSCHUTZ-ZH DZ8).
 
 ### B11 Protokoll der Lesezugriffe (BESCHLOSSEN 13.11.2026)
 

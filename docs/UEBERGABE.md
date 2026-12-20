@@ -23,8 +23,15 @@ Planung per Kachel am 20.12.2026: Alle seit 0.5.0 geschlossenen und im Test steh
 
 - MV5: Das Feld `classification` im Steckbrief ist Pflicht nach Konzept; das Schema `module-manifest` verlangt es erst
   ab der nächsten Schemaversion, damit bestehende Steckbriefe gültig bleiben. Status: Offen.
-- AN12 nennt für Stufe 1 den zweiten Faktor als TOTP, wie im Entscheid zu #140; das Verhältnis zu Passkeys (§3a) ist
-  dort nicht eigens geregelt. Status: Offen.
+- AN12 nennt für Stufe 1 den zweiten Faktor als TOTP, wie im Entscheid zu #140; das Verhältnis zu AN1, §2 und §3
+  (zweiter Faktor nach Recht, Passkeys) ist dort nicht eigens geregelt. Status: Offen.
+- MV5 und DZ7/DZ8 knüpfen an die Datenklasse «besonders schützenswert» an, nicht an die Stufe «vertraulich»;
+  `classification` im Steckbrief unterscheidet das nicht von technischen Geheimnissen. Status: Offen.
+- #137 und #139: `docs/GITHUB-ABLAUF.md` stammt aus dem Blueprint und nennt für «vermarkten» noch «ja, nein, prüfen»;
+  die Angleichung kommt mit einem Blueprint-Update. Status: Offen.
+- RO21: Bis EduKSX-Core #391 umgesetzt ist, wird der Zugangscode aus dem Brief nicht produktiv eingesetzt. RO22 (a):
+  Das Verfahren für die Kontoreferenz nach der Löschung ist im Core noch nicht festgelegt (F39). Status: Offen.
+- Geprüft durch `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet) und `reviewer`. Status: Erledigt 🟢.
 
 ## Nachtrag 18.12.2026 (10): Eingeschränkte Bearbeitung, offene Punkte aus der Umsetzung (EduKSX-Core #346)
 
