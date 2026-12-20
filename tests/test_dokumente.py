@@ -49,6 +49,12 @@ class Dokumente(unittest.TestCase):
         fehlend = [f"S{n}" for n in range(1, 8) if f"**S{n} " not in text]
         self.assertEqual([], fehlend, "Sitemap-Regeln fehlen")
 
+    def test_modulvorlage_hat_pflichtseiten(self) -> None:
+        text = (ROOT / "docs/KONZEPT-MODULVORLAGE.md").read_text(encoding="utf-8")
+        self.assertIn("### 4.7 Pflichtseiten eines Moduls (MV8)", text)
+        fehlend = [f"W{n}" for n in range(1, 14) if f"| W{n} |" not in text]
+        self.assertEqual([], fehlend, "Pflichtseiten fehlen")
+
     def test_keine_geheimnisse(self) -> None:
         treffer = []
         for doc in DOCS:

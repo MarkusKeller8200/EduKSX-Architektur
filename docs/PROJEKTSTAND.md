@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 20.12.2026 (Nachtrag 14): Pflichtseiten eines Moduls als MV8 in KONZEPT-MODULVORLAGE §4.7 (#294; W1–W13,
+> Links vorerst in der Fusszeile, keine allgemeine Datenlizenz), im Test. Offen: MV8-O1 (reine Testoberflächen).
+> Folge-Issues (`triage`): EduKSX-UI #236, EduKSX-Glossary #767, EduKSX-Registry #397, EduKSX-Connectors #299.
+>
 > Stand 20.12.2026 (Nachtrag 13): Meilenstein 0.6.0 geplant und zweiter Block der Konzept-Nachführung im Test:
 > Entscheide zu den Prüfpunkten #132–#140 eingearbeitet (#229; MV1–MV7, DZ7–DZ10, AN12), Auslegungen aus dem Glossary
 > entschieden (#232; RO17–RO20), Zugang ohne Konto neu entschieden (#233; RO21, Umsetzung EduKSX-Core #391),
