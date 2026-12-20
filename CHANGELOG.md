@@ -7,6 +7,26 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ## [Unveröffentlicht]
 
 ### Neu
+- **Entscheide zu den Prüfpunkten eingearbeitet (#229, #132–#140):** KONZEPT-MODULVORLAGE §4.6 (MV1–MV7:
+  Administration getrennt, Übersicht nur mit Zahlen, keine Rohprotokolle, Sicherungen als Liste, Datenklasse im
+  Steckbrief, Glossary-Einbindung, Lizenzübersicht), KONZEPT-DATENSCHUTZ-ZH §6a (DZ7–DZ10), KONZEPT-PLATTFORM 4.2
+  (Fremdsysteme mit Personendaten nur über EduKSX-Connectors, `platform_id` für selbst geführte Stammdaten),
+  DB-Standard B10 und E3, KONZEPT-ANMELDUNG AN12 (Stufen der Anmeldung). Das Modul `sign` ist im Register und in der
+  Modulübersicht ein Oberflächenmodul über EduKSX-Connectors.
+- **Auslegungen aus dem Glossary entschieden (#232):** KONZEPT-ROLLEN §8e mit RO17 bis RO20 (Recht
+  `administration.access`, Technik und Rechteverwaltung in einer Rolle, Aufgaben an Rechten, Fristen des
+  Sicherheitsprotokolls je Kategorie); «Rohprotokoll» und Auslöser der Folgenabschätzung in MV3, MV5, DZ8, DZ9.
+  Übersicht in `docs/ENTSCHEIDE-PRUEFPUNKTE-2026-12.md`. Entschieden per Kachel am 20.12.2026.
+- **Zugang ohne Konto (#233):** RO21 – gleicher Kanal auf Anforderung bleibt; der Zugangscode aus dem Brief gilt nur
+  zusammen mit einem Einmalcode je Sitzung (Entscheid vom 20.12.2026, ändert Core-Konzept E71; Umsetzung
+  EduKSX-Core #391).
+- **Entscheide aus der Folgenabschätzung zum Rollenmodell (#235):** RO22 – nicht rückführbare Referenz nach einer
+  Kontolöschung, `pupil` und `relation` dauerhaft besonders schützenswert, Lernende vorerst ohne eigenen Zugang.
+- **Interne APIs unter `/api/v<n>` (#230):** KONZEPT-API-GUIDELINE G4, API-E41 (BESCHLOSSEN 20.12.2026, im Test); das Beispiel
+  heisst `/api/v1/sync`.
+- **Quellrolle bei Servicekonten (#237):** `spec/v2/oidc-claims` – bei `actor: service` nennt `source_role` die direkt
+  zugewiesene Modulrolle; solche Einträge sind nie geerbt und nie delegiert (SP17, BESCHLOSSEN 20.12.2026, im Test). Ein gültiges
+  und zwei ungültige Beispiele.
 - **Architekturbewertung nachgeführt (#289):** `docs/ARCHITEKTURBEWERTUNG-2026-12.md` enthält neu Kapitel 11 (Bewertung der
   Kommentare vom 17.12.2026) und Kapitel 12 mit dem Stand der Umsetzung je Vorhaben und Repository (20.12.2026).
 - **Externer Sicherheitstest bestätigt (#285):** KONZEPT-API-GUIDELINE C10 Nr. 3 (API-E30) gilt für Registry, Ident

@@ -73,6 +73,15 @@ Dieses Papier legt fest:
 
 Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über Konfiguration und Einstellungen.
 
+**Fremdsysteme und Stammdaten (BESCHLOSSEN 18.12.2026, #134, #135):**
+
+- Ein Modul spricht Fremdsysteme mit Personendaten nur über EduKSX-Connectors an. Erlaubt bleiben Aufrufe ohne
+  Personendaten (z. B. der KI-Aufruf im Glossary) und befristete Webhooks direkt ans Modul, mit geprüfter Signatur
+  und festem Enddatum. Status: Im Test.
+- Ein eigenständiges Modul darf Stammdaten befristet selbst führen, bis `connect` produktiv ist. Jede dieser Tabellen
+  trägt `platform_id` (DB E3) für den späteren Wechsel und hat Zweck und Frist (DB B9); beim Wechsel zu `connect`
+  wird die eigene Kopie gelöscht. Status: Im Test.
+
 ### 4.3 Gemeinsamer Unterbau «eduksx/core»
 
 Composer- und npm-Paket, von jedem Modul eingebunden (Herkunft: heutiges Glossary). **Entscheid 13.11.2026:** Core ist
@@ -245,6 +254,7 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 
 - [ ] Zentral: jede Tabelle mit Kundendaten trägt die Organisations-ID; Zugriffe immer darauf eingeschränkt
 - [ ] Isoliert: keine Daten verlassen die Instanz ausser Heartbeat (S6)
+- [ ] Fremdsysteme mit Personendaten nur über EduKSX-Connectors (4.2, #134); selbst geführte Stammdaten tragen `platform_id` (#135)
 - [ ] Klassifizierung je Modul nach den Stufen des Kantons Zürich (öffentlich / intern / vertraulich) nach
       [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §2 und daraus Betriebsart
 - [ ] Anbieter nach KONZEPT-DATENSCHUTZ-ZH §4; keine Personendaten über Cloudflare; Nachweis `docs/NACHWEIS-ISMS.md`

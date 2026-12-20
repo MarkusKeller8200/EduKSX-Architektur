@@ -1,6 +1,6 @@
 # Konzept: DB-Standard der EduKSX-Plattform (#9, #11, #20)
 
-Stand: 18.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.5 beschlossen am 25.11.2026
+Stand: 20.12.2026 (Version 1.6) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – Version 1.5 beschlossen am 25.11.2026
 (Version 1.4 am 22.11.2026, Version 1.3 am 20.11.2026, Version 1.2 am 13.11.2026, Version 1.0 und 1.1 am 12.11.2026).
 **Version 1.6 ist im Test** (#128, #129): Die Richtung ist seit 28.11.2026 beschlossen (W3, W4, W5 in
 [ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) §6); die Ausgestaltung in B2, B11 und E4 ist **EMPFOHLEN**, bis sie
@@ -593,6 +593,10 @@ Bearbeitungen des Moduls. Ein Eintrag ohne Kategorie fällt unter die Grundfrist
   zur **Vorabkontrolle** vor.
 - Die Folgenabschätzung liegt im Repo des Moduls und wird bei jeder neuen Datenklasse «besonders schützenswert» oder
   neuen Bekanntgabe nachgeführt.
+- **Nachtrag 20.12.2026 (#136, #232 Punkt 6; Im Test):** Beide Auslöser gelten nebeneinander. Die höchste Datenklasse
+  des Moduls steht als Pflichtfeld `classification` im Steckbrief (KONZEPT-MODULVORLAGE MV5); sie ersetzt den Auslöser
+  «online für viele Personen» nicht. Ohne Auslöser entfällt der Schritt im Ablauf des Moduls; die Pflichten der
+  Schule nach § 10 IDG bleiben (KONZEPT-DATENSCHUTZ-ZH DZ8).
 
 ### B11 Protokoll der Lesezugriffe (BESCHLOSSEN 13.11.2026)
 
@@ -782,6 +786,8 @@ Schlüssel sind englisch (A1) und unabhängig vom Marketingnamen des Moduls.
 - **Personen** werden über Modulgrenzen nur mit `issuer` + `subject` (B4) bzw. `platform_id` referenziert, nie mit der
   lokalen `users.id`.
 - `organization_id` steht in jeder Tabelle «Organisation», auch in isolierten Instanzen (B1).
+- **Befristet selbst geführte Stammdaten (BESCHLOSSEN 18.12.2026, #135; Im Test):** Führt ein eigenständiges Modul
+  Stammdaten selbst, bis `connect` produktiv ist, trägt jede dieser Tabellen `platform_id` (KONZEPT-PLATTFORM 4.2).
 
 ### E4 Schlüssel, die das Zusammenlegen überstehen
 
@@ -980,3 +986,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   Schreibversuchs (DB-E33); entschieden per Kachel (EduKSX-Core #346).
 - 19.12.2026: Nachtrag A7a Regel 10 im Test – eine einzelne Angabe im verketteten Protokoll wird über einen Verweis mit
   Salz geleert (DB-E34), entschieden per Kachel; B13 EB8 verweist darauf (EduKSX-Core #372).
+- 20.12.2026: B10 – beide Auslöser der Folgenabschätzung gelten nebeneinander, Datenklasse als Pflichtfeld im
+  Steckbrief (#136, #232); E3 – `platform_id` für befristet selbst geführte Stammdaten (#135, #229).

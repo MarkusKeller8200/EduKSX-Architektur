@@ -1,6 +1,6 @@
 # Konzept: Datenschutz nach Vorgaben des Kantons Zürich (0.4.0, #78)
 
-Stand: 18.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5); DZ6 **BESCHLOSSEN** 18.12.2026 (#265), ZU PRÜFEN (#22);
+Stand: 20.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5); DZ6 **BESCHLOSSEN** 18.12.2026 (#265), ZU PRÜFEN (#22); DZ7–DZ10 **BESCHLOSSEN** 18.12.2026, Einarbeitung im Test (#229);
 Punkte mit **ZU PRÜFEN** klärt die Fachperson (#22). Keine Rechtsberatung.
 
 Ergänzt den [DB-Standard](KONZEPT-DB-GUIDELINE.md) (B2, B3, B7–B14), den [API-Standard](KONZEPT-API-GUIDELINE.md)
@@ -133,6 +133,18 @@ die Schule selbst erfüllen muss. Vorlage: Abschnitt «Nachweis ISMS» in
 [vorlagen/AUFTRAGSBEARBEITUNG-ZH.md](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md); je Modul als `docs/NACHWEIS-ISMS.md`
 (Modulvorlage).
 
+## 6a. Regeln für jedes Modul (DZ7–DZ10, BESCHLOSSEN 18.12.2026 – #133, #136, #137, #138)
+
+Entscheide aus den Prüfpunkten der Registry ([ENTSCHEIDE-PRUEFPUNKTE-2026-12.md](ENTSCHEIDE-PRUEFPUNKTE-2026-12.md)),
+mit den Auslegungen vom 20.12.2026 (#232). Die rechtliche Beurteilung bleibt bei der Fachperson (#22).
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| DZ7 | **Datenschutzprüfung, gestuft:** In allen Modulen wird nach IDG ZH geprüft, sobald eine Änderung Personendaten, Anmeldung, Rechte, Exporte, Schnittstellen oder externe Dienste berührt. Ab Personendaten führt das Modul ein Auflagen-Register. Ab der Datenklasse «besonders schützenswert» gilt die Beta-Regel: Einwände aus der Prüfung werden vor dem Echtbetrieb erneut aufgenommen. Rolle und Vorlage des Registers kommen aus dem Blueprint. | Im Test |
+| DZ8 | **Folgenabschätzung als fester Schritt:** Zwei Auslöser gelten nebeneinander: das Modul bearbeitet Felder der Klasse «besonders schützenswert» (technische Geheimnisse allein zählen nicht), oder das Modul macht Personendaten online für viele Personen zugänglich (DB B10). Die höchste Stufe steht als Pflichtfeld im Steckbrief (KONZEPT-MODULVORLAGE MV5). Ohne Auslöser entfällt der Schritt im Ablauf des Moduls; das Modul hält die Einschätzung in seiner `docs/DATENSCHUTZ.md` fest. Die Pflichten der Schule nach § 10 IDG (z. B. bei Cloud, KI oder einer neuen Bekanntgabe) bleiben davon unberührt; ZU PRÜFEN (#22). | Im Test |
+| DZ9 | **Administration und Protokolle:** Übersicht nur mit Zahlen, keine Rohprotokolle, Personendaten in aufbereiteten Protokollen nur mit eigenem Recht, Sicherungen nur als Liste (KONZEPT-MODULVORLAGE MV2–MV4). | Im Test |
+| DZ10 | **Glossary-Einbindung in Produktion** erst, wenn die Betreiberin genannt und die Datenschutzerklärung des Moduls nachgeführt ist (KONZEPT-MODULVORLAGE MV6). | Im Test |
+
 ## 7. Fachperson (#22)
 
 Die Prüfung durch eine Fachperson bleibt Voraussetzung vor dem ersten Kunden. Sie prüft API C9, DB B3, diese Zuordnung
@@ -148,6 +160,10 @@ und die Vorlage. ZU PRÜFEN: wer (z. B. Datenschutzberatung der Schulgemeinde od
 | DZ4 | Format Archivexport | eCH-0160 / PDF/A + CSV / offen | PDF/A + CSV; eCH-0160 bei Bedarf | BESCHLOSSEN 25.11.2026 |
 | DZ5 | Nachweis für das ISMS | je Modul | `docs/NACHWEIS-ISMS.md` je Modul nach Vorlage | BESCHLOSSEN 25.11.2026 |
 | DZ6 | Halt auf Sicherheitsprotokollen: Grundlage im Vertrag | Klausel im Vertrag (Teil E) / eigenes Nutzungsreglement / keine Regel | Vorschlag: Klausel HV1–HV15 in Teil E der Vorlage (§3a); Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung an die Schule | BESCHLOSSEN 18.12.2026 (#265); ZU PRÜFEN (#22) |
+| DZ7 | Datenschutzprüfung in den Modulen | immer voll / gestuft / je Modul | gestuft: Prüfung in allen Modulen, Auflagen-Register ab Personendaten, Beta-Regel ab «besonders schützenswert» (§6a) | BESCHLOSSEN 18.12.2026 (#137); Einarbeitung **Im Test** (#229) |
+| DZ8 | Auslöser der Folgenabschätzung | nur die Datenklasse / nur DB B10 / beide | beide Auslöser nebeneinander; Datenklasse als Pflichtfeld im Steckbrief (§6a) | BESCHLOSSEN 18.12.2026 (#136) und 20.12.2026 (#232 Punkt 6); **Im Test** |
+| DZ9 | Protokolle auf Admin-Seiten | alles mit Personenbezug weg / nur ungefilterte Logs weg / zusätzlich Recht für Personendaten | nur ungefilterte Logs sind Rohprotokolle; Felder mit Personendaten nur mit eigenem Recht (§6a) | BESCHLOSSEN 18.12.2026 (#133) und 20.12.2026 (#232 Punkt 5); **Im Test** |
+| DZ10 | Glossary-Einbindung in Produktion | sofort / nach den Auflagen | erst nach den Auflagen (§6a) | BESCHLOSSEN 18.12.2026 (#138); **Im Test** |
 
 ## 9. Quellen
 
@@ -163,3 +179,4 @@ und die Vorlage. ZU PRÜFEN: wer (z. B. Datenschutzberatung der Schulgemeinde od
 - 25.11.2026: Konzept angelegt (#78), DZ1–DZ5 im Chat entschieden.
 - 18.12.2026: DZ6 entschieden – Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung.
 - 18.12.2026: §3a und DZ6 – Vorschlag für die Klausel zum Halt auf Sicherheitsprotokollen im Vertrag (Vorlage Teil E, #265).
+- 20.12.2026: §6a mit DZ7–DZ10 – Regeln für jedes Modul aus den Prüfpunkten #133, #136, #137, #138 und den Auslegungen aus #232 (#229).
