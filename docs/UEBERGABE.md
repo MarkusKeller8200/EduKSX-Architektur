@@ -12,13 +12,13 @@ danach wird er geschlossen.
 | AN13, PP1–PP14 | KONZEPT-ANMELDUNG §3d: Pflicht für alle Erwachsenen und Betriebskonten (Kachel 21.12.2026), Prüfung Datenschutz und Bedienbarkeit, Verweise in §2 bis §4, KONZEPT-PLATTFORM S1, SH-E1, DATENSCHUTZ.md §3 | Abnahme (#283); Betriebskonten anhand der Liste prüfen (nicht im Repository) | Im Test |
 | PP-O1 Lernende | als offener Punkt eingetragen | #300 (`triage`) | Offen |
 | PP-O2 Externe mit Selbstregistrierung | Auslegung: Pflicht gilt | Bestätigung | Offen |
-| PP-O3 Passwort | Vorschlag: Konten unter der Pflicht haben kein Passwort | Entscheid (Kachel) | Offen |
+| PP-O3 Passwort | entschieden per Kachel am 21.12.2026: Das Passwort bleibt als Rückfall für das Einrichten eines neuen Passkeys (PP2, PP6, PP10, PP11) | Abnahme | Im Test |
 | PP-O4 Belege der Anbieter | – | Prüfung in EduKSX-Ident #118 (`triage`) | Offen |
-| PP-O5 Zurücksetzen | Link und Code, Sperre nach Adressänderung | Entscheid, ob weiter eine Person genügt (AN10, Kachel) | Offen |
+| PP-O5 Zurücksetzen | entschieden per Kachel am 21.12.2026: eine Person, bei privilegierten Konten eine zweite Person; Link und Passwort oder Code, Sperre nach Adressänderung (PP6, ergänzt AN10) | Abnahme | Im Test |
 | Umsetzung | Folge-Issues angelegt | EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772 (alle `triage`) | Offen |
 
 - Das Rollenkonzept ist nicht geändert; das Recht für Ausnahmen (PP7) benennt das Core-Konzept mit der Umsetzung.
-- Nach dem Entscheid zu PP-O3 und PP-O5: §3d und AN10 nachführen, Folgenabschätzung des Core ergänzen.
+- Die Folgenabschätzung des Core wird mit der Umsetzung ergänzt (EduKSX-Core #396).
 
 ## Nachtrag 20.12.2026 (2): Pflichtseiten eines Moduls, MV8 (#294)
 

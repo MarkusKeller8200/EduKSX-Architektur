@@ -10,8 +10,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Passkey-Pflicht für Erwachsene und Betriebskonten (#283):** KONZEPT-ANMELDUNG §3d mit AN13 und PP1 bis PP14 –
   alle Konten ausser jenen der Lernenden melden sich mit Passkey und Benutzerverifikation an (Entscheid vom
   21.12.2026). Geregelt sind geteilte Geräte, Sicherheitsschlüssel statt privatem Gerät, Zurücksetzen mit Link und
-  Code, befristete Ausnahmen ohne gespeicherten Grund, föderierte Anmeldung, Übergang und Betriebskonten; dazu die
-  Prüfung von Datenschutz und Bedienbarkeit. Offen: PP-O1 bis PP-O5 (Lernende in #300). Folge-Issues: EduKSX-Core
+  Passwort oder Code (das Passwort bleibt als Rückfall), befristete Ausnahmen ohne gespeicherten Grund, föderierte Anmeldung, Übergang und Betriebskonten; dazu die
+  Prüfung von Datenschutz und Bedienbarkeit. Privilegierte Konten werden nur mit zweiter Person zurückgesetzt (ergänzt AN10). Offen: PP-O1 (Lernende, #300),
+  PP-O2 und PP-O4. Folge-Issues: EduKSX-Core
   #396, EduKSX-Ident #118, EduKSX-Glossary #772.
 - **Pflichtseiten eines Moduls (#294):** KONZEPT-MODULVORLAGE §4.7 mit MV8 – jedes Modul mit eigener Oberfläche bietet
   W1 bis W13 an (Version in Einfacher Sprache, API-Beschreibung, Entwicklerhinweise, KI-Hinweise, Hilfe, Datenschutz,
