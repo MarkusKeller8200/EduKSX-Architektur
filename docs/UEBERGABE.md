@@ -11,7 +11,7 @@ danach wird er geschlossen.
 | --- | --- | --- | --- |
 | AN13, PP1–PP14 | KONZEPT-ANMELDUNG §3d: Pflicht für alle Erwachsenen und Betriebskonten (Kachel 21.12.2026), Prüfung Datenschutz und Bedienbarkeit, Verweise in §2 bis §4, KONZEPT-PLATTFORM S1, SH-E1, DATENSCHUTZ.md §3 | Abnahme (#283); Betriebskonten anhand der Liste prüfen (nicht im Repository) | Im Test |
 | PP-O1 Lernende | als offener Punkt eingetragen | #300 (`triage`) | Offen |
-| PP-O2 Externe mit Selbstregistrierung | Auslegung: Pflicht gilt | Bestätigung | Offen |
+| PP-O2 Externe mit Selbstregistrierung | entschieden per Kachel am 21.12.2026: ausgenommen, für sie gilt §3 (PP1) | Abnahme | Im Test |
 | PP-O3 Passwort | entschieden per Kachel am 21.12.2026: Das Passwort bleibt als Rückfall für das Einrichten eines neuen Passkeys (PP2, PP6, PP10, PP11) | Abnahme | Im Test |
 | PP-O4 Belege der Anbieter | – | Prüfung in EduKSX-Ident #118 (`triage`) | Offen |
 | PP-O5 Zurücksetzen | entschieden per Kachel am 21.12.2026: eine Person, bei privilegierten Konten eine zweite Person; Link und Passwort oder Code, Sperre nach Adressänderung (PP6, ergänzt AN10) | Abnahme | Im Test |
