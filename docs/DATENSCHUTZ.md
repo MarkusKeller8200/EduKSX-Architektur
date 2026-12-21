@@ -54,6 +54,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Eingeschränkte Bearbeitung, Protokoll (DB B13 EB8, DB-E32 und DB-E33): Datensatz-Referenz wird beim Löschen geleert
   (Verweis mit Salz nach DB A7a Regel 10, DB-E34, EduKSX-Core #372); abgewiesene Schreibversuche protokolliert der Core,
   nicht zur Auswertung von Verhalten oder Leistung (EduKSX-Core #373). ZU PRÜFEN (Prüfauftrag Frage 19). Status: OFFEN.
+- Passkey-Pflicht (KONZEPT-ANMELDUNG §3d, AN13, #283): Zurücksetzen ohne Passwort, Ausnahmen ohne gespeicherten Grund,
+  synchronisierte Passkeys und Schlüssel für Personen ohne privates Gerät. Nachtrag der Folgenabschätzung je Modul;
+  Vorabkontrolle ZU PRÜFEN. Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 

@@ -136,7 +136,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   in Ident.
 - **Abmelden:** RP-initiated Logout und **Back-Channel-Logout** an alle Module.
 - **Zweiter Faktor:** Module verlangen für privilegierte Rollen `acr=mfa`; fehlt er, Weiterleitung zu Ident mit
-  `acr_values`.
+  `acr_values`. Seit 21.12.2026 gilt zusätzlich die Passkey-Pflicht für Erwachsene: Ident setzt sie durch und
+  belegt sie im Token ([KONZEPT-ANMELDUNG §3d](KONZEPT-ANMELDUNG.md) PP8; Belege ZU PRÜFEN, PP-O4).
 - **Rückfall:** je Modul zwei lokale Notfallkonten (Break-Glass), protokolliert ([Anmeldung](KONZEPT-ANMELDUNG.md) 2).
 - **Ausnahme Selbst-Hosting** (BESCHLOSSEN 13.11.2026, #40): Beim Betrieb durch den Kunden gibt es kein Ident. Die
   Module melden selbst an – lokale Konten mit zweitem Faktor (TOTP/Passkey) – und binden optional Microsoft 365
