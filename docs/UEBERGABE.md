@@ -43,7 +43,7 @@ Planung per Kachel am 20.12.2026: Alle seit 0.5.0 geschlossenen und im Test steh
 | #229 (#132–#140) | Regeln eingetragen: KONZEPT-MODULVORLAGE §4.6 (MV1–MV7), KONZEPT-DATENSCHUTZ-ZH §6a (DZ7–DZ10), KONZEPT-PLATTFORM 4.2, DB B10 und E3, KONZEPT-ANMELDUNG AN12; Modulkarte `sign` | Abnahme; danach #132–#140 abhaken und schliessen; Regeln zu #137 und #139 kommen in `docs/GITHUB-ABLAUF.md` über den Blueprint | Im Test |
 | #232 | Sieben Punkte entschieden (Kacheln 18. und 20.12.2026), eingetragen als RO17–RO20, MV3, MV5, DZ8, DZ9 | Folge-Issues (`triage`): EduKSX-Glossary #764, #765, #766, EduKSX-Core #389, #390; Glossary-Pläne nachführen | Im Test |
 | #233 | RO21: E70 bestätigt, Zugangscode nur mit Einmalcode je Sitzung (ändert Core-Konzept E71) | EduKSX-Core #391 (`triage`): zweiter Kanal der Eltern, Kontaktdaten, Weg ohne zweiten Kanal; Musterinformation und Folgenabschätzung im Core; EduKSX-Registry #322 | In Arbeit |
-| #235 | RO22: drei Entscheide festgehalten | Kontolöschung im Core-Konzept (F39) mit dem Zugriffsprotokoll; E80 und E81 im Core im Test; Fachperson (#22) | In Arbeit |
+| #235 | RO22: drei Entscheide festgehalten | geschlossen am 21.12.2026; Übernahme ins Core-Konzept (F39, F57) läuft über EduKSX-Core #397; Fachperson (#22) | 🟢 Erledigt |
 | #230 | API-E41: interne APIs unter `/api/v<n>`, Beispiel in G4 angepasst | BESCHLOSSEN 20.12.2026 (Kachel); offen nur die Abnahme | Im Test |
 | #237 | SP17: `source_role` bei Servicekonten, Schema und Beispiele | BESCHLOSSEN 20.12.2026 (Kachel); offen: Übernahme im Core mit `bin/spec.php update` | Im Test |
 | #291 | Issue angelegt und freigegeben | Übersichtsseite (GitHub Pages) auf den Stand 0.6.0 bringen | Offen |
@@ -56,7 +56,8 @@ Planung per Kachel am 20.12.2026: Alle seit 0.5.0 geschlossenen und im Test steh
 - MV5 und DZ7/DZ8 knüpfen an die Datenklasse «besonders schützenswert» an, nicht an die Stufe «vertraulich»;
   `classification` im Steckbrief unterscheidet das nicht von technischen Geheimnissen. Status: Offen.
 - #137 und #139: `docs/GITHUB-ABLAUF.md` stammt aus dem Blueprint und nennt für «vermarkten» noch «ja, nein, prüfen»;
-  die Angleichung kommt mit einem Blueprint-Update. Status: Offen.
+  das Update auf 0.15.0 hat das nicht behoben, Folge-Issue my-github-blueprint #217; #137 und #139 sind am 21.12.2026
+  geschlossen. Status: Offen (im Blueprint).
 - RO21: Bis EduKSX-Core #391 umgesetzt ist, wird der Zugangscode aus dem Brief nicht produktiv eingesetzt. RO22 (a):
   Das Verfahren für die Kontoreferenz nach der Löschung ist im Core noch nicht festgelegt (F39). Status: Offen.
 - Geprüft durch `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet) und `reviewer`. Status: Erledigt 🟢.
