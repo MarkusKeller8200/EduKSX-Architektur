@@ -33,7 +33,7 @@ Eine Schule oder Gemeinde betreibt die gewünschten EduKSX-Module auf **einem ei
 
 | Nr. | Frage | Entscheid | Status |
 |---|---|---|---|
-| SH-E1 | Anmeldung | im Modul: lokale Konten mit zweitem Faktor (TOTP/Passkey), optional Entra/Google per OIDC; kein Ident, kein Edulog | BESCHLOSSEN 13.11.2026 |
+| SH-E1 | Anmeldung | im Modul: lokale Konten mit zweitem Faktor (TOTP/Passkey), optional Entra/Google per OIDC; kein Ident, kein Edulog. Seit 21.12.2026 gilt die Passkey-Pflicht für Erwachsene ([KONZEPT-ANMELDUNG §3d](KONZEPT-ANMELDUNG.md), AN13) | BESCHLOSSEN 13.11.2026 |
 | SH-E2 | Installation | Installer mit einem Befehl **und** VM-Vorlage | BESCHLOSSEN 13.11.2026 |
 | SH-E3 | Ort des Pakets | neues Repo **EduKSX-Suite**: Installer, Compose-Grundgerüst, Update-Dienst, VM-Vorlage; Module liefern Image und Compose-Baustein | BESCHLOSSEN 13.11.2026 |
 | SH-E4 | Datenbank | **SQLite je Modul** als Standard (eine Schule); **PostgreSQL optional** (ein Container, Schema je Modul) für Schulgemeinden | BESCHLOSSEN 13.11.2026 |

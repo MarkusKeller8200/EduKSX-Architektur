@@ -1,8 +1,9 @@
 # Konzept: Anmeldung – lokales Login als Standard, föderiert optional (0.4.0, #71 W11)
 
-Stand: 20.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
+Stand: 21.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
 [Gesamtprüfung](GESAMTPRUEFUNG-0.4.0.md)); die Werte aus AN5 sind seit 26.11.2026 beschlossen, AN6 seit
-17.12.2026, AN7 bis AN11 seit 18.12.2026 (Kacheln zum Plan «Anmeldung Stufe 2», #270).
+17.12.2026, AN7 bis AN11 seit 18.12.2026 (Kacheln zum Plan «Anmeldung Stufe 2», #270), AN13 (Passkey-Pflicht, §3d)
+seit 21.12.2026 (#283).
 
 Ändert [Plattform S1 und §6](KONZEPT-PLATTFORM.md) («Anmeldung nur über Ident» → lokales Login als Standard, Ident
 optional) und verallgemeinert [Selbst-Hosting SH-E1](KONZEPT-SELBSTHOSTING.md). Grundlage ist die erprobte Anmeldung im
@@ -24,7 +25,7 @@ für die normalen Konten.
 
 | Modus (`auth.mode`) | Wer meldet sich wie an | Wann |
 | --- | --- | --- |
-| `local` (Standard) | alle lokal (Passwort + zweiter Faktor nach Recht, Passkey) | ohne föderierten Anbieter |
+| `local` (Standard) | alle lokal: Erwachsene mit Passkey (§3d), Lernende vorerst mit Passwort und zweitem Faktor nach Recht | ohne föderierten Anbieter |
 | `federated` | normale Konten nur über den Anbieter; lokal nur die **Notfallkonten** | nach Einschalten und erfolgreicher Prüfung eines Anbieters |
 | `mixed` (Ausnahme) | Organisationskonten über den Anbieter, **Externe mit Selbstregistrierung** lokal | nur Module mit öffentlicher Selbstregistrierung (z. B. Glossary-Community); im Datenmodell des Moduls begründet |
 
@@ -34,7 +35,7 @@ für die normalen Konten.
 2. **Probeanmeldung:** Mindestens ein Konto mit Admin-Recht meldet sich erfolgreich über den Anbieter an und ist
    verknüpft. Ohne diesen Nachweis lässt sich der Modus nicht umschalten – Schutz vor Aussperren.
 3. Ab dem Umschalten ist das lokale Login für normale Konten **gesperrt** (nicht gelöscht). Bestehende Konten werden bei
-   der nächsten Anmeldung verknüpft: zuerst über den Anbieter, dann einmalig mit dem lokalen Passwort bestätigt;
+   der nächsten Anmeldung verknüpft: zuerst über den Anbieter, dann einmalig mit dem lokalen Passwort bestätigt (bei Konten unter der Passkey-Pflicht mit dem Passkey, §3d PP8);
    Schlüssel ist `issuer` + `subject` (DB B4).
 4. Nach einer Übergangsfrist von **30 Tagen** (BESCHLOSSEN 26.11.2026, AN5; Einstellung) werden nicht verknüpfte Konten deaktiviert und die
    Admin benachrichtigt.
@@ -63,12 +64,12 @@ Schärfungen (AN8, beschlossen 18.12.2026):
 | Passwortlänge | **mind. 15 Zeichen** für Konten ohne zweiten Faktor, **mind. 12 Zeichen** mit zweitem Faktor; höchstens ≥ 64 Zeichen zulassen; Unicode zählt je Zeichen | NIST SP 800-63B-4; Glossary (12) |
 | Passwortinhalt | keine Zeichenklassen-Regeln, kein periodischer Wechsel; Abgleich mit einer Liste bekannter bzw. kompromittierter Passwörter (Liste offline in `eduksx/core`; Abfrage bei einem externen Dienst nur per Schalter, Vorgabe **aus**, AN5) | NIST SP 800-63B-4 |
 | Speicherung | nur Hash (Argon2id, sonst bcrypt nach Laravel-Standard) | Glossary, DB B6 |
-| Zweiter Faktor | TOTP nach RFC 6238, Geheimnis verschlüsselt; **Passkeys (WebAuthn)** zusätzlich; 8 einmalige Wiederherstellungscodes nur als Hash | Glossary; NIST (phishing-resistente Option) |
-| Pflicht zum zweiten Faktor | nach **effektiven Rechten** (privilegiert = Pflicht), nicht abschaltbar über Rollen; vor der Bestätigung sind privilegierte Funktionen gesperrt | Glossary DEC-017, DB B4 |
+| Zweiter Faktor | TOTP nach RFC 6238, Geheimnis verschlüsselt; **Passkeys (WebAuthn)** zusätzlich; 8 einmalige Wiederherstellungscodes nur als Hash. Für Konten unter der Passkey-Pflicht gilt §3d (geändert 21.12.2026, AN13) | Glossary; NIST (phishing-resistente Option); AN13 |
+| Pflicht zum zweiten Faktor | nach **effektiven Rechten** (privilegiert = Pflicht), nicht abschaltbar über Rollen; vor der Bestätigung sind privilegierte Funktionen gesperrt. Seit AN13 gilt diese Zeile nur noch für Lernende und für befristete Ausnahmen (§3d PP7); alle übrigen Konten melden sich mit Passkey an | Glossary DEC-017, DB B4; AN13 |
 | Schutz vor Angriffen | Begrenzung der Versuche je Konto und Adresse, generische Fehlertexte (kein Hinweis, ob ein Konto existiert), neue Sitzungs-ID nach Anmeldung, Cookies `Secure`, `HttpOnly`, `SameSite`, nur HTTPS | Glossary |
 | Sitzung | Leerlauf höchstens 30 Min. in der Administration, 8 Std. sonst; absolut 12 Std. (AN5; als Einstellung kürzer wählbar) | neu |
 | Heikle Aktionen | frischer zweiter Faktor (höchstens 15 Min. alt) für Rechte, Export, Löschen, Sicherheitseinstellungen | API C1 |
-| Zurücksetzen | einmaliger, kurzlebiger Link (60 Min.), verrät nicht, ob ein Konto existiert; Zurücksetzen des zweiten Faktors per Befehl auf dem Server oder in der Benutzerverwaltung nach §3c (geändert 18.12.2026, AN10), immer mit Audit-Eintrag | Glossary; AN10 |
+| Zurücksetzen | einmaliger, kurzlebiger Link (60 Min.), verrät nicht, ob ein Konto existiert; Zurücksetzen des zweiten Faktors per Befehl auf dem Server oder in der Benutzerverwaltung nach §3c (geändert 18.12.2026, AN10), immer mit Audit-Eintrag. Der Link zum Zurücksetzen des Passworts gilt nicht für Konten unter der Passkey-Pflicht (§3d PP6); die Antwort bleibt für alle gleich | Glossary; AN10; AN13 |
 | Erste Admin | per Befehl auf dem Server, nie über die Website | Glossary |
 | Selbstregistrierung | nur, wo das Modul sie braucht: Double-Opt-in, Spam-Schutz, Schalter «Registrierung offen» (Vorgabe aus); Einzelheiten in §3b | Glossary; AN9 |
 | Protokoll | Anmeldung, Fehlversuche, Sperre, Zurücksetzen, Moduswechsel und Notfallkonto im Sicherheitsprotokoll (DB A7, Hash-Kette) | DB A7 |
@@ -91,8 +92,8 @@ Zuzuordnen ist nur, was als «privilegiert» und was als «heikle Aktion» gilt:
 | PK3 | Das Modul erhält keine biometrischen Daten, nur die Angabe, dass die Person am Gerät geprüft wurde. Das steht in der Information der Betroffenen, zusammen mit dem Hinweis, dass synchronisierte Passkeys beim Anbieter der Plattform (z. B. Apple, Google, Microsoft) liegen. | Offen |
 | PK4 | Das Datum der letzten Nutzung sieht nur die Inhaberin oder der Inhaber, nie die Benutzerverwaltung. Die Bezeichnung ist kurz und kein Feld für Personendaten. | Offen |
 | PK5 | Synchronisierte Passkeys sind zugelassen, auch für privilegierte Konten; für Notfallkonten nicht (NK3). | Offen |
-| PK6 | Die Anmeldung verrät nicht, ob ein Konto oder ein Passkey besteht (keine Liste der Passkeys, bevor das Passwort geprüft ist). Die Aufgabe (Challenge) gilt einmal und nur in der Sitzung. | Offen |
-| PK7 | Passkeys werden mit dem Konto gelöscht. Der letzte Faktor eines Kontos mit Pflicht zum zweiten Faktor lässt sich nicht entfernen. | Offen |
+| PK6 | Die Anmeldung verrät nicht, ob ein Konto oder ein Passkey besteht (keine Liste der Passkeys, bevor das Passwort geprüft ist; bei Konten unter der Pflicht nach §3d Anmeldung ohne Kontoangabe und ohne Liste der Passkeys). Die Aufgabe (Challenge) gilt einmal und nur in der Sitzung. | Offen |
+| PK7 | Passkeys werden mit dem Konto gelöscht. Der letzte Faktor eines Kontos mit Pflicht zum zweiten Faktor lässt sich nicht entfernen, ebenso wenig der letzte Passkey eines Kontos unter der Passkey-Pflicht (§3d). | Offen |
 | PK8 | Die Bibliothek ([KONZEPT-CORE 4.3](KONZEPT-CORE.md)) arbeitet ohne Netzwerkzugriff (kein Metadatendienst). | Offen |
 
 ### 3b. Registrierung: Einladung, Selbstregistrierung, Freigabe (AN9, beschlossen 18.12.2026)
@@ -105,7 +106,7 @@ mit Freigabe), `open` (Selbstregistrierung ohne Freigabe). Einladungen sind in a
 | RG1 | **Einladung:** Eine Person mit dem Recht `accounts.invite` lädt per Mail ein. Der Link gilt einmal und 7 Tage (Einstellung, höchstens 14). Die Rolle wird bei der Einladung festgelegt; Rollen mit Vier-Augen-Pflicht entstehen als Antrag, den eine zweite Person bestätigt. | Offen |
 | RG2 | **Selbstregistrierung nur mit Opt-in:** Ohne bestätigte E-Mail-Adresse gibt es keinen Zugang, auch keinen eingeschränkten. Der Bestätigungslink gilt 24 Stunden. Spam-Schutz ist Pflicht, Vorgabe ohne fremden Dienst. | Offen |
 | RG3 | **Freigabe:** In der Stufe `approval` gibt eine Person mit dem Recht `accounts.approve` frei und ordnet dabei die Rolle zu. Eine offene Anfrage verfällt nach 30 Tagen. Ablehnen leert die Anfrage nach RG6; die Person erhält eine neutrale Mail ohne Begründung. Eine Sperre gegen erneutes Anfragen gibt es nicht. | Offen |
-| RG4 | **Das Konto entsteht erst** mit der Annahme der Einladung bzw. nach Opt-in und Freigabe. Passwort oder Passkey setzt die Person erst über den Aktivierungslink (72 Stunden nach Freigabe); vorher liegt kein Geheimnis vor. In der Stufe `open` entsteht nur die tiefste, nicht privilegierte Rolle des Moduls; der Aktivierungslink gilt 72 Stunden ab Opt-in. | Offen |
+| RG4 | **Das Konto entsteht erst** mit der Annahme der Einladung bzw. nach Opt-in und Freigabe. Passwort oder Passkey setzt die Person erst über den Aktivierungslink (72 Stunden nach Freigabe); vorher liegt kein Geheimnis vor. Konten unter der Passkey-Pflicht setzen nur einen Passkey (§3d PP11). In der Stufe `open` entsteht nur die tiefste, nicht privilegierte Rolle des Moduls; der Aktivierungslink gilt 72 Stunden ab Opt-in. | Offen |
 | RG5 | **Datenminimierung:** Eine offene Anfrage enthält die Adresse (verschlüsselt, dazu ein Schlüssel-Hash für die Eindeutigkeit), bei Selbstregistrierung den Namen nur, wenn das Modul ihn für die Freigabe braucht, Rolle, Fristen, die handelnden Konten und die Version des Datenschutzhinweises. Vom Link wird nur ein Hash gespeichert. Keine Adresse des Geräts, keine Browserkennung. | Offen |
 | RG6 | **Löschung:** Mit Annahme, Ablehnung, Widerruf oder Verfall werden Adresse, Name und beide Hashes sofort gelöscht. Unbestätigte Anfragen werden nach Verfall ganz gelöscht. Die übrige Zeile (Status, handelnde Konten) bleibt höchstens 30 Tage, damit die Verwaltung den Ausgang sieht. | Offen |
 | RG7 | **Keine Aufzählung, kein Mailmissbrauch:** Die Antwort ist gleich und die Antwortzeit nicht unterscheidbar (Versand im Hintergrund), ob die Adresse ein Konto hat, eine Anfrage offen ist oder die Domäne nicht erlaubt ist. Begrenzt wird je Adresse, je Herkunft, je einladender Person und je Organisation. Mails enthalten keinen Freitext und keinen Namen, sagen «nicht angefordert? ignorieren», und es gibt keine automatischen Erinnerungen. Mail-Aufträge liegen verschlüsselt in der Warteschlange. | Offen |
@@ -127,9 +128,71 @@ Restrisiko «Kontoübernahme durch eine einzelne Admin» in der Folgenabschätzu
 | ZF2 | Nicht möglich für das eigene Konto, für Notfallkonten und für Konten mit höheren oder gleichen Rechten wie die handelnde Person; diese Fälle bleiben beim Befehl auf dem Server. | Offen |
 | ZF3 | Alle Sitzungen des betroffenen Kontos enden. Den neuen Faktor richtet nur die betroffene Person selbst ein. | Offen |
 | ZF4 | Die betroffene Person erhält eine Meldung an ihre bisherige Adresse. Der Vorgang steht im Sicherheitsprotokoll. | Offen |
-| ZF5 | Zurückgesetzt werden TOTP, Passkeys und Wiederherstellungscodes zusammen. Bis der neue Faktor eingerichtet ist, bleiben privilegierte Funktionen gesperrt; eingerichtet wird er nur nach Anmeldung mit dem Passwort über einen einmaligen Link an die bisherige Adresse. | Offen |
-| ZF6 | Wer zurücksetzt, kann für dasselbe Konto innert 24 Stunden weder die Adresse noch das Passwort ändern oder zurücksetzen. | Offen |
+| ZF5 | Zurückgesetzt werden TOTP, Passkeys und Wiederherstellungscodes zusammen. Bis der neue Faktor eingerichtet ist, bleiben privilegierte Funktionen gesperrt; eingerichtet wird er nur nach Anmeldung mit dem Passwort über einen einmaligen Link an die bisherige Adresse. Für Konten unter der Passkey-Pflicht gilt stattdessen §3d PP6 (Link und Code). | Offen |
+| ZF6 | Wer zurücksetzt, kann für dasselbe Konto innert 24 Stunden weder die Adresse noch das Passwort ändern oder zurücksetzen. Ergänzt durch §3d PP6 (Sperre von 7 Tagen nach einer Adressänderung durch Dritte). | Offen |
 | ZF7 | Zusätzlich geht eine Meldung an eine Funktionsadresse (nachgelagerte Kontrolle). Die Zahl der Rücksetzungen je handelnder Person ist begrenzt. | Offen |
+
+### 3d. Passkey-Pflicht (AN13, beschlossen 21.12.2026)
+
+Entscheid der projektverantwortlichen Person (Kachel 21.12.2026, #283): **Alle Erwachsenen und alle Betriebskonten
+melden sich mit Passkey an; Lernende folgen später.** Bisher war der zweite Faktor nur für privilegierte Rechte Pflicht
+(§3), und ein Passkey war eine Möglichkeit unter mehreren. Gründe: Gestohlene oder erratene Zugangsdaten sind der
+häufigste Einstieg automatisierter Angriffe; bei einem Passkey verlässt kein Geheimnis das Gerät, die Signatur gilt nur
+für die Adresse des Moduls (kein Phishing über eine nachgebaute Seite), und eine Zwischenstation auf dem Weg sieht
+nichts, was sich wiederverwenden lässt. Die Sitzung nach der Anmeldung schützt ein Passkey nicht; dafür gelten
+weiterhin die Regeln zu Sitzung und Cookies (§3).
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| PP1 | **Geltung:** Die Pflicht gilt für jedes persönliche Konto, das nicht ausschliesslich zur Personengruppe `student` (Lernende) gehört: Mitarbeitende, Behörden, Eltern und Erziehungsberechtigte, Externe. Massgebend ist die Personengruppe aus der führenden Quelle ([KONZEPT-ROLLEN §2](KONZEPT-ROLLEN.md)), nie eine Selbstangabe und nicht das Alter; für die Pflicht wird kein Geburtsdatum erhoben. Ein Konto ohne Personengruppe (z. B. lokales Konto ohne `connect`) fällt unter die Pflicht. Volljährige Lernende gelten bis zum Entscheid PP-O1 als Lernende. Gehört ein Konto neben `student` einer weiteren Personengruppe an, gilt die Pflicht. Endet die Zugehörigkeit `student` und bleibt das Konto bestehen, beginnt die Frist nach PP10. | Offen |
+| PP2 | **Inhalt:** Die Anmeldung geschieht mit Passkey **und Benutzerverifikation** (PK1). Passwort und TOTP sind für diese Konten nach dem Übergang (PP10) kein Weg der Anmeldung mehr; ein Konto unter der Pflicht hat kein Passwort (Vorschlag, PP-O3). Ein frischer Faktor für heikle Aktionen ist eine erneute Bestätigung mit dem Passkey. | Offen |
+| PP3 | **Zweiter Passkey und Codes:** Nach der Einrichtung fordert das Modul dazu auf, einen zweiten Passkey auf einem anderen Gerät einzurichten, und gibt 8 Wiederherstellungscodes aus (§3). Für privilegierte Konten ist eines von beiden Pflicht. Ein Wiederherstellungscode meldet nicht an: Er erlaubt nur, einen neuen Passkey einzurichten, und nur zusammen mit einem einmaligen Link an die bisherige Adresse (zwei Wege, nicht einer). Die Versuche sind begrenzt. Danach sind alle alten Codes ungültig, alle Sitzungen des Kontos enden, und die Person erhält eine Meldung. | Offen |
+| PP4 | **Geteilte Geräte:** Auf einem Gerät oder Profil, das mehrere Personen nutzen (Schulzimmer, Lehrerzimmer, Empfang), wird kein Passkey gespeichert. Dort meldet sich die Person mit dem eigenen Telefon (Anmeldung über ein anderes Gerät, QR-Code) oder mit einem Sicherheitsschlüssel an. Das Modul kann ein geteiltes Gerät nicht erkennen; es weist bei der Einrichtung darauf hin, und die Schule regelt es in ihrer Weisung. Abmelden und Leerlauf (§3, Zeile «Sitzung») gelten unverändert. | Offen |
+| PP5 | **Kein Zwang zum privaten Gerät:** Niemand muss ein privates Telefon für die Anmeldung einsetzen. Mitarbeitende und Behördenmitglieder, die keines einsetzen wollen oder können, erhalten von der Schule einen Sicherheitsschlüssel (FIDO2); die Kosten trägt die Schule. Eltern und Externe nutzen ein eigenes Gerät oder einen eigenen Sicherheitsschlüssel; ob die Schule ihnen einen abgibt, entscheidet sie. Wer keinen Passkey nutzen kann, verliert dadurch keine Leistung der Schule: Der Weg ohne Konto (Papier, Schalter, Telefon) bleibt bestehen. Das steht im Leitfaden zur Einführung. Rechtlich ZU PRÜFEN (#22). | Offen |
+| PP6 | **Verlust und Zurücksetzen**, in dieser Reihenfolge: (1) zweiter Passkey; (2) Wiederherstellungscode nach PP3; (3) Zurücksetzen durch die Benutzerverwaltung nach §3c oder per Befehl auf dem Server. Ein Zurücksetzen allein über einen Link per Mail, den die Person selbst anfordert, gibt es nicht: Sonst wäre das Postfach der einzige Faktor. Zu (3) ändert sich ZF5, weil das Passwort als Hürde wegfällt: Die Person richtet den neuen Passkey mit **zwei Dingen** ein, einem einmaligen Link an die bisherige Adresse und einem einmaligen Code, den die handelnde Person persönlich oder über einen bekannten Kanal übergibt (beide 60 Minuten gültig, nur als Hash gespeichert). Ergänzung zu ZF6: Wurde die Adresse des Kontos durch eine andere Person geändert, ist das Zurücksetzen 7 Tage gesperrt, unabhängig davon, wer zurücksetzt. ZF1 bis ZF4 und ZF7 gelten unverändert. Ob unter diesen Bedingungen weiterhin eine Person genügt (AN10), ist neu zu entscheiden (PP-O5). | Offen |
+| PP7 | **Ausnahmen:** Kann eine Person keinen Passkey nutzen, erteilt eine Person mit einem eigenen, privilegierten Recht (Name im Core-Konzept) eine **befristete** Ausnahme: höchstens 90 Tage, Verlängerung nur durch erneuten Entscheid. Für die Dauer gilt die bisherige Regel (Passwort mit mind. 12 Zeichen und TOTP); beides richtet die betroffene Person selbst ein, auf dem Weg nach PP6 (3). Keine Ausnahme gibt es für das eigene Konto, für Konten mit gleichen oder höheren Rechten als die handelnde Person, für privilegierte Konten und für Notfallkonten; erhält ein Konto ein privilegiertes Recht, endet die Ausnahme. Gespeichert werden nur Konto, Frist und handelnde Person; **kein Grund und kein Freitext**, weil der Grund auf die Gesundheit schliessen lassen kann. Die Ausnahme ist heikle Aktion und steht im Sicherheitsprotokoll; die betroffene Person und eine Funktionsadresse erhalten eine Meldung. Die Liste der Konten mit Ausnahme sieht nur, wer das Recht hat; die Administration sieht die Zahl. Dauerhafte Hindernisse löst zuerst der Sicherheitsschlüssel, sonst der Weg ohne Konto (PP5), nicht die Ausnahme. | Offen |
+| PP8 | **Föderierte Anmeldung:** Im Modus `federated` und für Organisationskonten im Modus `mixed` meldet der Anbieter an. Die Pflicht ist erfüllt, wenn der Anbieter eine phishingresistente Anmeldung belegt; welche Werte in `acr`/`amr` als Beleg gelten, ist je Anbieterart fest hinterlegt (wie FA2, die Anerkennung ist ab Werk aus). Fehlt der Beleg (Google: immer), verlangt das Modul nach der Anmeldung beim Anbieter den eigenen Passkey. Dasselbe gilt für den frischen Faktor bei heiklen Aktionen (FA4): Er zählt nur mit diesem Beleg. **Ident** setzt die Pflicht selbst durch und belegt sie im Token. Die Bestätigung einer Verknüpfung (§2 Schritt 3, §4) geschieht bei Konten unter der Pflicht mit dem Passkey statt mit dem Passwort. Welche Belege Zitadel und Entra ID liefern, ist ZU PRÜFEN (PP-O4). | Offen |
+| PP9 | **Notfallkonten und Dienstkonten:** Für Notfallkonten gelten NK1 bis NK6 unverändert (gerätegebundener Passkey oder TOTP); empfohlen ist ein Sicherheitsschlüssel, versiegelt hinterlegt. Konten von Diensten (Dienst zu Dienst) sind nicht betroffen. | Offen |
+| PP10 | **Übergang für bestehende Konten:** Die Pflicht wird je Instanz eingeschaltet (Einstellung `auth.passkey_required`; ab der Version des Core, die sie umsetzt, ab Werk ein). Einschalten lässt sie sich nur, wenn mindestens ein Konto mit Admin-Recht einen Passkey hat und beide Notfallkonten bereit sind (Schutz vor Aussperren). Ab dann läuft eine Frist von **30 Tagen** (Einstellung, höchstens 90), für privilegierte Konten von **7 Tagen**. In der Frist fordert jede Anmeldung zur Einrichtung auf. Nach der Frist führt die Anmeldung mit dem alten Weg nur noch zur Einrichtung; alle anderen Funktionen sind gesperrt. Die **erste Einrichtung** verlangt neben dem Passwort den bestehenden TOTP oder, wo keiner besteht, einen einmaligen Link an die bisherige Adresse; die Person erhält eine Meldung. So genügt ein gestohlenes Passwort nicht, um das Konto zu übernehmen. Mit dem ersten Passkey werden Passwort-Hash und TOTP-Geheimnis des Kontos gelöscht (vorbehältlich PP-O3). Konten, die 90 Tage nach Ablauf der Frist noch keinen Passkey haben, werden deaktiviert und verlieren Passwort und TOTP; reaktiviert werden sie nur über PP6 (3). Wann ungenutzte Konten gelöscht werden, regelt das Core-Konzept. | Offen |
+| PP11 | **Neue Konten** richten den Passkey über den Aktivierungslink ein (RG4); ein Passwort wird nicht mehr gesetzt. Die Einladung nennt vorab, was die Person braucht (Telefon oder Computer mit Bildschirmsperre, sonst Sicherheitsschlüssel). | Offen |
+| PP12 | **Information:** Die Information der Betroffenen (PK3) wird ergänzt: Pflicht und Zweck, keine biometrischen Daten beim Modul, synchronisierte Passkeys liegen beim Anbieter des Geräts, Weg ohne privates Gerät (PP5), Vorgehen bei Verlust. Texte der Oberfläche in einfacher Sprache; die Abläufe sind nach WCAG 2.1 AA bedienbar. | Offen |
+| PP13 | **Protokoll:** Einschalten der Pflicht, Einrichten und Entfernen eines Passkeys (auch über Wiederherstellungscode oder Rücksetz-Link), Löschen von Passwort und TOTP, Erteilen, Verlängern und Ablauf einer Ausnahme sowie das Deaktivieren nach PP10 stehen im Sicherheitsprotokoll mit fester Feldliste (§4, letzte Regel zu AN6); Aufbewahrung 1 Jahr. | Offen |
+| PP14 | **Betriebskonten:** Konten der Betreiberin bei Dritten und in der eigenen Verwaltung (Quellcode, DNS, Hosting, Paketregister, Geheimnisse, Verwaltung des Anmeldedienstes, Leitstand) nutzen Passkey oder Sicherheitsschlüssel, wo der Dienst es anbietet; sonst TOTP mit einem langen, einmaligen Passwort aus einem Passwortmanager, nie SMS. Die Konten sind persönlich, nicht geteilt. Wiederherstellungscodes liegen versiegelt und getrennt vom Gerät. Unbenutzte Konten und Tokens werden gelöscht. Die Liste der Konten liegt nicht im Repository; sie wird jährlich und bei jedem Personalwechsel geprüft. | Offen |
+
+**Offene Punkte**
+
+| Nr. | Punkt | Vorschlag | Status |
+| --- | --- | --- | --- |
+| PP-O1 | Passkey-Pflicht für Lernende: Geräte der Schule statt eigener Geräte, Alter und Zyklus, geteilte Geräte im Unterricht, Rechte urteilsfähiger und volljähriger Lernender (RO22 c) | Folge-Issue #300 (`triage`); bis dahin gilt für Lernende §3 unverändert | Offen |
+| PP-O2 | Externe mit Selbstregistrierung in öffentlichen Modulen (z. B. Glossary-Community) | Auslegung: Sie sind Erwachsene nach PP1, die Pflicht gilt; der Passkey entsteht bei der Aktivierung (PP11). Bestätigung offen | Offen |
+| PP-O3 | Passwort bei Konten unter der Pflicht | ganz weglassen (PP2, PP10); Alternative: Passwort bleibt als Rückfall für das Einrichten eines neuen Passkeys (ZF5 wie bisher) | Offen |
+| PP-O5 | Zurücksetzen ohne Passwort: Genügt weiterhin **eine** Person (AN10)? Die Datenschutzprüfung vom 21.12.2026 verlangt, den Entscheid neu vorzulegen, weil er mit dem Passwort als Hürde gefällt wurde | eine Person genügt weiter, mit Link und Code nach PP6 und der Sperre nach Adressänderung; für privilegierte Konten eine zweite Person. Alternative: immer zwei Personen | Offen |
+| PP-O4 | Belege der Anbieter für eine phishingresistente Anmeldung (Zitadel, Entra ID) und ob Zitadel die Anmeldung ohne Passkey je Organisation sperren kann | prüfen in EduKSX-Ident #118 (`triage`), vor der Umsetzung von PP8 | ZU PRÜFEN |
+
+**Prüfung Datenschutz (IDG Kanton Zürich)**
+
+| Punkt | Beurteilung | Status |
+| --- | --- | --- |
+| Datenminimierung | Es fallen weniger Daten an: kein Passwort-Hash und kein TOTP-Geheimnis mehr für diese Konten; je Passkey nur die Felder nach PK2. Ein Passkey gilt nur für ein Modul und erlaubt kein Wiedererkennen über Dienste hinweg. | Erledigt 🟢 |
+| Biometrie | Das Modul erhält keine biometrischen Daten (PK3); die Prüfung bleibt auf dem Gerät. | Erledigt 🟢 |
+| Synchronisierte Passkeys | Der Schlüssel liegt beim Anbieter des Geräts (z. B. Apple, Google, Microsoft); seine Sicherheit hängt damit auch an der Wiederherstellung des privaten Kontos bei diesem Anbieter. Die Person wird informiert (PP12) und kann einen Sicherheitsschlüssel wählen (PP5). Auf Geräten und Konten, die die Schule verwaltet, kann ein Bearbeiten im Auftrag vorliegen (zu prüfen wie FA7). Ob für privilegierte Konten nur gerätegebundene Passkeys gelten sollen (heute PK5: zugelassen), ist mit der Folgenabschätzung zu entscheiden. | ZU PRÜFEN |
+| Private Geräte | Freiwillig; die Schule stellt eine Alternative (PP5). Ohne diese Alternative wäre die Pflicht nicht verhältnismässig. | Offen |
+| Ausnahmen | Kein Grund gespeichert (PP7), damit kein Hinweis auf die Gesundheit entsteht. | Offen |
+| Kontoübernahme beim Zurücksetzen | Kein Zurücksetzen allein über das Postfach: immer Link und Code (PP3, PP6), Sperre nach Adressänderung. Restrisiko «einzelne Admin» bleibt, solange eine Person genügt (PP-O5). | Offen |
+| Kontoübernahme im Übergang | Erste Einrichtung nie mit dem Passwort allein (PP10). | Offen |
+| Unabhängige Prüfung | `privacy-reviewer` am 21.12.2026: «unbedenklich mit Auflagen»; die Auflagen sind in PP1, PP3, PP5 bis PP8, PP10, PP13 und in den Verweisen in §2 bis §4 eingearbeitet. Keine Rechtsauskunft; nicht geprüft sind Verträge der Anbieter, Weisungen der Schulen und die Betriebskonten. | Erledigt 🟢 |
+| Folgenabschätzung | Folgenabschätzung des Core (Abschnitt zur Anmeldung) und Information der Betroffenen nachführen; ob ein Nachtrag zur Vorabkontrolle nötig ist, bleibt ZU PRÜFEN (wie §5). | Offen |
+
+**Prüfung Bedienbarkeit**
+
+| Punkt | Beurteilung | Status |
+| --- | --- | --- |
+| Alltag | Anmeldung mit Fingerabdruck, Gesicht oder PIN des Geräts; kein Passwort, kein Code zum Abtippen. Für die meisten kürzer als heute. | Erledigt 🟢 |
+| Geteilte Geräte | Aufwendiger: Telefon mit QR-Code (braucht Bluetooth an beiden Geräten) oder Sicherheitsschlüssel (braucht einen freien Anschluss oder NFC). Vor der Einführung an einem Schulgerät zu erproben. | Offen |
+| Erste Einrichtung | Die grösste Hürde. Braucht eine Anleitung mit Bildern je Gerätetyp, eine Übergangsfrist (PP10) und eine Ansprechperson an der Schule. | Offen |
+| Verlust des Geräts | Zweiter Passkey oder Codes lösen es ohne die Verwaltung (PP3); sonst §3c. | Offen |
+| Föderierte Anmeldung ohne Beleg | Zwei Schritte hintereinander (Anbieter, dann Passkey des Moduls). Lästig; entfällt, sobald der Anbieter den Beleg liefert (PP8). | Offen |
+| Ältere Geräte und Browser | Geräte ohne Bildschirmsperre oder ohne WebAuthn brauchen einen Sicherheitsschlüssel oder eine befristete Ausnahme (PP7). | Offen |
 
 ## 4. Föderierte Anmeldung (BESCHLOSSEN)
 
@@ -161,7 +224,7 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   des Anbieters stehen. Toleranz bei `exp` höchstens 60 Sekunden.
 - Entra ID: Der Aussteller aus der Konfiguration wird gegen `tid` geprüft; «common» ist nicht erlaubt.
 - Bestehende Konten bestätigen die Verknüpfung einmalig mit dem lokalen Passwort (§2), Konten mit Verwaltungsrechten
-  zusätzlich mit dem zweiten Faktor. Die Bestätigung ist ratenbegrenzt; die Antwort verrät nicht, ob ein Konto besteht.
+  zusätzlich mit dem zweiten Faktor; Konten unter der Passkey-Pflicht mit dem Passkey (§3d PP8). Die Bestätigung ist ratenbegrenzt; die Antwort verrät nicht, ob ein Konto besteht.
 - Neue Konten legt nur das Modul an. Ohne Zuweisung entsteht kein Datensatz, bis F1 geklärt ist
   ([PLAN-S3-S6-S7-2026-12](PLAN-S3-S6-S7-2026-12.md) §5, D2).
 - Sicherheitsprotokoll mit fester Feldliste: Ereignis (`login.succeeded`, `login.failed`,
@@ -188,8 +251,11 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   Zurücksetzen (AN10), Mailmissbrauch, Aufzählung von Konten, Bekanntgabe an Google und Microsoft, synchronisierte
   Passkeys; dazu die Frage, ob der Nachtrag zur Vorabkontrolle muss (ZU PRÜFEN). Status: Offen.
 - Mehrere Module ohne föderierten Anbieter: ein Konto je Modul (Selbst-Hosting 4.3); gemeinsames Konto über einen Anbieter.
+- Passkey-Pflicht (§3d): Umsetzung über Folge-Issues (`triage`): Baustein «Anmeldung» in EduKSX-Core #396,
+  Anmeldedienst in EduKSX-Ident #118, eigene Anmeldung des Glossary in EduKSX-Glossary #772. Status: Offen.
 - Tests: Aussperr-Schutz (Umschalten ohne Probeanmeldung scheitert), Notfallkonto bei Ausfall des Anbieters, keine
-  Verknüpfung über E-Mail, Passwortregeln, MFA-Pflicht nach Recht.
+  Verknüpfung über E-Mail, Passwortregeln, MFA-Pflicht nach Recht, Passkey-Pflicht (Anmeldung ohne Passkey führt nach
+  der Frist nur zur Einrichtung, Ausnahme läuft ab, kein Zurücksetzen allein über einen Mail-Link).
 
 ## 6. Entscheide
 
@@ -207,10 +273,12 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 | AN10 | Zweiten Faktor zurücksetzen | auch in der Benutzerverwaltung, eine Person genügt, mit ZF1–ZF7 (§3c); ändert §3 «nur per Befehl» | BESCHLOSSEN 18.12.2026 |
 | AN11 | Google und Faktor des Anbieters | FA1–FA7 (§4) | BESCHLOSSEN 18.12.2026; FA7 ZU PRÜFEN |
 | AN12 | Stufen der Anmeldung eines Moduls | Stufe 1: lokales Login mit Pflicht zum zweiten Faktor (TOTP). Stufe 2, vor dem Echtbetrieb: OIDC mit dem Mandanten der Schule (Entra ID) und MFA. Stufe 3: Ident als weiterer Anbieter. Eigenständige Module laufen ohne Ident. OFFEN: das Verhältnis zu AN1 (Anbieter optional), §2 (Modus `mixed`) und §3 (zweiter Faktor nach Recht, Passkeys als Faktor); bis zur Klärung gelten §2 und §3 | BESCHLOSSEN 18.12.2026 (#140); Einarbeitung **Im Test** (#229) |
+| AN13 | Passkey-Pflicht | Alle Konten von Erwachsenen melden sich mit Passkey und Benutzerverifikation an, ebenso die Betriebskonten; Regeln PP1–PP14 (§3d). Lernende folgen später (PP-O1). Ändert §3 (Zeilen «Zweiter Faktor» und «Pflicht zum zweiten Faktor»), §3c ZF5 und in AN12 die Stufe 1 (Passkey statt TOTP für Erwachsene) | BESCHLOSSEN 21.12.2026 (Kachel, #283); PP-O1 bis PP-O5 OFFEN bzw. ZU PRÜFEN |
 
 ## 7. Quellen
 
 - NIST SP 800-63B-4 (Juli 2025), Passwörter und Authentifikatoren: <https://pages.nist.gov/800-63-4/sp800-63b/authenticators>
+- W3C Web Authentication (WebAuthn): <https://www.w3.org/TR/webauthn-3/>
 - EduKSX-Glossary: `docs/KONZEPT-BENUTZER.md` (DEC-017), `docs/KONZEPT-STACK.md`
 
 ## 8. Verlauf
@@ -223,3 +291,7 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   Notfallkonten (§2), Registrierung (§3b), Zurücksetzen des zweiten Faktors (§3c, ändert §3), Google und Faktor des
   Anbieters (§4). Plan und Konzepttext geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet, mit Abweichung AN10).
 - 20.12.2026: AN12 – Stufen der Anmeldung eines Moduls aus dem Prüfpunkt #140 eingetragen (#229).
+- 21.12.2026: AN13 – Passkey-Pflicht für alle Erwachsenen und die Betriebskonten beschlossen (Kachel, #283; Anlass
+  Massnahme M6 und der Vergleich zum Schutz am Rand): §3d mit PP1–PP14, Prüfung Datenschutz und Bedienbarkeit;
+  Lernende als offener Punkt PP-O1. Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet;
+  AN10 neu vorzulegen, PP-O5).

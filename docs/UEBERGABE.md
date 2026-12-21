@@ -5,6 +5,21 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 21.12.2026: Passkey-Pflicht, AN13 (#283)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| AN13, PP1–PP14 | KONZEPT-ANMELDUNG §3d: Pflicht für alle Erwachsenen und Betriebskonten (Kachel 21.12.2026), Prüfung Datenschutz und Bedienbarkeit, Verweise in §2 bis §4, KONZEPT-PLATTFORM S1, SH-E1, DATENSCHUTZ.md §3 | Abnahme (#283); Betriebskonten anhand der Liste prüfen (nicht im Repository) | Im Test |
+| PP-O1 Lernende | als offener Punkt eingetragen | #300 (`triage`) | Offen |
+| PP-O2 Externe mit Selbstregistrierung | Auslegung: Pflicht gilt | Bestätigung | Offen |
+| PP-O3 Passwort | Vorschlag: Konten unter der Pflicht haben kein Passwort | Entscheid (Kachel) | Offen |
+| PP-O4 Belege der Anbieter | – | Prüfung in EduKSX-Ident #118 (`triage`) | Offen |
+| PP-O5 Zurücksetzen | Link und Code, Sperre nach Adressänderung | Entscheid, ob weiter eine Person genügt (AN10, Kachel) | Offen |
+| Umsetzung | Folge-Issues angelegt | EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772 (alle `triage`) | Offen |
+
+- Das Rollenkonzept ist nicht geändert; das Recht für Ausnahmen (PP7) benennt das Core-Konzept mit der Umsetzung.
+- Nach dem Entscheid zu PP-O3 und PP-O5: §3d und AN10 nachführen, Folgenabschätzung des Core ergänzen.
+
 ## Nachtrag 20.12.2026 (2): Pflichtseiten eines Moduls, MV8 (#294)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

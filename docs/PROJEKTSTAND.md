@@ -1,5 +1,10 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 21.12.2026 (Nachtrag 15): Passkey-Pflicht für alle Erwachsenen und die Betriebskonten als AN13 in
+> KONZEPT-ANMELDUNG §3d (#283; PP1–PP14), durch den `privacy-reviewer` geprüft, im Test. Offen: PP-O1 Lernende (#300),
+> PP-O2 Externe, PP-O3 Passwort ganz weglassen, PP-O4 Belege der Anbieter, PP-O5 Zurücksetzen mit einer Person.
+> Folge-Issues (`triage`): EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772.
+>
 > Stand 20.12.2026 (Nachtrag 14): Pflichtseiten eines Moduls als MV8 in KONZEPT-MODULVORLAGE §4.7 (#294; W1–W13,
 > Links vorerst in der Fusszeile, keine allgemeine Datenlizenz), im Test. MV8-O1: Testoberflächen verkürzt mit fünf Links.
 > Folge-Issues (`triage`): EduKSX-UI #236, EduKSX-Glossary #767, EduKSX-Registry #397, EduKSX-Connectors #299.
