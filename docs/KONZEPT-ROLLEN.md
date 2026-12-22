@@ -1,7 +1,7 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
 Stand: 22.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
-RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23: 22.12.2026 (§8f).
+RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23 und RO24: 22.12.2026 (§8f, §8g).
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
 
 **Vorrang (#195):** Für Rollen, Geltungsbereiche, Zuweisung, Stellvertretung, Claim und Entzug gilt das
@@ -238,6 +238,8 @@ Festlegungen zu V1 (der Status nennt den Stand der Umsetzung):
 | HI11 | Halt auf dem Protokoll von Ident selbst | Plattformbetrieb | Ident führt ein eigenes Sicherheitsprotokoll (Betreiberbefehle) und prüft keine Rechte einer Schule. Entschieden am 18.12.2026: Ein Halt dort ist Sache des Plattformbetriebs, per Betreiberbefehl, bestätigt durch eine zweite Betreiberperson (Muster Core E41), mit Geschäftsnummer, Anlass, Datum der Überprüfung und Höchstdauer wie in DB-Standard A7a Regel 8; die Auswahl ist auf eine Organisation begrenzt. Eine Schule verlangt ihn über den Betrieb (Bearbeiten im Auftrag); setzt der Betrieb ihn aus eigenem Anlass, meldet er ihn der betroffenen Schule. Anlässe, Fristen und Meldung regelt der Vertrag (Vorlage AUFTRAGSBEARBEITUNG-ZH Teil E, KONZEPT-DATENSCHUTZ-ZH §3a; Vorschlag, #265). Wer von der Auswahl erfasst ist, beantragt und bestätigt nicht. Voraussetzung für eine technisch durchgesetzte zweite Person ist eine persönliche, angemeldete Betreiberkennung mit zweitem Faktor (EduKSX-Ident #36); bis dahin ist sie eine organisatorische Massnahme, das Restrisiko steht in der Folgenabschätzung von Ident (I8) | Offen |
 | HI12 | Vergabe durch den Plattformbetrieb | Plattformbetrieb, Schule | Solange Ident nur Betreiberbefehle kennt, vergibt und entzieht der Plattformbetrieb das Recht nur auf schriftlichen Auftrag der Schule (wie beim ersten Organisations-Admin, Core E25). Jede Vergabe und jeder Entzug wird den übrigen Berechtigten und dem Schulpräsidium gemeldet, nur mit Kennung und Rolle: Ein Entzug bei einer von zwei Personen verhindert jeden Halt (HI5, HI8) | Offen |
 
+Welche Anmeldungen über Ident ein Halt der Schule erfasst, regelt §8g (RO24): nur Einträge mit bekannter Organisation.
+
 Nicht Teil dieser Abgrenzung: Fristen und Dauer des Halts (DB-Standard A7a Regel 8, DB-E25) und die Frage, was einen
 Antrag auslöst (Betriebskonzept der Organisation, im Core-Konzept offen).
 
@@ -397,10 +399,11 @@ Folgearbeiten (Issues mit `triage`, umgesetzt nach Freigabe):
 
 ### 8d. Sicherheitsprotokoll der Plattform lesen (RO16, BESCHLOSSEN 18.12.2026 – EduKSX-Core #333)
 
-**Anlass:** Einträge ohne Organisation (Anmeldungen über die Föderation, Wechsel des Anmeldemodus, Notanmeldung,
+**Anlass:** Einträge ohne Organisation (Anmeldungen über die Föderation ohne bekannte Organisation, Wechsel des Anmeldemodus, Notanmeldung,
 Plattformrollen, Datensicherung, Löschläufe) lassen sich seit EduKSX-Core #329 lesen und in die Auskunft geben. Das
 Recht dafür übergab bisher jedes Modul selbst; Zweck, Rolle und die Trennung vom Plattformbetrieb waren nicht
-festgelegt. Die Einträge zeigen Vorgänge über alle Schulen hinweg und die Arbeit der Betriebspersonen.
+festgelegt. Die Einträge zeigen Vorgänge über alle Schulen hinweg und die Arbeit der Betriebspersonen. Nachtrag
+22.12.2026: Anmeldungen über Ident mit bekannter Organisation gehören neu zum Protokoll der Schule (§8g, RO24).
 
 Geprüft durch den `privacy-reviewer` am 18.12.2026: «unbedenklich mit Auflagen»; die Auflagen sind unten eingearbeitet
 (PP2, PP3, PP5, PP7, PP9 bis PP12). Entschieden per Kachel am 18.12.2026: «Eine Rolle, drei feste Rechte», «Nur
@@ -418,7 +421,7 @@ Festlegungen (der Status nennt den Stand der Umsetzung):
 | --- | --- | --- | --- |
 | PP1 | Rechte | Drei feste Rechte in der Vorlage der `access.*`-Rechte des Core, Kontext Plattform: `access.platform_audit.read` (Liste), `access.platform_audit.disclose` (Auskunft zu einem Konto), `access.platform_audit.export`. Alle privilegiert mit frischem zweitem Faktor, nicht vererbbar, nicht delegierbar, nur Personen. Ein Modul übergibt kein eigenes Recht | Offen |
 | PP2 | Zweck | Zulässig: Vorfälle und Missbrauch erkennen und aufklären, Auskunft an betroffene Personen, Nachweis gegenüber der Aufsicht. Nicht zulässig: Leistungs- und Verhaltenskontrolle, Auswertungen über Schulen hinweg, Suche nach Personen ohne Anlass. Jede Abfrage trägt eine feste Zweckkategorie und eine Geschäftsnummer ohne Namen; der Export zusätzlich eine Begründung (wie RO7) | Offen |
-| PP3 | Umfang | Das Recht zeigt nur Einträge ohne Organisation, nie Einträge einer Schule. Die Liste bietet keine Suche nach Personen; dafür dient nur die Auskunft. Kennungen, die keine technische ID sind, erscheinen in Liste und Export nur als Art der handelnden Stelle | Liste ohne Organisation: Im Test (EduKSX-Core #329); Rest Offen |
+| PP3 | Umfang | Das Recht zeigt nur Einträge ohne Organisation, nie Einträge einer Schule; seit RO24 auch keine Anmeldungen über Ident mit bekannter Organisation (§8g). Für die Auskunft liefert der Betrieb seinen Teil der Schule zu (AI9). Die Liste bietet keine Suche nach Personen; dafür dient nur die Auskunft. Kennungen, die keine technische ID sind, erscheinen in Liste und Export nur als Art der handelnden Stelle | Liste ohne Organisation: Im Test (EduKSX-Core #329); Rest Offen |
 | PP4 | Rolle ab Werk | Die Plattformrolle «Informationssicherheit der Plattform» trägt die drei Rechte und sonst keines. Vergabe nach Core-Konzept E41 (P3): Antrag, zweite Person des Plattformbetriebs, höchstens 12 Monate, halbjährliche Überprüfung | Offen |
 | PP5 | Funktionstrennung | Wer die Betriebsrolle wirksam hat oder in den letzten 12 Monaten hatte, liest und exportiert nie, und umgekehrt. Geprüft bei der Vergabe und bei jedem Zugriff, je Person. Die Dauer der Karenz ist ZU PRÜFEN (#22, Frage 21) | Zugriff: Im Test (EduKSX-Core #329); Vergabe und Karenz Offen |
 | PP6 | Kleine Betreiber | Die Trennung verlangt eine dritte Person. Fehlt sie, ist nur die Auskunft an eine betroffene Person möglich: Eine Person des Betriebs stellt sie zusammen, die zweite bestätigt jeden Vorgang. Liste und Export bleiben gesperrt; für einen Vorfall vergibt der Betrieb die Rolle befristet an eine dritte, auch externe Person | Offen |
@@ -464,6 +467,25 @@ Der `privacy-reviewer` hielt das Zusammenfassen für vertretbar, empfahl aber, e
 Plattformrollen (RO13) zu beschränken. Der Entscheid fiel in Kenntnis davon auf alle fachlichen Plattformrechte: Sonst
 hielte schon das Öffnen eines Begriffs durch die Redaktion weiter jedes Mal einen Eintrag fest. Offen: Prüfungen nur für
 die Anzeige vom Zugriff trennen (EduKSX-Core #431); Schutz des Zwischenspeichers der Zähler vor dem Produktivbetrieb.
+
+### 8g. Anmeldungen über Ident im Protokoll der Schule (RO24, BESCHLOSSEN 22.12.2026 – #322, EduKSX-Core #428)
+
+**Anlass:** Anmeldungen über Ident standen bisher ohne Organisation im Sicherheitsprotokoll des Moduls. Ein Halt der
+Schule (§8a) erfasste sie nicht, sie konnten während eines Verfahrens ablaufen, und nur der Plattformbetrieb konnte sie
+lesen (§8d). Entschieden per Kachel am 22.12.2026: «Schule eintragen, Rest ohne Halt». Geprüft durch den
+`privacy-reviewer` am 22.12.2026: «mit Auflagen»; die Auflagen sind eingearbeitet (AI2, AI3, AI7 bis AI9).
+
+| Nr. | Punkt | Festlegung | Status |
+| --- | --- | --- | --- |
+| AI1 | Mit bekannter Organisation | Anmelden, Abmelden, Verknüpfen und Bestätigen des zweiten Faktors über Ident tragen die Organisation, wo sie aus dem geprüften Token bekannt ist. Der Eintrag gehört zum Protokoll der Schule: Ihr Halt erfasst ihn, Personen der Schule mit `access.audit.read` sehen ihn, die Plattform nicht | Im Test (EduKSX-Core #428) |
+| AI2 | Ohne Organisation im Eintrag | Fehlgeschlagene oder abgewiesene Anmeldung, abgelehnte Verknüpfung und verworfene Claims, auch wenn das Token eine Organisation nennt; dazu Abmeldung durch den Anbieter, gelöste Verknüpfung sowie Sperre und Löschung des ganzen Kontos. Sie bleiben im Protokoll der Plattform, laufen nach ihrer ordentlichen Frist ab (Core-Konzept E40) und fallen unter keinen Halt einer Schule. Die Organisation wird nie vermutet oder nachträglich ergänzt. Eine gescheiterte Bestätigung des zweiten Faktors gehört zu AI1 | Im Test (EduKSX-Core #428) |
+| AI3 | Zweck beim Lesen durch die Schule | Zulässig: Vorfälle und Missbrauch erkennen und aufklären, Auskunft an betroffene Personen, Nachweis gegenüber der Aufsicht. Nicht zulässig: Leistungs- und Verhaltenskontrolle, namentlich Auswertungen von Arbeits- oder Präsenzzeiten aus An- und Abmeldungen, und die Suche nach Personen ohne Anlass. Die Schule informiert alle Personen mit Konto, bevor sie das Protokoll liest | Regel: Im Test; technische Durchsetzung (Zweck und Geschäftsnummer beim Lesen und beim Export der Schule) Offen (EduKSX-Core #436); Information und Personalrecht ZU PRÜFEN (#22) |
+| AI4 | Inhalt | Zeitpunkt, interne Konto-ID, Organisation, Anbieter, Fehlercode und «Faktor vom Anbieter ja/nein»; nie Subjekt, `sid`, Token, E-Mail-Adresse oder IP-Adresse. Die Organisation steht nie in der Sitzung des Browsers | Im Test (EduKSX-Core #428) |
+| AI5 | Auswahl beim Halt | Der Halt findet die Einträge einer Person über ihre Kennung aus Ident und über ihr Konto im Modul. Wer so ausgewählt ist, entscheidet den Antrag nicht mit (HI3) | Im Test (EduKSX-Core #428) |
+| AI6 | Bestehende Einträge | Sie bleiben unverändert, weil das Protokoll verkettet ist (DB-Standard A7a). Ältere Anmeldungen bleiben also bei der Plattform und laufen dort ab; ein Halt der Schule erfasst sie auch später nicht | Im Test (EduKSX-Core #428) |
+| AI7 | Missbrauch über Schulen hinweg | Die Plattform sieht erfolgreiche Anmeldungen mit bekannter Organisation nicht mehr. Entschieden am 22.12.2026 (Kachel): kein Ersatz im Modul; auffällige Anmeldungen über Schulen hinweg erkennt der Anmeldedienst, über den alle gehen. Fehlgeschlagene Anmeldungen im Modul tragen kein Konto und eignen sich dafür nur beschränkt. Zweck, Grundlage, Umfang und Frist einer Erkennung in Ident sind im Konzept von Ident festzulegen; bis dahin besteht eine Lücke (Restrisiko in der Folgenabschätzung) | Offen (EduKSX-Ident #141) |
+| AI8 | Gelöschte Organisation | Betrifft alle Einträge der Schule, auch Bekanntgaben. Entschieden am 22.12.2026 (Kachel): Vor der Löschung bestimmt die Schule schriftlich, ob sie bzw. ihre Rechtsnachfolge die Einträge erhält oder ob sie gelöscht werden; laufende Halte werden vorher geklärt. Ohne Weisung bleiben die Einträge bis zum Ablauf der Frist (E40): niemand liest sie in der Liste, niemand exportiert sie. Möglich sind dann nur, als ausdrückliche Ausnahme zu PP3, die Auskunft an eine betroffene Person und die Herausgabe an die Rechtsnachfolge, durch die Rolle «Informationssicherheit der Plattform» (§8d), zu zweit und mit Zweck und Geschäftsnummer | Offen (EduKSX-Core #437); Aufbewahrung nach dem Ende des Auftrags ZU PRÜFEN (#22) |
+| AI9 | Auskunft aus zwei Protokollen | Einträge einer Person können bei der Schule und bei der Plattform liegen. Entschieden am 22.12.2026 (Kachel, EduKSX-Core #434): Die Schule gibt der Person Auskunft und holt beim Plattformbetrieb den Teil ohne Organisation. Einträge anderer Schulen sieht sie nie; die Auskunft weist darauf hin | Offen (EduKSX-Core #434); ZU PRÜFEN (#22) |
 
 ## 9. Beispielmatrix: Glossary
 
@@ -514,6 +536,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO21 | Zugang ohne Konto: Kanäle und Codes | E70 und E71 unverändert / Zugangscode nur mit Einmalcode / nur Einmalcodes | gleicher Kanal auf Anforderung bleibt (E70); Zugangscode aus dem Brief nur zusammen mit einem Einmalcode je Sitzung (§8e) | BESCHLOSSEN 20.12.2026 (#233); Umsetzung offen (EduKSX-Core #391) |
 | RO22 | Kontolöschung, Einstufung von `pupil` und `relation`, Zugang für Lernende | je Punkt wie empfohlen / strenger | nicht rückführbare Referenz nach der Löschung; dauerhaft besonders schützenswert; Lernende vorerst ohne eigenen Zugang (§8e) | BESCHLOSSEN 18.12.2026 (#235, aus EduKSX-Core #176); ZU PRÜFEN (#22) |
 | RO23 | Erlaubte Zugriffe mit fachlichen Plattformrechten im Protokoll | je Stunde zusammenfassen, alle fachlichen Rechte / nur Rechte der Moderation / nicht protokollieren / unverändert einzeln | je Stunde zusammenfassen, alle fachlichen Plattformrechte (§8f) | BESCHLOSSEN 22.12.2026 (#321); Umsetzung EduKSX-Core #379 |
+| RO24 | Anmeldungen über Ident und Halt der Schule | Schule eintragen, Rest ohne Halt / Einträge ohne Organisation ebenfalls anhalten / unverändert bei der Plattform | mit bekannter Organisation im Protokoll der Schule und vom Halt erfasst; ohne bekannte Organisation bei der Plattform, ohne Halt (§8g, AI1–AI9) | BESCHLOSSEN 22.12.2026 (#322, EduKSX-Core #428), AI7 bis AI9 am selben Tag; ZU PRÜFEN (#22); Umsetzung von AI7 bis AI9 offen |
 
 ## 11. Verlauf
 
@@ -534,3 +557,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: RO16 – Sicherheitsprotokoll der Plattform lesen: feste Rechte, eigene Plattformrolle, Trennung vom Plattformbetrieb (§8d, EduKSX-Core #333).
 - 20.12.2026: RO17 bis RO22 – Recht `administration.access`, Technik und Rechteverwaltung in einer Rolle, Aufgaben an Rechten, Fristen des Sicherheitsprotokolls, Zugang ohne Konto, Entscheide aus der Folgenabschätzung (§8e, #229, #232, #233, #235).
 - 22.12.2026: RO23 – gleiche erlaubte Zugriffe mit fachlichen Plattformrechten je Stunde zusammenfassen (§8f, #321, EduKSX-Core #379).
+- 22.12.2026: RO24 – Anmeldungen über Ident mit bekannter Organisation gehören zum Protokoll der Schule und fallen unter ihren Halt (§8g, §8a, §8d, #322, EduKSX-Core #428).
