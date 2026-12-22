@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- RO25 und AN15 (Vorschlag vom 22.12.2026): lokale Zuweisungen und Zuweisungen aus Ident nebeneinander. Je Sitzung gilt
+  eine Quelle, verknüpfte Konten haben lokal nur Grundrechte, lokale Zuweisungen ruhen; dazu Notfallkonten, Sperrstand
+  je Quelle und Übergang. P6 ist eingegrenzt (`docs/KONZEPT-ROLLEN.md` §8h, `docs/KONZEPT-ANMELDUNG.md` §2, #325;
+  EduKSX-Core #442).
 - RO24, entschieden am 22.12.2026 (Kachel): Anmeldungen über Ident mit bekannter Organisation gehören zum Protokoll der
   Schule und fallen unter ihren Halt; ohne bekannte Organisation bleiben sie bei der Plattform (`docs/KONZEPT-ROLLEN.md`
   §8g, §8a, §8d, #322; EduKSX-Core #428).

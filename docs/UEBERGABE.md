@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (9): Lokale Zuweisungen neben Ident (#325)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO25, MX2, MX5, MX6 | Entschieden per Kachel am 22.12.2026 (R1 bis R3 im Plan zu EduKSX-Glossary #185). KONZEPT-ROLLEN §8h | Umsetzung EduKSX-Core #442 | Im Test |
+| RO25, übrige Punkte MX1 bis MX18 | Vorschlag, vom `privacy-reviewer` geprüft («mit Auflagen», eingearbeitet). P6 eingegrenzt, KONZEPT-ANMELDUNG AN15 | Entscheide MX-O1 (Rollen für Externe) und MX-O2 (Organisationen, die Ident führt); Fristen ZU PRÜFEN (#22) | Im Test |
+| Core-Konzept | – | E59 und «Mit und ohne Ident» nachführen (EduKSX-Core #442); SG8 vor dem Anschluss entscheiden | Offen |
+
 ## Nachtrag 22.12.2026 (8): Anmeldungen über Ident im Protokoll der Schule (#322)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
