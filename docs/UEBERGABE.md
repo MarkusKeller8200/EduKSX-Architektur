@@ -10,7 +10,8 @@ danach wird er geschlossen.
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | RO24, AI1 bis AI6 | Entschieden per Kachel am 22.12.2026: «Schule eintragen, Rest ohne Halt». KONZEPT-ROLLEN §8g, §8a, §8d | Umsetzung EduKSX-Core #428 (PR 433) | Im Test |
-| AI7 Missbrauch über Schulen hinweg, AI8 gelöschte Organisation | Vorschläge in §8g | Entscheid per Kachel | Offen |
+| AI7 Missbrauch über Schulen hinweg, AI8 gelöschte Organisation | Entschieden per Kachel am 22.12.2026, wie vorgeschlagen (§8g) | EduKSX-Ident #141, EduKSX-Core #437 (`triage`) | Offen |
+| AI9 Auskunft aus zwei Protokollen, AI3 Zweck beim Lesen | AI9 entschieden per Kachel: Die Schule gibt Auskunft, der Betrieb liefert zu | EduKSX-Core #434, EduKSX-Core #436 (`triage`) | Offen |
 | Prüfung Datenschutz | `privacy-reviewer` am 22.12.2026: «mit Auflagen», eingearbeitet; `docs/DATENSCHUTZ.md` §3 | Fragen an die Fachperson (#22) | Offen |
 
 ## Nachtrag 22.12.2026 (7): Menge des Sicherheitsprotokolls bei Plattformrechten (#321)
