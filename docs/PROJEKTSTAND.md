@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 19): Vorschlag zu PP-O6 (#309): Merkmal `eduksx_passkey_required` im ID-Token von Ident,
+> Regeln PM1 bis PM8 in KONZEPT-ANMELDUNG §3d, Klarstellung «Frischer Faktor» in §4, Schema der Claims in `spec/v1` und
+> `spec/v2` ergänzt (SP18). Noch nicht entschieden; EduKSX-Core #396 wartet darauf. #306 und #307 sind geschlossen.
+>
 > Stand 22.12.2026 (Nachtrag 18): Nachtrag zu PP8 (#307, Kachel: Weg A): Im Modus mit Ident setzt das Modul die
 > Passkey-Pflicht durch und prüft `amr`, Ident liefert das Merkmal «unter der Pflicht»; PP-O3 bleibt. PP-O4 und PL-O5
 > mit dem Ergebnis aus EduKSX-Ident #118 eingetragen, Belege je Anbieterart in KONZEPT-ANMELDUNG §4; offene Punkte der
