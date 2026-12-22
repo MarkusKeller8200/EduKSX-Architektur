@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- RO26, entschieden am 22.12.2026 (Kachel): Dienste mit Token von Ident erhalten Scopes statt Rollen; das Token trägt
+  `scope` und ein leeres `modules`, im Plattformkontext gilt eine Befristung von 90 Tagen statt der halbjährlichen
+  Überprüfung (`docs/KONZEPT-ROLLEN.md` §8i, `spec/v2/oidc-claims.schema.json` mit Beispielen, #330; EduKSX-Ident #132).
+  Die frühere Form mit einer Modulrolle für Dienste gilt im Schema nicht mehr.
 - DB-E35, entschieden am 22.12.2026 (Kachel): Ein Modul darf einen Grenzfall aus B2a als «besonders schützenswert»
   führen; die Klasse gilt dann ganz (`docs/KONZEPT-DB-GUIDELINE.md` B2a, SE1 bis SE5, #332; Anlass EduKSX-Registry #322).
 - MX19, MX20 und Ergänzung zu FA2, entschieden am 22.12.2026 (Kachel): keine Ausnahme zu MX9, dafür eine Prüfung vor der

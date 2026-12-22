@@ -5,6 +5,11 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (11): Dienste mit Token von Ident (#330)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO26, DT1 bis DT8 | Entschieden per Kachel am 22.12.2026, eingetragen in KONZEPT-ROLLEN §8i und `spec/v2/oidc-claims.schema.json` | Core-Konzept nachführen (Issue im Core); Meldung vor dem Ablauf und verantwortliche Person in Ident (DT5, DT8); `spec/v2/access-assignment` für Dienste | Im Test |
 ## Nachtrag 22.12.2026 (10): Strenger einstufen als B2a (#332)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

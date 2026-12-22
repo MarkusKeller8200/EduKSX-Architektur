@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 26): RO26 entschieden (#330): Dienste mit Token von Ident erhalten Scopes statt Rollen, im
+> Plattformkontext 90 Tage Befristung (KONZEPT-ROLLEN §8i, `spec/v2/oidc-claims`). Im Test.
+>
 > Stand 22.12.2026 (Nachtrag 25): DB-E35 entschieden (#332): Ein Modul darf einen Grenzfall aus B2a strenger einstufen, die
 > Klasse gilt dann ganz (DB-Standard B2a). Im Test.
 >
