@@ -163,6 +163,8 @@ Geschäftsstelle vor dem Anschluss. Abgleich mit dem PoC (Zitadel v4.20.3 als Di
 | I11 | Sicherung | Datenbank allein / mit Masterkey | PostgreSQL-Sicherung **und** Masterkey (getrennt im Geheimnisspeicher); ohne Masterkey ist die Sicherung wertlos | BESCHLOSSEN 13.11.2026 |
 | I15 | Löschen von Konten in Ident (DB-Standard B3) | zuerst Papierkorb, nach Frist endgültig / sofort endgültig mit Löschregister | **Sofort endgültig** (Abweichung von B3 «Konten»): bei `user.removed` aus Zitadel und bei nie verknüpften Konten nach 30 Tagen (EduKSX-Ident #81). Begründung: Ident führt keine Fachdaten; nie verknüpfte Konten hatten nie Zugang, und die Frist von 30 Tagen ersetzt den Papierkorb; nach `user.removed` gibt es kein Konto mehr beim Anmeldedienst. Schutz vor dem Wiederbeleben: verschlüsseltes Löschregister mit eigener Sicherung, Erkennen einer zurückgespielten Datenbank und Anwenden vor der Annahme von Anfragen (EduKSX-Ident #84). Löschungen von Zugehörigkeiten und Rollen stehen nicht im Register (B3 Nr. 1 nennt «Löschungen»): Ausgleich über die Wächterkennung (jedes Zurückspielen wird erkannt) und den Bestandsabgleich (KONZEPT-BESTANDSABGLEICH, neue `state_id`) | BESCHLOSSEN 18.12.2026 |
 | I16 | Gestaltung der Anmeldeseite je Schule | einheitlich EduKSX / EduKSX-Rahmen mit Name und Logo / Name, Logo und Farben der Schule | Name, Logo **und Farben** je Schule im festen EduKSX-Aufbau; Regeln GS1–GS11 (§3a) | BESCHLOSSEN 23.12.2026 (Kachel, #343); Erprobung ZU PRÜFEN |
+| I17 | Verwaltung durch die Schule | eigenes Portal in Ident / Konsole des Anbieters / in den Modulen / weiter über den Betrieb | Eigenes Portal der Brücke, in Etappen; Anmeldung mit Passkey, Rollen über den gemeinsamen Baustein (Core-Konzept E55), privilegierte Rollen nur mit zweiter Person; Einladungen gelten einmal und 14 Tage. Regeln VS1–VS16, EL1–EL13 (§3b) | VORSCHLAG 23.12.2026 (#345); EL-O1 offen |
+| I18 | Konten ausserhalb von Edulog (Entra ID, Google, weitere) | nur mit Einladung / Gruppen des Mandanten / Freigabe je Mandant oder Domäne / Zwischenlösung belassen | Nur mit angenommener Einladung, und nur über Mandanten, die für die Organisation eingetragen sind; Merkmale des Mandanten geben nie Zugang; Lernende bleiben ausgeschlossen. Regeln ZK1–ZK12 (§3c) | VORSCHLAG 23.12.2026 (#242); ZK-O1 offen |
 
 ### 3a. Gestaltung der Anmeldeseite je Schule (I16, BESCHLOSSEN 23.12.2026 – #343)
 
@@ -184,6 +186,119 @@ Die Anmeldeseite trägt die EduKSX-Gestaltung (I3). Eine Schule darf darin Name,
 
 **ZU PRÜFEN** (Erprobung auf test): Wann zeigt der Anbieter die Gestaltung einer Organisation, und lässt sich GS3
 damit einhalten? Bis dahin wird je Organisation nichts eingestellt.
+
+### 3b. Verwaltung durch die Schule: Portal und Einladungen (I17, VORSCHLAG 23.12.2026 – #345)
+
+**Ausgangslage:** Die Schule bestätigt Zugehörigkeiten und vergibt Rollen (I7, §2.1). In EduKSX-Ident gibt es dafür
+heute nur die Seite `/bestaetigung` für die erste Admin-Person einer Organisation; alles Weitere läuft über Befehle des
+Betriebs. Der Betrieb sieht und entscheidet damit, was Sache der Schule ist. «Einladungen» und «Portal» stehen in §2 nur
+als Stichwort.
+
+**Zweck:** Zugriffsverwaltung der Schule als verantwortliches Organ (Informationssicherheit). Die Rechtsgrundlage je
+Schule ist ZU PRÜFEN (#22). Die Angaben im Portal dienen keinem anderen Zweck, auch nicht der Verhaltens- oder
+Leistungskontrolle.
+
+**Varianten:**
+
+| Variante | Wirkung | Zu beachten | Status |
+| --- | --- | --- | --- |
+| A – eigenes Portal in Ident | Die Schule bestätigt, vergibt und lädt ein, an einem Ort und nach den Regeln des Rollenkonzepts | neue Oberfläche in Ident, grösster Aufwand | Empfohlen |
+| B – Konsole des Anbieters der Anmeldung für die Schule öffnen | kein eigener Bau | zeigt und erlaubt mehr, als das Konzept vorsieht; Bestätigung, zweite Person, Fristen und Protokoll der Brücke greifen dort nicht | Verworfen |
+| C – Verwaltung in den Modulen | die Schule arbeitet dort, wo sie ohnehin ist | jedes Modul müsste sie bauen; Module führen keinen Auszug der Zuweisungen aus Ident (KONZEPT-ROLLEN MX12) | Verworfen |
+| D – weiter über den Betrieb | kein Bau | der Betrieb bearbeitet Personendaten der Schule ohne Not; wächst nicht mit | Verworfen (bleibt Rückfall, VS12) |
+
+**Regeln für das Portal:**
+
+| Nr. | Regel | Inhalt | Status |
+| --- | --- | --- | --- |
+| VS1 | Ort | Die Schule verwaltet in einem Portal der Ident-Brücke im EduKSX-Design (KONZEPT-PLATTFORM, KONZEPT-DESIGN; WCAG 2.1 AA). Die Konsole des Anbieters der Anmeldung bleibt dem Betrieb vorbehalten. Module zeigen weiterhin nur die eigenen Rollen der Sitzung und verweisen auf das Portal (KONZEPT-ROLLEN MX12) | Offen |
+| VS2 | Ein Baustein für Rollen | Die Bildschirme für Zuweisungen, Rollen und Zuordnung baut Ident nicht selbst; es bindet den gemeinsamen Baustein der Rechteverwaltung ein (Core-Konzept E55). Selbst baut Ident nur, was es allein gibt: Zugehörigkeiten, Einladungen, die Übersicht der Organisation und das Verfahren für die erste Admin-Person (E54). Bedienung und Regeln sind damit gleich wie in einem Modul mit lokaler Anmeldung | Offen |
+| VS3 | Rechte | Das Portal kennt keine eigenen Rollen. Es prüft die Rechte der Vorlage `access.*` (Core-Konzept E27) aus den Zuweisungen in Ident, bei jedem Schritt und zusammen mit dem Sperrstand. Ab Werk verwaltet der `org_admin`; die Kontrollrollen lesen, was ihre Rechte vorsehen. Verwalten ist nicht Sehen: Das Portal gibt niemandem Fachrechte in einem Modul (Core-Konzept R6) | Offen |
+| VS4 | Anmeldung | Das Portal ist eine eigene Anwendung beim Anbieter der Anmeldung und meldet über Ident an wie ein Modul. Zugang hat nur, wer sich mit Passkey angemeldet hat; der Beleg ist fest hinterlegt (KONZEPT-ANMELDUNG §3d PP8: bei Zitadel `amr` mit `user` und `mfa`, ohne `pwd` und `otp`). Eine Anmeldung nur über Edulog oder ein Schulkonto ohne eigenen Passkey in Ident genügt nicht. Fehlt der Beleg, gibt es keinen Zugang und kein Ausweichen auf einen schwächeren Faktor. Die erste Admin-Person richtet den Passkey nach ihrer Bestätigung ein (PP11) | Offen |
+| VS5 | Frischer Faktor | Jeder ändernde Schritt verlangt eine frische Anmeldung mit Passkey, höchstens 15 Minuten alt (Core-Konzept R7); das Portal verlangt 10 Minuten und schickt die Person dafür erneut zur Anmeldung. Beleg sind `amr` und `auth_time` aus dem ID-Token | Offen |
+| VS6 | Eine Organisation je Sitzung | Eine Sitzung gilt für genau eine Organisation (KONZEPT-ANMELDUNG §4b). Wer mehrere Schulen verwaltet, wählt die Organisation wie in VS15 und wechselt über eine neue Anmeldung. Das Portal zeigt nie Daten einer anderen Organisation: Von einer Person, die mehreren Schulen angehört, sieht jede Schule nur die eigene Zugehörigkeit und die eigenen Rollen | Offen |
+| VS7 | Zugehörigkeiten | Die Schule bestätigt einen Vorschlag oder lehnt ihn ab, wählt dabei die Rolle in der Organisation und entzieht eine Zugehörigkeit. Den Geltungsbereich einer Funktionsrolle wählt sie erst bei der Vergabe (Core-Konzept E29). Offene Vorschläge verfallen wie heute; nie verknüpfte Konten löscht Ident nach 30 Tagen (I15). Abgelehnte Vorschläge werden mit ihren Angaben gelöscht; ein neuer Vorschlag entsteht erst bei der nächsten Anmeldung. Ein Konto, das seine letzte wirksame Zugehörigkeit verliert, wird nach 30 Tagen (ZU PRÜFEN) in Ident und beim Anbieter der Anmeldung endgültig gelöscht; I15 wird mit dem Entscheid ergänzt | Offen |
+| VS8 | Rollen vergeben | Vergabe, Änderung und Entzug von Funktionsrollen laufen über den gemeinsamen Baustein nach dem Core-Konzept: nie am eigenen Konto (R6, E36); Rollen mit `privileged`, `sensitive` oder Freigabe und jede Kontrollrolle sind ein Antrag, den eine zweite Person bestätigt (E26, E43; `access.audit.hold` nach KONZEPT-ROLLEN HI4); ohne zweite Person bleibt der Antrag offen. Die letzte wirksame Admin-Person lässt sich nicht entziehen (E48). Die Rolle `admin` in der Organisation entsteht ausser bei der ersten Admin-Person (E54) immer als Antrag mit zweiter Person, auch aus einem Vorschlag von Edulog und aus einer Einladung | Offen |
+| VS9 | Übersicht und Überprüfung | Das Portal zeigt je Organisation, wer welche Zugehörigkeit und welche Rollen hat, seit wann, bis wann und durch wen vergeben. Die Überprüfung der Zuweisungen führt die Schule hier durch, mit den Fristen des Core-Konzepts (E28; Kontrollrollen und privilegierte Rollen halbjährlich, Vorschlag aus #345). Was die Schule nicht bestätigt, wird nach der dort geregelten Frist gesperrt, nie still verlängert | Offen |
+| VS10 | Datenminimierung in der Anzeige | Je Person erscheinen Name, Art des Anmeldewegs (Edulog, Schulkonto, Passkey), Rolle in der Organisation, Funktionsrollen, Fristen und Status. Die E-Mail-Adresse nur, wenn der Anbieter sie liefern darf und sie zum Unterscheiden gleichnamiger Personen nötig ist. Nie: Kennungen der Anbieter, Anmeldezeiten, Geräte, Zugehörigkeiten zu anderen Schulen. Gesucht wird nur in der eigenen Organisation; eine Suche über alle Konten von Ident gibt es nicht. Listen lassen sich in der ersten Fassung nicht exportieren | Offen |
+| VS11 | Protokoll und Meldungen | Jeder Schritt im Portal steht im Sicherheitsprotokoll von Ident, mit handelndem Konto, Organisation, Art und Ergebnis, auch der abgewiesene Versuch. Entscheide (Bestätigung, Ablehnung, Vergabe, Entzug) werden wie Rollenentscheide 5 Jahre aufbewahrt, die übrigen Einträge und abgewiesene Versuche 1 Jahr. ZU PRÜFEN: Lesezugriffe auf Übersicht und Suche protokollieren oder ausdrücklich darauf verzichten. Betroffene Personen erfahren Bestätigung, Ablehnung und Entzug in einer Mail ohne Freitext und ohne Begründung. Admin-Personen erfahren von offenen Vorschlägen und Anträgen nur die Anzahl, nie Namen (wie HI5). Automatische Erinnerungen an Dritte gibt es nicht | Offen |
+| VS12 | Was beim Betrieb bleibt | Organisation aufnehmen und ihre Mandanten eintragen (ZK2), erste Admin-Person und der Fall ohne wirksame Admin-Person (E54, E48), Module und Instanzen, Dienste im Plattformkontext, Plattformrollen, Halt auf dem Protokoll von Ident (HI11), Gestaltung der Anmeldeseite (GS7), Notfälle. Im Bereich einer Schule handelt der Betrieb nur noch als Rückfall und auf schriftlichen Auftrag einer von der Schule dafür benannten Person (wie HI12); die Echtheit des Auftrags prüft er über einen zweiten Kanal. Jede solche Handlung sieht die Schule im Portal mit Datum, Art und Auftragsreferenz. Notfälle nach KONZEPT-NOTFALL, mit Meldung an die Schule. Bis Etappe 4 laufen Auskunft, Berichtigung und Löschung für betroffene Personen über die Schule, der Betrieb liefert auf Auftrag zu | Offen |
+| VS13 | Kein Teil des Anmeldewegs | Fällt das Portal aus, bleibt die Anmeldung an den Modulen unberührt (Z2). Das Portal liegt nicht auf dem Weg der Claims und hält keine Sitzung eines Moduls | Offen |
+| VS14 | Pflichtseiten und Sitzung | Das Portal folgt den Pflichtseiten eines Moduls (KONZEPT-MODULVORLAGE §4.7) und den Regeln für Sitzungen und Abmelden (KONZEPT-ANMELDUNG §3, §4c). Die Seite `/bestaetigung` bleibt ohne Sitzung, wie heute | Offen |
+| VS15 | Bereich der Person | Jede über Ident angemeldete Person sieht in einem eigenen Bereich nur die eigenen Zugehörigkeiten und Rollen, je Organisation. Dafür genügt eine gültige Anmeldung; der Passkey nach VS4 gilt für die Verwaltung. Hier wählt sie, falls so entschieden, die Organisation für Module mit mehreren Schulen in einer Installation ([KONZEPT-ANMELDUNG §4b](KONZEPT-ANMELDUNG.md) OA3, offen). Die Wahl gibt nie Rechte. Der Bereich zeigt nichts über andere Personen | Offen |
+| VS16 | Voraussetzungen zum Einschalten | Das Portal wird für eine Schule erst eingeschaltet, wenn ihr Datenschutzhinweis mit Version hinterlegt ist (RG8) und sie ihre bestehenden Mitglieder informiert hat. Vor Etappe 1 sind Folgenabschätzung und Verzeichnis von Ident nachgeführt und der Vertrag mit der Schule um Portal, Mailversand und Mandanteneintrag ergänzt; ob eine Vorabkontrolle nötig ist, ist ZU PRÜFEN | Offen |
+
+**Etappen** (freigegeben ist das Konzept, nicht der Bau; jede Etappe braucht eine eigene Freigabe):
+
+| Etappe | Inhalt | Voraussetzung | Status |
+| --- | --- | --- | --- |
+| 1 | Anmeldung am Portal (VS4 bis VS6), Bereich der Person (VS15), Zugehörigkeiten bestätigen, ablehnen und entziehen (VS7), Übersicht (VS9, VS10), Protokoll (VS11) | Passkey-Beleg auf test erprobt (EduKSX-Ident #118); VS16 erfüllt | Offen |
+| 2 | Rollen vergeben und entziehen mit zweiter Person, Überprüfung (VS8, VS9) | Komponenten des gemeinsamen Bausteins in EduKSX-UI (E55, Etappe 10); ZU PRÜFEN, ob sie bereitstehen. Bis dahin vergibt der Betrieb auf Auftrag (VS12) | Offen |
+| 3 | Einladungen (EL1 bis EL13) und Konten ausserhalb von Edulog (§3c) | Mailversand aus Ident geklärt (EL12), Erprobung Entra ID und Google (EduKSX-Ident #63), Ausschluss der Lernenden beurteilt (ZK6, #22) | Offen |
+| 4 | Dienste der Organisation (KONZEPT-ROLLEN §8i), eigenes Sicherheitsprotokoll lesen, Auskunft und Auszug für betroffene Personen, Logo und Farben selbst einreichen (Prüfung bleibt beim Betrieb, GS7) | je eigener Entscheid | Offen |
+
+**Regeln für Einladungen:**
+
+| Nr. | Regel | Inhalt | Status |
+| --- | --- | --- | --- |
+| EL1 | Wer einlädt | Nur eine Admin-Person der Organisation mit dem Recht `accounts.invite`, im Portal und für die eigene Organisation. Der Betrieb lädt nie für eine Schule ein; für die erste Admin-Person gilt weiter E54 | Offen |
+| EL2 | Was eine Einladung ist | Ein Vorschlag einer Zugehörigkeit mit Quelle `invitation`: Organisation, Personengruppe und Adresse der eingeladenen Person. Per Einladung entsteht nur die Rolle `member`; `admin` ist nach der Annahme ein Antrag mit zweiter Person (VS8). Funktionsrollen lassen sich vormerken, soweit sie weder `privileged` noch `sensitive` sind und keine Freigabe verlangen; alle anderen entstehen nach der Annahme als Antrag mit zweiter Person (VS8, KONZEPT-ANMELDUNG RG1) | Offen |
+| EL3 | Gültigkeit | Der Link gilt einmal und 14 Tage (RG1 sieht 7 Tage vor und lässt höchstens 14 zu; hier gilt fest die Obergrenze, gleich wie E54 und SG4). Die Admin-Person kann die Einladung jederzeit widerrufen. Eine verfallene Einladung wird nicht verlängert, sondern neu ausgesprochen | Offen |
+| EL4 | Annahme | Die Seite der Einladung zeigt vor jeder Anmeldung, welche Organisation einlädt und wozu, und den Datenschutzhinweis mit Version (RG8). Danach meldet sich die Person über einen für diese Organisation zugelassenen Weg an (§2.1, §3c) und nimmt ausdrücklich an. Sie kann auch ablehnen; dann wird die Einladung gelöscht. Der Wert des Links steht nie in Zugriffsprotokollen, Fehlermeldungen oder im Referrer | Offen |
+| EL5 | Konto erst mit der Annahme | Ident legt das Konto erst mit der Annahme an (RG4; Zwischenlösung aus EduKSX-Ident #82 bleibt die Regel). Wer schon ein Konto in Ident hat und angemeldet annimmt, erhält die neue Zugehörigkeit zum bestehenden Konto; dann entsteht kein zweites Konto (KONZEPT-ANMELDUNG §4a). Nimmt sie unangemeldet über einen anderen Weg an, kann ein zweites Konto entstehen; das bleibt ein Restrisiko wie in KONZEPT-ROLLEN HI4 | Offen |
+| EL6 | Nie über die Adresse | Eine gleiche E-Mail-Adresse verknüpft nie und gibt nie Zugang; nötig ist immer der Link. Stimmt die vom Anbieter bestätigte Adresse der anmeldenden Person mit der eingeladenen Adresse überein, ist die Zugehörigkeit als `member` mit der Annahme wirksam: Die Admin-Person hat sie selbst ausgesprochen, das ersetzt die Bestätigung. Ob ein Anbieter eine Adresse verlässlich bestätigt, ist je Anbieterart fest hinterlegt (ZU PRÜFEN für Entra ID; Edulog nur, wenn der Vertrag die Adresse freigibt). Stimmt sie nicht überein oder gilt die Adresse nicht als bestätigt, wartet die Zugehörigkeit auf die Bestätigung im Portal; die Admin-Person sieht dabei Name und Art des Anmeldewegs | Offen (Entscheid EL-O1) |
+| EL7 | Ausgeschlossene Gruppen | Lernende und Erziehungsberechtigte lassen sich nicht einladen, bis ein eigener Entscheid vorliegt (KONZEPT-ROLLEN §7, KONZEPT-ANMELDUNG §3e). Das Portal bietet diese Personengruppen nicht an; die einladende Person bestätigt, dass die Person keine Lernende ist, und diese Bestätigung steht im Protokoll. Erkennt Ident beim Einlösen eine Lernende (ZK6), weist es ab | Offen |
+| EL8 | Datenminimierung | Eine offene Einladung enthält die Adresse (verschlüsselt, dazu ein Schlüssel-Hash für die Eindeutigkeit), Organisation, Rolle, Personengruppe, Fristen, das einladende Konto und die Version des Datenschutzhinweises. Kein Name, kein Freitext. Vom Link steht nur ein Hash in der Datenbank (RG5) | Offen |
+| EL9 | Löschung | Mit Annahme, Ablehnung, Widerruf oder Verfall werden Adresse und beide Hashes sofort gelöscht. Die übrige Zeile (Status, handelnde Konten) bleibt höchstens 30 Tage, damit die Schule den Ausgang sieht (RG6). Bricht jemand die Annahme nach der Anmeldung ab, entsteht kein Konto in Ident; was beim Anbieter der Anmeldung dabei entstand, fällt unter die Löschung nie verknüpfter Konten (I15). ZU PRÜFEN: was der Anbieter der Anmeldung bei einer Anmeldung ohne Einladung anlegt (auch von Lernenden eines Mandanten) und ob 30 Tage dafür zu lang sind | Offen |
+| EL10 | Keine Aufzählung, kein Mailmissbrauch | Die Antwort im Portal ist gleich, ob die Adresse schon ein Konto in Ident hat oder nicht; ob eine Person schon dazugehört, erfährt die einladende Person nur für die eigene Organisation (RG9). Die Antwortzeit ist nicht unterscheidbar (Versand im Hintergrund). Begrenzt wird je einladender Person, je Organisation, je Adresse und je Herkunft. Die Mail enthält keinen Freitext und keinen Namen der eingeladenen Person, nennt die einladende Organisation und sagt «nicht erwartet? ignorieren». Es gibt keine automatischen Erinnerungen (RG7) | Offen |
+| EL11 | Protokoll | Einladung, Annahme, Ablehnung, Widerruf, Verfall und abgewiesene Versuche stehen im Sicherheitsprotokoll von Ident, ohne Adresse und ohne Hash; Annahme und Ablehnung werden wie Rollenentscheide aufbewahrt, die übrigen 1 Jahr (RG10) | Offen |
+| EL12 | Versand | Ident versendet die Einladung über den Mailweg der Plattform in der Schweiz; Mail-Aufträge liegen verschlüsselt in der Warteschlange (RG7). ZU PRÜFEN: Ident versendet heute keine Mails an Personen der Schule; Absender, Auftragsbearbeitung und Zustellnachweis sind vor Etappe 3 festzulegen (Verzeichnis und Folgenabschätzung von Ident) | Offen |
+| EL13 | Abgrenzung | Einladungen über die Grenze einer Organisation hinweg (Übertritt, externe Schulgemeinden; EduKSX-Ident #37) und Zugänge ohne Konto (Core-Konzept E44) sind nicht Teil dieses Abschnitts. Einladungen eines Moduls mit lokaler Anmeldung regelt weiter KONZEPT-ANMELDUNG §3b | Offen |
+
+### 3c. Konten ausserhalb von Edulog: Entra ID, Google und weitere (I18, VORSCHLAG 23.12.2026 – #242)
+
+**Ausgangslage:** Edulog liefert `EdulogPersonRole`; daran erkennt Ident, wer kein Konto erhalten darf (§2.1). Schulkonten
+von Microsoft (Entra ID) und Google liefern kein solches Merkmal. Seit dem 18.12.2026 gilt als Zwischenlösung: Ein Konto
+entsteht nur mit dem ersten Vorschlag einer Zugehörigkeit zu einer aufgenommenen Organisation (EduKSX-Ident #82).
+Ausserhalb von Edulog entsteht damit heute kein Konto, es kann aber auch niemand regulär dazukommen.
+
+**Varianten:**
+
+| Variante | Wirkung | Zu beachten | Status |
+| --- | --- | --- | --- |
+| A – nur mit Einladung | Ein Konto entsteht nur, wenn die Schule die Person ausdrücklich einlädt | Aufwand für die Schule je Person; dafür entscheidet immer ein Mensch der Schule | Empfohlen, zusammen mit C als Schranke |
+| B – Gruppen oder Rollen des Mandanten | Wer im Mandanten der Schule zu einer vereinbarten Gruppe gehört, erhält von selbst einen Vorschlag | je Schule einzurichten und zu pflegen; Fehler in der Gruppe öffnen den Zugang für Lernende; Ident erhielte Gruppenangaben. Google liefert Gruppen nicht im Token, Entra ID nur nach Einrichtung (ZU PRÜFEN, EduKSX-Ident #63) | Zurückgestellt (ZK-O1) |
+| C – Freigabe je Mandant oder Domäne | Jedes Konto des Mandanten erhält einen Vorschlag | Mandanten von Schulen enthalten in der Regel auch die Konten der Lernenden; als Zulassung ungeeignet | Verworfen als Zulassung, übernommen als Schranke (ZK2) |
+| D – Zwischenlösung belassen | kein Zugang ausserhalb von Edulog | Schulen ohne Edulog können Ident nicht nutzen | Verworfen |
+
+**Regeln:**
+
+| Nr. | Regel | Inhalt | Status |
+| --- | --- | --- | --- |
+| ZK1 | Grundsatz | Ausserhalb von Edulog entsteht ein Konto in Ident nur durch eine angenommene Einladung einer aufgenommenen Organisation (EL1 bis EL13). Ohne Einladung erhält eine Anmeldung leere Claims, und Ident legt nichts an, wie heute | Offen |
+| ZK2 | Zugelassene Mandanten | Je Organisation trägt der Betrieb auf schriftlichen Auftrag der Schule ein, über welche Mandanten ihre Personen sich anmelden dürfen (Entra ID: Kennung des Mandanten; Google: Domäne der Organisation aus dem Token). Eine Einladung lässt sich nur über einen dieser Mandanten einlösen. Private Konten bei Microsoft oder Google sind nie zugelassen. Der Eintrag ist eine Schranke, keine Zulassung: Ein Konto des Mandanten ohne Einladung erhält nichts. Eintragen und Ändern geschehen mit zweiter Betreiberperson, sind protokolliert und im Portal der Schule sichtbar. Der Auftrag nennt, ob der Mandant Konten von Lernenden enthält (ZK6). ZU PRÜFEN: Nachweis, dass der Mandant der Schule gehört | Offen |
+| ZK3 | Schlüssel des Kontos | Schlüssel ist die stabile Kennung des Anbieters zusammen mit Aussteller und Mandant, nie die E-Mail-Adresse und nie der Anmeldename (wie `EdulogPersonTechID` in §2.1). Ändert der Mandant die Adresse einer Person, bleibt das Konto dasselbe | Offen |
+| ZK4 | Merkmale geben keinen Zugang | Domäne, Gruppen, Lizenzen und andere Merkmale des Mandanten geben nie Zugang und nie eine Rolle. Rollen vergibt die Schule im Portal (VS8) | Offen |
+| ZK5 | Angaben vom Anbieter | Ident bezieht nur Kennung, Mandant, Name, bestätigte E-Mail-Adresse und Sprache. Keine Gruppen, kein Bild, keine Telefonnummer, kein Zugriff auf Verzeichnis, Postfach oder Dateien des Mandanten. Angefordert werden nur die Scopes `openid`, `profile` und `email`. Zweck je Angabe: Name für die Anzeige, Adresse für den Abgleich (EL6) und die Meldungen (VS11), Sprache für die Oberfläche. Was der Anbieter darüber hinaus liefert, speichert Ident nicht; Token des Anbieters werden nicht aufbewahrt (für den Anbieter der Anmeldung ZU PRÜFEN). Die Schule bestätigt, dass ihr Vertrag für den Mandanten diese Nutzung deckt. Anmeldeprotokolle bei Microsoft und Google sind ein Restrisiko der Folgenabschätzung | Offen |
+| ZK6 | Lernende bleiben ausgeschlossen | Ohne Merkmal im Token liegt der Ausschluss bei der Schule: Sie lädt keine Lernenden ein (EL7), und ihre Information an die Mitarbeitenden hält das fest. Vereinbart eine Schule mit dem Betrieb ein Merkmal, das ihr Mandant für Lernende liefert, weist Ident solche Anmeldungen ab, auch mit Einladung; enthält der Mandant Lernende und kann er ein Merkmal liefern, ist das Abweisen Pflicht. Das Merkmal dient nur dem Abweisen und wird nicht gespeichert. Wird ein Konto einer Lernenden festgestellt, wird es sofort gesperrt und gelöscht, und die Schule erfährt es. ZU PRÜFEN durch die Fachperson Datenschutz (#22), ob die organisatorische Regel genügt | Offen |
+| ZK7 | Edulog bleibt der Hauptweg | Ist eine Schule an Edulog angeschlossen, bleibt Edulog ihr Weg für Lehrpersonen und Verwaltung; Schulkonten dienen Personen, die Edulog nicht führt, und Schulen ohne Edulog. Hat eine Person beide Wege, verknüpft nur sie selbst den zweiten, angemeldet am bestehenden Konto und je Aussteller höchstens einmal (KONZEPT-ANMELDUNG §4a); nie Ident über die Adresse | Offen |
+| ZK8 | Faktor | Ein Schulkonto belegt den zweiten Faktor nur, soweit der Wert je Anbieterart fest hinterlegt ist (PP8: Entra ID über `amr`, Google ohne Beleg). Für das Portal und für privilegierte Rechte braucht es sonst den eigenen Passkey in Ident (VS4) | Offen |
+| ZK9 | Austritt | Ident erfährt vom Mandanten nicht, wenn eine Person die Schule verlässt. Die Zugehörigkeit in Ident endet erst, wenn die Schule sie im Portal entzieht oder die Überprüfung sie nicht bestätigt (VS9); der Entzug im Portal gehört deshalb in den Austrittsablauf der Schule. Die Sperre des Schulkontos gilt nicht als Schutz: ZU PRÜFEN, ob ein eigener Passkey in Ident (VS4) oder ein zweiter Weg (ZK7) ohne Schulkonto anmeldet. Zugehörigkeiten aus Einladungen über Schulkonten sind deshalb immer befristet (Vorgabe: Ende des Schuljahres) und werden nur in der Überprüfung verlängert | Offen |
+| ZK10 | Mandant fällt weg | Entzieht die Schule einem Mandanten die Zulassung oder tritt sie aus, erhalten Anmeldungen über diesen Mandanten keine Claims mehr; die Schule sieht vorher im Portal, wie viele Konten das betrifft. Konten ohne andere Zugehörigkeit werden nach VS7 gelöscht | Offen |
+| ZK11 | Weitere Anbieter | Jeder weitere Anmeldeweg gilt nach denselben Regeln und braucht einen eigenen Entscheid mit Prüfung des Datenschutzes (Vertrag, Standort, gelieferte Angaben). Für Entra ID und Google steht diese Prüfung vor Etappe 3 noch aus | Offen |
+| ZK12 | Abgrenzung | Entra ID direkt im Core ohne Ident (Z1, EduKSX-Core #162) bleibt unberührt; dort gilt KONZEPT-ANMELDUNG §3b. Der Altbestand an Konten aus der Zeit vor der Zwischenlösung wird vor dem Produktivbetrieb bereinigt (EduKSX-Ident #85) | Offen |
+
+**Offene Entscheide:**
+
+| Nr. | Frage | Empfehlung | Status |
+| --- | --- | --- | --- |
+| EL-O1 | Wird eine Einladung mit der Annahme sofort wirksam, wenn die bestätigte Adresse übereinstimmt (EL6)? | Ja, nur für `member`. Sonst bestätigt die Schule jede Person zweimal. `admin` und Rollen mit zweiter Person bleiben ein Antrag | Offen |
+| ZK-O1 | Sollen später Gruppen des Mandanten einen Vorschlag auslösen dürfen (Variante B)? | Vorerst nein. Neu beurteilen, wenn eine Schule den Aufwand der Einladungen belegt und die Erprobung (EduKSX-Ident #63) zeigt, was die Anbieter liefern | Offen |
+
+**ZU PRÜFEN** (vor dem Bau der jeweiligen Etappe): Passkey-Beleg von Zitadel auf test (VS4, VS5); Komponenten des
+gemeinsamen Bausteins in EduKSX-UI (Etappe 2); Mailversand aus Ident (EL12); welche Angaben Entra ID und Google im Token
+liefern und woran ein privates Konto sicher erkannt wird (ZK2, ZK3, ZK5; EduKSX-Ident #63); organisatorischer Ausschluss
+der Lernenden (ZK6, #22).
 
 ## 4. Proof of Concept (#25)
 
@@ -280,6 +395,7 @@ Sperrliste ab (Schutz vor SSRF). Bisher kein Abbruchgrund nach 4.2.
 
 ## 7. Verlauf
 
+- 23.12.2026: I17 und I18 als Vorschlag (#345, #242): Portal der Schule in Etappen, Einladungen, Konten aus Entra ID und Google nur mit Einladung (§3b, §3c).
 - 23.12.2026: I16 (Kachel, #343): Name, Logo und Farben je Schule auf der Anmeldeseite, Regeln GS1 bis GS11 (§3a), geprüft durch den `privacy-reviewer` («mit Auflagen», eingearbeitet); Erprobung auf test offen.
 - 18.12.2026: I15 – Konten in Ident sofort endgültig löschen, Schutz über das Löschregister (EduKSX-Ident #81, #84).
 - 13.11.2026: Login V2 mit EduKSX-Gestaltung; Rollenprüfung aus Zitadel in die Module verlegt (leeres `eduksx_roles` = wartet auf Bestätigung).
