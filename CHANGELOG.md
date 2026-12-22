@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- AN17, entschieden am 23.12.2026 (Kachel): Ident bestimmt die Organisation einer Anmeldung; Installationen für eine
+  Organisation erhalten eine eigene Anwendung je Organisation und Modul, nie ein Token ohne Rollen, Wechsel nur über eine
+  neue Anmeldung (`docs/KONZEPT-ANMELDUNG.md` §4b, OA1 bis OA8, #335). Offen bleibt der Weg für Installationen mit
+  mehreren Organisationen (OA3).
 - AN16, entschieden am 23.12.2026 (Kachel): Ein Konto ist je Aussteller mit höchstens einer Identität verknüpft; Wechsel nur
   über Lösen und neu Verknüpfen, bestehende mehrfache Verknüpfungen löst nie das Modul von sich aus auf
   (`docs/KONZEPT-ANMELDUNG.md` §4a, VK1 bis VK12, #336; Umsetzung EduKSX-Core #453).

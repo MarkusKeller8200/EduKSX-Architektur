@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 28): AN17 entschieden (#335): Organisation einer Anmeldung über Ident (KONZEPT-ANMELDUNG
+> §4b, OA1 bis OA8). Im Test; OA3 (mehrere Organisationen je Installation) offen bis zur Erprobung auf test.
+>
 > Stand 23.12.2026 (Nachtrag 27): AN16 entschieden (#336): höchstens eine Verknüpfung je Konto und Aussteller
 > (KONZEPT-ANMELDUNG §4a, VK1 bis VK12). Im Test; Frist der Klärung (VK9) ZU PRÜFEN.
 >
