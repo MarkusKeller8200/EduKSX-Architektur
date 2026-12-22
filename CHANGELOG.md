@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- DB-E35, entschieden am 22.12.2026 (Kachel): Ein Modul darf einen Grenzfall aus B2a als «besonders schützenswert»
+  führen; die Klasse gilt dann ganz (`docs/KONZEPT-DB-GUIDELINE.md` B2a, SE1 bis SE5, #332; Anlass EduKSX-Registry #322).
 - MX19, MX20 und Ergänzung zu FA2, entschieden am 22.12.2026 (Kachel): keine Ausnahme zu MX9, dafür eine Prüfung vor der
   Zuordnung einer Organisation; Rollen mit Daten von Lernenden über `administration.pupils`; ein Modul darf eine Anmeldung
   ohne belegten Faktor abweisen (`docs/KONZEPT-ROLLEN.md` §8h, `docs/KONZEPT-ANMELDUNG.md` §4, #329).

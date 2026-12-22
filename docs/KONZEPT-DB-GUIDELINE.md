@@ -349,6 +349,17 @@ Die Liste ist ein Vorschlag; die Einstufung der Grenzfälle sieht die Fachperson
 ein, wechselt das Feld in die Klasse «besonders schützenswert». Im Datenmodell steht das Merkmal an der Spalte
 («Datenklasse: personenbezogen, erhöhter Schutz»), in der API am Feld (`x-eduksx-protected: true`, API C4).
 
+**Strenger einstufen (DB-E35, BESCHLOSSEN 22.12.2026, Kachel; #332).** Ein Modul darf einen Grenzfall dieser Liste als
+«besonders schützenswert» führen statt als «personenbezogen» mit Merkmal. Schwächer als diese Liste stuft kein Modul ein.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| SE1 | **Die Klasse gilt ganz.** Für das Feld gelten alle Folgen der Spalte «besonders schützenswert» in der Tabelle unten: sofort löschen statt pseudonymisieren, verschlüsselte Ablage, Recht `*_sensitive` mit Vergabe durch eine zweite Person, Protokoll der Lesezugriffe, Folgenabschätzung immer, Stufe des Kantons «vertraulich» (DZ1); dazu API C4 (nur eigene, ausdrücklich beschlossene Endpunkte). Mischformen gibt es nicht. Das Feld erhält ein eigenes Recht `*_sensitive` nach Zweck (B2b Ziffer 2, RS1 und RS2), nie gemeinsam mit besonderen Personendaten. Ausgenommen sind Sperrvermerke; für sie gilt B2b | Offen |
+| SE2 | **Begründung.** Das Modul begründet die Abweichung an der Spalte im Datenmodell und im Steckbrief. Die Begründung nennt auch den Preis: Die Einträge zu Zugriffen bleiben länger (Rollenkonzept im Core, E40: 5 Jahre statt 12 Monate). Das gehört in die Folgenabschätzung des Moduls | Offen |
+| SE3 | **Keine Aussage über das Recht.** Die strengere Klasse ist eine Schutzmassnahme des Moduls. Sie sagt nicht, dass die Angabe zu den besonderen Personendaten nach § 3 Abs. 4 IDG gehört; das stuft weiterhin nur die Fachperson Datenschutz ein (#22) | Offen |
+| SE4 | **Weitergabe.** Gibt das Modul das Feld über eine Schnittstelle weiter, nennt der Vertrag seine Einstufung. Der Empfänger stuft nie tiefer ein als diese Liste; ob er die strengere Klasse übernimmt, entscheidet er selbst | Offen |
+| SE5 | **Erste Anwendung.** Die Registry führt die AHV-Nummer als «besonders schützenswert» (EduKSX-Registry #322). Eine Herabstufung würde den Schutz bestehender Daten senken | Offen |
+
 **Folgen** – beschlossene Regeln werden nicht wiederholt, nur zugeordnet:
 
 | Folge | personenbezogen | personenbezogen mit Merkmal | besonders schützenswert |
@@ -943,6 +954,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E32 | Datensatz-Referenz im Protokoll der eingeschränkten Bearbeitung nach dem Löschen | Referenz wird beim Löschen des Datensatzes geleert, Geschäftsnummer bleibt bis zum Fristende (B13 EB8); verworfen: belassen / auch die Geschäftsnummer leeren | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #346); ZU PRÜFEN (#22, Frage 19); Umsetzung **Offen** (EduKSX-Core #372) |
 | DB-E33 | Protokoll des abgewiesenen Schreibversuchs bei eingeschränkter Bearbeitung | Der Core protokolliert einheitlich `access.processing.write_refused`, 12 Monate, ohne Nutzdaten, je Sammelaufruf ein Eintrag (B13 EB8); verworfen: nicht protokollieren / Sache des Moduls | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #346); ZU PRÜFEN (#22, Frage 19); Umsetzung **Offen** (EduKSX-Core #373) |
 | DB-E34 | Leeren einer einzelnen Angabe im verketteten Protokoll | Verweis mit Salz: im Hash nur `HMAC(Salz, Name \| Wert)`, Wert und Salz ausserhalb, beim Leeren beide leer (A7a Regel 10); verworfen: ungesalzener Verweis wie bei Akteur und Ziel (mit bekannter Kennung nachrechenbar) / ganzer Eintrag zur Hülle (Geschäftsnummer, wer und wann gingen verloren, widerspricht DB-E32) | BESCHLOSSEN 19.12.2026 (Kachel, EduKSX-Core #372); Ausgestaltung **Im Test**; Umsetzung **Offen** (EduKSX-Core #372) |
+| DB-E35 | Strenger einstufen als B2a | erlaubt: Ein Modul darf einen Grenzfall als «besonders schützenswert» führen, mit allen Folgen der Klasse und Begründung im Steckbrief (B2a, SE1 bis SE5) | BESCHLOSSEN 22.12.2026 (Kachel, #332); ZU PRÜFEN (#22) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.
@@ -988,3 +1000,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   Salz geleert (DB-E34), entschieden per Kachel; B13 EB8 verweist darauf (EduKSX-Core #372).
 - 20.12.2026: B10 – beide Auslöser der Folgenabschätzung gelten nebeneinander, Datenklasse als Pflichtfeld im
   Steckbrief (#136, #232); E3 – `platform_id` für befristet selbst geführte Stammdaten (#135, #229).
+- 22.12.2026: B2a – ein Modul darf einen Grenzfall strenger einstufen; die Klasse gilt dann ganz (DB-E35, SE1 bis SE5,
+  entschieden per Kachel, #332; Anlass AHV-Nummer in der Registry).
