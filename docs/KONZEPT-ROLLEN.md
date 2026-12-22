@@ -1,7 +1,7 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
 Stand: 22.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
-RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23 und RO24: 22.12.2026 (§8f, §8g). RO25: 22.12.2026 (§8h).
+RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23 und RO24: 22.12.2026 (§8f, §8g). RO25 und RO26: 22.12.2026 (§8h, §8i).
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
 
 **Vorrang (#195):** Für Rollen, Geltungsbereiche, Zuweisung, Stellvertretung, Claim und Entzug gilt das
@@ -322,7 +322,7 @@ Plattform folgen dem Core-Konzept E41 ohne Abstriche. Die leichte Stufe betrifft
 | FP5 | Befristung höchstens 12 Monate, Überprüfung jährlich durch die Rechteverwaltung der Plattform, ohne Bestätigung Sperre nach 30 Tagen. | Im Test |
 | FP6 | Jede Vergabe wird dem Plattformbetrieb gemeldet, der sie nachträglich sichtet; so fällt auf, wenn sich zwei Personen der Rechteverwaltung gegenseitig Rollen geben. | Im Test |
 | FP7 | Vergabe, Verlängerung, Überprüfung, Sperre und Entzug stehen im Sicherheitsprotokoll. | Im Test |
-| FP8 | Servicekonten erhalten eine Plattformrolle immer nach E41, auch eine fachliche. | Im Test |
+| FP8 | Servicekonten erhalten eine Plattformrolle immer nach E41, auch eine fachliche. Dienste mit Token von Ident erhalten keine Rolle, sondern Scopes, befristet auf 90 Tage (§8i, RO26). | Im Test |
 | FP9 | Wer vergibt, erhält dadurch keine Fachrechte (Core-Konzept R6). Trägt dieselbe Person Rechteverwaltung und eine fachliche Rolle, hat ihr die fachliche Rolle jemand anderes gegeben. | Im Test |
 | FP10 | Bestehende Rollen werden auch in dieser Stufe nur als Vorschlag mit Ablaufdatum übernommen (RO10). | Im Test |
 
@@ -333,7 +333,7 @@ Plattform folgen dem Core-Konzept E41 ohne Abstriche. Die leichte Stufe betrifft
 | Grundrechte | «Vorschläge einreichen», «Veröffentlichte Begriffe exportieren» und «Eigene Darstellung» sind Grundrechte nach RO12. Der Export enthält keine Angaben über Autorinnen und Autoren. | Offen |
 | Gründung | «Organisation gründen» folgt RO14, nicht RO12. | Offen |
 | Moderation | fachliche Plattformrolle nach RO13. Sie sieht von Einreichenden nur den Anzeigenamen; der Name wird nach Abschluss eines Vorschlags innert einer festen Frist gelöscht oder anonymisiert. | Offen |
-| Redaktion, Benutzerverwaltung, Servicekonten | Plattformrollen nach E41 | Offen |
+| Redaktion, Benutzerverwaltung, Servicekonten | Plattformrollen nach E41 (Servicekonten ohne Ident; mit Ident §8i) | Offen |
 | Servicekonten, die Vorschläge einreichen | brauchen ein Recht im Manifest mit Zuweisung (GK5) | Offen |
 
 **Folgearbeiten** (je als Issue mit `triage`)
@@ -551,6 +551,31 @@ höchstens 30 Tage zwei Register, für privilegierte Rechte nie.
 | EduKSX-Core #442, Code | Quelle je Sitzung an einer Stelle (MX3, MX4), Stand je Quelle (MX13), Ruhen mit Register für die Wiederherstellung (MX6), lokale Anmeldung privilegierter Externer (MX8), Seiten «Rechte» und Überprüfung neben Ident (MX11), Prüfungen ohne Sitzung (MX14), Quelle im Protokoll (MX16) | Offen |
 | EduKSX-Glossary #185, #186 | Paket A der Etappe 2 auf dieser Grundlage; Hinweise an die Person (MX5) | Offen |
 
+### 8i. Dienste mit Token von Ident (RO26, BESCHLOSSEN 22.12.2026 – #330, EduKSX-Ident #132)
+
+**Anlass:** Ident stellt Zugriffstoken für Dienste aus (Client Credentials, KONZEPT-PLATTFORM S2 «Zusatz mit Ident»).
+Dabei weicht die Umsetzung an drei Stellen vom bisherigen Konzept ab: Ein Dienst erhält einzelne Scopes statt einer
+Modulrolle, das Token trägt deshalb keine Rollen, und im Plattformkontext ersetzt eine kurze Befristung die
+halbjährliche Überprüfung. Entschieden per Kachel am 22.12.2026 nach den Empfehlungen in #330. Geprüft durch den
+`privacy-reviewer` am 22.12.2026: «unbedenklich mit Auflagen»; die Auflagen sind eingearbeitet (DT1, DT7, DT8 und das Schema).
+
+| Nr. | Punkt | Festlegung | Status |
+| --- | --- | --- | --- |
+| DT1 | Form des Tokens | Das Zugriffstoken eines Dienstes trägt `scope` und entweder `eduksx_roles` (mit `organization_id` und `eduksx_orgs` für genau diese Organisation) oder `eduksx_platform`, je mit `actor` = `service` und leerem `modules`. Es trägt genau einen der beiden Kontexte, höchstens eine Organisation und keine Angaben zu einer Person (Name, E-Mail-Adresse, Sprache, `amr`). So steht es in `spec/v2/oidc-claims.schema.json`. Die frühere Form mit einer direkt zugewiesenen Modulrolle gilt nicht mehr | Im Test (EduKSX-Ident #132, EduKSX-Core #417) |
+| DT2 | Scopes statt Rollen | Ein Dienst erhält einzelne Scopes, keine Modul- und keine Plattformrolle; nie beides. So bekommt er nur, was er braucht, und eine geänderte Rolle ändert nie still seine Rechte. Zulässig sind nur Scopes, die das Zielmodul im Steckbrief anbietet und deren Rechte im Manifest Dienste zulassen; nie Rechte mit `sensitive`, `elevated`, Freigabe oder `system`. Nichts wird vererbt oder delegiert. Mehr als technische Rechte gibt die Datenschutzverantwortung des Moduls frei (Core-Konzept E36). Der Core prüft wie immer das einzelne Recht | Im Test |
+| DT3 | Trennung von Personen | Ein Token einer Person oder eines Gastes trägt nie `scope`, ein Dienst nie Rollen. Ein Dienstkonto wird nie mit einem Konto verknüpft und gehört zu genau einem Zielmodul und einer Organisation oder der Plattform | Im Test |
+| DT4 | Befristung statt Überprüfung | Jede Vergabe an einen Dienst ist befristet, höchstens 12 Monate. Im Plattformkontext, wo jedes Recht privilegiert ist (Core-Konzept E65), höchstens **90 Tage**; das ersetzt dort für Dienste die halbjährliche Überprüfung (Core-Konzept E41, FP8). Eine Verlängerung ist ein neuer Antrag mit zweiter Person und damit strenger als eine Überprüfung. Für Personen ändert sich nichts | Im Test |
+| DT5 | Ablauf ohne Überraschung | Die verantwortliche Stelle erfährt mindestens 14 Tage vor dem Ablauf davon; der Ablauf steht im Sicherheitsprotokoll. Ein abgelaufener Dienst erhält kein Token mehr | Offen (EduKSX-Ident) |
+| DT7 | Entzug und Protokoll | Sperre und Entzug wirken über den Sperrstand wie bei Personen; das Token gilt höchstens 5 Minuten. Im Sicherheitsprotokoll stehen Vergabe, Verlängerung, Entzug, Sperre, Schlüsselwechsel und jeder Zugriff mit Fachrechten (Core-Konzept E47), ohne Token und ohne Geheimnis | Im Test |
+| DT8 | Verantwortung | Jede Vergabe nennt Auftrag, Zweck und eine verantwortliche Person. Scheidet sie aus oder wird sie gesperrt, gilt §8h MX15, auch für Dienstkonten in Ident | Offen (EduKSX-Ident) |
+| DT6 | Ohne Ident | Servicekonten, die ein Modul selbst führt, bleiben wie im Core-Konzept geregelt (dazu §8h MX15) | Erledigt 🟢 |
+
+| Wo | Was | Status |
+| --- | --- | --- |
+| EduKSX-Core, Konzept | Rollenkonzept nachführen: Dienste mit Scopes statt Rollen (DT2), Befristung statt Überprüfung im Plattformkontext (DT4, E41) | Offen |
+| EduKSX-Ident | Meldung vor dem Ablauf (DT5) prüfen: heute Morgenbericht 30 Tage vorher; verantwortliche Person je Vergabe (DT8) | Offen |
+| `spec/v2/access-assignment` | Beschreibt für Dienste weiter eine Modulrolle; anpassen, sobald Ident die Vergabe an Dienste darüber führt | Offen |
+
 ## 9. Beispielmatrix: Glossary
 
 Übersetzung der heutigen Rechte des Glossary (`docs/KONZEPT-BENUTZER.md` dort) in das Schema; die Umstellung im
@@ -602,6 +627,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO23 | Erlaubte Zugriffe mit fachlichen Plattformrechten im Protokoll | je Stunde zusammenfassen, alle fachlichen Rechte / nur Rechte der Moderation / nicht protokollieren / unverändert einzeln | je Stunde zusammenfassen, alle fachlichen Plattformrechte (§8f) | BESCHLOSSEN 22.12.2026 (#321); Umsetzung EduKSX-Core #379 |
 | RO24 | Anmeldungen über Ident und Halt der Schule | Schule eintragen, Rest ohne Halt / Einträge ohne Organisation ebenfalls anhalten / unverändert bei der Plattform | mit bekannter Organisation im Protokoll der Schule und vom Halt erfasst; ohne bekannte Organisation bei der Plattform, ohne Halt (§8g, AI1–AI9) | BESCHLOSSEN 22.12.2026 (#322, EduKSX-Core #428), AI7 bis AI9 am selben Tag; ZU PRÜFEN (#22); Umsetzung von AI7 bis AI9 offen |
 | RO25 | Lokale Zuweisungen neben Zuweisungen aus Ident (Modus `mixed`, Notfallkonten, Übergang) | eine Quelle je Sitzung / beide vereinigen / lokale Rollen enden mit Ident (P6 unverändert) | eine Quelle je Sitzung, verknüpfte Konten lokal nur mit Grundrechten, lokale Zuweisungen ruhen (§8h, MX1–MX20) | MX2, MX5, MX6 BESCHLOSSEN 22.12.2026 (Kachel, EduKSX-Glossary #185); MX8 und MX9 BESCHLOSSEN 22.12.2026 (Kacheln, MX-O1, MX-O2); übrige Punkte mit dem Merge freigegeben (#325); ZU PRÜFEN (#22) |
+| RO26 | Dienste mit Token von Ident | Scopes statt Rollen, 90 Tage im Plattformkontext / Modulrollen wie bisher, halbjährliche Überprüfung / beides zulassen | Scopes statt Rollen, leeres `modules`, Befristung statt Überprüfung im Plattformkontext (§8i, DT1–DT8) | BESCHLOSSEN 22.12.2026 (Kachel, #330, EduKSX-Ident #132); Core-Konzept nachzuführen |
 
 ## 11. Verlauf
 
@@ -626,3 +652,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 22.12.2026: RO25 – lokale Zuweisungen und Zuweisungen aus Ident nebeneinander: eine Quelle je Sitzung, Ruhen, Notfallkonten, Sperrstand je Quelle; P6 eingegrenzt (§8h, §8, #325, EduKSX-Core #442).
 - 22.12.2026: SG8 entschieden (Kachel, #325): Selbstgründung bleibt mit Ident; die Organisation bleibt lokal bis zur Zuordnung von Hand (§8b, §8h).
 - 22.12.2026: MX19 und MX20 (Kachel, #329): Prüfung vor der Zuordnung einer Organisation ohne Ausnahme zu MX9; Rollen mit Daten von Lernenden über `administration.pupils` (§8h).
+- 22.12.2026: RO26 – Dienste mit Token von Ident: Scopes statt Rollen, leeres `modules`, 90 Tage Befristung statt Überprüfung im Plattformkontext (§8i, `spec/v2/oidc-claims`, #330, EduKSX-Ident #132).

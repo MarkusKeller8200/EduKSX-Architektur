@@ -156,7 +156,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   [API-Standard](KONZEPT-API-GUIDELINE.md) C2), erkennbarem Präfix, Ablaufdatum, Wechsel mit Überlappung und Sperre.
   Das gilt dauerhaft, weil Ident freiwillig ist. Umsetzung in `eduksx/core` (EduKSX-Core #163).
 - **Zusatz mit Ident:** OAuth2 **Client Credentials**, JWT-Zugriffstoken, Prüfung über **JWKS**, `aud` = Ziel-Modul,
-  dieselben Scopes. Ein Modul nimmt beide Arten an, sobald es an Ident angeschlossen ist.
+  dieselben Scopes. Ein Modul nimmt beide Arten an, sobald es an Ident angeschlossen ist. Form des Tokens, zulässige
+  Scopes und Befristung: KONZEPT-ROLLEN §8i (RO26, #330).
 
 ### S3 · Konten in isolierte Instanzen
 
