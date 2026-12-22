@@ -5,14 +5,27 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (3): Entscheide zu PP8, KW-E2 und KW-E3 (#307, #306)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #307 Nachtrag zu PP8 | Entscheid per Kachel am 22.12.2026: Weg A. Im Modus mit Ident setzt das Modul die Pflicht durch und prüft `amr`; Ident liefert das Merkmal «unter der Pflicht»; PP-O3 bleibt. KONZEPT-ANMELDUNG PP8, PP-O4, PL-O5, PL1, PL5 und §4 (Tabelle «Belege je Anbieterart») nachgeführt, KONZEPT-PLATTFORM S1 angepasst | Abnahme; Umsetzung in EduKSX-Core #402 (startet nach dem Merge) und EduKSX-Ident #118 | Im Test |
+| PP-O6 (neu) | offene Punkte der Umsetzung von Weg A eingetragen: Name und Schema des Merkmals, Verhalten ohne Merkmal, Übergang, Einrichtung nicht mit dem Passwort allein, U2F aus | Plan zu EduKSX-Ident #118 und EduKSX-Core #402 mit `privacy-reviewer`; Änderung am Schema der Claims über dieses Repository | Offen |
+| PP-O4, PL-O5 Erprobung | Ergebnis aus Dokumentation und Quelltext eingetragen (EduKSX-Ident #118) | Erprobung auf test, im Testmandanten Entra ID und an einem Schulgerät (Schritte T1 bis T7 des Berichts in EduKSX-Ident) | Offen |
+| #306 KW-E2 und KW-E3 | Entscheide per Kachel am 22.12.2026: KW-E2 = Weg B (Pflichtprüfung mit ausdrücklicher Bestätigung), KW-E3 = Grundliste im Blueprint, Zusätze je Repository mit Version und Begründung. KONZEPT-KI-WERKZEUGE §6, KW5 und KW8 nachgeführt | Abnahme; Umsetzung my-github-blueprint #219 (`_1 bereit`) | Im Test |
+| #300, #298 | beide am 22.12.2026 geschlossen (Meilenstein 0.7.0) | – | 🟢 Erledigt |
+
+- Der Nachtrag zu PP8 ist nicht eigens durch den `privacy-reviewer` geprüft; das geschieht mit dem Plan zur Umsetzung.
+- #286 bleibt auf `_3 Beta-Test`, bis my-github-blueprint #219 die Regel in die Repositorys bringt.
+
 ## Nachtrag 22.12.2026 (2): Passkey-Pflicht für Lernende, KI-Werkzeuge, CodeQL-Workflow (#300, #286, #298)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #300 Passkey-Pflicht für Lernende | KONZEPT-ANMELDUNG §3e, AN14 beschlossen (Kacheln 22.12.2026): Variante V3 (Schalter der Schule, nur mit Gerät oder Schlüssel der Schule), Zurücksetzen durch die Lehrperson (PL-O2), kein Passwort als Rückfall (PL-O6); PL1–PL13; Datenschutzprüfung eingearbeitet; §3, PK7, ZF5 und PP1 nachgeführt | Abnahme; Umsetzung in den Modulen: EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772 um AN14 ergänzen (dem Koordinator gemeldet) | Im Test |
-| #300 offene Prüfpunkte | PL-O3 (Recht, #22), PL-O4 (Passwort jüngerer Lernender), PL-O5 (verwaltete Schulkonten der Anbieter) eingetragen | Fachperson (#22); EduKSX-Ident #118 | Offen |
-| #286 KI-Werkzeuge | `docs/KONZEPT-KI-WERKZEUGE.md`: Bedrohungsmodell T1–T12, Regeln KW1–KW17 beschlossen (Kachel 22.12.2026, KW-E1); Datenschutzprüfung eingearbeitet | Abnahme; KW-E2 und KW-E3 im Blueprint; Folge-Issues my-github-blueprint #219 und EduKSX-Glossary #776 (`triage`); KW14 im Vorfallplan (MarKusSX-Operation, dem Koordinator gemeldet) | Im Test |
-| #298 Konformität | `codeql-erweitert.yml` mit dem Blueprint 0.15.0 zusammengeführt (Sparregeln); die neuere CodeQL-Action 4.39.7 bleibt, die Datei steht in `[aktualisieren] eigene_dateien` (wie in EduKSX-Registry) | Eintrag in `eigene_dateien` zurücknehmen, sobald der Blueprint die Action mindestens in 4.39.7 führt; die Ursache (Dependabot hebt Action-Stände in Blueprint-Dateien an) liegt beim Blueprint | Im Test |
+| #300 Passkey-Pflicht für Lernende | KONZEPT-ANMELDUNG §3e, AN14 beschlossen (Kacheln 22.12.2026): Variante V3 (Schalter der Schule, nur mit Gerät oder Schlüssel der Schule), Zurücksetzen durch die Lehrperson (PL-O2), kein Passwort als Rückfall (PL-O6); PL1–PL13; Datenschutzprüfung eingearbeitet; §3, PK7, ZF5 und PP1 nachgeführt; Issue am 22.12.2026 abgenommen und geschlossen | Umsetzung in den Modulen: EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772 | 🟢 Erledigt |
+| #300 offene Prüfpunkte | PL-O3 (Recht, #22), PL-O4 (Passwort jüngerer Lernender), PL-O5 (verwaltete Schulkonten der Anbieter) eingetragen; PL-O5 mit Stand vom 22.12.2026 (Nachtrag 3) | Fachperson (#22); Erprobung am Schulgerät | Offen |
+| #286 KI-Werkzeuge | `docs/KONZEPT-KI-WERKZEUGE.md`: Bedrohungsmodell T1–T12, Regeln KW1–KW17 beschlossen (Kachel 22.12.2026, KW-E1); Datenschutzprüfung eingearbeitet | Regel im Blueprint und in den Repositorys; KW-E2 und KW-E3 sind entschieden (Nachtrag 3); Folge-Issues my-github-blueprint #219 und EduKSX-Glossary #776 (`_1 bereit`); KW14 im Vorfallplan (MarKusSX-Operation, dem Koordinator gemeldet) | Im Test |
+| #298 Konformität | `codeql-erweitert.yml` mit dem Blueprint 0.15.0 zusammengeführt (Sparregeln); die neuere CodeQL-Action 4.39.7 bleibt, die Datei steht in `[aktualisieren] eigene_dateien` (wie in EduKSX-Registry) | Eintrag in `eigene_dateien` zurücknehmen, sobald der Blueprint die Action mindestens in 4.39.7 führt; die Ursache (Dependabot hebt Action-Stände in Blueprint-Dateien an) liegt beim Blueprint; Issue am 22.12.2026 geschlossen | 🟢 Erledigt |
 
 - Einzelheiten zu Lücken stehen nicht im Repository, sondern im Massnahmenplan.
 
@@ -39,7 +52,7 @@ danach wird er geschlossen.
 | PP-O1 Lernende | als offener Punkt eingetragen | #300 (`triage`) | Offen |
 | PP-O2 Externe mit Selbstregistrierung | entschieden per Kachel am 21.12.2026: ausgenommen, für sie gilt §3 (PP1) | Abnahme | Im Test |
 | PP-O3 Passwort | entschieden per Kachel am 21.12.2026: Das Passwort bleibt als Rückfall für das Einrichten eines neuen Passkeys (PP2, PP6, PP10, PP11) | Abnahme | Im Test |
-| PP-O4 Belege der Anbieter | – | Prüfung in EduKSX-Ident #118 (`triage`) | Offen |
+| PP-O4 Belege der Anbieter | geprüft in EduKSX-Ident #118, eingetragen am 22.12.2026 (Nachtrag 3, #307) | Erprobung auf test | Im Test |
 | PP-O5 Zurücksetzen | entschieden per Kachel am 21.12.2026: eine Person, bei privilegierten Konten eine zweite Person; Link und Passwort oder Code, Sperre nach Adressänderung (PP6, ergänzt AN10) | Abnahme | Im Test |
 | Umsetzung | Folge-Issues angelegt | EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772 (alle `triage`) | Offen |
 

@@ -1,5 +1,11 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 18): Nachtrag zu PP8 (#307, Kachel: Weg A): Im Modus mit Ident setzt das Modul die
+> Passkey-Pflicht durch und prüft `amr`, Ident liefert das Merkmal «unter der Pflicht»; PP-O3 bleibt. PP-O4 und PL-O5
+> mit dem Ergebnis aus EduKSX-Ident #118 eingetragen, Belege je Anbieterart in KONZEPT-ANMELDUNG §4; offene Punkte der
+> Umsetzung in PP-O6. KW-E2 (Weg B) und KW-E3 (Grundliste im Blueprint, Zusätze je Repository) entschieden (#306).
+> Im Test. Umsetzung: EduKSX-Core #402, EduKSX-Ident #118, my-github-blueprint #219.
+>
 > Stand 22.12.2026 (Nachtrag 17): Passkey-Pflicht für Lernende als AN14 beschlossen (KONZEPT-ANMELDUNG §3e, #300;
 > Kacheln: Variante V3, Zurücksetzen durch die Lehrperson, kein Passwort als Rückfall; PL1–PL13; schliesst PP-O1).
 > «Eigene KI-Werkzeuge absichern» beschlossen (KONZEPT-KI-WERKZEUGE, #286; T1–T12, KW1–KW17; Kachel KW-E1). Beide
