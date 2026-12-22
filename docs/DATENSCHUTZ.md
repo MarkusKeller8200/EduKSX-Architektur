@@ -67,6 +67,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Instanzen ohne Durchsetzung (PD10); ungeprüfte Selbstauskunft (PD8); Lieferung im Zweifel (PD7); bis zur Klärung in
   EduKSX-Ident #118 erhalten weiter alle Module das Merkmal (PD6). Ob ein Nachtrag zur Vorabkontrolle nötig ist:
   ZU PRÜFEN. Status: OFFEN.
+- Anmeldungen über Ident im Protokoll der Schule (KONZEPT-ROLLEN §8g, RO24, #322): Verhaltenskontrolle, Information
+  der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#22).
+  Status: OFFEN.
 
 - Passkey-Pflicht für Lernende (KONZEPT-ANMELDUNG §3e, #300, Vorschlag): Zurücksetzen durch die Lehrperson,
   Anbieter der Geräte, Stellung der Eltern. Folgenabschätzung je Modul; Vorabkontrolle ZU PRÜFEN. Status: Offen.

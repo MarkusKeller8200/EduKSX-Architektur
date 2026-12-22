@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (8): Anmeldungen über Ident im Protokoll der Schule (#322)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO24, AI1 bis AI6 | Entschieden per Kachel am 22.12.2026: «Schule eintragen, Rest ohne Halt». KONZEPT-ROLLEN §8g, §8a, §8d | Umsetzung EduKSX-Core #428 (PR 433) | Im Test |
+| AI7 Missbrauch über Schulen hinweg, AI8 gelöschte Organisation | Vorschläge in §8g | Entscheid per Kachel | Offen |
+| Prüfung Datenschutz | `privacy-reviewer` am 22.12.2026: «mit Auflagen», eingearbeitet; `docs/DATENSCHUTZ.md` §3 | Fragen an die Fachperson (#22) | Offen |
+
 ## Nachtrag 22.12.2026 (7): Menge des Sicherheitsprotokolls bei Plattformrechten (#321)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

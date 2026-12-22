@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- RO24, entschieden am 22.12.2026 (Kachel): Anmeldungen über Ident mit bekannter Organisation gehören zum Protokoll der
+  Schule und fallen unter ihren Halt; ohne bekannte Organisation bleiben sie bei der Plattform (`docs/KONZEPT-ROLLEN.md`
+  §8g, §8a, §8d, #322; EduKSX-Core #428).
 - RO23, entschieden am 22.12.2026 (Kachel): Gleiche erlaubte Zugriffe mit fachlichen Plattformrechten stehen je Stunde
   einmal im Sicherheitsprotokoll, mit Anzahl (`docs/KONZEPT-ROLLEN.md` §8f, #321; EduKSX-Core #379).
 - Konzept «Eigene KI-Werkzeuge absichern», Regeln beschlossen am 22.12.2026: Bedrohungsmodell T1–T12 und Regeln KW1–KW17 für Agenten in der

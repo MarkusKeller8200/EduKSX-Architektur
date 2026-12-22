@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 22): RO24 entschieden (#322): Anmeldungen über Ident mit bekannter Organisation gehören zum
+> Protokoll der Schule und fallen unter ihren Halt (KONZEPT-ROLLEN §8g). Im Test. Umsetzung: EduKSX-Core #428.
+>
 > Stand 22.12.2026 (Nachtrag 21): RO23 entschieden (#321): Gleiche erlaubte Zugriffe mit fachlichen Plattformrechten stehen
 > je Stunde einmal im Sicherheitsprotokoll, mit Anzahl (KONZEPT-ROLLEN §8f). Im Test. Umsetzung: EduKSX-Core #379.
 >
