@@ -11,6 +11,7 @@ danach wird er geschlossen.
 | --- | --- | --- | --- |
 | RO25, MX2, MX5, MX6 | Entschieden per Kachel am 22.12.2026 (R1 bis R3 im Plan zu EduKSX-Glossary #185). KONZEPT-ROLLEN §8h | Umsetzung EduKSX-Core #442 | Im Test |
 | RO25, übrige Punkte MX1 bis MX18 | Freigegeben per Kachel am 22.12.2026, vom `privacy-reviewer` geprüft («mit Auflagen», eingearbeitet). MX-O1: nur Moderation und eigene Organisation; MX-O2: privilegierte ruhen sofort, übrige nach 30 Tagen. P6 eingegrenzt, KONZEPT-ANMELDUNG AN15 | Umsetzung EduKSX-Core #442; Fristen ZU PRÜFEN (#22) | Im Test |
+| MX19, MX20, FA2 (#329) | Entschieden per Kachel am 22.12.2026, eingetragen in KONZEPT-ROLLEN §8h und KONZEPT-ANMELDUNG §4 | Umsetzung EduKSX-Core #442 und EduKSX-Registry #432; Hinweis zu `clerk` im Core-Konzept | Im Test |
 | Core-Konzept | – | E59 und «Mit und ohne Ident» nachführen (EduKSX-Core #442). SG8 ist entschieden (22.12.2026): Selbstgründung bleibt, die Organisation bleibt lokal | Offen |
 
 ## Nachtrag 22.12.2026 (8): Anmeldungen über Ident im Protokoll der Schule (#322)

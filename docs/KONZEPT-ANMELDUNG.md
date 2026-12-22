@@ -343,7 +343,7 @@ Regeln beschreiben V3. V1, V2 und V4 sind damit nicht gewählt.
 
 - OIDC, Authorization Code mit PKCE, Prüfung von `state`, `nonce`, Signatur, Aussteller, Audience, Ablauf und Redirect-URI.
 - Schlüssel des Kontos: `issuer` + `subject`; für Entra ergänzend `tid`/`oid`. Eine gleiche E-Mail-Adresse allein verknüpft nie.
-- Einen zweiten Faktor des Anbieters erkennt das Modul nur an, wenn `acr`/`amr` ihn belegen und die Anerkennung für diesen Anbieter freigegeben ist; sonst verlangt das Modul seinen eigenen.
+- Einen zweiten Faktor des Anbieters erkennt das Modul nur an, wenn `acr`/`amr` ihn belegen und die Anerkennung für diesen Anbieter freigegeben ist; sonst verlangt das Modul seinen eigenen (Ausnahme: Abweisen nach FA2).
 - **Ident** liefert zusätzlich Organisationen und Rollen (Claims S1); **Entra/Google** liefern nur die Identität – Rollen vergibt das Modul (bzw. Zuordnung über Gruppen oder Domäne).
 - Abmelden: RP-initiated Logout; Back-Channel-Logout, wo der Anbieter ihn bietet (Ident: ja). Die Sitzung im Modul
   endet zuerst, danach folgt die Abmeldung beim Anbieter; so bleibt keine Sitzung übrig, wenn der Anbieter ausfällt (AN6).
@@ -353,7 +353,7 @@ Schärfungen zu Google und zum Faktor des Anbieters (AN11, beschlossen 18.12.202
 | Nr. | Regel | Status |
 | --- | --- | --- |
 | FA1 | **Google** ist eine eigene Anbieterart mit festem Aussteller. Das Modul prüft den Claim `hd` gegen die freigegebenen Domänen und speichert ihn nicht. Eine E-Mail-Adresse wird weder gespeichert noch zum Verknüpfen genutzt. | Offen |
-| FA2 | Die Anerkennung des Faktors ist je Anbieter **ab Werk aus**. Welche Werte in `acr`/`amr` als Beleg gelten, ist je Anbieterart fest hinterlegt (Tabelle «Belege je Anbieterart» unten). Liefert ein Anbieter keinen Beleg (Google), gilt immer der eigene Faktor des Moduls. | Offen |
+| FA2 | Die Anerkennung des Faktors ist je Anbieter **ab Werk aus**. Welche Werte in `acr`/`amr` als Beleg gelten, ist je Anbieterart fest hinterlegt (Tabelle «Belege je Anbieterart» unten). Liefert ein Anbieter keinen Beleg (Google), gilt immer der eigene Faktor des Moduls. Das ist die Mindestregel: Ein Modul mit besonders schützenswerten Daten darf eine Anmeldung über den Anbieter ohne belegten Faktor abweisen, statt den eigenen Faktor anzubieten (entschieden am 22.12.2026, #329; so die Registry). Voraussetzung ist, dass die Anerkennung des Faktors für diesen Anbieter eingeschaltet ist. Abgewiesen wird erst nach gültiger Anmeldung beim Anbieter, mit derselben Meldung, ob ein Konto besteht oder nicht, ohne Sitzung und ohne neue Daten. Die Meldung sagt, wie die Person den Faktor beim Anbieter einrichtet; im Sicherheitsprotokoll steht `login.failed` mit festem Fehlercode, ohne Rohwerte (FA3). | Offen |
 | FA3 | Von `acr`/`amr` kommt nur das Ergebnis in die Sitzung; Rohwerte stehen in keinem Protokoll. | Offen |
 | FA4 | Ein **frischer** Faktor über den Anbieter (heikle Aktionen) zählt nur nach erneuter Anmeldung mit `max_age` und geprüfter `auth_time`. | Offen |
 | FA5 | Die Anfrage an den Anbieter bleibt minimal: nur die nötigen Scopes, kein `login_hint`. | Offen |
@@ -486,3 +486,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   Merkmal, gilt das Konto als unter der Pflicht; Ident führt Frist, Ausnahme und den Schalter für Lernende. Offen
   bleibt die Erprobung (PP-O6 d und e, PM7).
 - 22.12.2026: AN15 (Kacheln, #325): Rollen je Sitzung mit Ident; Verweis in §2 auf KONZEPT-ROLLEN §8h.
+- 22.12.2026: FA2 ergänzt (Kachel, #329): Der eigene Faktor des Moduls ist die Mindestregel; ein Modul darf ohne belegten Faktor abweisen.

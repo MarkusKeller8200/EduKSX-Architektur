@@ -54,6 +54,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Eingeschränkte Bearbeitung, Protokoll (DB B13 EB8, DB-E32 und DB-E33): Datensatz-Referenz wird beim Löschen geleert
   (Verweis mit Salz nach DB A7a Regel 10, DB-E34, EduKSX-Core #372); abgewiesene Schreibversuche protokolliert der Core,
   nicht zur Auswertung von Verhalten oder Leistung (EduKSX-Core #373). ZU PRÜFEN (Prüfauftrag Frage 19). Status: OFFEN.
+- Konten Dritter im Ident der Schule (KONZEPT-ROLLEN §8h MX19, #329): Grundlage, die Konten der Primarschulgemeinden im
+  Ident der Schule zu führen, ZU PRÜFEN. Status: OFFEN.
 - Lokale Zuweisungen neben Ident (KONZEPT-ROLLEN §8h, RO25, #325): Wiederherstellung, Übergangsfrist, Notfallkonten
   und privilegierte Externe nach den Auflagen der Prüfung vom 22.12.2026; Restrisiko zweier Konten einer Person in
   der Folgenabschätzung je Modul. Fristen ZU PRÜFEN. Status: OFFEN.
