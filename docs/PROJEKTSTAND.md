@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 22.12.2026 (Nachtrag 23): RO25 vorgeschlagen (#325): lokale Zuweisungen und Zuweisungen aus Ident nebeneinander, je
-> Sitzung eine Quelle (KONZEPT-ROLLEN §8h, KONZEPT-ANMELDUNG AN15). Im Test; offen MX-O1 und MX-O2. Umsetzung: EduKSX-Core #442.
+> Sitzung eine Quelle (KONZEPT-ROLLEN §8h, KONZEPT-ANMELDUNG AN15). Im Test; MX-O1 entschieden, offen MX-O2. Umsetzung: EduKSX-Core #442.
 >
 > Stand 22.12.2026 (Nachtrag 22): RO24 entschieden (#322): Anmeldungen über Ident mit bekannter Organisation gehören zum
 > Protokoll der Schule und fallen unter ihren Halt (KONZEPT-ROLLEN §8g). Im Test. Umsetzung: EduKSX-Core #428.
