@@ -149,7 +149,7 @@ Geschäftsstelle vor dem Anschluss. Abgleich mit dem PoC (Zitadel v4.20.3 als Di
 |---|---|---|---|---|
 | I1 | Identity-Provider | Zitadel / Keycloak | Zitadel, Plan B Keycloak | BESCHLOSSEN 13.11.2026 vorbehaltlich PoC |
 | I2 | Version | v3 / v4 | aktuelle Hauptversion 4 (Actions v2 und Login V2 dort Standard), genaue Version im Compose fixiert, Updates über Renovate | BESCHLOSSEN 13.11.2026 |
-| I3 | Anmeldeseite | Login V2 von Zitadel mit EduKSX-Gestaltung / eigene Seite über die Session-API | Login V2 mit Gestaltung; eigene Seite erst bei Bedarf | BESCHLOSSEN 13.11.2026 |
+| I3 | Anmeldeseite | Login V2 von Zitadel mit EduKSX-Gestaltung / eigene Seite über die Session-API | Login V2 mit Gestaltung; eigene Seite erst bei Bedarf. Gestaltung je Schule: I16 (§3a) | BESCHLOSSEN 13.11.2026 |
 | I4 | Eigene Logik | in Zitadel (Actions) / in einer Brücke | Ident-Brücke als Laravel-App (Modul `ident`), Actions nur als Aufruf der Brücke | BESCHLOSSEN 13.11.2026 |
 | I5 | Mandanten | eine Instanz mit Organisationen / Instanz je Kunde | eine Instanz, Organisation = Kunde; eigene Instanz nur auf Wunsch bzw. bei «besonders schützenswert» | BESCHLOSSEN 13.11.2026 (Plattform §9.2) |
 | I6 | Anschluss Edulog | je Modul / einmal für die Plattform | einmal: Ident ist der Dienstleistungsanbieter gegenüber Edulog | BESCHLOSSEN 13.11.2026; Vertrag ZU PRÜFEN |
@@ -162,6 +162,28 @@ Geschäftsstelle vor dem Anschluss. Abgleich mit dem PoC (Zitadel v4.20.3 als Di
 | I14 | Wo Edulog-Konten und Schulzugehörigkeit leben | Konto in der Organisation der Schule / ein Plattform-Bereich, Zugehörigkeit in der Brücke | PoC: Konten aus Edulog entstehen in der Organisation des Anmeldekontexts (Plattform); Zitadel kann Konten nicht verschieben, und eine Lehrperson gehört oft mehreren Schulen. Daher Konten im Plattform-Bereich, Schulzugehörigkeit und Bestätigung in der Brücke (Quelle für `eduksx_orgs`); Zitadel nur für Anmeldung. Abbildung der Attribute mit Login V2 in der Brücke (Actions v2, im PoC bestätigt); das JavaScript für Login V1 entfällt | BESCHLOSSEN 13.11.2026 |
 | I11 | Sicherung | Datenbank allein / mit Masterkey | PostgreSQL-Sicherung **und** Masterkey (getrennt im Geheimnisspeicher); ohne Masterkey ist die Sicherung wertlos | BESCHLOSSEN 13.11.2026 |
 | I15 | Löschen von Konten in Ident (DB-Standard B3) | zuerst Papierkorb, nach Frist endgültig / sofort endgültig mit Löschregister | **Sofort endgültig** (Abweichung von B3 «Konten»): bei `user.removed` aus Zitadel und bei nie verknüpften Konten nach 30 Tagen (EduKSX-Ident #81). Begründung: Ident führt keine Fachdaten; nie verknüpfte Konten hatten nie Zugang, und die Frist von 30 Tagen ersetzt den Papierkorb; nach `user.removed` gibt es kein Konto mehr beim Anmeldedienst. Schutz vor dem Wiederbeleben: verschlüsseltes Löschregister mit eigener Sicherung, Erkennen einer zurückgespielten Datenbank und Anwenden vor der Annahme von Anfragen (EduKSX-Ident #84). Löschungen von Zugehörigkeiten und Rollen stehen nicht im Register (B3 Nr. 1 nennt «Löschungen»): Ausgleich über die Wächterkennung (jedes Zurückspielen wird erkannt) und den Bestandsabgleich (KONZEPT-BESTANDSABGLEICH, neue `state_id`) | BESCHLOSSEN 18.12.2026 |
+| I16 | Gestaltung der Anmeldeseite je Schule | einheitlich EduKSX / EduKSX-Rahmen mit Name und Logo / Name, Logo und Farben der Schule | Name, Logo **und Farben** je Schule im festen EduKSX-Aufbau; Regeln GS1–GS11 (§3a) | BESCHLOSSEN 23.12.2026 (Kachel, #343); Erprobung ZU PRÜFEN |
+
+### 3a. Gestaltung der Anmeldeseite je Schule (I16, BESCHLOSSEN 23.12.2026 – #343)
+
+Die Anmeldeseite trägt die EduKSX-Gestaltung (I3). Eine Schule darf darin Name, Logo und Farben setzen.
+
+| Nr. | Regel | Inhalt | Status |
+| --- | --- | --- | --- |
+| GS1 | Umfang | Je Organisation einstellbar sind: Name, Logo und Farben (Hauptfarbe, Schrift- und Hintergrundfarbe, je hell und dunkel). Fest bleiben Aufbau, Schrift, Symbole, Texte, Reihenfolge der Schritte, Fehlermeldungen und der Hinweis «Anmeldung über EduKSX» an fester Stelle. Hintergrundbilder und eigene Texte gibt es nicht. Das entspricht KONZEPT-DESIGN DS4 (Theme je Organisation nach bestandener Kontrastprüfung), mit der Abweichung, dass auf der Anmeldeseite der Betrieb einstellt (GS7) | Offen |
+| GS2 | Erkennbar bleiben | Die Seite bleibt bei jeder Schule als dieselbe Anmeldeseite erkennbar: gleiche Adresse, gleicher Aufbau, EduKSX-Hinweis. EduKSX-Hinweis und Wortmarke behalten ihre Farben (DS4). Die Adresse in der Adresszeile ist das Merkmal, an dem Personen die echte Seite erkennen; die Schulen weisen in ihrer Information darauf hin, weil Farben und Logo es nicht mehr sind. Kein Name und kein Logo, die mit einer anderen Schule verwechselbar sind | Offen |
+| GS3 | Wann die Gestaltung erscheint | Nur, wenn die Organisation beim Aufruf feststeht (KONZEPT-ANMELDUNG §4b: Installation je Schule nach OA2; für Installationen mit mehreren Schulen erst, wenn OA3 entschieden ist). Sonst zeigt die Seite neutral EduKSX. Die Gestaltung hängt allein von der Organisation des Aufrufs ab und ändert sich in keinem Schritt durch eine Eingabe: nicht durch den Anmeldenamen oder dessen Endung, nicht bei Fehlern und nicht beim Zurücksetzen des Passworts. Das Gerät merkt sich keine Organisation. So verrät die Seite nie, zu welcher Schule ein Anmeldename gehört; es erscheint immer nur die aufgerufene Organisation (OA8) | Offen |
+| GS4 | Kontrast | Jede Farbwahl prüft der Betrieb vor dem Einschalten mit dem Kontrasttest aus KONZEPT-DESIGN §7, hell, dunkel und im Kontrastmodus (DS19): Text mindestens 4,5 : 1, auch Schrift auf der Hauptfarbe; Linien, Fokus und Bedienelemente mindestens 3 : 1 (WCAG 2.1 AA). Geprüft werden alle Zustände der Seite, auch Fehler, Fokus und deaktivierte Knöpfe. Festgehalten werden Farbpaare, Werte, Datum und Version der Anmeldeseite. Besteht eine Farbe nicht, wird sie nicht eingestellt; Barrierefreiheit geht vor | Offen |
+| GS5 | Status-Farben | Farben für Fehler, Warnung und Erfolg sind nicht wählbar. Eine Hauptfarbe, die mit ihnen verwechselbar ist, auch bei Farbfehlsichtigkeit, wird abgelehnt; Grün und Rot sind als Hauptfarbe ausgeschlossen (DS20) | Offen |
+| GS6 | Logo | Nur als Rasterbild in festem Format und fester Höchstgrösse, je eine Fassung für hell und dunkel oder eine, die auf beiden besteht; Alternativtext ist der Name der Schule. Der Betrieb erzeugt die Datei neu, ohne aktive Inhalte, Verweise und Metadaten. Keine Bilder mit Personen. Das Nutzungsrecht liegt bei der Schule | Offen |
+| GS7 | Wer einstellt | Die Schule liefert Logo und Farben über ihre bekannte Kontaktstelle, der Betrieb prüft (GS2, GS4 bis GS6) und stellt mit zweiter Person ein; keine Selbstbedienung in der ersten Fassung. Einstellen und Ändern sind protokolliert (Rolle, Zeit, Organisation, alter und neuer Stand); Namen von Personen stehen nie in Issues | Offen |
+| GS8 | Ohne eigene Gestaltung | Liefert eine Schule nichts, steht ihr Name im EduKSX-Rahmen mit den EduKSX-Farben. Eine eigene Gestaltung ist nie Pflicht | Offen |
+| GS9 | Rückfall und Updates | Der Betrieb kann die Gestaltung einer Organisation jederzeit auf EduKSX zurückstellen. Nach jedem Update der Anmeldeseite wird die Prüfung für alle Organisationen wiederholt, zuerst auf test; was nicht besteht, fällt vor dem Einspielen auf EduKSX zurück | Offen |
+| GS10 | Dateien | Logos liegen beim Anbieter der Anmeldung in der Schweiz, nicht bei Dritten; die Anmeldeseite lädt keine Dateien, Schriften oder Symbole von fremden Adressen. Dateinamen haben keinen Personenbezug. Tritt eine Schule aus, werden Logo und Farben gelöscht | Offen |
+| GS11 | Schulnamen sichtbar | Wer die Anmeldeseite einer Installation aufruft, sieht den Namen der Schule. Dass eine Schule EduKSX nutzt, ist damit öffentlich; die Schule weiss das, wenn sie die Gestaltung bestellt | Offen |
+
+**ZU PRÜFEN** (Erprobung auf test): Wann zeigt der Anbieter die Gestaltung einer Organisation, und lässt sich GS3
+damit einhalten? Bis dahin wird je Organisation nichts eingestellt.
 
 ## 4. Proof of Concept (#25)
 
@@ -258,6 +280,7 @@ Sperrliste ab (Schutz vor SSRF). Bisher kein Abbruchgrund nach 4.2.
 
 ## 7. Verlauf
 
+- 23.12.2026: I16 (Kachel, #343): Name, Logo und Farben je Schule auf der Anmeldeseite, Regeln GS1 bis GS11 (§3a), geprüft durch den `privacy-reviewer` («mit Auflagen», eingearbeitet); Erprobung auf test offen.
 - 18.12.2026: I15 – Konten in Ident sofort endgültig löschen, Schutz über das Löschregister (EduKSX-Ident #81, #84).
 - 13.11.2026: Login V2 mit EduKSX-Gestaltung; Rollenprüfung aus Zitadel in die Module verlegt (leeres `eduksx_roles` = wartet auf Bestätigung).
 - 13.11.2026: Konzeptabschluss – alle Entscheide ausser den vom PoC abhängigen beschlossen; eingefroren mit 0.3.0.

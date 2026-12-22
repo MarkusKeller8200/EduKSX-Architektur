@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- I16, entschieden am 23.12.2026 (Kachel): Eine Schule darf auf der Anmeldeseite von Ident Name, Logo und Farben setzen,
+  im festen EduKSX-Aufbau und nach bestandener Kontrastprüfung (`docs/KONZEPT-IDENT.md` §3a, GS1 bis GS11, #343).
 - AN18, entschieden am 23.12.2026 (Kachel): Ein Modul darf das letzte ID-Token der Sitzung verschlüsselt aufbewahren, nur
   als Hinweis beim Abmelden beim Anbieter, nie in einer Adresse, gelöscht mit dem Ende der Sitzung
   (`docs/KONZEPT-ANMELDUNG.md` §4c, AB1 bis AB11, #340; Umsetzung EduKSX-Core #456).
