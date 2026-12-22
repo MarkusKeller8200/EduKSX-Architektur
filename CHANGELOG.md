@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.6.0] – 2026-12-22
+
 ### Neu
 - **Passkey-Pflicht für Erwachsene und Betriebskonten (#283):** KONZEPT-ANMELDUNG §3d mit AN13 und PP1 bis PP14 –
   alle Konten ausser jenen der Lernenden melden sich mit Passkey und Benutzerverifikation an (Entscheid vom

@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 16): Release 0.6.0 «Konzept-Nachführung». Alle Issues des Meilensteins sind geschlossen;
+> die Umsetzung läuft in den Modulen (EduKSX-Core #391, #397). #285 (externer Sicherheitstest) liegt im Meilenstein
+> 0.7.0.
+>
 > Stand 21.12.2026 (Nachtrag 15): Passkey-Pflicht für alle Erwachsenen und die Betriebskonten als AN13 in
 > KONZEPT-ANMELDUNG §3d (#283; PP1–PP14), durch den `privacy-reviewer` geprüft, im Test. Offen: PP-O1 Lernende (#300),
 > PP-O4 Belege der Anbieter. Entschieden (Kacheln): Das Passwort bleibt als Rückfall (PP-O3); Zurücksetzen mit einer

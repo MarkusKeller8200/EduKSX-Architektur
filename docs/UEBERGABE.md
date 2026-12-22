@@ -5,6 +5,21 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026: Release 0.6.0 «Konzept-Nachführung»
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Meilenstein 0.6.0 | alle Issues geschlossen, keines auf `_3 Beta-Test`; Release-PR nach Release-Freigabe (Kachel 22.12.2026) | – | 🟢 Erledigt |
+| #233 Zugang ohne Konto | RO21 im Konzept, Issue geschlossen am 21.12.2026 | Umsetzung in EduKSX-Core #391 (`_1 bereit`) und EduKSX-Registry #322; bis dahin kein produktiver Einsatz des Zugangscodes aus dem Brief | In Arbeit |
+| #235 Folgenabschätzung | RO22 im Konzept, Issue geschlossen am 21.12.2026 | Übernahme ins Core-Konzept (F39, F57): EduKSX-Core #397 (`_1 bereit`) | In Arbeit |
+| #137, #139 Prüfpunkte | Regeln im Konzept (DZ7, MV7), Blueprint 0.15.0 liefert Register, Rolle und Wertliste | my-github-blueprint #217, EduKSX-Glossary #773 (beide `triage`) | Offen |
+| #285 Externer Sicherheitstest | C10 nachgeführt; am 22.12.2026 in den Meilenstein 0.7.0 verschoben (Kachel) | Umfang, Termin und Kosten (Angebot holt Projektverantwortliche:r), Abweichung im Glossary | In Arbeit |
+| Übersichtsseite (GitHub Pages) | zeigt den Stand 0.6.0 | – | 🟢 Erledigt |
+
+- Die Nachträge vom 18.12. bis 21.12.2026 weiter unten nennen einzelne Issues noch als «Im Test»; massgebend ist diese
+  Tabelle: Im Meilenstein 0.6.0 sind alle Issues geschlossen.
+- #22 und #207 liegen seit 18.12.2026 im Meilenstein 0.8.0.
+
 ## Nachtrag 21.12.2026: Passkey-Pflicht, AN13 (#283)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
