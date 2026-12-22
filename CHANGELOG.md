@@ -11,6 +11,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - AN18, entschieden am 23.12.2026 (Kachel): Ein Modul darf das letzte ID-Token der Sitzung verschlüsselt aufbewahren, nur
   als Hinweis beim Abmelden beim Anbieter, nie in einer Adresse, gelöscht mit dem Ende der Sitzung
   (`docs/KONZEPT-ANMELDUNG.md` §4c, AB1 bis AB11, #340; Umsetzung EduKSX-Core #456).
+  Nachtrag vom selben Tag: Der Hinweis geht mit Vorrang von Server zu Server an den Anbieter (AB5, AB9), der Schlüssel
+  liegt nie in derselben Sicherung (AB10).
 - AN17, entschieden am 23.12.2026 (Kachel): Ident bestimmt die Organisation einer Anmeldung; Installationen für eine
   Organisation erhalten eine eigene Anwendung je Organisation und Modul, nie ein Token ohne Rollen, Wechsel nur über eine
   neue Anmeldung (`docs/KONZEPT-ANMELDUNG.md` §4b, OA1 bis OA8, #335). Offen bleibt der Weg für Installationen mit

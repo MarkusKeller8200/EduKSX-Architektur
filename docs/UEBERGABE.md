@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| AN18, AB1 bis AB11 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §4c; Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung EduKSX-Core #456; Erprobung auf test (abgelaufenes Token, Hinweis ausserhalb der Adresse); Sitzungsdaten in der Datensicherung (AB10) | Im Test |
+| AN18, AB1 bis AB11 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §4c; Nachtrag zu AB5, AB9 und AB10 (Weg von Server zu Server); Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung EduKSX-Core #456; Erprobung auf test (abgelaufenes Token, Hinweis ausserhalb der Adresse); Sitzungsdaten in der Datensicherung (AB10) | Im Test |
 
 ## Nachtrag 23.12.2026 (13): Organisation einer Anmeldung über Ident (#335)
 
