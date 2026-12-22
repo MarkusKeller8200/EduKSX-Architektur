@@ -58,6 +58,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   synchronisierte Passkeys und Schlüssel für Personen ohne privates Gerät. Nachtrag der Folgenabschätzung je Modul;
   Vorabkontrolle ZU PRÜFEN. Status: OFFEN.
 
+- Passkey-Pflicht für Lernende (KONZEPT-ANMELDUNG §3e, #300, Vorschlag): Zurücksetzen durch die Lehrperson,
+  Anbieter der Geräte, Stellung der Eltern. Folgenabschätzung je Modul; Vorabkontrolle ZU PRÜFEN. Status: Offen.
+
 ## 4. Drittanbieter und KI-Dienste
 
 **Status: OFFEN**
@@ -66,6 +69,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
   (Auftragsbearbeitung, Datenstandort, keine Nutzung zum Training)?
 - Verträge und Auftragsbearbeitungen sind festgehalten (Ablageort).
+
+- KI-Werkzeuge in der Entwicklung (KONZEPT-KI-WERKZEUGE KW17, #286): Anbieter, Vertrag, Datenstandort, Ausschluss des
+  Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
 
 ## 5. Backups und Wiederherstellung
 

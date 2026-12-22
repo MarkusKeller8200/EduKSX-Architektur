@@ -5,6 +5,17 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (2): Passkey-Pflicht für Lernende, KI-Werkzeuge, CodeQL-Workflow (#300, #286, #298)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #300 Passkey-Pflicht für Lernende | KONZEPT-ANMELDUNG §3e, AN14 beschlossen (Kacheln 22.12.2026): Variante V3 (Schalter der Schule, nur mit Gerät oder Schlüssel der Schule), Zurücksetzen durch die Lehrperson (PL-O2), kein Passwort als Rückfall (PL-O6); PL1–PL13; Datenschutzprüfung eingearbeitet; §3, PK7, ZF5 und PP1 nachgeführt | Abnahme; Umsetzung in den Modulen: EduKSX-Core #396, EduKSX-Ident #118, EduKSX-Glossary #772 um AN14 ergänzen (dem Koordinator gemeldet) | Im Test |
+| #300 offene Prüfpunkte | PL-O3 (Recht, #22), PL-O4 (Passwort jüngerer Lernender), PL-O5 (verwaltete Schulkonten der Anbieter) eingetragen | Fachperson (#22); EduKSX-Ident #118 | Offen |
+| #286 KI-Werkzeuge | `docs/KONZEPT-KI-WERKZEUGE.md`: Bedrohungsmodell T1–T12, Regeln KW1–KW17 beschlossen (Kachel 22.12.2026, KW-E1); Datenschutzprüfung eingearbeitet | Abnahme; KW-E2 und KW-E3 im Blueprint; Folge-Issues my-github-blueprint #219 und EduKSX-Glossary #776 (`triage`); KW14 im Vorfallplan (MarKusSX-Operation, dem Koordinator gemeldet) | Im Test |
+| #298 Konformität | `codeql-erweitert.yml` mit dem Blueprint 0.15.0 zusammengeführt (Sparregeln); die neuere CodeQL-Action 4.39.7 bleibt, die Datei steht in `[aktualisieren] eigene_dateien` (wie in EduKSX-Registry) | Eintrag in `eigene_dateien` zurücknehmen, sobald der Blueprint die Action mindestens in 4.39.7 führt; die Ursache (Dependabot hebt Action-Stände in Blueprint-Dateien an) liegt beim Blueprint | Im Test |
+
+- Einzelheiten zu Lücken stehen nicht im Repository, sondern im Massnahmenplan.
+
 ## Nachtrag 22.12.2026: Release 0.6.0 «Konzept-Nachführung»
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
