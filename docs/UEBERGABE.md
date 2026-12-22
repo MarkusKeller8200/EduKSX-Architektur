@@ -5,14 +5,28 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (4): Merkmal «unter der Passkey-Pflicht» im Token von Ident (#309)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #309 Nachtrag zu PP-O6 | Entschieden per Kacheln am 22.12.2026, alle wie vorgeschlagen. KONZEPT-ANMELDUNG §3d: Regeln PM1 bis PM8 (Name `eduksx_passkey_required`, Bedeutung, Verhalten ohne Merkmal, Frist und Ausnahme bei Ident, Auswertung und Schalter im Modul, Einschalten, Abweisung); PP-O6 und die Datenschutz-Zeile nachgeführt | Abnahme; Umsetzung in EduKSX-Core #396 und EduKSX-Ident #118 (Punkte 2 bis 4) | Im Test |
+| §4 «Frischer Faktor» | klargestellt: ohne Pflicht genügt `mfa`, für ein Konto unter der Pflicht zählt nur der Passkey-Beleg | Abnahme | Im Test |
+| Schema der Claims | `spec/v1` und `spec/v2` `oidc-claims`: `eduksx_passkey_required` (Wahrheitswert, kein Pflichtfeld), Beschreibung von `acr` und `amr` angepasst, Beispiele ergänzt; `spec/README.md` SP18; KONZEPT-PLATTFORM S1 | der Core übernimmt die Dateien mit EduKSX-Core #396 | Im Test |
+| Erprobung | – | Bedingung für das Einschalten (PM7): Schritte T1, T2 und T8 aus EduKSX-Ident #118, `prompt=login` aus EduKSX-Core #402 | Offen |
+| PM6, Stand der Module | – | Wie Ident erfährt, ob ein Modul die Durchsetzung eingeschaltet hat (Vorschlag: Steckbrief S5); #311 (`triage`, Meilenstein 0.7.0) | Offen |
+| #306, #307 | beide am 22.12.2026 abgehakt und geschlossen (Meilenstein 0.7.0); in Nachtrag (3) nachgeführt | – | 🟢 Erledigt |
+
+- EduKSX-Core #396 (`triage`) und die Punkte 2 bis 4 von EduKSX-Ident #118 können auf PM1 bis PM8 aufbauen; das
+  Einschalten hängt an der Erprobung (PM7).
+
 ## Nachtrag 22.12.2026 (3): Entscheide zu PP8, KW-E2 und KW-E3 (#307, #306)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #307 Nachtrag zu PP8 | Entscheid per Kachel am 22.12.2026: Weg A. Im Modus mit Ident setzt das Modul die Pflicht durch und prüft `amr`; Ident liefert das Merkmal «unter der Pflicht»; PP-O3 bleibt. KONZEPT-ANMELDUNG PP8, PP-O4, PL-O5, PL1, PL5 und §4 (Tabelle «Belege je Anbieterart») nachgeführt, KONZEPT-PLATTFORM S1 angepasst | Abnahme; Umsetzung in EduKSX-Core #402 (startet nach dem Merge) und EduKSX-Ident #118 | Im Test |
-| PP-O6 (neu) | offene Punkte der Umsetzung von Weg A eingetragen: Name und Schema des Merkmals, Verhalten ohne Merkmal, Übergang, Einrichtung nicht mit dem Passwort allein, U2F aus | Plan zu EduKSX-Ident #118 und EduKSX-Core #402 mit `privacy-reviewer`; Änderung am Schema der Claims über dieses Repository | Offen |
+| #307 Nachtrag zu PP8 | Entscheid per Kachel am 22.12.2026: Weg A. Im Modus mit Ident setzt das Modul die Pflicht durch und prüft `amr`; Ident liefert das Merkmal «unter der Pflicht»; PP-O3 bleibt. KONZEPT-ANMELDUNG PP8, PP-O4, PL-O5, PL1, PL5 und §4 (Tabelle «Belege je Anbieterart») nachgeführt, KONZEPT-PLATTFORM S1 angepasst | – (#307 am 22.12.2026 abgehakt und geschlossen, Meilenstein 0.7.0; Umsetzung in EduKSX-Core #402 und EduKSX-Ident #118) | 🟢 Erledigt |
+| PP-O6 (neu) | offene Punkte der Umsetzung von Weg A eingetragen: Name und Schema des Merkmals, Verhalten ohne Merkmal, Übergang, Einrichtung nicht mit dem Passwort allein, U2F aus | Plan zu EduKSX-Ident #118 und EduKSX-Core #402 mit `privacy-reviewer`; Änderung am Schema der Claims über dieses Repository a bis c entschieden: Nachtrag (4), #309; d und e bleiben zu erproben | Im Test |
 | PP-O4, PL-O5 Erprobung | Ergebnis aus Dokumentation und Quelltext eingetragen (EduKSX-Ident #118) | Erprobung auf test, im Testmandanten Entra ID und an einem Schulgerät (Schritte T1 bis T7 des Berichts in EduKSX-Ident) | Offen |
-| #306 KW-E2 und KW-E3 | Entscheide per Kachel am 22.12.2026: KW-E2 = Weg B (Pflichtprüfung mit ausdrücklicher Bestätigung), KW-E3 = Grundliste im Blueprint, Zusätze je Repository mit Version und Begründung. KONZEPT-KI-WERKZEUGE §6, KW5 und KW8 nachgeführt. Die Prüfung nach KW-E2 ist vorerst ab Werk aus (Wunsch vom 22.12.2026, Mehraufwand); bis dahin nennt der Agent geschützte Dateien vor dem Merge | Abnahme; Umsetzung my-github-blueprint #219 (`_1 bereit`); Zeitpunkt für das Einschalten der Prüfung je Repository | Im Test |
+| #306 KW-E2 und KW-E3 | Entscheide per Kachel am 22.12.2026: KW-E2 = Weg B (Pflichtprüfung mit ausdrücklicher Bestätigung), KW-E3 = Grundliste im Blueprint, Zusätze je Repository mit Version und Begründung. KONZEPT-KI-WERKZEUGE §6, KW5 und KW8 nachgeführt. Die Prüfung nach KW-E2 ist vorerst ab Werk aus (Wunsch vom 22.12.2026, Mehraufwand); bis dahin nennt der Agent geschützte Dateien vor dem Merge | – (#306 am 22.12.2026 abgehakt und geschlossen, Meilenstein 0.7.0; Umsetzung my-github-blueprint #219; der Zeitpunkt für das Einschalten der Prüfung je Repository bleibt dort offen) | 🟢 Erledigt |
 | #300, #298 | beide am 22.12.2026 geschlossen (Meilenstein 0.7.0) | – | 🟢 Erledigt |
 
 - Der Nachtrag zu PP8 ist nicht eigens durch den `privacy-reviewer` geprüft; das geschieht mit dem Plan zur Umsetzung.

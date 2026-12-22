@@ -15,6 +15,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- PP-O6 a bis c entschieden (Kacheln vom 22.12.2026): Merkmal `eduksx_passkey_required` im ID-Token von Ident mit den Regeln
+  PM1 bis PM8 (Bedeutung, Verhalten ohne Merkmal, Frist bei Ident, Auswertung und Schalter im Modul, Einschalten),
+  Klarstellung «Frischer Faktor» in §4, Beschreibung von `acr` und `amr` (`docs/KONZEPT-ANMELDUNG.md` §3d und §4,
+  `docs/KONZEPT-PLATTFORM.md` S1, `spec/v1` und `spec/v2` `oidc-claims` mit Beispielen, `spec/README.md` SP18; #309).
 - Passkey-Pflicht im Modus mit Ident (PP8, Entscheid vom 22.12.2026, Weg A): Das Modul setzt die Pflicht durch und
   prüft `amr`, Ident liefert das Merkmal «unter der Pflicht»; das Passwort bleibt Rückfall (PP-O3). Ergebnis von PP-O4
   und PL-O5 eingetragen, Belege je Anbieterart hinterlegt (`docs/KONZEPT-ANMELDUNG.md` §3d, §3e, §4;

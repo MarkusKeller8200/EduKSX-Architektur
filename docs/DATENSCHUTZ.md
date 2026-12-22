@@ -57,6 +57,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Passkey-Pflicht (KONZEPT-ANMELDUNG §3d, AN13, #283): Zurücksetzen ohne Passwort, Ausnahmen ohne gespeicherten Grund,
   synchronisierte Passkeys und Schlüssel für Personen ohne privates Gerät. Nachtrag der Folgenabschätzung je Modul;
   Vorabkontrolle ZU PRÜFEN. Status: OFFEN.
+- Merkmal `eduksx_passkey_required` im Token von Ident (KONZEPT-ANMELDUNG §3d, PM1 bis PM8, #309): Zweck ist
+  nur die Prüfung bei der Anmeldung und bei der erneuten Bestätigung. `false` kann auf eine Ausnahme schliessen lassen
+  (PP7, möglicher Bezug zur Gesundheit); deshalb kein Grund im Token, kein Speichern, kein Protokoll, keine Auswertung.
+  Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), zweiter Faktor bei Ausnahme (PM4). Status: OFFEN.
 
 - Passkey-Pflicht für Lernende (KONZEPT-ANMELDUNG §3e, #300, Vorschlag): Zurücksetzen durch die Lehrperson,
   Anbieter der Geräte, Stellung der Eltern. Folgenabschätzung je Modul; Vorabkontrolle ZU PRÜFEN. Status: Offen.

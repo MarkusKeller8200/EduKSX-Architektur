@@ -128,7 +128,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   | `sub` | stabile, pseudonyme Kennung (nie die E-Mail) |
   | `email`, `email_verified` | Adresse und Bestätigung |
   | `given_name`, `family_name`, `name`, `locale` | Anzeige |
-  | `acr`, `amr` | Stärke der Anmeldung (z. B. `mfa`) |
+  | `acr`, `amr` | Stärke der Anmeldung; der Beleg steht in `amr` (z. B. `mfa`), `acr` liefert der Anmeldedienst nicht |
+  | `eduksx_passkey_required` | Entscheid vom 22.12.2026 (#309): Ja oder Nein, ob das Modul für dieses Konto den Passkey-Beleg verlangt; nur im ID-Token ([KONZEPT-ANMELDUNG §3d](KONZEPT-ANMELDUNG.md) PM1 bis PM8) |
   | `eduksx_orgs` | Liste `{id, name, role}` der Organisationen (`admin`, `member`); Auswahlliste, `role` ist reine Anzeige und gewährt keine Rechte (#195) |
   | `eduksx_roles` | Rollen je Modul, z. B. `{"glossary": ["moderator"]}`; mit dem Rollenkonzept im Core je Modul Einträge mit Geltungsbereich, Zuweisung und Herkunft, für genau eine Organisation je Token (Schema folgt mit Core #148, #195) |
 
