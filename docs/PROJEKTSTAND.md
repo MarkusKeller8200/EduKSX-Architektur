@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 25): DB-E35 entschieden (#332): Ein Modul darf einen Grenzfall aus B2a strenger einstufen, die
+> Klasse gilt dann ganz (DB-Standard B2a). Im Test.
+>
 > Stand 22.12.2026 (Nachtrag 24): Klärungen aus der Registry entschieden (#329): MX19, MX20 (KONZEPT-ROLLEN §8h) und FA2
 > (KONZEPT-ANMELDUNG §4). Im Test.
 >

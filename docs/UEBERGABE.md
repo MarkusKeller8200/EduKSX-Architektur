@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (10): Strenger einstufen als B2a (#332)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| DB-E35, SE1 bis SE5 | Entschieden per Kachel am 22.12.2026, eingetragen in KONZEPT-DB-GUIDELINE B2a | Umsetzung EduKSX-Registry #322 (AHV-Nummer); Einstufung der Grenzfälle weiter ZU PRÜFEN (#22) | Im Test |
+
 ## Nachtrag 22.12.2026 (9): Lokale Zuweisungen neben Ident (#325)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

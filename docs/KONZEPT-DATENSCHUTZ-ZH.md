@@ -30,7 +30,7 @@ Tabelle ist die **einzige** Zuordnung:
 | öffentlich | **öffentlich** | |
 | intern | **intern** | |
 | personenbezogen | **intern** | Personendaten, § 3 Abs. 3 IDG |
-| besonders schützenswert | **vertraulich** | besondere Personendaten, § 3 Abs. 4 IDG |
+| besonders schützenswert | **vertraulich** | besondere Personendaten, § 3 Abs. 4 IDG; ferner Felder, die ein Modul nach DB-E35 strenger einstuft (keine rechtliche Einstufung) |
 | geheim (Passwort-Hash, Token, 2FA-Geheimnis) | **vertraulich** | technische Geheimnisse; die Stufe «geheim» des Kantons wird in EduKSX nicht bearbeitet |
 
 - **Je Modul** gilt die höchste Stufe seiner Felder; sie steht im Steckbrief (S5) und bestimmt die Betriebsart
