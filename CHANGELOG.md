@@ -15,8 +15,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
-- Blueprint-Kanal vorerst auf `beta`, damit die Vorabversion 0.16.0 hier geprüft werden kann
-  (MarkusKeller8200/my-github-blueprint#217).
+- Blueprint 0.16.0-beta.6 übernommen und hier geprüft (MarkusKeller8200/my-github-blueprint#217); der Kanal steht
+  danach wieder auf `stabil`.
 - PP-O6 a bis c entschieden (Kacheln vom 22.12.2026): Merkmal `eduksx_passkey_required` im ID-Token von Ident mit den Regeln
   PM1 bis PM8 (Bedeutung, Verhalten ohne Merkmal, Frist bei Ident, Auswertung und Schalter im Modul, Einschalten),
   Klarstellung «Frischer Faktor» in §4, Beschreibung von `acr` und `amr` (`docs/KONZEPT-ANMELDUNG.md` §3d und §4,
