@@ -2,7 +2,7 @@
 
 > Stand 22.12.2026 (Nachtrag 17): Passkey-Pflicht für Lernende als AN14 beschlossen (KONZEPT-ANMELDUNG §3e, #300;
 > Kacheln: Variante V3, Zurücksetzen durch die Lehrperson, kein Passwort als Rückfall; PL1–PL13; schliesst PP-O1).
-> «Eigene KI-Werkzeuge absichern» als Entwurf (KONZEPT-KI-WERKZEUGE, #286; T1–T12, KW1–KW17), Entscheid offen. Beide
+> «Eigene KI-Werkzeuge absichern» beschlossen (KONZEPT-KI-WERKZEUGE, #286; T1–T12, KW1–KW17; Kachel KW-E1). Beide
 > durch den `privacy-reviewer` geprüft («unbedenklich mit Auflagen», eingearbeitet). `codeql-erweitert.yml` ist mit dem Blueprint zusammengeführt und steht vorerst in `eigene_dateien` (#298).
 >
 > Stand 22.12.2026 (Nachtrag 16): Release 0.6.0 «Konzept-Nachführung». Alle Issues des Meilensteins sind geschlossen;

@@ -1,7 +1,7 @@
 # Konzept: Eigene KI-Werkzeuge absichern – Agenten, MCP, KI-Recherche (#286)
 
-Stand: 22.12.2026 (Meilenstein «Verbesserungen») · Verantwortlich: Markus Keller · Status: **ENTWURF** – die Regeln
-KW1 bis KW17 sind **EMPFOHLEN** und noch nicht beschlossen.
+Stand: 22.12.2026 (Meilenstein «Verbesserungen») · Verantwortlich: Markus Keller · Status: **IN ARBEIT** – die Regeln
+KW1 bis KW17 sind **BESCHLOSSEN** (Kachel vom 22.12.2026, KW-E1); die Umsetzung läuft über die Folge-Issues.
 
 Anlass: Massnahme M13 aus dem Massnahmenplan «Schutz vor KI-gestützten Angriffen» vom 20.12.2026. Die Plattform wird
 mit KI-Agenten entwickelt und enthält selbst KI-Funktionen. 2025 und 2026 wurden Projekte über Anweisungen angegriffen,
@@ -122,7 +122,7 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 
 | Nr. | Frage | Optionen | Entscheid | Status |
 | --- | --- | --- | --- | --- |
-| KW-E1 | Gelten KW1 bis KW17 als Vorgabe für alle Repositorys? | ja / mit Änderungen / nein | – | OFFEN |
+| KW-E1 | Gelten KW1 bis KW17 als Vorgabe für alle Repositorys? | ja / mit Änderungen / nein | ja, alle 17 Regeln | BESCHLOSSEN 22.12.2026 (Kachel) |
 | KW-E2 | Technischer Weg für KW5 in einem Projekt mit einer verantwortlichen Person (wer einen Pull Request eröffnet, kann ihn auf GitHub nicht selbst freigeben) | A: CODEOWNERS mit Pflicht-Review und ein eigenes Konto für Agenten / B: Pflichtprüfung, die Änderungen an geschützten Pfaden im Pull Request ausweist und erst nach ausdrücklicher Bestätigung grün wird / C: nur Hinweis im Pull Request | Empfehlung B, zu entscheiden im Blueprint | OFFEN |
 | KW-E3 | Liste der zugelassenen Werkzeuge Dritter (KW8) | im Blueprint führen / je Repository | – | OFFEN |
 
@@ -141,7 +141,7 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
-| #286 | dieses Konzept | In Arbeit |
+| #286 | dieses Konzept | Im Test |
 | my-github-blueprint #219 (`triage`) | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
 | EduKSX-Glossary #776 (`triage`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
 
@@ -155,3 +155,4 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 
 - 22.12.2026: Angelegt als Entwurf (#286, Massnahme M13): Bedrohungsmodell T1–T11, Regeln KW1–KW17, offene Entscheide
   KW-E1 bis KW-E3. Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet).
+- 22.12.2026: KW-E1 entschieden (Kachel): KW1 bis KW17 sind beschlossen. KW-E2 und KW-E3 bleiben offen (Blueprint).

@@ -10,7 +10,7 @@ Architektur, Schnittstellen und Betriebskonzept der EduKSX-Plattform (Ident, Mod
 | Technologie-Stack, Versionen, Prüfbefehl, Feature-Schalter | [docs/KONZEPT-STACK.md](docs/KONZEPT-STACK.md) |
 | Codex: Öffentlichkeit, Anmeldung, Einbindung bei Gemeinden, CSS, Mustersystematik, Aufnahme der Dokumente (im Repo EduKSX-Codex) | [EduKSX-Codex: docs/KONZEPT-CODEX.md](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) |
 | Qualitätsziele: Antwortzeiten, Verfügbarkeit, Wartbarkeit | [docs/KONZEPT-QUALITAET.md](docs/KONZEPT-QUALITAET.md) |
-| Eigene KI-Werkzeuge absichern: Bedrohungsmodell, Regeln für Agenten, MCP und KI-Aufrufe (Entwurf) | [docs/KONZEPT-KI-WERKZEUGE.md](docs/KONZEPT-KI-WERKZEUGE.md) |
+| Eigene KI-Werkzeuge absichern: Bedrohungsmodell, Regeln für Agenten, MCP und KI-Aufrufe | [docs/KONZEPT-KI-WERKZEUGE.md](docs/KONZEPT-KI-WERKZEUGE.md) |
 | Protokollierung und Fehlersuche: Arten, Fristen, Debug, Maskierung, Support | [docs/KONZEPT-PROTOKOLLIERUNG.md](docs/KONZEPT-PROTOKOLLIERUNG.md) |
 | Rollen und Rechte: Standardrollen, Namensschema, Datenebene, Minderjährige | [docs/KONZEPT-ROLLEN.md](docs/KONZEPT-ROLLEN.md) |
 | Datenschutz Kanton Zürich: Klassifizierung, Auftragsbearbeitung, Anbieter, Archiv | [docs/KONZEPT-DATENSCHUTZ-ZH.md](docs/KONZEPT-DATENSCHUTZ-ZH.md), [Vorlage](docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) |
