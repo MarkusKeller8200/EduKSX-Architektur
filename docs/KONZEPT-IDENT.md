@@ -172,7 +172,7 @@ Die Anmeldeseite trägt die EduKSX-Gestaltung (I3). Eine Schule darf darin Name,
 | --- | --- | --- | --- |
 | GS1 | Umfang | Je Organisation einstellbar sind: Name, Logo und Farben (Hauptfarbe, Schrift- und Hintergrundfarbe, je hell und dunkel). Fest bleiben Aufbau, Schrift, Symbole, Texte, Reihenfolge der Schritte, Fehlermeldungen und der Hinweis «Anmeldung über EduKSX» an fester Stelle. Hintergrundbilder und eigene Texte gibt es nicht. Das entspricht KONZEPT-DESIGN DS4 (Theme je Organisation nach bestandener Kontrastprüfung), mit der Abweichung, dass auf der Anmeldeseite der Betrieb einstellt (GS7) | Offen |
 | GS2 | Erkennbar bleiben | Die Seite bleibt bei jeder Schule als dieselbe Anmeldeseite erkennbar: gleiche Adresse, gleicher Aufbau, EduKSX-Hinweis. EduKSX-Hinweis und Wortmarke behalten ihre Farben (DS4). Die Adresse in der Adresszeile ist das Merkmal, an dem Personen die echte Seite erkennen; die Schulen weisen in ihrer Information darauf hin, weil Farben und Logo es nicht mehr sind. Kein Name und kein Logo, die mit einer anderen Schule verwechselbar sind | Offen |
-| GS3 | Wann die Gestaltung erscheint | Nur, wenn die Organisation beim Aufruf feststeht (KONZEPT-ANMELDUNG §4b: Installation je Schule nach OA2; für Installationen mit mehreren Schulen erst, wenn OA3 entschieden ist). Sonst zeigt die Seite neutral EduKSX. Die Gestaltung hängt allein von der Organisation des Aufrufs ab und ändert sich in keinem Schritt durch eine Eingabe: nicht durch den Anmeldenamen oder dessen Endung, nicht bei Fehlern und nicht beim Zurücksetzen des Passworts. Das Gerät merkt sich keine Organisation. So verrät die Seite nie, zu welcher Schule ein Anmeldename gehört; es erscheint immer nur die aufgerufene Organisation (OA8) | Offen |
+| GS3 | Wann die Gestaltung erscheint | Nur, wenn die Organisation beim Aufruf feststeht, also bei einer Installation je Schule mit eigener Anwendung (KONZEPT-ANMELDUNG §4b OA2). Der Anbieter leitet die Gestaltung dann aus der Anwendung ab, nicht aus einer Organisationsauswahl im Aufruf: Diese würde verlangen, dass das Konto in der Organisation der Schule liegt (I14), und die Anmeldung verhindern. Bei Installationen mit mehreren Schulen wählt die Person erst nach der Anmeldung in Ident (OA3); die Anmeldeseite zeigt dort neutral EduKSX. Auch sonst zeigt die Seite neutral EduKSX. Die Gestaltung hängt allein von der Organisation des Aufrufs ab und ändert sich in keinem Schritt durch eine Eingabe: nicht durch den Anmeldenamen oder dessen Endung, nicht bei Fehlern und nicht beim Zurücksetzen des Passworts. Das Gerät merkt sich keine Organisation. So verrät die Seite nie, zu welcher Schule ein Anmeldename gehört; es erscheint immer nur die aufgerufene Organisation (OA8) | Offen |
 | GS4 | Kontrast | Jede Farbwahl prüft der Betrieb vor dem Einschalten mit dem Kontrasttest aus KONZEPT-DESIGN §7, hell, dunkel und im Kontrastmodus (DS19): Text mindestens 4,5 : 1, auch Schrift auf der Hauptfarbe; Linien, Fokus und Bedienelemente mindestens 3 : 1 (WCAG 2.1 AA). Geprüft werden alle Zustände der Seite, auch Fehler, Fokus und deaktivierte Knöpfe. Festgehalten werden Farbpaare, Werte, Datum und Version der Anmeldeseite. Besteht eine Farbe nicht, wird sie nicht eingestellt; Barrierefreiheit geht vor | Offen |
 | GS5 | Status-Farben | Farben für Fehler, Warnung und Erfolg sind nicht wählbar. Eine Hauptfarbe, die mit ihnen verwechselbar ist, auch bei Farbfehlsichtigkeit, wird abgelehnt; Grün und Rot sind als Hauptfarbe ausgeschlossen (DS20) | Offen |
 | GS6 | Logo | Nur als Rasterbild in festem Format und fester Höchstgrösse, je eine Fassung für hell und dunkel oder eine, die auf beiden besteht; Alternativtext ist der Name der Schule. Der Betrieb erzeugt die Datei neu, ohne aktive Inhalte, Verweise und Metadaten. Keine Bilder mit Personen. Das Nutzungsrecht liegt bei der Schule | Offen |
@@ -182,8 +182,9 @@ Die Anmeldeseite trägt die EduKSX-Gestaltung (I3). Eine Schule darf darin Name,
 | GS10 | Dateien | Logos liegen beim Anbieter der Anmeldung in der Schweiz, nicht bei Dritten; die Anmeldeseite lädt keine Dateien, Schriften oder Symbole von fremden Adressen. Dateinamen haben keinen Personenbezug. Tritt eine Schule aus, werden Logo und Farben gelöscht | Offen |
 | GS11 | Schulnamen sichtbar | Wer die Anmeldeseite einer Installation aufruft, sieht den Namen der Schule. Dass eine Schule EduKSX nutzt, ist damit öffentlich; die Schule weiss das, wenn sie die Gestaltung bestellt | Offen |
 
-**ZU PRÜFEN** (Erprobung auf test): Wann zeigt der Anbieter die Gestaltung einer Organisation, und lässt sich GS3
-damit einhalten? Bis dahin wird je Organisation nichts eingestellt.
+**ZU PRÜFEN** (Erprobung auf test): Zeigt der Anbieter die Gestaltung der Organisation, der die Anwendung gehört,
+auch für Konten aus dem Plattform-Bereich, und bleibt sie in jedem Schritt dieselbe (GS3)? Bis dahin wird je
+Organisation nichts eingestellt.
 
 ## 4. Proof of Concept (#25)
 
@@ -280,6 +281,7 @@ Sperrliste ab (Schutz vor SSRF). Bisher kein Abbruchgrund nach 4.2.
 
 ## 7. Verlauf
 
+- 23.12.2026: GS3 präzisiert (#335, #343): Gestaltung je Schule nur über die Anwendung der Installation, nicht über die Organisationsauswahl im Aufruf.
 - 23.12.2026: I16 (Kachel, #343): Name, Logo und Farben je Schule auf der Anmeldeseite, Regeln GS1 bis GS11 (§3a), geprüft durch den `privacy-reviewer` («mit Auflagen», eingearbeitet); Erprobung auf test offen.
 - 18.12.2026: I15 – Konten in Ident sofort endgültig löschen, Schutz über das Löschregister (EduKSX-Ident #81, #84).
 - 13.11.2026: Login V2 mit EduKSX-Gestaltung; Rollenprüfung aus Zitadel in die Module verlegt (leeres `eduksx_roles` = wartet auf Bestätigung).

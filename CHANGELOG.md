@@ -15,6 +15,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   (`docs/KONZEPT-ANMELDUNG.md` §4c, AB1 bis AB11, #340; Umsetzung EduKSX-Core #456).
   Nachtrag vom selben Tag: Der Hinweis geht mit Vorrang von Server zu Server an den Anbieter (AB5, AB9), der Schlüssel
   liegt nie in derselben Sicherung (AB10).
+- OA3 und OA9 (AN17), entschieden am 23.12.2026 (Kachel): Wer in einer Installation mit mehreren Organisationen an mehr als
+  einer Rollen hat, wählt die Organisation in Ident; das Modul zeigt die Organisation der Sitzung auf jeder Seite. GS3 stützt
+  sich auf die Anwendung der Installation (`docs/KONZEPT-ANMELDUNG.md` §4b, `docs/KONZEPT-IDENT.md` §3a, #335, #343).
 - AN17, entschieden am 23.12.2026 (Kachel): Ident bestimmt die Organisation einer Anmeldung; Installationen für eine
   Organisation erhalten eine eigene Anwendung je Organisation und Modul, nie ein Token ohne Rollen, Wechsel nur über eine
   neue Anmeldung (`docs/KONZEPT-ANMELDUNG.md` §4b, OA1 bis OA8, #335). Offen bleibt der Weg für Installationen mit
