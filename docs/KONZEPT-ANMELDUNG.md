@@ -32,6 +32,10 @@ für die normalen Konten.
 | `federated` | normale Konten nur über den Anbieter; lokal nur die **Notfallkonten** | nach Einschalten und erfolgreicher Prüfung eines Anbieters |
 | `mixed` (Ausnahme) | Organisationskonten über den Anbieter, **Externe mit Selbstregistrierung** lokal | nur Module mit öffentlicher Selbstregistrierung (z. B. Glossary-Community); im Datenmodell des Moduls begründet |
 
+Welche Rollen in welcher Sitzung gelten, sobald Ident angeschlossen ist, regelt KONZEPT-ROLLEN §8h (AN15, beschlossen am
+22.12.2026, #325): je Sitzung eine Quelle, lokale Rollen nur für Konten, die sich lokal anmelden dürfen und nicht
+verknüpft sind. Der Modus `local` mit Ident als Anbieter ist danach auf 30 Tage befristet.
+
 **Umschalten auf `federated`** (BESCHLOSSEN):
 
 1. Admin trägt den Anbieter ein (Ident, Entra ID oder Google; OIDC, Code + PKCE, vertraulicher Client).
@@ -437,6 +441,7 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 | AN12 | Stufen der Anmeldung eines Moduls | Stufe 1: lokales Login mit Pflicht zum zweiten Faktor (TOTP). Stufe 2, vor dem Echtbetrieb: OIDC mit dem Mandanten der Schule (Entra ID) und MFA. Stufe 3: Ident als weiterer Anbieter. Eigenständige Module laufen ohne Ident. OFFEN: das Verhältnis zu AN1 (Anbieter optional), §2 (Modus `mixed`) und §3 (zweiter Faktor nach Recht, Passkeys als Faktor); bis zur Klärung gelten §2 und §3 | BESCHLOSSEN 18.12.2026 (#140); Einarbeitung **Im Test** (#229) |
 | AN13 | Passkey-Pflicht | Alle Konten von Erwachsenen melden sich mit Passkey und Benutzerverifikation an, ebenso die Betriebskonten; Regeln PP1–PP14 (§3d). Lernende folgen später (PP-O1). Ändert §3 (Zeilen «Zweiter Faktor» und «Pflicht zum zweiten Faktor»), §3c ZF5 und ZF6 (ergänzt) und in AN12 die Stufe 1 (Passkey statt TOTP für Erwachsene) | BESCHLOSSEN 21.12.2026 (Kachel, #283); PP-O3 (Passwort bleibt als Rückfall) und PP-O5 (privilegierte Konten mit zweiter Person) und PP-O2 (selbst registrierte Externe ausgenommen) entschieden; PP-O1 entschieden am 22.12.2026 (AN14); PP-O4 ZU PRÜFEN |
 | AN14 | Passkey-Pflicht für Lernende | Die Schule schaltet die Pflicht je Organisation oder Gruppe ein (`auth.passkey_required_students`, ab Werk aus), nur mit Gerät oder Schlüssel der Schule; Regeln PL1–PL13 (§3e). Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, kein Passwort als Rückfall. Schliesst PP-O1; ergänzt §3 (Zeilen «Pflicht zum zweiten Faktor» und «Zurücksetzen»), PK7, ZF5 und PP1 | BESCHLOSSEN 22.12.2026 (Kacheln, #300); PL-O3 und PL-O5 ZU PRÜFEN, PL-O4 OFFEN |
+| AN15 | Rollen je Sitzung mit Ident | Über Ident angemeldet gelten nur Rollen aus dem Token, lokal angemeldet nur lokale Zuweisungen; ein verknüpftes Konto hat lokal nur Grundrechte. Externe mit gekennzeichneter fachlicher Rolle melden sich in `mixed` weiter lokal an, mit zweitem Faktor (KONZEPT-ROLLEN §8h, RO25) | BESCHLOSSEN 22.12.2026 (Kacheln, EduKSX-Glossary #185 und #325); Fristen ZU PRÜFEN |
 
 ## 7. Quellen
 
@@ -480,3 +485,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   PM8 (§3d), Klarstellung «Frischer Faktor» in §4, Schema der Claims in `spec/v1` und `spec/v2` ergänzt. Fehlt das
   Merkmal, gilt das Konto als unter der Pflicht; Ident führt Frist, Ausnahme und den Schalter für Lernende. Offen
   bleibt die Erprobung (PP-O6 d und e, PM7).
+- 22.12.2026: AN15 (Kacheln, #325): Rollen je Sitzung mit Ident; Verweis in §2 auf KONZEPT-ROLLEN §8h.
