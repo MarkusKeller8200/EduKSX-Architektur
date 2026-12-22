@@ -468,7 +468,7 @@ blueprint = ""                    # Quelle des Blueprints (owner/name), leer = M
 workflow = true
 # Kanal (#120): «stabil» = nur finale Blueprint-Versionen; «beta» = auch Vorabversionen X.Y.Z-beta.N (nur für ein
 # Testprojekt, Beta gehört auf TEST, nie in alle Projekte).
-kanal = "stabil"
+kanal = "beta"
 # Eigene Dateien (#139): Blueprint-Dateien, die das Projekt bewusst selbst pflegt (z. B. nach einem Konflikt von Hand
 # zusammengeführt). Updates ersetzen sie nicht und melden sie nicht als offen, nur als Hinweis im Update-PR.
 eigene_dateien = [".github/workflows/codeql-erweitert.yml"]               # z. B. [".github/workflows/pruefungen.yml"]
