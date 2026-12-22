@@ -199,8 +199,9 @@ weiterhin die Regeln zu Sitzung und Cookies (§3).
 
 ### 3e. Passkey-Pflicht für Lernende (PP-O1, Vorschlag vom 22.12.2026, #300)
 
-Stufe: **EMPFOHLEN**, noch nicht entschieden. Bis zum Entscheid gilt für Konten, die ausschliesslich zur Personengruppe
-`student` gehören, §3 unverändert (PP1). Ausgangslage: Lernende haben nur Rechte auf eigene Daten (KONZEPT-ROLLEN RO4)
+Die Variante ist am 22.12.2026 entschieden (V3, Kachel); die Regeln PL1 bis PL13 sind **EMPFOHLEN**, bis die offenen
+Punkte PL-O2 und PL-O6 entschieden sind. Bis dahin gilt für Konten, die ausschliesslich zur Personengruppe `student`
+gehören, §3 unverändert (PP1). Ausgangslage: Lernende haben nur Rechte auf eigene Daten (KONZEPT-ROLLEN RO4)
 und keinen Zugang ohne Konto (RO22 c). Anders als Erwachsene haben sie oft kein eigenes Telefon im Unterricht, arbeiten
 an geteilten Geräten, und die Volksschule darf von ihnen kein privates Gerät verlangen.
 
@@ -213,7 +214,7 @@ an geteilten Geräten, und die Volksschule darf von ihnen kein privates Gerät v
 | V3 | **Die Schule schaltet die Pflicht je Organisation ein**, und nur, wenn sie jeder lernenden Person ein persönliches Gerät oder einen Sicherheitsschlüssel stellt; ab Werk aus (PL1–PL13) | folgt der Ausstattung statt dem Alter; kein Geburtsdatum und keine Stufe je Konto nötig; Schulen mit persönlichen Geräten erhalten den vollen Schutz, die anderen verlieren nichts | zwei Zustände je Schule; die Schule muss entscheiden und einführen; ohne Pflicht bleibt das Passwort | Offen |
 | V4 | **Fest nach Stufe:** Zyklus 1 und 2 nie, ab Zyklus 3 immer | klare, überall gleiche Regel | jedes Modul müsste die Stufe je Konto kennen (neues Merkmal aus der führenden Quelle); übergeht, ob Geräte vorhanden sind; Sonderfälle (gemischte Klassen, Übertritt) | Offen |
 
-**Empfehlung: V3.** Sie ist die einzige Variante, die ohne zusätzliche Personendaten auskommt, an geteilten Geräten
+**Entscheid vom 22.12.2026 (Kachel, PL-O1): V3.** Sie ist die einzige Variante, die ohne zusätzliche Personendaten auskommt, an geteilten Geräten
 nichts verlangt, was nicht geht, und trotzdem den Schutz ermöglicht, wo die Schule die Geräte dafür hat. Die folgenden
 Regeln beschreiben V3.
 
@@ -237,7 +238,7 @@ Regeln beschreiben V3.
 
 | Nr. | Punkt | Vorschlag | Status |
 | --- | --- | --- | --- |
-| PL-O1 | Variante | V3 (Kachel vom 22.12.2026) | Offen |
+| PL-O1 | Variante | **Entschieden am 22.12.2026 (Kachel):** V3, die Schule schaltet die Pflicht ein | Erledigt 🟢 |
 | PL-O2 | Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, ohne Link (PL9, Abweichung von PP6) | zulassen, mit dem Ausgleich nach PL9 (Kachel vom 22.12.2026) | Offen |
 | PL-O3 | Recht: Urteilsfähigkeit und Volljährigkeit (RO22 c), Biometrie bei Kindern, Unentgeltlichkeit der Volksschule bei Geräten und Schlüsseln | Fachperson (#22) | ZU PRÜFEN |
 | PL-O4 | Lernende ohne Pflicht: Passwortlänge von 15 Zeichen (§3) für jüngere Kinder; Zurücksetzen des Passworts durch die Lehrperson | eigener Entscheid zu §3; bis dahin gilt §3 | Offen |
@@ -375,3 +376,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 - 22.12.2026: PP-O1 – Varianten V1 bis V4 zur Passkey-Pflicht für Lernende mit Empfehlung V3 (Schalter je
   Organisation, nur mit Gerät oder Schlüssel der Schule) und Regeln PL1–PL13 als Vorschlag in §3e (#300); Entscheid offen.
   Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet).
+- 22.12.2026: PL-O1 entschieden (Kachel): Variante V3, die Schule schaltet die Pflicht für Lernende ein.
