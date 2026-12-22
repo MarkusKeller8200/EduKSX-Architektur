@@ -9,9 +9,9 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #309 Nachtrag zu PP-O6 | Entschieden per Kacheln am 22.12.2026, alle wie vorgeschlagen. KONZEPT-ANMELDUNG §3d: Regeln PM1 bis PM8 (Name `eduksx_passkey_required`, Bedeutung, Verhalten ohne Merkmal, Frist und Ausnahme bei Ident, Auswertung und Schalter im Modul, Einschalten, Abweisung); PP-O6 und die Datenschutz-Zeile nachgeführt | Abnahme; Umsetzung in EduKSX-Core #396 und EduKSX-Ident #118 (Punkte 2 bis 4) | Im Test |
-| §4 «Frischer Faktor» | klargestellt: ohne Pflicht genügt `mfa`, für ein Konto unter der Pflicht zählt nur der Passkey-Beleg | Abnahme | Im Test |
-| Schema der Claims | `spec/v1` und `spec/v2` `oidc-claims`: `eduksx_passkey_required` (Wahrheitswert, kein Pflichtfeld), Beschreibung von `acr` und `amr` angepasst, Beispiele ergänzt; `spec/README.md` SP18; KONZEPT-PLATTFORM S1 | der Core übernimmt die Dateien mit EduKSX-Core #396 | Im Test |
+| #309 Nachtrag zu PP-O6 | Entschieden per Kacheln am 22.12.2026, alle wie vorgeschlagen. KONZEPT-ANMELDUNG §3d: Regeln PM1 bis PM8 (Name `eduksx_passkey_required`, Bedeutung, Verhalten ohne Merkmal, Frist und Ausnahme bei Ident, Auswertung und Schalter im Modul, Einschalten, Abweisung); PP-O6 und die Datenschutz-Zeile nachgeführt | – (#309 am 22.12.2026 geschlossen; Umsetzung in EduKSX-Core #396 und EduKSX-Ident #118 (Punkte 2 bis 4)) | 🟢 Erledigt |
+| §4 «Frischer Faktor» | klargestellt: ohne Pflicht genügt `mfa`, für ein Konto unter der Pflicht zählt nur der Passkey-Beleg | – (mit #309 abgenommen) | 🟢 Erledigt |
+| Schema der Claims | `spec/v1` und `spec/v2` `oidc-claims`: `eduksx_passkey_required` (Wahrheitswert, kein Pflichtfeld), Beschreibung von `acr` und `amr` angepasst, Beispiele ergänzt; `spec/README.md` SP18; KONZEPT-PLATTFORM S1 | der Core übernimmt die Dateien mit EduKSX-Core #396 | 🟢 Erledigt |
 | Erprobung | – | Bedingung für das Einschalten (PM7): Schritte T1, T2 und T8 aus EduKSX-Ident #118, `prompt=login` aus EduKSX-Core #402 | Offen |
 | PM6, Stand der Module | – | Wie Ident erfährt, ob ein Modul die Durchsetzung eingeschaltet hat (Vorschlag: Steckbrief S5); #311 (`triage`, Meilenstein 0.7.0) | Offen |
 | #306, #307 | beide am 22.12.2026 abgehakt und geschlossen (Meilenstein 0.7.0); in Nachtrag (3) nachgeführt | – | 🟢 Erledigt |
