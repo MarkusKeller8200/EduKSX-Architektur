@@ -6,6 +6,17 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- Konzept «Eigene KI-Werkzeuge absichern» als Entwurf: Bedrohungsmodell T1–T12 und Regeln KW1–KW17 für Agenten in der
+  Entwicklung, KI in Workflows, eigene MCP-Server und KI-Aufrufe der Module (`docs/KONZEPT-KI-WERKZEUGE.md`, #286).
+- Passkey-Pflicht für Lernende: Varianten V1–V4 mit Empfehlung und Regeln PL1–PL13 als Vorschlag
+  (`docs/KONZEPT-ANMELDUNG.md` §3e, #300); Entscheid offen.
+
+### Geändert
+
+- Workflow `codeql-erweitert.yml` auf den Stand des Blueprints 0.15.0 gebracht (Sparregeln, #298).
+
 ## [0.6.0] – 2026-12-22
 
 ### Neu

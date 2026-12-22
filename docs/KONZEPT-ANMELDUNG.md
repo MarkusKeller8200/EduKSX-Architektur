@@ -1,9 +1,10 @@
 # Konzept: Anmeldung – lokales Login als Standard, föderiert optional (0.4.0, #71 W11)
 
-Stand: 21.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
+Stand: 22.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
 [Gesamtprüfung](GESAMTPRUEFUNG-0.4.0.md)); die Werte aus AN5 sind seit 26.11.2026 beschlossen, AN6 seit
 17.12.2026, AN7 bis AN11 seit 18.12.2026 (Kacheln zum Plan «Anmeldung Stufe 2», #270), AN13 (Passkey-Pflicht, §3d)
-seit 21.12.2026 (#283).
+seit 21.12.2026 (#283). §3e (Passkey-Pflicht für Lernende, #300) ist ein **Vorschlag** vom 22.12.2026 und noch nicht
+entschieden.
 
 Ändert [Plattform S1 und §6](KONZEPT-PLATTFORM.md) («Anmeldung nur über Ident» → lokales Login als Standard, Ident
 optional) und verallgemeinert [Selbst-Hosting SH-E1](KONZEPT-SELBSTHOSTING.md). Grundlage ist die erprobte Anmeldung im
@@ -164,7 +165,7 @@ weiterhin die Regeln zu Sitzung und Cookies (§3).
 
 | Nr. | Punkt | Vorschlag | Status |
 | --- | --- | --- | --- |
-| PP-O1 | Passkey-Pflicht für Lernende: Geräte der Schule statt eigener Geräte, Alter und Zyklus, geteilte Geräte im Unterricht, Rechte urteilsfähiger und volljähriger Lernender (RO22 c) | Folge-Issue #300 (`triage`); bis dahin gilt für Lernende §3 unverändert | Offen |
+| PP-O1 | Passkey-Pflicht für Lernende: Geräte der Schule statt eigener Geräte, Alter und Zyklus, geteilte Geräte im Unterricht, Rechte urteilsfähiger und volljähriger Lernender (RO22 c) | Varianten und Empfehlung in §3e (#300, Vorschlag vom 22.12.2026); bis zum Entscheid gilt für Lernende §3 unverändert | In Arbeit |
 | PP-O2 | Externe mit Selbstregistrierung in öffentlichen Modulen (z. B. Glossary-Community) | **Entschieden am 21.12.2026 (Kachel):** Sie sind von der Pflicht ausgenommen; für sie gilt §3 (zweiter Faktor nach Recht). Eingearbeitet in PP1. Die Auslegung im Entwurf war, dass die Pflicht gilt | Erledigt 🟢 |
 | PP-O3 | Passwort bei Konten unter der Pflicht | **Entschieden am 21.12.2026 (Kachel):** Das Passwort bleibt als Rückfall für das Einrichten eines neuen Passkeys (ZF5 wie bisher); eingearbeitet in PP2, PP6, PP10 und PP11. Der Vorschlag war, es ganz wegzulassen | Erledigt 🟢 |
 | PP-O5 | Zurücksetzen ohne Passwort: Genügt weiterhin **eine** Person (AN10)? Die Datenschutzprüfung vom 21.12.2026 verlangt, den Entscheid neu vorzulegen, weil er mit dem Passwort als Hürde gefällt wurde | **Entschieden am 21.12.2026 (Kachel):** Eine Person genügt für nicht privilegierte Konten, mit Link und Passwort oder Code nach PP6 und der Sperre nach Adressänderung; für privilegierte Konten bestätigt eine zweite Person. Eingearbeitet in PP6; ergänzt AN10 | Erledigt 🟢 |
@@ -195,6 +196,76 @@ weiterhin die Regeln zu Sitzung und Cookies (§3).
 | Verlust des Geräts | Zweiter Passkey oder Codes lösen es ohne die Verwaltung (PP3); sonst §3c. | Offen |
 | Föderierte Anmeldung ohne Beleg | Zwei Schritte hintereinander (Anbieter, dann Passkey des Moduls). Lästig; entfällt, sobald der Anbieter den Beleg liefert (PP8). | Offen |
 | Ältere Geräte und Browser | Geräte ohne Bildschirmsperre oder ohne WebAuthn brauchen einen Sicherheitsschlüssel oder eine befristete Ausnahme (PP7). | Offen |
+
+### 3e. Passkey-Pflicht für Lernende (PP-O1, Vorschlag vom 22.12.2026, #300)
+
+Stufe: **EMPFOHLEN**, noch nicht entschieden. Bis zum Entscheid gilt für Konten, die ausschliesslich zur Personengruppe
+`student` gehören, §3 unverändert (PP1). Ausgangslage: Lernende haben nur Rechte auf eigene Daten (KONZEPT-ROLLEN RO4)
+und keinen Zugang ohne Konto (RO22 c). Anders als Erwachsene haben sie oft kein eigenes Telefon im Unterricht, arbeiten
+an geteilten Geräten, und die Volksschule darf von ihnen kein privates Gerät verlangen.
+
+**Varianten**
+
+| Nr. | Variante | Vorteile | Nachteile | Status |
+| --- | --- | --- | --- | --- |
+| V1 | **Keine Pflicht:** Es bleibt bei §3; ein Passkey ist freiwillig | kein Aufwand für Schulen, keine Hürde im Unterricht | Passwörter von Lernenden bleiben das schwächste Glied (erraten, weitergegeben, auf Listen notiert); kein Weg für Schulen, die mehr wollen | Offen |
+| V2 | **Pflicht wie bei Erwachsenen** (PP1 ohne Ausnahme) | eine Regel für alle, stärkster Schutz | an geteilten Geräten nicht bedienbar (PP4 verlangt ein Telefon oder einen Schlüssel); setzt ein Gerät je Kind voraus; für jüngere Kinder nicht zumutbar; ohne Gerät der Schule nicht verhältnismässig | Offen |
+| V3 | **Die Schule schaltet die Pflicht je Organisation ein**, und nur, wenn sie jeder lernenden Person ein persönliches Gerät oder einen Sicherheitsschlüssel stellt; ab Werk aus (PL1–PL13) | folgt der Ausstattung statt dem Alter; kein Geburtsdatum und keine Stufe je Konto nötig; Schulen mit persönlichen Geräten erhalten den vollen Schutz, die anderen verlieren nichts | zwei Zustände je Schule; die Schule muss entscheiden und einführen; ohne Pflicht bleibt das Passwort | Offen |
+| V4 | **Fest nach Stufe:** Zyklus 1 und 2 nie, ab Zyklus 3 immer | klare, überall gleiche Regel | jedes Modul müsste die Stufe je Konto kennen (neues Merkmal aus der führenden Quelle); übergeht, ob Geräte vorhanden sind; Sonderfälle (gemischte Klassen, Übertritt) | Offen |
+
+**Empfehlung: V3.** Sie ist die einzige Variante, die ohne zusätzliche Personendaten auskommt, an geteilten Geräten
+nichts verlangt, was nicht geht, und trotzdem den Schutz ermöglicht, wo die Schule die Geräte dafür hat. Die folgenden
+Regeln beschreiben V3.
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| PL1 | **Schalter:** Die Einstellung `auth.passkey_required_students` gilt je Organisation (Schule oder Schuleinheit) oder je Gruppe, die die führende Quelle schon liefert (z. B. Klasse), und ist ab Werk **aus**. Einschalten kann sie nur eine Person mit Admin-Recht der Organisation; sie bestätigt dabei, dass jede betroffene lernende Person ein persönliches, von der Schule verwaltetes Gerät oder einen Sicherheitsschlüssel der Schule hat. Das Modul erhebt dafür kein Geburtsdatum und keine neue Angabe zu Stufe oder Klasse; die vorhandene Klassenzuordnung wird für PL1, PL9 und PL12 genutzt, nicht neu erhoben. Massgebend bleibt die Personengruppe aus der führenden Quelle (PP1). Der Schutz vor Aussperren nach PP10 gilt auch hier. | Offen |
+| PL2 | **Ohne Pflicht** gilt für Lernende §3 unverändert, auch für das Zurücksetzen. Ein Passkey ist freiwillig und nie Voraussetzung für eine Leistung. **Mit Pflicht** melden sich Lernende nur mit dem Passkey an (PP2). Sie haben **kein Passwort als Rückfall und keine Wiederherstellungscodes** (anders als PP2, PP3 und PP11): Der Passwort-Hash wird mit dem ersten Passkey gelöscht, und an die Stelle von Rückfall und Codes tritt PL9 (PL-O6). | Offen |
+| PL3 | **Geräte:** Von Lernenden wird nie ein privates Gerät verlangt, auch kein privates Telefon. Der Passkey liegt auf dem persönlichen Gerät der Schule. Auf geteilten Geräten (Klassensatz, Computerraum) wird kein Passkey gespeichert (PP4); die Anmeldung über ein Telefon mit QR-Code ist für Lernende kein vorgesehener Weg. Wo es nur geteilte Geräte gibt, bleibt die Pflicht aus, oder die Schule gibt Sicherheitsschlüssel ab und trägt die Kosten, auch bei Verlust. | Offen |
+| PL4 | **Benutzerverifikation ohne Zwang zur Biometrie:** Die PIN des Geräts genügt. Die Schule darf von Lernenden weder Fingerabdruck noch Gesichtserkennung verlangen. Das Modul erfährt nicht, wie geprüft wurde, und erhält keine biometrischen Daten (PK3). Die PIN ist persönlich und steht auf keiner Liste; dass die Geräteverwaltung der Schule eine PIN zurücksetzen kann, steht als Restrisiko in der Folgenabschätzung. | Offen |
+| PL5 | **Synchronisierte Passkeys** lägen bei Lernenden im verwalteten Konto der Schule beim Anbieter des Geräts; dafür braucht die Schule einen Vertrag über das Bearbeiten im Auftrag mit diesem Anbieter (ZU PRÜFEN wie FA7). Bis das belegt ist (PL-O5), lässt das Modul für Konten von Lernenden nur **gerätegebundene** Passkeys zu (Merkmal «synchronisierbar» nach PK2). Ein privates Konto des Kindes bei einem Anbieter setzt die Schule nie voraus. | Offen |
+| PL6 | **Föderierte Anmeldung:** Meldet der Anbieter der Schule die Lernenden an (Modus `federated` oder `mixed`), gilt PP8 nur bei eingeschalteter Pflicht. Ohne Pflicht verlangt das Modul keinen eigenen Passkey nach der Anmeldung beim Anbieter. Im Modus `federated` setzt der Anbieter die Anmeldung zurück; PL9 gilt nur für Passkeys des Moduls. | Offen |
+| PL7 | **Alter und Zyklus** prüft das Modul nicht. Der Leitfaden zur Einführung empfiehlt den Schulen: Zyklus 1 und 2 **aus**, möglichst ohne eigenes Konto im Modul oder mit Anmeldung am Schulgerät über den Anbieter der Schule; Zyklus 3 und Sekundarstufe II **ein**, sobald jede lernende Person ein persönliches Gerät oder einen Schlüssel der Schule hat. Ob auf der Sekundarstufe II auch eigene Geräte der Lernenden genügen, ist ZU PRÜFEN (#22). Die Freigabe je Modul nach RO4 bleibt. | Offen |
+| PL8 | **Alle Lernenden, auch urteilsfähige und volljährige:** Die lernende Person richtet den Passkey selbst ein und verwaltet ihn selbst. Eltern und Erziehungsberechtigte erhalten weder den Passkey noch ein Recht zum Zurücksetzen noch eine Meldung über Anmeldungen. Eine Einwilligung der Eltern ist nicht vorgesehen, weil die Pflicht der Informationssicherheit dient (§ 7 IDG); die Rechtsgrundlage ist ZU PRÜFEN (#22). Für volljährige Lernende gibt es keine eigene Regel und kein Geburtsdatum: Es gilt die Einstellung ihrer Schule; hat das Konto eine weitere Personengruppe, gilt PP1. | Offen |
+| PL9 | **Zurücksetzen im Schulalltag** (nur bei eingeschalteter Pflicht): Die lernende Person löst die Anfrage **am eigenen Gerät** aus; das Gerät zeigt eine kurze Kennzahl. Eine Lehrperson mit einem eigenen Recht (Name im Core-Konzept) sieht die Anfrage in ihrer Ansicht, vergleicht die Kennzahl am Gerät der lernenden Person und bestätigt mit frischem eigenem Faktor. Danach richtet die lernende Person auf demselben Gerät den neuen Passkey ein. Ein Code, der sich weitergeben liesse, entsteht nicht; die Anfrage gilt 15 Minuten und nur in der Sitzung, in der sie entstand. Bestätigen kann die Lehrperson nur für Konten, die ausschliesslich zu `student` gehören, und nur in Klassen, denen sie nach der führenden Quelle zugeordnet ist. Alle anderen Sitzungen des Kontos enden. Die Lehrperson setzt nie ein Passwort und sieht nie ein Geheimnis. Mitschülerinnen, Mitschüler und Eltern können nie bestätigen. **Abweichung von PP6:** Der Link an die bisherige Adresse entfällt, weil das Postfach von Lernenden meist an derselben Anmeldung hängt oder fehlt; an seine Stelle tritt die Anwesenheit am Gerät. Ausgleich: Jede Rücksetzung bleibt im Konto der lernenden Person dauerhaft sichtbar («zurückgesetzt am …»), steht im Sicherheitsprotokoll und geht immer, nicht erst bei Häufung, in einer täglichen Zusammenfassung an eine Funktionsadresse der Schule; die Zahl je Lehrperson und Tag ist begrenzt. Das Restrisiko «Lehrperson übernimmt das Konto einer lernenden Person» steht in der Folgenabschätzung. Ausserhalb des Unterrichts bleibt §3c (Verwaltung der Schule). Ob Lehrpersonen ohne Pflicht auch Passwörter von Lernenden zurücksetzen dürfen, ist ein eigener Entscheid zu §3 (PL-O4). | Offen |
+| PL10 | **Übergang:** Die Frist nach PP10 beträgt 30 Tage (Einstellung, höchstens 90); die Einrichtung geschieht gemeinsam in der Klasse. Die **erste Einrichtung** verlangt das Passwort und die Bestätigung der Lehrperson nach PL9 (statt TOTP oder Mail-Link nach PP10, die Lernenden meist fehlen). Nach der Frist meldet das Passwort nicht mehr an; es zählt nur noch der Weg nach PL9. Konten von Lernenden werden **nicht** nach 90 Tagen deaktiviert (anders als PP10), damit niemand den Zugang zum Unterricht verliert. Bei Rückgabe, Tausch oder Reparatur des Geräts entfernt die Schule das Gerät, und der Passkey wird neu eingerichtet (PL9). | Offen |
+| PL11 | **Ausnahmen** nach PP7 erteilt die Verwaltung der Schule, nicht die Lehrperson; es wird kein Grund gespeichert. Kann eine lernende Person sich nicht anmelden, bleibt der Unterricht möglich: Die Lehrperson stellt die Inhalte auf anderem Weg bereit. | Offen |
+| PL12 | **Information und Einsicht:** Die Information richtet sich in einfacher, altersgerechter Sprache an die Lernenden und zusätzlich an die Eltern (Zweck, keine biometrischen Daten beim Modul, kein privates Gerät nötig, Vorgehen bei Verlust). Die Lehrperson sieht je Klasse nur, ob ein Passkey eingerichtet ist (ja oder nein), nicht wann, nicht auf welchem Gerät, nicht die letzte Nutzung (PK4), keine Ausnahmen und nicht die Zahl der Rücksetzungen je Kind. Anzeige und Protokoll dienen nicht der Beurteilung von Verhalten oder Leistung. | Offen |
+| PL13 | **Protokoll:** Ein- und Ausschalten je Organisation mit der Bestätigung nach PL1 sowie jedes Zurücksetzen nach PL9 stehen im Sicherheitsprotokoll mit fester Feldliste; im Übrigen gilt PP13. Aufbewahrung 1 Jahr. | Offen |
+
+**Offene Punkte**
+
+| Nr. | Punkt | Vorschlag | Status |
+| --- | --- | --- | --- |
+| PL-O1 | Variante | V3 (Kachel vom 22.12.2026) | Offen |
+| PL-O2 | Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, ohne Link (PL9, Abweichung von PP6) | zulassen, mit dem Ausgleich nach PL9 (Kachel vom 22.12.2026) | Offen |
+| PL-O3 | Recht: Urteilsfähigkeit und Volljährigkeit (RO22 c), Biometrie bei Kindern, Unentgeltlichkeit der Volksschule bei Geräten und Schlüsseln | Fachperson (#22) | ZU PRÜFEN |
+| PL-O4 | Lernende ohne Pflicht: Passwortlänge von 15 Zeichen (§3) für jüngere Kinder; Zurücksetzen des Passworts durch die Lehrperson | eigener Entscheid zu §3; bis dahin gilt §3 | Offen |
+| PL-O5 | Passkeys in verwalteten Schulkonten der Anbieter (Apple, Google, Microsoft) für Minderjährige, an persönlichen und geteilten Geräten | prüfen zusammen mit PP-O4 (EduKSX-Ident #118), mit Erprobung an einem Schulgerät | ZU PRÜFEN |
+| PL-O6 | Lernende unter der Pflicht ohne Passwort als Rückfall und ohne Wiederherstellungscodes (PL2). Für Erwachsene wurde am 21.12.2026 entschieden, dass das Passwort bleibt (PP-O3) | weglassen, weil PL9 den Rückfall ersetzt und ein selten gebrauchtes Passwort bei Kindern auf Zetteln und Listen endet (Kachel vom 22.12.2026) | Offen |
+
+**Prüfung Datenschutz (IDG Kanton Zürich)**
+
+| Punkt | Beurteilung | Status |
+| --- | --- | --- |
+| Datenminimierung | Kein Geburtsdatum, keine Stufe und keine Klasse für die Pflicht (PL1); je Passkey nur die Felder nach PK2; die Lehrperson sieht nur ja oder nein (PL12). | Offen |
+| Verhältnismässigkeit | Die Pflicht gilt nur, wo die Schule das Gerät stellt (PL1, PL3); ohne das wäre sie für Lernende nicht verhältnismässig. | Offen |
+| Biometrie von Kindern | Kein Zwang, PIN genügt; das Modul erhält nichts davon (PL4). | Offen |
+| Anbieter des Geräts | Synchronisierte Passkeys nur im verwalteten Schulkonto, mit Vertrag der Schule (PL5). | ZU PRÜFEN |
+| Kontoübernahme beim Zurücksetzen | Eine Lehrperson genügt, aber nur am Gerät der lernenden Person und ohne übertragbaren Code; Ausgleich und Restrisiko nach PL9. | Offen |
+| Eltern | Kein Zugriff der Eltern auf Anmeldung und Zurücksetzen (PL8). | ZU PRÜFEN |
+| Unabhängige Prüfung | `privacy-reviewer` am 22.12.2026: «unbedenklich mit Auflagen»; die Auflagen sind in PL1, PL2 und PL4 bis PL10, PL12 eingearbeitet. Keine Rechtsauskunft; nicht geprüft sind Verträge, Geräteverwaltung und Funktionen der Anbieter. | Erledigt 🟢 |
+| Folgenabschätzung | Folgenabschätzung je Modul und Information der Betroffenen mit der Umsetzung nachführen; ob ein Nachtrag zur Vorabkontrolle nötig ist, bleibt ZU PRÜFEN. Mit dem Entscheid sind §3 (Zeilen «Pflicht zum zweiten Faktor» und «Zurücksetzen»), PK7, ZF5 und PP1 nachzuführen. | Offen |
+
+**Prüfung Bedienbarkeit**
+
+| Punkt | Beurteilung | Status |
+| --- | --- | --- |
+| Persönliches Schulgerät | Anmeldung mit der PIN des Geräts; kein Passwort zum Abtippen. Für Lernende einfacher als heute. | Offen |
+| Geteilte Geräte | Mit Passkey nur über einen Sicherheitsschlüssel; im Schulalltag verlustanfällig. Deshalb bleibt die Pflicht dort aus (PL3). | Offen |
+| Vergessen und Verlust | In der Lektion lösbar, ohne Verwaltung, ohne Mail und ohne Code zum Abtippen (PL9); zu Hause erst über die Verwaltung der Schule. | Offen |
+| Erste Einrichtung | Gemeinsam in der Klasse, mit Anleitung in Bildern je Gerätetyp; vor der Einführung an einer Klasse zu erproben. | Offen |
+| Jüngere Kinder | Kein eigener Passkey empfohlen (PL7); lange Passwörter sind für sie ebenfalls schwer (PL-O4). | Offen |
 
 ## 4. Föderierte Anmeldung (BESCHLOSSEN)
 
@@ -301,3 +372,6 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 - 21.12.2026: PP-O5 entschieden (Kachel): Zurücksetzen mit einer Person, bei privilegierten Konten mit zweiter Person;
   ergänzt AN10.
 - 21.12.2026: PP-O2 entschieden (Kachel): Externe mit Selbstregistrierung sind von der Passkey-Pflicht ausgenommen.
+- 22.12.2026: PP-O1 – Varianten V1 bis V4 zur Passkey-Pflicht für Lernende mit Empfehlung V3 (Schalter je
+  Organisation, nur mit Gerät oder Schlüssel der Schule) und Regeln PL1–PL13 als Vorschlag in §3e (#300); Entscheid offen.
+  Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet).
