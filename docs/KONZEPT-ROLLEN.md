@@ -465,8 +465,8 @@ Einträgen je Person. E33 schliesst ein lückenloses Verhaltensprotokoll aber au
 
 Der `privacy-reviewer` hielt das Zusammenfassen für vertretbar, empfahl aber, es auf die Rechte fachlicher
 Plattformrollen (RO13) zu beschränken. Der Entscheid fiel in Kenntnis davon auf alle fachlichen Plattformrechte: Sonst
-hielte schon das Öffnen eines Begriffs durch die Redaktion weiter jedes Mal einen Eintrag fest. Offen: Prüfungen nur für
-die Anzeige vom Zugriff trennen (EduKSX-Core #431); Schutz des Zwischenspeichers der Zähler vor dem Produktivbetrieb.
+hielte schon das Öffnen eines Begriffs durch die Redaktion weiter jedes Mal einen Eintrag fest. Prüfungen nur für
+die Anzeige sind vom Zugriff getrennt (EduKSX-Core #431). Offen: Schutz des Zwischenspeichers der Zähler vor dem Produktivbetrieb.
 
 ### 8g. Anmeldungen über Ident im Protokoll der Schule (RO24, BESCHLOSSEN 22.12.2026 – #322, EduKSX-Core #428)
 
@@ -485,7 +485,7 @@ lesen (§8d). Entschieden per Kachel am 22.12.2026: «Schule eintragen, Rest ohn
 | AI6 | Bestehende Einträge | Sie bleiben unverändert, weil das Protokoll verkettet ist (DB-Standard A7a). Ältere Anmeldungen bleiben also bei der Plattform und laufen dort ab; ein Halt der Schule erfasst sie auch später nicht | Im Test (EduKSX-Core #428) |
 | AI7 | Missbrauch über Schulen hinweg | Die Plattform sieht erfolgreiche Anmeldungen mit bekannter Organisation nicht mehr. Entschieden am 22.12.2026 (Kachel): kein Ersatz im Modul; auffällige Anmeldungen über Schulen hinweg erkennt der Anmeldedienst, über den alle gehen. Fehlgeschlagene Anmeldungen im Modul tragen kein Konto und eignen sich dafür nur beschränkt. Zweck, Grundlage, Umfang und Frist einer Erkennung in Ident sind im Konzept von Ident festzulegen; bis dahin besteht eine Lücke (Restrisiko in der Folgenabschätzung) | Offen (EduKSX-Ident #141) |
 | AI8 | Gelöschte Organisation | Betrifft alle Einträge der Schule, auch Bekanntgaben. Entschieden am 22.12.2026 (Kachel): Vor der Löschung bestimmt die Schule schriftlich, ob sie bzw. ihre Rechtsnachfolge die Einträge erhält oder ob sie gelöscht werden; laufende Halte werden vorher geklärt. Ohne Weisung bleiben die Einträge bis zum Ablauf der Frist (E40): niemand liest sie in der Liste, niemand exportiert sie. Möglich sind dann nur, als ausdrückliche Ausnahme zu PP3, die Auskunft an eine betroffene Person und die Herausgabe an die Rechtsnachfolge, durch die Rolle «Informationssicherheit der Plattform» (§8d), zu zweit und mit Zweck und Geschäftsnummer | Offen (EduKSX-Core #437); Aufbewahrung nach dem Ende des Auftrags ZU PRÜFEN (#22) |
-| AI9 | Auskunft aus zwei Protokollen | Einträge einer Person können bei der Schule und bei der Plattform liegen. Entschieden am 22.12.2026 (Kachel, EduKSX-Core #434): Die Schule gibt der Person Auskunft und holt beim Plattformbetrieb den Teil ohne Organisation. Einträge anderer Schulen sieht sie nie; die Auskunft weist darauf hin | Offen (EduKSX-Core #434); ZU PRÜFEN (#22) |
+| AI9 | Auskunft aus zwei Protokollen | Einträge einer Person können bei der Schule und bei der Plattform liegen. Entschieden am 22.12.2026 (Kachel, EduKSX-Core #434): Die Schule gibt der Person Auskunft und holt beim Plattformbetrieb den Teil ohne Organisation. Einträge anderer Schulen sieht sie nie; die Auskunft weist darauf hin | Im Test (EduKSX-Core #434); ZU PRÜFEN (#22) |
 
 ### 8h. Lokale Zuweisungen und Zuweisungen aus Ident nebeneinander (RO25, BESCHLOSSEN 22.12.2026 – #325, EduKSX-Core #442)
 

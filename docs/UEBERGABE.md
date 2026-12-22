@@ -17,17 +17,17 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| RO24, AI1 bis AI6 | Entschieden per Kachel am 22.12.2026: «Schule eintragen, Rest ohne Halt». KONZEPT-ROLLEN §8g, §8a, §8d | Umsetzung EduKSX-Core #428 (PR 433) | Im Test |
+| RO24, AI1 bis AI6 | Entschieden per Kachel am 22.12.2026: «Schule eintragen, Rest ohne Halt». KONZEPT-ROLLEN §8g, §8a, §8d | Konzept abgehakt, #322 am 22.12.2026 geschlossen; Umsetzung EduKSX-Core #428 (PR 433 gemergt) dort im Test | 🟢 Erledigt |
 | AI7 Missbrauch über Schulen hinweg, AI8 gelöschte Organisation | Entschieden per Kachel am 22.12.2026, wie vorgeschlagen (§8g) | EduKSX-Ident #141, EduKSX-Core #437 (`triage`) | Offen |
-| AI9 Auskunft aus zwei Protokollen, AI3 Zweck beim Lesen | AI9 entschieden per Kachel: Die Schule gibt Auskunft, der Betrieb liefert zu | EduKSX-Core #434, EduKSX-Core #436 (`triage`) | Offen |
+| AI9 Auskunft aus zwei Protokollen, AI3 Zweck beim Lesen | AI9 entschieden per Kachel: Die Schule gibt Auskunft, der Betrieb liefert zu | EduKSX-Core #434 umgesetzt (PR 440, dort im Test); EduKSX-Core #436 (`triage`) | Offen |
 | Prüfung Datenschutz | `privacy-reviewer` am 22.12.2026: «mit Auflagen», eingearbeitet; `docs/DATENSCHUTZ.md` §3 | Fragen an die Fachperson (#22) | Offen |
 
 ## Nachtrag 22.12.2026 (7): Menge des Sicherheitsprotokolls bei Plattformrechten (#321)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| RO23 | Entschieden per Kachel am 22.12.2026: «Alle fachlichen Plattformrechte». KONZEPT-ROLLEN §8f | Umsetzung EduKSX-Core #379 (PR 432) | Im Test |
-| Anzeigeprüfungen | – | EduKSX-Core #431 (`triage`) | Offen |
+| RO23 | Entschieden per Kachel am 22.12.2026: «Alle fachlichen Plattformrechte». KONZEPT-ROLLEN §8f | Konzept abgehakt, #321 am 22.12.2026 geschlossen; Umsetzung EduKSX-Core #379 (PR 432 gemergt) dort im Test | 🟢 Erledigt |
+| Anzeigeprüfungen | EduKSX-Core #431 umgesetzt (PR 438, `AccessGates::shows()`) | Module stellen um: EduKSX-Glossary #804, EduKSX-Registry #437 (`triage`) | Im Test |
 
 ## Nachtrag 22.12.2026 (6): Ident erfährt den Stand der Durchsetzung je Modul (#311)
 
