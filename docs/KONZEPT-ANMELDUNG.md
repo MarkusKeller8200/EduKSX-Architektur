@@ -7,7 +7,8 @@ seit 21.12.2026 (#283), AN14 (Passkey-Pflicht für Lernende, §3e) seit 22.12.20
 22.12.2026 (#307): Im Modus mit Ident setzt das Modul die Pflicht durch, Ident belegt. Das Merkmal dazu im Token
 regeln PM1 bis PM8, entschieden am 22.12.2026 (Kacheln, #309). Wie Ident den Stand der Durchsetzung je Modul
 erfährt, regeln PD1 bis PD12, entschieden am 22.12.2026 (Kacheln, #311). AN16 (höchstens eine Verknüpfung je Konto und
-Aussteller, §4a) seit 23.12.2026 (#336).
+Aussteller, §4a) seit 23.12.2026 (#336), AN17 (Organisation einer Anmeldung über Ident, §4b) seit 23.12.2026 (#335);
+OA3 ist offen.
 
 Ändert [Plattform S1 und §6](KONZEPT-PLATTFORM.md) («Anmeldung nur über Ident» → lokales Login als Standard, Ident
 optional) und verallgemeinert [Selbst-Hosting SH-E1](KONZEPT-SELBSTHOSTING.md). Grundlage ist die erprobte Anmeldung im
@@ -424,6 +425,23 @@ möglich; das Konzept nannte keine Höchstzahl.
 | VK11 | Handlungen aus der Zeit davor | Bestehende Einträge im Sicherheitsprotokoll bleiben unverändert. Je betroffenes Konto hält ein neuer Eintrag den Zeitraum fest, in dem Handlungen nicht eindeutig einer Person zuzuordnen sind; nachträglich zugeschrieben wird nichts. Die Auskunft an eine betroffene Person nennt diesen Umstand, ohne Angaben zur anderen Identität | Offen |
 | VK12 | Aufteilung Core und Modul | Der Core stellt das Lösen als eine Funktion bereit: Bestätigung prüfen, Sitzungen und Token beenden, protokollieren. Das Modul liefert die Seite und beantwortet, ob ein anderer Anmeldeweg bleibt (`AccountResolver`). Bietet ein Aussteller keinen Back-Channel-Logout, beendet der Core die Sitzungen, die das Modul ihm nennt | Offen |
 
+### 4b. Organisation einer Anmeldung über Ident (AN17, BESCHLOSSEN 23.12.2026 – #335; OA3 OFFEN)
+
+Ein Token von Ident trägt Rollen für genau eine Organisation (KONZEPT-PLATTFORM, Claim `eduksx_roles`). Das Konzept
+sagte bisher nicht, woran Ident diese Organisation erkennt. Wer im selben Modul bei mehreren Organisationen Rollen hat,
+erhielt deshalb keine Rollen oder wurde abgewiesen, wenn das Modul die Organisation fest vorgibt (EduKSX-Core #439).
+
+| Nr. | Regel | Inhalt | Status |
+| --- | --- | --- | --- |
+| OA1 | Grundsatz | Ident bestimmt die Organisation einer Anmeldung. Nennt ein Modul eine erwartete Organisation, ist das eine Auswahl und nie eine Berechtigung: Rollen stellt Ident nur aus, wenn die Person in dieser Organisation für dieses Modul Zuweisungen hat. §4b gilt für Personen; für Dienste gelten KONZEPT-ROLLEN DT1 und DT3 | Offen |
+| OA2 | Eine Installation je Organisation (z. B. Registry) | Jede Installation hat in Ident eine eigene Anwendung je Organisation und Modul. Ident erkennt die Organisation an der Anwendung. Die Zuordnung von Anwendung zu Organisation liegt fest in Ident, kommt nie vom Aufrufer und wird nur vom Betrieb mit zweiter Person geändert, protokolliert. Eine Anwendung und ihr Geheimnis dienen nie zwei Organisationen | Offen |
+| OA3 | Mehrere Organisationen je Installation (z. B. Glossary) | **OFFEN.** Vorgesehen ist, die Anmeldung über die Organisationsauswahl des Identitätsanbieters auf eine Organisation einzuschränken; gelingt das in der Erprobung auf test nicht verlässlich, wählt die Person die Organisation in Ident. Eine Anwendung je Organisation scheidet hier aus: Jede neue Schule bräuchte eine eigene Anwendung samt Geheimnis in derselben Installation. Ein Hinweis an den Anbieter enthält nur die Kennung der Organisation, keine Angabe zur Person. Bis zum Entscheid gilt OA4; das Modul bietet keine eigene Auswahl und keinen lokalen Rückfall an (KONZEPT-ROLLEN MX5), und betroffene Personen werden vor dem Anschluss informiert | Offen |
+| OA4 | Organisation nicht bestimmbar | Ident stellt nie ein Token ohne Rollen aus, als wäre alles in Ordnung, und rät nie eine Organisation, auch nicht «die erste». Geben weder die Anwendung (OA2) noch das Modul eine Organisation vor und hat die Person für dieses Modul nur in einer Organisation Zuweisungen, gilt diese; gesperrte Organisationen zählen nicht (MX13). Ist eine Organisation vorgegeben und hat die Person dort keine Zuweisung, stellt Ident kein Token aus, auch wenn sie anderswo eine hat. In allen übrigen Fällen wählt die Person, wo Ident eine Auswahl bietet, oder die Anmeldung endet mit einer Meldung. Einen Rückfall auf lokale Zuweisungen gibt es nicht (MX2) | Offen |
+| OA5 | Prüfung im Modul | Das Modul prüft, dass die Organisation im Token der erwarteten entspricht, und weist sonst ab; es übernimmt nie Rollen für eine andere Organisation als die der Sitzung. Bei einer Installation je Organisation ist die erwartete Organisation in der Installation eigenständig hinterlegt und nie aus Token oder Anwendung abgeleitet | Offen |
+| OA6 | Wechsel der Organisation | Wer an zwei Organisationen Rollen hat, wechselt nur über eine neue Anmeldung mit neuem Token; die bisherige Sitzung im Modul endet dabei. Eine Erneuerung des Tokens ändert die Organisation nie; weicht sie ab, endet die Sitzung. Ein Token trägt weiterhin genau eine Organisation, Rechte aus zwei Organisationen vereinigen sich nie (für Sperren gilt KONZEPT-ROLLEN MX13 unverändert) | Offen |
+| OA7 | Datenminimierung | Eine Auswahl in Ident zeigt der Person nur ihre eigenen Organisationen mit Zuweisung für dieses Modul. Rollen nennt das Token nur für die eine Organisation. **ZU PRÜFEN:** Der Claim `eduksx_orgs` ist heute die Auswahlliste aller bestätigten Organisationen der Person (KONZEPT-PLATTFORM, #195); ob er für Personen auf die Organisation des Tokens beschränkt wird, wie für Dienste (DT1), ist mit OA3 zu entscheiden | Offen |
+| OA8 | Meldung und Protokoll | Die Meldung an die Person lautet in allen Fällen nach OA4 und OA5 gleich, nennt keine Organisationen und verweist nur auf die Stelle der Installation. Die abgewiesene Anmeldung steht im Sicherheitsprotokoll des Moduls, ohne Kennung aus Ident, ohne Token und ohne die abweichende Organisation (wie MX16; Felder und Aufbewahrung wie AN6). Ident protokolliert nach eigenen Regeln | Offen |
+
 ## 5. Umsetzung
 
 - Baustein **«Anmeldung»** in `eduksx/core` (Core-Fahrplan, neu: nächste Minor nach 0.2; Quelle Glossary): lokale
@@ -466,6 +484,7 @@ möglich; das Konzept nannte keine Höchstzahl.
 | AN14 | Passkey-Pflicht für Lernende | Die Schule schaltet die Pflicht je Organisation oder Gruppe ein (`auth.passkey_required_students`, ab Werk aus), nur mit Gerät oder Schlüssel der Schule; Regeln PL1–PL13 (§3e). Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, kein Passwort als Rückfall. Schliesst PP-O1; ergänzt §3 (Zeilen «Pflicht zum zweiten Faktor» und «Zurücksetzen»), PK7, ZF5 und PP1 | BESCHLOSSEN 22.12.2026 (Kacheln, #300); PL-O3 und PL-O5 ZU PRÜFEN, PL-O4 OFFEN |
 | AN15 | Rollen je Sitzung mit Ident | Über Ident angemeldet gelten nur Rollen aus dem Token, lokal angemeldet nur lokale Zuweisungen; ein verknüpftes Konto hat lokal nur Grundrechte. Externe mit gekennzeichneter fachlicher Rolle melden sich in `mixed` weiter lokal an, mit zweitem Faktor (KONZEPT-ROLLEN §8h, RO25) | BESCHLOSSEN 22.12.2026 (Kacheln, EduKSX-Glossary #185 und #325); Fristen ZU PRÜFEN |
 | AN16 | Verknüpfung je Konto und Aussteller | Höchstens eine Identität je Konto und Aussteller, von der Datenbank erzwungen; Wechsel nur über Lösen und neu Verknüpfen; bestehende mehrfache Verknüpfungen löst nie das Modul von sich aus auf (§4a, VK1–VK12) | BESCHLOSSEN 23.12.2026 (Kachel, #336) |
+| AN17 | Organisation einer Anmeldung über Ident | Ident bestimmt die Organisation, der Wunsch des Moduls ist nur eine Auswahl. Eine Installation je Organisation: eigene Anwendung je Organisation und Modul. Nie ein Token ohne Rollen und nie raten; Wechsel nur über neue Anmeldung (§4b, OA1–OA8) | BESCHLOSSEN 23.12.2026 (Kachel, #335); OA3 (mehrere Organisationen je Installation) OFFEN bis zur Erprobung, Inhalt von `eduksx_orgs` (OA7) ZU PRÜFEN |
 
 ## 7. Quellen
 
@@ -512,3 +531,4 @@ möglich; das Konzept nannte keine Höchstzahl.
 - 22.12.2026: AN15 (Kacheln, #325): Rollen je Sitzung mit Ident; Verweis in §2 auf KONZEPT-ROLLEN §8h.
 - 22.12.2026: FA2 ergänzt (Kachel, #329): Der eigene Faktor des Moduls ist die Mindestregel; ein Modul darf ohne belegten Faktor abweisen.
 - 23.12.2026: AN16 (Kachel, #336): höchstens eine Verknüpfung je Konto und Aussteller, neuer §4a (VK1 bis VK12), geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet); Umsetzung EduKSX-Core #453.
+- 23.12.2026: AN17 (Kachel, #335): Organisation einer Anmeldung über Ident, neuer §4b (OA1 bis OA8), geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet; Inhalt von `eduksx_orgs` ZU PRÜFEN); OA3 offen bis zur Erprobung auf test.

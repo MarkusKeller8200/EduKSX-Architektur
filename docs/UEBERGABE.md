@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (13): Organisation einer Anmeldung über Ident (#335)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| AN17, OA1, OA2, OA4 bis OA8 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §4b; Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung in EduKSX-Ident und in der Registry (Issues dort folgen) | Im Test |
+| OA3, mehrere Organisationen je Installation (Glossary) | Wege beschrieben | Erprobung auf test durch EduKSX-Ident, danach Entscheid per Kachel; dabei auch den Inhalt von `eduksx_orgs` (OA7) entscheiden | Offen |
+
 ## Nachtrag 23.12.2026 (12): Eine Verknüpfung je Konto und Aussteller (#336)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
