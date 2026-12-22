@@ -239,7 +239,7 @@ Regeln beschreiben V3.
 | Nr. | Punkt | Vorschlag | Status |
 | --- | --- | --- | --- |
 | PL-O1 | Variante | **Entschieden am 22.12.2026 (Kachel):** V3, die Schule schaltet die Pflicht ein | Erledigt 🟢 |
-| PL-O2 | Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, ohne Link (PL9, Abweichung von PP6) | zulassen, mit dem Ausgleich nach PL9 (Kachel vom 22.12.2026) | Offen |
+| PL-O2 | Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, ohne Link (PL9, Abweichung von PP6) | **Entschieden am 22.12.2026 (Kachel):** zugelassen wie in PL9, eine Lehrperson der Klasse genügt | Erledigt 🟢 |
 | PL-O3 | Recht: Urteilsfähigkeit und Volljährigkeit (RO22 c), Biometrie bei Kindern, Unentgeltlichkeit der Volksschule bei Geräten und Schlüsseln | Fachperson (#22) | ZU PRÜFEN |
 | PL-O4 | Lernende ohne Pflicht: Passwortlänge von 15 Zeichen (§3) für jüngere Kinder; Zurücksetzen des Passworts durch die Lehrperson | eigener Entscheid zu §3; bis dahin gilt §3 | Offen |
 | PL-O5 | Passkeys in verwalteten Schulkonten der Anbieter (Apple, Google, Microsoft) für Minderjährige, an persönlichen und geteilten Geräten | prüfen zusammen mit PP-O4 (EduKSX-Ident #118), mit Erprobung an einem Schulgerät | ZU PRÜFEN |
@@ -377,3 +377,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   Organisation, nur mit Gerät oder Schlüssel der Schule) und Regeln PL1–PL13 als Vorschlag in §3e (#300); Entscheid offen.
   Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet).
 - 22.12.2026: PL-O1 entschieden (Kachel): Variante V3, die Schule schaltet die Pflicht für Lernende ein.
+- 22.12.2026: PL-O2 entschieden (Kachel): Die Lehrperson setzt am Gerät der lernenden Person zurück, ohne Link (PL9).
