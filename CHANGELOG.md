@@ -15,7 +15,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
-- Workflow `codeql-erweitert.yml` auf den Stand des Blueprints 0.15.0 gebracht (Sparregeln, #298).
+- Workflow `codeql-erweitert.yml` mit dem Stand des Blueprints 0.15.0 zusammengeführt (Sparregeln); die neuere
+  CodeQL-Action 4.39.7 bleibt, die Datei steht dafür vorerst in `[aktualisieren] eigene_dateien` (#298).
 
 ## [0.6.0] – 2026-12-22
 

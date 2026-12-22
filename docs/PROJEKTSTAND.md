@@ -3,7 +3,7 @@
 > Stand 22.12.2026 (Nachtrag 17): Zwei Konzeptentwürfe, beide durch den `privacy-reviewer` geprüft («unbedenklich mit
 > Auflagen», eingearbeitet) und noch nicht entschieden: Passkey-Pflicht für Lernende (KONZEPT-ANMELDUNG §3e, #300;
 > Varianten V1–V4, Empfehlung V3, PL1–PL13) und «Eigene KI-Werkzeuge absichern» (KONZEPT-KI-WERKZEUGE, #286; T1–T12,
-> KW1–KW17). `codeql-erweitert.yml` entspricht wieder dem Blueprint (#298).
+> KW1–KW17). `codeql-erweitert.yml` ist mit dem Blueprint zusammengeführt und steht vorerst in `eigene_dateien` (#298).
 >
 > Stand 22.12.2026 (Nachtrag 16): Release 0.6.0 «Konzept-Nachführung». Alle Issues des Meilensteins sind geschlossen;
 > die Umsetzung läuft in den Modulen (EduKSX-Core #391, #397). #285 (externer Sicherheitstest) liegt im Meilenstein
