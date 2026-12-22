@@ -1,7 +1,8 @@
 # Konzept: Eigene KI-Werkzeuge absichern – Agenten, MCP, KI-Recherche (#286)
 
 Stand: 22.12.2026 (Meilenstein «Verbesserungen») · Verantwortlich: Markus Keller · Status: **IN ARBEIT** – die Regeln
-KW1 bis KW17 sind **BESCHLOSSEN** (Kachel vom 22.12.2026, KW-E1); die Umsetzung läuft über die Folge-Issues.
+KW1 bis KW17 sind **BESCHLOSSEN** (Kachel vom 22.12.2026, KW-E1), ebenso der Weg für die geschützten Pfade (KW-E2)
+und der Ort der Werkzeugliste (KW-E3); die Umsetzung läuft über die Folge-Issues.
 
 Anlass: Massnahme M13 aus dem Massnahmenplan «Schutz vor KI-gestützten Angriffen» vom 20.12.2026. Die Plattform wird
 mit KI-Agenten entwickelt und enthält selbst KI-Funktionen. 2025 und 2026 wurden Projekte über Anweisungen angegriffen,
@@ -81,10 +82,10 @@ Ergebnis prüft.
 | Nr. | Regel | Status |
 | --- | --- | --- |
 | KW4 | **Kleinste Rechte:** Ein Agent arbeitet mit einem kurzlebigen Token, das nur die nötigen Repositorys und Rechte umfasst. Er hat keinen Zugang zu Secrets des Repositorys, zu Produktionssystemen, zu Paketregistern und zu Verwaltungs-Tokens. Er schreibt nur auf einen eigenen Branch und öffnet Pull Requests als Entwurf. Auf dem eigenen Gerät läuft ein Agent getrennt von Betriebskonten ([KONZEPT-ANMELDUNG PP14](KONZEPT-ANMELDUNG.md)), Schlüsseln und Browser-Sitzungen. | Offen |
-| KW5 | **Geschützte Pfade:** Änderungen an Workflows (`.github/workflows/`), an den Blueprint-Dateien, an `AGENTS.md`, `CLAUDE.md`, `.claude/`, an MCP- und Werkzeug-Einstellungen sowie an der Dependabot-Konfiguration gelangen nur auf den Hauptzweig, wenn die projektverantwortliche Person sie ausdrücklich geprüft hat. Der Pull Request zeigt solche Änderungen sichtbar an. Den technischen Weg legt der Blueprint fest (KW-E2). | Offen |
+| KW5 | **Geschützte Pfade:** Änderungen an Workflows (`.github/workflows/`), an den Blueprint-Dateien, an `AGENTS.md`, `CLAUDE.md`, `.claude/`, an MCP- und Werkzeug-Einstellungen sowie an der Dependabot-Konfiguration gelangen nur auf den Hauptzweig, wenn die projektverantwortliche Person sie ausdrücklich geprüft hat. Der Pull Request zeigt solche Änderungen sichtbar an. Technischer Weg (KW-E2, Entscheid vom 22.12.2026): eine Pflichtprüfung, die Änderungen an geschützten Pfaden im Pull Request ausweist und erst nach ausdrücklicher Bestätigung grün wird; der Blueprint liefert sie. **Vorerst** ist diese Prüfung ab Werk ganz ausgeschaltet und je Repository einschaltbar (Wunsch der projektverantwortlichen Person vom 22.12.2026, Grund: Mehraufwand bei jedem solchen Pull Request); mit einem echten Pull Request ist sie noch nicht erprobt. Bis zum Einschalten weist nur die Regel in `AGENTS.md` solche Änderungen aus: Der Agent nennt die geschützten Dateien vor dem Merge einzeln. Das ist eine Zusage des Agenten, keine technische Sperre; KW9 trägt die Regel bis dahin allein: Die projektverantwortliche Person mergt selbst und sieht die geänderten Dateien vorher durch. | Offen |
 | KW6 | **KI in Workflows:** Ein Lauf mit Modellaufruf startet nur von Hand oder durch die projektverantwortliche Person, nie durch ein Issue, einen Kommentar oder einen Pull Request von Dritten. Er hat nur die nötigen `permissions`, schreibt nur in festgelegte Pfade, liefert sein Ergebnis als Pull Request und kennt ausser dem Schlüssel für das Modell keine Geheimnisse. Actions sind auf den Commit gepinnt. Laufzeit und Kosten sind begrenzt. | Offen |
 | KW7 | **Pakete:** Ein Agent fügt keine Abhängigkeit hinzu, die nicht in einem freigegebenen Issue steht (Lizenz und Pflege geprüft, Eintrag in `docs/third-party.json`). Er prüft, dass es das Paket unter diesem Namen gibt und dass es gepflegt ist. Installationsskripte von Paketen laufen in der Agenten-Umgebung nur, wo es nötig ist. Neue Versionen warten die Karenzzeit von Dependabot ab. | Offen |
-| KW8 | **Werkzeuge Dritter:** MCP-Server und Erweiterungen in Agenten-Sitzungen stammen aus einer kurzen, bewusst gewählten Liste, mit fester Version. Ein Werkzeug mit Zugriff auf Produktion oder auf Personendaten gehört nicht in eine Entwicklungssitzung. | Offen |
+| KW8 | **Werkzeuge Dritter:** MCP-Server und Erweiterungen in Agenten-Sitzungen stammen aus einer kurzen, bewusst gewählten Liste, mit fester Version. Die Grundliste führt der Blueprint für alle Repositorys; ein Repository ergänzt eigene Werkzeuge mit Version und Begründung (KW-E3, Entscheid vom 22.12.2026). Ein Werkzeug mit Zugriff auf Produktion oder auf Personendaten gehört nicht in eine Entwicklungssitzung. | Offen |
 | KW9 | **Prüfung durch den Menschen:** Vor dem Merge sieht die projektverantwortliche Person, welche Dateien sich ändern. Unerwartete Änderungen ausserhalb des Auftrags sind ein Grund, nicht zu mergen. Eine zweite, unabhängige Prüfung durch einen Agenten ersetzt das nicht. | Offen |
 | KW15 | **Gedächtnis und Übergaben** sind Daten für spätere Sitzungen. Sie enthalten keine Geheimnisse und keine Personendaten. Ein Eintrag, der aus fremdem Inhalt stammt, wird nicht als Regel übernommen; eine neue Regel braucht die Bestätigung der projektverantwortlichen Person. | Offen |
 | KW17 | **Anbieter:** Für jeden Anbieter eines Modells oder Agenten in G1, G2 und G4 sind festgehalten: Vertrag, Datenstandort, Ausschluss des Trainings mit den Inhalten sowie Frist und Löschung von Sitzungen, Prompts und Protokollen. | Offen |
@@ -123,8 +124,8 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 | Nr. | Frage | Optionen | Entscheid | Status |
 | --- | --- | --- | --- | --- |
 | KW-E1 | Gelten KW1 bis KW17 als Vorgabe für alle Repositorys? | ja / mit Änderungen / nein | ja, alle 17 Regeln | BESCHLOSSEN 22.12.2026 (Kachel) |
-| KW-E2 | Technischer Weg für KW5 in einem Projekt mit einer verantwortlichen Person (wer einen Pull Request eröffnet, kann ihn auf GitHub nicht selbst freigeben) | A: CODEOWNERS mit Pflicht-Review und ein eigenes Konto für Agenten / B: Pflichtprüfung, die Änderungen an geschützten Pfaden im Pull Request ausweist und erst nach ausdrücklicher Bestätigung grün wird / C: nur Hinweis im Pull Request | Empfehlung B, zu entscheiden im Blueprint | OFFEN |
-| KW-E3 | Liste der zugelassenen Werkzeuge Dritter (KW8) | im Blueprint führen / je Repository | – | OFFEN |
+| KW-E2 | Technischer Weg für KW5 in einem Projekt mit einer verantwortlichen Person (wer einen Pull Request eröffnet, kann ihn auf GitHub nicht selbst freigeben) | A: CODEOWNERS mit Pflicht-Review und ein eigenes Konto für Agenten / B: Pflichtprüfung, die Änderungen an geschützten Pfaden im Pull Request ausweist und erst nach ausdrücklicher Bestätigung grün wird / C: nur Hinweis im Pull Request | **B** (wie empfohlen); Umsetzung im Blueprint (my-github-blueprint #219). Die Prüfung ist vorerst ab Werk aus und je Repository einschaltbar (22.12.2026, Mehraufwand); bis dahin nennt der Agent die geschützten Dateien vor dem Merge (Regel in `AGENTS.md`), was schwächer ist als C. Wann sie eingeschaltet wird, ist offen | BESCHLOSSEN 22.12.2026 (Kachel, #306); Einschalten Offen |
+| KW-E3 | Liste der zugelassenen Werkzeuge Dritter (KW8) | im Blueprint führen / je Repository / zentral, mit Zusätzen je Repository | **Zentral, mit Zusätzen je Repository:** Grundliste im Blueprint für alle; ein Repository ergänzt eigene Werkzeuge mit Version und Begründung. Umsetzung im Blueprint (my-github-blueprint #219) | BESCHLOSSEN 22.12.2026 (Kachel) |
 
 ## 7. Umsetzung
 
@@ -142,8 +143,9 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #286 | dieses Konzept | Im Test |
-| my-github-blueprint #219 (`triage`) | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
-| EduKSX-Glossary #776 (`triage`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
+| #306 | KW-E2 als entschieden eintragen (Weg B), dazu KW-E3 | Im Test |
+| my-github-blueprint #219 (`_1 bereit`) | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
+| EduKSX-Glossary #776 (`_1 bereit`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
 
 ## 9. Quellen
 
@@ -156,3 +158,8 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 - 22.12.2026: Angelegt als Entwurf (#286, Massnahme M13): Bedrohungsmodell T1–T11, Regeln KW1–KW17, offene Entscheide
   KW-E1 bis KW-E3. Geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet).
 - 22.12.2026: KW-E1 entschieden (Kachel): KW1 bis KW17 sind beschlossen. KW-E2 und KW-E3 bleiben offen (Blueprint).
+- 22.12.2026: KW-E2 entschieden (Kachel, #306): Weg B, Pflichtprüfung mit ausdrücklicher Bestätigung. KW-E3
+  entschieden (Kachel): Grundliste im Blueprint, Zusätze je Repository mit Version und Begründung. KW5 und KW8
+  nachgeführt.
+- 22.12.2026: Die Prüfung nach KW-E2 bleibt vorerst ab Werk ausgeschaltet (Wunsch der projektverantwortlichen
+  Person, Mehraufwand); bis dahin nennt der Agent geschützte Dateien vor dem Merge, KW9 gilt unverändert.

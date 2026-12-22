@@ -15,6 +15,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Passkey-Pflicht im Modus mit Ident (PP8, Entscheid vom 22.12.2026, Weg A): Das Modul setzt die Pflicht durch und
+  prüft `amr`, Ident liefert das Merkmal «unter der Pflicht»; das Passwort bleibt Rückfall (PP-O3). Ergebnis von PP-O4
+  und PL-O5 eingetragen, Belege je Anbieterart hinterlegt (`docs/KONZEPT-ANMELDUNG.md` §3d, §3e, §4;
+  `docs/KONZEPT-PLATTFORM.md` S1; #307).
+- KI-Werkzeuge: KW-E2 entschieden (Weg B, Pflichtprüfung mit ausdrücklicher Bestätigung für geschützte Pfade), KW-E3
+  entschieden (Grundliste der Werkzeuge im Blueprint, Zusätze je Repository) (`docs/KONZEPT-KI-WERKZEUGE.md`, #306).
 - Workflow `codeql-erweitert.yml` mit dem Stand des Blueprints 0.15.0 zusammengeführt (Sparregeln); die neuere
   CodeQL-Action 4.39.7 bleibt, die Datei steht dafür vorerst in `[aktualisieren] eigene_dateien` (#298).
 
