@@ -142,8 +142,8 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #286 | dieses Konzept | In Arbeit |
-| my-github-blueprint | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
-| EduKSX-Glossary | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
+| my-github-blueprint #219 (`triage`) | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
+| EduKSX-Glossary #776 (`triage`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
 
 ## 9. Quellen
 
