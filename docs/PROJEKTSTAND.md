@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 24): Klärungen aus der Registry entschieden (#329): MX19, MX20 (KONZEPT-ROLLEN §8h) und FA2
+> (KONZEPT-ANMELDUNG §4). Im Test.
+>
 > Stand 22.12.2026 (Nachtrag 23): RO25 entschieden (#325): lokale Zuweisungen und Zuweisungen aus Ident nebeneinander, je
 > Sitzung eine Quelle (KONZEPT-ROLLEN §8h, KONZEPT-ANMELDUNG AN15). Im Test; MX-O1 und MX-O2 entschieden. Umsetzung: EduKSX-Core #442.
 >

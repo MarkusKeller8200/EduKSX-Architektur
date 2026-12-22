@@ -538,6 +538,13 @@ höchstens 30 Tage zwei Register, für privilegierte Rechte nie.
 | MX-O1 | Welche lokalen Rollen dürfen Externe im Modus `mixed` halten (MX8)? | **Entschieden am 22.12.2026 (Kachel):** Grundrechte, gekennzeichnete fachliche Plattformrollen (Moderation) und Rollen in selbst gegründeten Organisationen; alles andere nur aus Ident. Eingearbeitet in MX8 | Erledigt 🟢 |
 | MX-O2 | Lokale Zuweisungen in Organisationen, die Ident führt (MX9) | **Entschieden am 22.12.2026 (Kachel):** keine neuen; privilegierte ruhen sofort, übrige 30 Tage nach der Zuordnung. Eingearbeitet in MX9 | Erledigt 🟢 |
 
+**Klärungen vom 22.12.2026 (#329, Anlass EduKSX-Registry #432; entschieden per Kachel):**
+
+| Nr. | Punkt | Festlegung | Status |
+| --- | --- | --- | --- |
+| MX19 | Vor der Zuordnung einer Organisation (MX9) | MX9 gilt ohne Ausnahme, auch für Konten Dritter in derselben Organisation (in der Registry die Konten der Primarschulgemeinden). Bevor jemand eine Organisation einer Organisation in Ident zuordnet, zeigt das Modul, welche lokalen Konten mit Rollen in dieser Organisation noch keinen Weg über Ident haben, und verlangt eine ausdrückliche Bestätigung. «Ohne Weg über Ident» heisst: nicht verknüpft. Die Liste sieht nur, wer zuordnen darf, mit zweitem Faktor; sie zeigt Name und Rollen und wird weder gespeichert noch exportiert. Zuordnung und Bestätigung stehen mit der Anzahl der betroffenen Konten, ohne Namen, im Sicherheitsprotokoll. Ein Modul, dessen Betrieb an solchen Konten hängt, ordnet erst zu, wenn sie über Ident laufen (EduKSX-Registry #433, EduKSX-Ident #37). Eine Ausnahme schüfe ein dauerhaftes zweites Register in einer Schule, die Ident führt | Offen (EduKSX-Core #442, EduKSX-Registry #432) |
+| MX20 | Zuordnung für Rollen mit Daten von Lernenden | Sieht die Schulverwaltung in einem Modul AHV-Nummer oder besondere Angaben von Lernenden, hängt die Modulrolle an der Funktionsrolle des Fachbereichs Lernende (`administration.pupils`) oder an einer enger zuständigen Funktionsrolle, nie an der allgemeinen Verwaltung (`administration.clerk`). Andere Funktionsrollen bleiben unberührt; Rechte auf geschützte und besonders schützenswerte Feldgruppen werden weiterhin ausdrücklich vergeben (§5). Die Beispiele im Core-Konzept, die `clerk` nennen, sind keine Vorlage für solche Module | Offen (EduKSX-Registry #432; Hinweis im Core-Konzept) |
+
 | Wo | Was | Status |
 | --- | --- | --- |
 | EduKSX-Core #442, Konzept | Core-Konzept nachführen (E59, «Mit und ohne Ident», neue Entscheide) | Offen |
@@ -594,7 +601,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO22 | Kontolöschung, Einstufung von `pupil` und `relation`, Zugang für Lernende | je Punkt wie empfohlen / strenger | nicht rückführbare Referenz nach der Löschung; dauerhaft besonders schützenswert; Lernende vorerst ohne eigenen Zugang (§8e) | BESCHLOSSEN 18.12.2026 (#235, aus EduKSX-Core #176); ZU PRÜFEN (#22) |
 | RO23 | Erlaubte Zugriffe mit fachlichen Plattformrechten im Protokoll | je Stunde zusammenfassen, alle fachlichen Rechte / nur Rechte der Moderation / nicht protokollieren / unverändert einzeln | je Stunde zusammenfassen, alle fachlichen Plattformrechte (§8f) | BESCHLOSSEN 22.12.2026 (#321); Umsetzung EduKSX-Core #379 |
 | RO24 | Anmeldungen über Ident und Halt der Schule | Schule eintragen, Rest ohne Halt / Einträge ohne Organisation ebenfalls anhalten / unverändert bei der Plattform | mit bekannter Organisation im Protokoll der Schule und vom Halt erfasst; ohne bekannte Organisation bei der Plattform, ohne Halt (§8g, AI1–AI9) | BESCHLOSSEN 22.12.2026 (#322, EduKSX-Core #428), AI7 bis AI9 am selben Tag; ZU PRÜFEN (#22); Umsetzung von AI7 bis AI9 offen |
-| RO25 | Lokale Zuweisungen neben Zuweisungen aus Ident (Modus `mixed`, Notfallkonten, Übergang) | eine Quelle je Sitzung / beide vereinigen / lokale Rollen enden mit Ident (P6 unverändert) | eine Quelle je Sitzung, verknüpfte Konten lokal nur mit Grundrechten, lokale Zuweisungen ruhen (§8h, MX1–MX18) | MX2, MX5, MX6 BESCHLOSSEN 22.12.2026 (Kachel, EduKSX-Glossary #185); MX8 und MX9 BESCHLOSSEN 22.12.2026 (Kacheln, MX-O1, MX-O2); übrige Punkte mit dem Merge freigegeben (#325); ZU PRÜFEN (#22) |
+| RO25 | Lokale Zuweisungen neben Zuweisungen aus Ident (Modus `mixed`, Notfallkonten, Übergang) | eine Quelle je Sitzung / beide vereinigen / lokale Rollen enden mit Ident (P6 unverändert) | eine Quelle je Sitzung, verknüpfte Konten lokal nur mit Grundrechten, lokale Zuweisungen ruhen (§8h, MX1–MX20) | MX2, MX5, MX6 BESCHLOSSEN 22.12.2026 (Kachel, EduKSX-Glossary #185); MX8 und MX9 BESCHLOSSEN 22.12.2026 (Kacheln, MX-O1, MX-O2); übrige Punkte mit dem Merge freigegeben (#325); ZU PRÜFEN (#22) |
 
 ## 11. Verlauf
 
@@ -618,3 +625,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 22.12.2026: RO24 – Anmeldungen über Ident mit bekannter Organisation gehören zum Protokoll der Schule und fallen unter ihren Halt (§8g, §8a, §8d, #322, EduKSX-Core #428).
 - 22.12.2026: RO25 – lokale Zuweisungen und Zuweisungen aus Ident nebeneinander: eine Quelle je Sitzung, Ruhen, Notfallkonten, Sperrstand je Quelle; P6 eingegrenzt (§8h, §8, #325, EduKSX-Core #442).
 - 22.12.2026: SG8 entschieden (Kachel, #325): Selbstgründung bleibt mit Ident; die Organisation bleibt lokal bis zur Zuordnung von Hand (§8b, §8h).
+- 22.12.2026: MX19 und MX20 (Kachel, #329): Prüfung vor der Zuordnung einer Organisation ohne Ausnahme zu MX9; Rollen mit Daten von Lernenden über `administration.pupils` (§8h).

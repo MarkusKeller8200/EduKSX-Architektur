@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- MX19, MX20 und Ergänzung zu FA2, entschieden am 22.12.2026 (Kachel): keine Ausnahme zu MX9, dafür eine Prüfung vor der
+  Zuordnung einer Organisation; Rollen mit Daten von Lernenden über `administration.pupils`; ein Modul darf eine Anmeldung
+  ohne belegten Faktor abweisen (`docs/KONZEPT-ROLLEN.md` §8h, `docs/KONZEPT-ANMELDUNG.md` §4, #329).
 - SG8, entschieden am 22.12.2026 (Kachel): Die Selbstgründung einer Organisation bleibt auch mit Ident; sie bleibt lokal,
   bis jemand sie von Hand einer Organisation in Ident zuordnet (`docs/KONZEPT-ROLLEN.md` §8b, §8h, #325).
 - RO25 und AN15, entschieden am 22.12.2026 (Kacheln): lokale Zuweisungen und Zuweisungen aus Ident nebeneinander. Je Sitzung gilt
