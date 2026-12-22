@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (15): Gestaltung der Anmeldeseite je Schule (#343)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| I16, GS1 bis GS11 | Entschieden per Kachel am 23.12.2026 («Logo und eigene Farben»), eingetragen in KONZEPT-IDENT §3a; Datenschutz geprüft, Auflagen eingearbeitet | Erprobung auf test, wann der Anbieter die Gestaltung einer Organisation zeigt (GS3); Umsetzung in EduKSX-Ident und im Betrieb | Im Test |
+
 ## Nachtrag 23.12.2026 (14): Abmelden beim Anbieter ohne Rückfrage (#340)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

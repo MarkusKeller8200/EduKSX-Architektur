@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 30): I16 entschieden (#343): Name, Logo und Farben je Schule auf der Anmeldeseite von Ident
+> (KONZEPT-IDENT §3a, GS1 bis GS11). Im Test; Erprobung auf test ZU PRÜFEN.
+>
 > Stand 23.12.2026 (Nachtrag 29): AN18 entschieden (#340): Abmelden beim Anbieter ohne Rückfrage, ID-Token bis zum
 > Abmelden verschlüsselt aufbewahrt (KONZEPT-ANMELDUNG §4c, AB1 bis AB11). Im Test; Erprobung auf test ZU PRÜFEN.
 >
