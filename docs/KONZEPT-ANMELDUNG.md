@@ -1,12 +1,13 @@
 # Konzept: Anmeldung – lokales Login als Standard, föderiert optional (0.4.0, #71 W11)
 
-Stand: 22.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
+Stand: 23.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 22.11.2026 (Entscheid W11 der
 [Gesamtprüfung](GESAMTPRUEFUNG-0.4.0.md)); die Werte aus AN5 sind seit 26.11.2026 beschlossen, AN6 seit
 17.12.2026, AN7 bis AN11 seit 18.12.2026 (Kacheln zum Plan «Anmeldung Stufe 2», #270), AN13 (Passkey-Pflicht, §3d)
 seit 21.12.2026 (#283), AN14 (Passkey-Pflicht für Lernende, §3e) seit 22.12.2026 (#300); Nachtrag zu PP8 vom
 22.12.2026 (#307): Im Modus mit Ident setzt das Modul die Pflicht durch, Ident belegt. Das Merkmal dazu im Token
 regeln PM1 bis PM8, entschieden am 22.12.2026 (Kacheln, #309). Wie Ident den Stand der Durchsetzung je Modul
-erfährt, regeln PD1 bis PD12, entschieden am 22.12.2026 (Kacheln, #311).
+erfährt, regeln PD1 bis PD12, entschieden am 22.12.2026 (Kacheln, #311). AN16 (höchstens eine Verknüpfung je Konto und
+Aussteller, §4a) seit 23.12.2026 (#336).
 
 Ändert [Plattform S1 und §6](KONZEPT-PLATTFORM.md) («Anmeldung nur über Ident» → lokales Login als Standard, Ident
 optional) und verallgemeinert [Selbst-Hosting SH-E1](KONZEPT-SELBSTHOSTING.md). Grundlage ist die erprobte Anmeldung im
@@ -43,7 +44,7 @@ verknüpft sind. Der Modus `local` mit Ident als Anbieter ist danach auf 30 Tage
    verknüpft. Ohne diesen Nachweis lässt sich der Modus nicht umschalten – Schutz vor Aussperren.
 3. Ab dem Umschalten ist das lokale Login für normale Konten **gesperrt** (nicht gelöscht). Bestehende Konten werden bei
    der nächsten Anmeldung verknüpft: zuerst über den Anbieter, dann einmalig mit dem lokalen Passwort bestätigt (bei Konten unter der Passkey-Pflicht mit dem Passkey, §3d PP8);
-   Schlüssel ist `issuer` + `subject` (DB B4).
+   Schlüssel ist `issuer` + `subject` (DB B4); je Konto und Aussteller gibt es höchstens eine Verknüpfung (§4a).
 4. Nach einer Übergangsfrist von **30 Tagen** (BESCHLOSSEN 26.11.2026, AN5; Einstellung) werden nicht verknüpfte Konten deaktiviert und die
    Admin benachrichtigt.
 5. Zurück auf `local` jederzeit durch eine Admin mit frischem zweitem Faktor; protokolliert.
@@ -343,6 +344,7 @@ Regeln beschreiben V3. V1, V2 und V4 sind damit nicht gewählt.
 
 - OIDC, Authorization Code mit PKCE, Prüfung von `state`, `nonce`, Signatur, Aussteller, Audience, Ablauf und Redirect-URI.
 - Schlüssel des Kontos: `issuer` + `subject`; für Entra ergänzend `tid`/`oid`. Eine gleiche E-Mail-Adresse allein verknüpft nie.
+  Ein Konto ist je Aussteller mit höchstens einer Identität verknüpft (§4a, AN16).
 - Einen zweiten Faktor des Anbieters erkennt das Modul nur an, wenn `acr`/`amr` ihn belegen und die Anerkennung für diesen Anbieter freigegeben ist; sonst verlangt das Modul seinen eigenen (Ausnahme: Abweisen nach FA2).
 - **Ident** liefert zusätzlich Organisationen und Rollen (Claims S1); **Entra/Google** liefern nur die Identität – Rollen vergibt das Modul (bzw. Zuordnung über Gruppen oder Domäne).
 - Abmelden: RP-initiated Logout; Back-Channel-Logout, wo der Anbieter ihn bietet (Ident: ja). Die Sitzung im Modul
@@ -401,6 +403,27 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   Benutzerverwaltung): feste Feldliste je Ereignis; nie Adresse, Hash, Kennung des Passkeys, Benutzerkennung,
   Bezeichnung, Token oder Adresse des Geräts. Die Nutzung eines Passkeys steht nur als Methode bei `login.succeeded`.
 
+### 4a. Verknüpfung je Konto und Aussteller (AN16, BESCHLOSSEN 23.12.2026 – #336, EduKSX-Core #453)
+
+Ein Konto gehört genau einer Person. Liesse es sich mit mehreren Identitäten desselben Ausstellers verknüpfen, wären
+Handlungen am Konto keiner Person mehr zuzuordnen. Anlass: Bei der Erprobung auf test (nur erfundene Personen) war das
+möglich; das Konzept nannte keine Höchstzahl.
+
+| Nr. | Regel | Inhalt | Status |
+| --- | --- | --- | --- |
+| VK1 | Höchstzahl | Ein Konto ist je Aussteller mit **höchstens einer** Identität (`issuer` + `subject`) verknüpft; wie bisher gehört eine Identität zu höchstens einem Konto. Das gilt für jeden Aussteller (Ident, Entra ID, Google). Verknüpfungen mit verschiedenen Ausstellern bleiben möglich. Geteilte Konten gibt es nicht | Offen |
+| VK2 | Erzwungen in der Datenbank | Die Datenbank erzwingt VK1 (eindeutiger Index), nicht nur die Oberfläche; auch gleichzeitige Anfragen ergeben höchstens eine Verknüpfung | Offen |
+| VK3 | Zweiter Versuch | Eine zweite Verknüpfung wird abgewiesen, die bestehende bleibt. Der Versuch steht im Sicherheitsprotokoll. Die Meldung nennt den Grund erst nach bestätigtem Konto (Passwort oder Passkey, §2) und nennt nie die bereits verknüpfte Identität. Vor der Bestätigung ist die Antwort dieselbe wie bei jeder fehlgeschlagenen Bestätigung, und die Versuche sind begrenzt | Offen |
+| VK4 | Wechsel | Wer die Identität beim selben Aussteller wechselt, löst zuerst die bisherige Verknüpfung und verknüpft dann neu; ein Ersetzen in einem Schritt gibt es nicht. Die neue Verknüpfung wird wie jede erste bestätigt (§2). Hat die Kontoverwaltung gelöst, verknüpft die Person erst neu, wenn die Kontoverwaltung das befristet freigegeben hat; die Person wird über Lösen und Freigabe benachrichtigt. Ohne neue Verknüpfung gilt die Frist aus §2 Schritt 4 | Offen |
+| VK5 | Lösen | Lösen verlangt eine frische Bestätigung am Konto, mit zweitem Faktor oder Passkey, wo das Konto darunter fällt. Es beendet sofort alle Sitzungen und Token aus dieser Verknüpfung. Die Person löst selbst nur, solange ihr ein anderer zulässiger Anmeldeweg bleibt; ob das so ist, weiss das Modul. Sonst löst die Kontoverwaltung, damit sich niemand aussperrt. Im Modus `federated` und für zugeordnete Organisationen im Modus `mixed` löst nur die Kontoverwaltung. Notfallkonten werden nie verknüpft (AN8). Lösen und neu Verknüpfen wecken keine ruhende Zuweisung (KONZEPT-ROLLEN MX6); Rollen kommen nur aus dem Token der neuen Identität (MX2) | Offen |
+| VK6 | Kontoverwaltung | Kontoverwaltung ist, wer das Recht zur Benutzerverwaltung der Organisation hat. Sie handelt mit frischem Faktor (FA4) und nie am eigenen Konto | Offen |
+| VK7 | Protokoll | Verknüpfen, abgewiesener Versuch, Lösen und Freigabe stehen im Sicherheitsprotokoll, mit den Feldern und der Aufbewahrung der übrigen Einträge zur Anmeldung (AN6) und der internen Konto-ID der handelnden Person, ohne E-Mail-Adresse und ohne Token. Die Identität steht nie im Klartext, höchstens als Verweis mit Salz (DB-Standard A7a Regel 10; wie KONZEPT-ROLLEN MX16) | Offen |
+| VK8 | Bestehende mehrfache Verknüpfungen | Das Modul wählt nie von sich aus eine aus, auch nicht die älteste: Sonst behielte womöglich die falsche Person den Zugang. Die Migration mit dem eindeutigen Index bricht ab, wenn sie mehrfache Verknüpfungen findet, und nennt Anzahl und Prüfbefehl; sie lässt den Index nie still weg. Der Prüfbefehl nennt interne Konto-IDs, nie Kennungen der Identität, und löst nur auf ausdrückliche Angabe. Reine Testdaten werden so von Hand bereinigt. Bei echten Konten ruhen alle Verknüpfungen des Kontos zu diesem Aussteller, auch solange die Migration noch nicht gelaufen ist, bis die Kontoverwaltung mit der Person geklärt hat, welche gilt, und die übrigen gelöst hat | Offen |
+| VK9 | Klärung | Die Person erfährt bei der Anmeldung den Grund des Ruhens und die zuständige Stelle. Die Kontoverwaltung sieht die betroffenen Konten nach frischem Faktor, ohne Speicherung und ohne Export (wie KONZEPT-ROLLEN MX19). Sie klärt innert **30 Tagen** (Frist ZU PRÜFEN); betrifft es das letzte Konto mit Admin-Recht, wird dieses zuerst geklärt | Offen |
+| VK10 | Ereignisse des Ausstellers während des Ruhens | Meldet der Aussteller zu einer der Identitäten eine Sperre, wirkt sie auf das Konto (sichere Seite). Meldet er eine Löschung, entfällt nur diese Verknüpfung, nie das Konto, solange nicht geklärt ist, wem es gehört | Offen |
+| VK11 | Handlungen aus der Zeit davor | Bestehende Einträge im Sicherheitsprotokoll bleiben unverändert. Je betroffenes Konto hält ein neuer Eintrag den Zeitraum fest, in dem Handlungen nicht eindeutig einer Person zuzuordnen sind; nachträglich zugeschrieben wird nichts. Die Auskunft an eine betroffene Person nennt diesen Umstand, ohne Angaben zur anderen Identität | Offen |
+| VK12 | Aufteilung Core und Modul | Der Core stellt das Lösen als eine Funktion bereit: Bestätigung prüfen, Sitzungen und Token beenden, protokollieren. Das Modul liefert die Seite und beantwortet, ob ein anderer Anmeldeweg bleibt (`AccountResolver`). Bietet ein Aussteller keinen Back-Channel-Logout, beendet der Core die Sitzungen, die das Modul ihm nennt | Offen |
+
 ## 5. Umsetzung
 
 - Baustein **«Anmeldung»** in `eduksx/core` (Core-Fahrplan, neu: nächste Minor nach 0.2; Quelle Glossary): lokale
@@ -442,6 +465,7 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 | AN13 | Passkey-Pflicht | Alle Konten von Erwachsenen melden sich mit Passkey und Benutzerverifikation an, ebenso die Betriebskonten; Regeln PP1–PP14 (§3d). Lernende folgen später (PP-O1). Ändert §3 (Zeilen «Zweiter Faktor» und «Pflicht zum zweiten Faktor»), §3c ZF5 und ZF6 (ergänzt) und in AN12 die Stufe 1 (Passkey statt TOTP für Erwachsene) | BESCHLOSSEN 21.12.2026 (Kachel, #283); PP-O3 (Passwort bleibt als Rückfall) und PP-O5 (privilegierte Konten mit zweiter Person) und PP-O2 (selbst registrierte Externe ausgenommen) entschieden; PP-O1 entschieden am 22.12.2026 (AN14); PP-O4 ZU PRÜFEN |
 | AN14 | Passkey-Pflicht für Lernende | Die Schule schaltet die Pflicht je Organisation oder Gruppe ein (`auth.passkey_required_students`, ab Werk aus), nur mit Gerät oder Schlüssel der Schule; Regeln PL1–PL13 (§3e). Zurücksetzen durch die Lehrperson am Gerät der lernenden Person, kein Passwort als Rückfall. Schliesst PP-O1; ergänzt §3 (Zeilen «Pflicht zum zweiten Faktor» und «Zurücksetzen»), PK7, ZF5 und PP1 | BESCHLOSSEN 22.12.2026 (Kacheln, #300); PL-O3 und PL-O5 ZU PRÜFEN, PL-O4 OFFEN |
 | AN15 | Rollen je Sitzung mit Ident | Über Ident angemeldet gelten nur Rollen aus dem Token, lokal angemeldet nur lokale Zuweisungen; ein verknüpftes Konto hat lokal nur Grundrechte. Externe mit gekennzeichneter fachlicher Rolle melden sich in `mixed` weiter lokal an, mit zweitem Faktor (KONZEPT-ROLLEN §8h, RO25) | BESCHLOSSEN 22.12.2026 (Kacheln, EduKSX-Glossary #185 und #325); Fristen ZU PRÜFEN |
+| AN16 | Verknüpfung je Konto und Aussteller | Höchstens eine Identität je Konto und Aussteller, von der Datenbank erzwungen; Wechsel nur über Lösen und neu Verknüpfen; bestehende mehrfache Verknüpfungen löst nie das Modul von sich aus auf (§4a, VK1–VK12) | BESCHLOSSEN 23.12.2026 (Kachel, #336) |
 
 ## 7. Quellen
 
@@ -487,3 +511,4 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
   bleibt die Erprobung (PP-O6 d und e, PM7).
 - 22.12.2026: AN15 (Kacheln, #325): Rollen je Sitzung mit Ident; Verweis in §2 auf KONZEPT-ROLLEN §8h.
 - 22.12.2026: FA2 ergänzt (Kachel, #329): Der eigene Faktor des Moduls ist die Mindestregel; ein Modul darf ohne belegten Faktor abweisen.
+- 23.12.2026: AN16 (Kachel, #336): höchstens eine Verknüpfung je Konto und Aussteller, neuer §4a (VK1 bis VK12), geprüft durch den `privacy-reviewer` («unbedenklich mit Auflagen», eingearbeitet); Umsetzung EduKSX-Core #453.

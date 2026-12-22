@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 27): AN16 entschieden (#336): höchstens eine Verknüpfung je Konto und Aussteller
+> (KONZEPT-ANMELDUNG §4a, VK1 bis VK12). Im Test; Frist der Klärung (VK9) ZU PRÜFEN.
+>
 > Stand 22.12.2026 (Nachtrag 26): RO26 entschieden (#330): Dienste mit Token von Ident erhalten Scopes statt Rollen, im
 > Plattformkontext 90 Tage Befristung (KONZEPT-ROLLEN §8i, `spec/v2/oidc-claims`). Im Test.
 >
