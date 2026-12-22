@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- AN16, entschieden am 23.12.2026 (Kachel): Ein Konto ist je Aussteller mit höchstens einer Identität verknüpft; Wechsel nur
+  über Lösen und neu Verknüpfen, bestehende mehrfache Verknüpfungen löst nie das Modul von sich aus auf
+  (`docs/KONZEPT-ANMELDUNG.md` §4a, VK1 bis VK12, #336; Umsetzung EduKSX-Core #453).
 - RO26, entschieden am 22.12.2026 (Kachel): Dienste mit Token von Ident erhalten Scopes statt Rollen; das Token trägt
   `scope` und ein leeres `modules`, im Plattformkontext gilt eine Befristung von 90 Tagen statt der halbjährlichen
   Überprüfung (`docs/KONZEPT-ROLLEN.md` §8i, `spec/v2/oidc-claims.schema.json` mit Beispielen, #330; EduKSX-Ident #132).
