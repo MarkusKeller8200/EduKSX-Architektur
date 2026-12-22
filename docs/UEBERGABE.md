@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (5): Blueprint 0.16.0-beta.6 übernommen und geprüft
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Blueprint 0.16.0-beta.6 | über Kanal `beta` übernommen (PR 312, 313); `docs/GITHUB-ABLAUF.md` ohne Konflikt ersetzt; `eigene_dateien` ist leer; Ergebnis für my-github-blueprint #217 gemeldet | – | 🟢 Erledigt |
+| Kanal | Entscheid per Kachel am 22.12.2026: nach der Prüfung zurück auf `stabil` | – | 🟢 Erledigt |
+
 ## Nachtrag 22.12.2026 (4): Merkmal «unter der Passkey-Pflicht» im Token von Ident (#309)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
