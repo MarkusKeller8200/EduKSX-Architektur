@@ -1,7 +1,7 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
-Stand: 20.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
-RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e).
+Stand: 22.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
+RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23: 22.12.2026 (§8f).
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
 
 **Vorrang (#195):** Für Rollen, Geltungsbereiche, Zuweisung, Stellvertretung, Claim und Entzug gilt das
@@ -450,6 +450,21 @@ Core ändert, ist das Folge-Issue genannt; bis zur Nachführung dort gilt für d
 | RO21 | **Zugang ohne Konto:** (a) Link und Einmalcode dürfen an dieselbe Adresse gehen, wenn der Code erst in der laufenden Anmeldung erzeugt wird und höchstens 10 Minuten gilt (Core-Konzept E70, bestätigt); die Einschränkungen aus E70 gelten unverändert (im Voraus ausgestellte Codes nach E44 und der erste Organisations-Admin nach E54 brauchen zwei Kanäle). (b) Der mehrfach verwendbare Zugangscode aus dem Brief genügt allein nicht: Jede Sitzung braucht zusätzlich einen Einmalcode über einen zweiten Kanal, nie über den Kanal des Briefs (ändert Core-Konzept E71). Offen sind der zulässige zweite Kanal, die dafür nötigen Kontaktdaten der Eltern und der Weg für Eltern ohne zweiten Kanal. Übergang: Bis EduKSX-Core #391 umgesetzt ist, wird der Zugangscode aus dem Brief nicht produktiv eingesetzt; ein Rückfall auf den Zugangscode allein ist ausgeschlossen. Neue Kontaktdaten der Eltern brauchen Zweck und Frist (DB B9) sowie die Nachführung der Folgenabschätzung und der Musterinformation im Core. | Umsetzung offen: EduKSX-Core #391; EduKSX-Registry #322 | Im Test |
 | RO22 | **Entscheide aus der Folgenabschätzung zum Rollenmodell:** (a) Nach einer Kontolöschung bleiben die Fristen nach E40 bestehen; in Protokollen und in der Historie der Zuweisungen bleibt nur eine nicht rückführbare Referenz auf das gelöschte Konto: Sie ist zufällig oder mit einem Salz gebildet, das mit dem Konto gelöscht wird (DB A7a Regeln 2 und 10), und lässt sich aus Kennung, E-Mail-Adresse oder `subject` nicht nachrechnen. Das Verfahren legt das Core-Konzept mit dem Zugriffsprotokoll fest (F39). (b) Zuweisungen mit `pupil` oder `relation`, ihre Protokolleinträge und das Feld «Grundlage» gelten dauerhaft als besonders schützenswert, mit Leseprotokoll nach DB B11. (c) Lernende erhalten vorerst keinen Zugang ohne Konto (Core-Konzept E80); die Rechte urteilsfähiger und volljähriger Lernender bleiben ZU PRÜFEN (#22). | Core-Konzept F39 (Kontolöschung, mit dem Zugriffsprotokoll), E80 und E81 (im Test); ZU PRÜFEN (#22) | In Arbeit |
 
+### 8f. Menge des Sicherheitsprotokolls bei Plattformrechten (RO23, BESCHLOSSEN 22.12.2026 – #321, EduKSX-Core #379)
+
+Jedes Plattformrecht ist mindestens `privileged` (Core-Konzept E65) und damit protokollpflichtig (E33). Führt ein Modul
+seine Fachrechte als Plattformrechte (Redaktion im Glossary), entstünde aus normaler Arbeit eine dichte Folge von
+Einträgen je Person. E33 schliesst ein lückenloses Verhaltensprotokoll aber aus (IDG §§ 8 und 9).
+
+| Nr. | Regel | Folge | Status |
+| --- | --- | --- | --- |
+| RO23 | **Zusammenfassen:** Gleiche erlaubte Zugriffe einer Person mit einem fachlichen Plattformrecht (`category: functional`) stehen je Zeitfenster von 60 Minuten einmal im Sicherheitsprotokoll; Wiederholungen folgen als ein Eintrag mit Anzahl, Beginn und letztem Zeitpunkt. Einzeln bleiben Ablehnungen nach F81 d, Rechteverwaltung, Technik, Kontrolle, Datensicherung, Notfallzugriff, Exporte, Rechte mit `sensitive`, `elevated` oder Freigabe, alle Zugriffe von Servicekonten und alle Rechte einer Organisation. Ohne gesicherten ersten Eintrag kein Zugriff (E68). Die Auskunft kennzeichnet Zusammenfassungen. Zweck ist Sicherheit und Nachvollziehbarkeit, keine Leistungs- oder Verhaltenskontrolle. | Ändert Core-Konzept E33 und F81 d (dort E105, F105); EduKSX-Core #379 | Im Test |
+
+Der `privacy-reviewer` hielt das Zusammenfassen für vertretbar, empfahl aber, es auf die Rechte fachlicher
+Plattformrollen (RO13) zu beschränken. Der Entscheid fiel in Kenntnis davon auf alle fachlichen Plattformrechte: Sonst
+hielte schon das Öffnen eines Begriffs durch die Redaktion weiter jedes Mal einen Eintrag fest. Offen: Prüfungen nur für
+die Anzeige vom Zugriff trennen (EduKSX-Core #431); Schutz des Zwischenspeichers der Zähler vor dem Produktivbetrieb.
+
 ## 9. Beispielmatrix: Glossary
 
 Übersetzung der heutigen Rechte des Glossary (`docs/KONZEPT-BENUTZER.md` dort) in das Schema; die Umstellung im
@@ -498,6 +513,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO20 | Frist des Sicherheitsprotokolls je Modul | je Kategorie nach E40 / eigene Höchstfrist / Mittelweg ab Ende der Zuweisung | je Kategorie nach E40 und DB B9 in allen Modulen (§8e) | BESCHLOSSEN 20.12.2026 (#232 Punkt 1); ZU PRÜFEN (#22) |
 | RO21 | Zugang ohne Konto: Kanäle und Codes | E70 und E71 unverändert / Zugangscode nur mit Einmalcode / nur Einmalcodes | gleicher Kanal auf Anforderung bleibt (E70); Zugangscode aus dem Brief nur zusammen mit einem Einmalcode je Sitzung (§8e) | BESCHLOSSEN 20.12.2026 (#233); Umsetzung offen (EduKSX-Core #391) |
 | RO22 | Kontolöschung, Einstufung von `pupil` und `relation`, Zugang für Lernende | je Punkt wie empfohlen / strenger | nicht rückführbare Referenz nach der Löschung; dauerhaft besonders schützenswert; Lernende vorerst ohne eigenen Zugang (§8e) | BESCHLOSSEN 18.12.2026 (#235, aus EduKSX-Core #176); ZU PRÜFEN (#22) |
+| RO23 | Erlaubte Zugriffe mit fachlichen Plattformrechten im Protokoll | je Stunde zusammenfassen, alle fachlichen Rechte / nur Rechte der Moderation / nicht protokollieren / unverändert einzeln | je Stunde zusammenfassen, alle fachlichen Plattformrechte (§8f) | BESCHLOSSEN 22.12.2026 (#321); Umsetzung EduKSX-Core #379 |
 
 ## 11. Verlauf
 
@@ -517,3 +533,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 18.12.2026: RO15 – Aufheben der eingeschränkten Bearbeitung im Betrieb mit Ident: Schulpräsidium aus dem Token, Besetzung als Stufe aus Ident (§8c, EduKSX-Core #330).
 - 18.12.2026: RO16 – Sicherheitsprotokoll der Plattform lesen: feste Rechte, eigene Plattformrolle, Trennung vom Plattformbetrieb (§8d, EduKSX-Core #333).
 - 20.12.2026: RO17 bis RO22 – Recht `administration.access`, Technik und Rechteverwaltung in einer Rolle, Aufgaben an Rechten, Fristen des Sicherheitsprotokolls, Zugang ohne Konto, Entscheide aus der Folgenabschätzung (§8e, #229, #232, #233, #235).
+- 22.12.2026: RO23 – gleiche erlaubte Zugriffe mit fachlichen Plattformrechten je Stunde zusammenfassen (§8f, #321, EduKSX-Core #379).
