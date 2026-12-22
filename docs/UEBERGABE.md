@@ -13,7 +13,7 @@ danach wird er geschlossen.
 | §4 «Frischer Faktor» | klargestellt: ohne Pflicht genügt `mfa`, für ein Konto unter der Pflicht zählt nur der Passkey-Beleg | Abnahme | Im Test |
 | Schema der Claims | `spec/v1` und `spec/v2` `oidc-claims`: `eduksx_passkey_required` (Wahrheitswert, kein Pflichtfeld), Beschreibung von `acr` und `amr` angepasst, Beispiele ergänzt; `spec/README.md` SP18; KONZEPT-PLATTFORM S1 | der Core übernimmt die Dateien mit EduKSX-Core #396 | Im Test |
 | Erprobung | – | Bedingung für das Einschalten (PM7): Schritte T1, T2 und T8 aus EduKSX-Ident #118, `prompt=login` aus EduKSX-Core #402 | Offen |
-| PM6, Stand der Module | – | Wie Ident erfährt, ob ein Modul die Durchsetzung eingeschaltet hat (Vorschlag: Steckbrief S5); eigenes Issue (`triage`) | Offen |
+| PM6, Stand der Module | – | Wie Ident erfährt, ob ein Modul die Durchsetzung eingeschaltet hat (Vorschlag: Steckbrief S5); #311 (`triage`, Meilenstein 0.7.0) | Offen |
 | #306, #307 | beide am 22.12.2026 abgehakt und geschlossen (Meilenstein 0.7.0); in Nachtrag (3) nachgeführt | – | 🟢 Erledigt |
 
 - EduKSX-Core #396 (`triage`) und die Punkte 2 bis 4 von EduKSX-Ident #118 können auf PM1 bis PM8 aufbauen; das

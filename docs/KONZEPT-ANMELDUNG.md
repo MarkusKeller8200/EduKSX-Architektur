@@ -194,7 +194,7 @@ in EduKSX-Core #396 und EduKSX-Ident #118.
 | PM8 | **Abweisung:** Fehlt einem Konto mit `true` der Beleg, entsteht keine Sitzung (PP8). Die Meldung sagt in einfacher Sprache, dass ein Passkey nötig ist, und führt zur Einrichtung beim Anmeldedienst. Im Sicherheitsprotokoll steht die abgewiesene Anmeldung mit fester Feldliste (PP13) und einem festen Grundcode, ohne den Wert des Merkmals und ohne Rohwerte aus `amr`; der Fall nach PM3 hat einen eigenen Code. Der Eintrag zeigt damit, dass das Konto unter der Pflicht stand; das ist für die Aufklärung nötig. Einträge zu erfolgreichen Anmeldungen nennen die Art des Belegs nicht, damit sich daraus kein `false` und keine Ausnahme ablesen lässt. Bei einer erneuten Bestätigung bleibt die Sitzung bestehen, die heikle Aktion findet nicht statt. | Im Test |
 
 Offen bleibt zu PM6, wie Ident erfährt, ob ein Modul die Durchsetzung eingeschaltet hat (Vorschlag: Angabe im
-Steckbrief des Moduls, S5; eigener Nachtrag). Bis dahin gelten der Hinweis in Ident und die Anzeige im Modul.
+Steckbrief des Moduls, S5; #311). Bis dahin gelten der Hinweis in Ident und die Anzeige im Modul.
 
 **Prüfung Datenschutz (IDG Kanton Zürich)**
 
