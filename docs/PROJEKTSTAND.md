@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 21): RO23 entschieden (#321): Gleiche erlaubte Zugriffe mit fachlichen Plattformrechten stehen
+> je Stunde einmal im Sicherheitsprotokoll, mit Anzahl (KONZEPT-ROLLEN §8f). Im Test. Umsetzung: EduKSX-Core #379.
+>
 > Stand 22.12.2026 (Nachtrag 20): Entschieden per Kacheln (#311): Das Modul nennt im Steckbrief den Stand der Durchsetzung der
 > Passkey-Pflicht (`auth.passkey_enforcement`), Ident liest und zeigt ihn und liefert das Merkmal nur noch an Module, die
 > es verlangen (KONZEPT-ANMELDUNG §3d, PD1 bis PD12; `spec/v1/module-manifest`, SP19). Im Test. Umsetzung: EduKSX-Core #413, EduKSX-Ident #130. #309 ist geschlossen.

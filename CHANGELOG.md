@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- RO23, entschieden am 22.12.2026 (Kachel): Gleiche erlaubte Zugriffe mit fachlichen Plattformrechten stehen je Stunde
+  einmal im Sicherheitsprotokoll, mit Anzahl (`docs/KONZEPT-ROLLEN.md` §8f, #321; EduKSX-Core #379).
 - Konzept «Eigene KI-Werkzeuge absichern», Regeln beschlossen am 22.12.2026: Bedrohungsmodell T1–T12 und Regeln KW1–KW17 für Agenten in der
   Entwicklung, KI in Workflows, eigene MCP-Server und KI-Aufrufe der Module (`docs/KONZEPT-KI-WERKZEUGE.md`, #286).
 - Passkey-Pflicht für Lernende beschlossen (AN14): Die Schule schaltet sie ein, nur mit Gerät oder Schlüssel der

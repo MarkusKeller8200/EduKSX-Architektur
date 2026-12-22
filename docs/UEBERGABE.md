@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (7): Menge des Sicherheitsprotokolls bei Plattformrechten (#321)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO23 | Entschieden per Kachel am 22.12.2026: «Alle fachlichen Plattformrechte». KONZEPT-ROLLEN §8f | Umsetzung EduKSX-Core #379 (PR 432) | Im Test |
+| Anzeigeprüfungen | – | EduKSX-Core #431 (`triage`) | Offen |
+
 ## Nachtrag 22.12.2026 (6): Ident erfährt den Stand der Durchsetzung je Modul (#311)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
