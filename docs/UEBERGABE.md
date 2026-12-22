@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (14): Abmelden beim Anbieter ohne Rückfrage (#340)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| AN18, AB1 bis AB11 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §4c; Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung EduKSX-Core #456; Erprobung auf test (abgelaufenes Token, Hinweis ausserhalb der Adresse); Sitzungsdaten in der Datensicherung (AB10) | Im Test |
+
 ## Nachtrag 23.12.2026 (13): Organisation einer Anmeldung über Ident (#335)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

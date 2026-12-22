@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 29): AN18 entschieden (#340): Abmelden beim Anbieter ohne Rückfrage, ID-Token bis zum
+> Abmelden verschlüsselt aufbewahrt (KONZEPT-ANMELDUNG §4c, AB1 bis AB11). Im Test; Erprobung auf test ZU PRÜFEN.
+>
 > Stand 23.12.2026 (Nachtrag 28): AN17 entschieden (#335): Organisation einer Anmeldung über Ident (KONZEPT-ANMELDUNG
 > §4b, OA1 bis OA8). Im Test; OA3 (mehrere Organisationen je Installation) offen bis zur Erprobung auf test.
 >

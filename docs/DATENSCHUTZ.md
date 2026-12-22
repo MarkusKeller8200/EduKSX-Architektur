@@ -56,6 +56,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   nicht zur Auswertung von Verhalten oder Leistung (EduKSX-Core #373). ZU PRÜFEN (Prüfauftrag Frage 19). Status: OFFEN.
 - Konten Dritter im Ident der Schule (KONZEPT-ROLLEN §8h MX19, #329): Grundlage, die Konten der Primarschulgemeinden im
   Ident der Schule zu führen, ZU PRÜFEN. Status: OFFEN.
+- ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
+  verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden über den Browser an den Anbieter. Restrisiko
+  Endgerät; Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
 - Organisation einer Anmeldung über Ident (KONZEPT-ANMELDUNG §4b, AN17, #335): Inhalt von `eduksx_orgs` und der Weg für
   Installationen mit mehreren Organisationen (OA3) sind festzulegen. ZU PRÜFEN. Status: OFFEN.
 - Verknüpfung je Konto und Aussteller (KONZEPT-ANMELDUNG §4a, AN16, #336): Protokollfelder, neue Verknüpfung nach dem
