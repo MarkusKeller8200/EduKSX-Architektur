@@ -61,7 +61,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   nur die Prüfung bei der Anmeldung und bei der erneuten Bestätigung. `false` kann auf eine Ausnahme schliessen lassen
   (PP7, möglicher Bezug zur Gesundheit); deshalb kein Grund im Token, kein Speichern, kein Protokoll, keine Auswertung.
   Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), zweiter Faktor bei Ausnahme (PM4). Status: OFFEN.
-- Stand der Durchsetzung im Steckbrief (KONZEPT-ANMELDUNG §3d, PD1 bis PD12, #311, Vorschlag): Angabe über das Modul,
+- Stand der Durchsetzung im Steckbrief (KONZEPT-ANMELDUNG §3d, PD1 bis PD12, #311): Angabe über das Modul,
   keine Personendaten. Ident liefert das Merkmal danach nur noch an Module, die es verlangen (PD6, Datenminimierung),
   und zeigt der Schule, wo die Pflicht nicht wirkt (PD5). Restrisiken für die Folgenabschätzung: öffentliche Liste von
   Instanzen ohne Durchsetzung (PD10); ungeprüfte Selbstauskunft (PD8); Lieferung im Zweifel (PD7); bis zur Klärung in

@@ -195,7 +195,7 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 
 - `GET /.well-known/eduksx-module.json`: Name, Version, API-Versionen, benötigte Scopes, Rechte des Moduls,
   Betriebsart, URLs für Zustand und Metriken; im Modus mit Ident freiwillig der Stand der Durchsetzung der
-  Passkey-Pflicht (`auth.passkey_enforcement`; Vorschlag vom 22.12.2026, #311,
+  Passkey-Pflicht (`auth.passkey_enforcement`; Entscheid vom 22.12.2026, #311,
   [KONZEPT-ANMELDUNG §3d](KONZEPT-ANMELDUNG.md) PD1 bis PD12).
 - `GET /up` (Lebenszeichen, ohne Inhalt) und `GET /health` (JSON: Version, Datenbank, Migrationen, Warteschlange,
   Speicher, Ident erreichbar).

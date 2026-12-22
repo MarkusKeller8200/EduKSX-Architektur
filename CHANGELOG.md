@@ -13,7 +13,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Passkey-Pflicht für Lernende beschlossen (AN14): Die Schule schaltet sie ein, nur mit Gerät oder Schlüssel der
   Schule; Regeln PL1–PL13, Varianten V1–V4 (`docs/KONZEPT-ANMELDUNG.md` §3e, #300; schliesst PP-O1).
 
-- Vorschlag zum Stand der Durchsetzung der Passkey-Pflicht je Modul: Feld `auth.passkey_enforcement` im Steckbrief,
+- Stand der Durchsetzung der Passkey-Pflicht je Modul (entschieden am 22.12.2026, Kacheln): Feld `auth.passkey_enforcement` im Steckbrief,
   Regeln PD1 bis PD12 für Ident und Modul, Variantenvergleich (`docs/KONZEPT-ANMELDUNG.md` §3d,
   `spec/v1/module-manifest` mit Beispielen, `spec/README.md` SP19, `docs/KONZEPT-IDENT.md` IA9; #311).
 
