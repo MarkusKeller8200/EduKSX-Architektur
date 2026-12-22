@@ -10,8 +10,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - Konzept «Eigene KI-Werkzeuge absichern» als Entwurf: Bedrohungsmodell T1–T12 und Regeln KW1–KW17 für Agenten in der
   Entwicklung, KI in Workflows, eigene MCP-Server und KI-Aufrufe der Module (`docs/KONZEPT-KI-WERKZEUGE.md`, #286).
-- Passkey-Pflicht für Lernende: Varianten V1–V4 mit Empfehlung und Regeln PL1–PL13 als Vorschlag
-  (`docs/KONZEPT-ANMELDUNG.md` §3e, #300); Entscheid offen.
+- Passkey-Pflicht für Lernende beschlossen (AN14): Die Schule schaltet sie ein, nur mit Gerät oder Schlüssel der
+  Schule; Regeln PL1–PL13, Varianten V1–V4 (`docs/KONZEPT-ANMELDUNG.md` §3e, #300; schliesst PP-O1).
 
 ### Geändert
 
