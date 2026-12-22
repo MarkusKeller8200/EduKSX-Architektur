@@ -5,6 +5,17 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 22.12.2026 (6): Ident erfährt den Stand der Durchsetzung je Modul (#311)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #311 Regeln PD1 bis PD12 | Vorschlag in KONZEPT-ANMELDUNG §3d: Das Modul nennt im Steckbrief `auth.passkey_enforcement` (`off`, `ready`, `on`); Ident liest den Stand je Instanz, zeigt ihn beim Einschalten der Pflicht und liefert das Merkmal nur noch bei `ready` und `on`; Variantenvergleich; PM1 und PM6 verweisen darauf | Entscheid per Kachel: Werte des Felds (drei oder zwei), Weg der Meldung (öffentlicher Steckbrief oder angemeldete Schnittstelle), übrige Regeln | In Arbeit |
+| Schema des Steckbriefs | `spec/v1/module-manifest`: freiwilliges Feld `auth.passkey_enforcement`, je zwei gültige und ungültige Beispiele; `spec/README.md` SP19; KONZEPT-PLATTFORM S5; KONZEPT-IDENT IA9 | gilt erst mit dem Entscheid; der Core übernimmt die Datei mit dem Folge-Issue | In Arbeit |
+| Prüfung Datenschutz | `privacy-reviewer` am 22.12.2026: «unbedenklich mit Auflagen», eingearbeitet; `docs/DATENSCHUTZ.md` §3 ergänzt | Restrisiken in der Folgenabschätzung (PD7, PD8, PD10); Nachtrag zur Vorabkontrolle ZU PRÜFEN | Offen |
+| PD6 im Anmeldedienst | – | Ob der Anmeldedienst das Merkmal je Client weglassen kann: ZU PRÜFEN in EduKSX-Ident #118; bis dahin erhalten alle Module das Merkmal | Offen |
+| Folge-Issues | EduKSX-Core #413 (Meilenstein 0.12.0) und EduKSX-Ident #130 (Meilenstein 0.4.0) angelegt (`triage`) | Freigabe und Umsetzung dort; EduKSX-Core #396 (0.12.0) baut darauf auf | Offen |
+| #309 | am 22.12.2026 abgehakt und geschlossen (Meilenstein 0.7.0); Nachtrag (4) nachgeführt | – | 🟢 Erledigt |
+
 ## Nachtrag 22.12.2026 (5): Blueprint 0.16.0-beta.6 übernommen und geprüft
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
@@ -20,7 +31,7 @@ danach wird er geschlossen.
 | §4 «Frischer Faktor» | klargestellt: ohne Pflicht genügt `mfa`, für ein Konto unter der Pflicht zählt nur der Passkey-Beleg | – (mit #309 abgenommen) | 🟢 Erledigt |
 | Schema der Claims | `spec/v1` und `spec/v2` `oidc-claims`: `eduksx_passkey_required` (Wahrheitswert, kein Pflichtfeld), Beschreibung von `acr` und `amr` angepasst, Beispiele ergänzt; `spec/README.md` SP18; KONZEPT-PLATTFORM S1 | der Core übernimmt die Dateien mit EduKSX-Core #396 | 🟢 Erledigt |
 | Erprobung | – | Bedingung für das Einschalten (PM7): Schritte T1, T2 und T8 aus EduKSX-Ident #118, `prompt=login` aus EduKSX-Core #402 | Offen |
-| PM6, Stand der Module | – | Wie Ident erfährt, ob ein Modul die Durchsetzung eingeschaltet hat (Vorschlag: Steckbrief S5); #311 (`triage`, Meilenstein 0.7.0) | Offen |
+| PM6, Stand der Module | Vorschlag PD1 bis PD12 liegt vor: Nachtrag (6), #311 | – (weiter in Nachtrag (6)) | 🟢 Erledigt |
 | #306, #307 | beide am 22.12.2026 abgehakt und geschlossen (Meilenstein 0.7.0); in Nachtrag (3) nachgeführt | – | 🟢 Erledigt |
 
 - EduKSX-Core #396 (`triage`) und die Punkte 2 bis 4 von EduKSX-Ident #118 können auf PM1 bis PM8 aufbauen; das

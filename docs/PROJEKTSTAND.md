@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 22.12.2026 (Nachtrag 20): Vorschlag zu #311: Das Modul nennt im Steckbrief den Stand der Durchsetzung der
+> Passkey-Pflicht (`auth.passkey_enforcement`), Ident liest und zeigt ihn und liefert das Merkmal nur noch an Module, die
+> es verlangen (KONZEPT-ANMELDUNG §3d, PD1 bis PD12; `spec/v1/module-manifest`, SP19). Noch nicht entschieden. #309 ist geschlossen.
+>
 > Stand 22.12.2026 (Nachtrag 19): PP-O6 a bis c entschieden (Kacheln, #309): Merkmal `eduksx_passkey_required` im ID-Token von Ident,
 > Regeln PM1 bis PM8 in KONZEPT-ANMELDUNG §3d, Klarstellung «Frischer Faktor» in §4, Schema der Claims in `spec/v1` und
 > `spec/v2` ergänzt (SP18). Im Test; offen ist die Erprobung (PM7). Umsetzung: EduKSX-Core #396, EduKSX-Ident #118. #306 und #307 sind geschlossen.
