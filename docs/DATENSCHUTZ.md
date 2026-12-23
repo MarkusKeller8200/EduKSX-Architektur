@@ -102,6 +102,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Anwendungen ohne Eintrag im Modulverzeichnis (KONZEPT-ANMELDUNG OA10, #371): kein Token, Liste der Anwendungen des
   Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten; vor dem Abweisen
   der Beleg nach PP16 (#392). Status: OFFEN.
+- Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
+  klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
+  die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
+  Datum am Konto (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster

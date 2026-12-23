@@ -14,6 +14,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - RO29 (Kachel vom 23.12.2026, #384): Rechteübersicht der Person in jedem Modul: eigene Rollen mit Herkunft, Gültigkeit
   und ruhenden Rollen, übrige von der Schule vergebbare Rollen ausgegraut, Stelle statt Name (KONZEPT-ROLLEN §8l,
   RU1–RU8).
+- GR11 und Bestandsabgleich §4.2 (Kachel vom 23.12.2026, #388, Anlass EduKSX-Registry #432): `active` öffnet ein
+  gesperrtes Konto auch ohne erkennbare passende Funktion; ohne angenommene Anmeldung innert 90 Tagen prüft die Schule
+  das Konto wieder.
 - PP16 und OA10 (Kachel vom 23.12.2026, #392, Anlass EduKSX-Ident #174): Steht Ident still, wird zuerst Ident
   wiederhergestellt; ein Notzugang zur Verwaltung des Anmeldedienstes wird erst im Notfall zu zweit eingerichtet und
   danach entfernt. Die nicht erfüllbare Voraussetzung in OA10 entfällt (KONZEPT-ANMELDUNG §3d, §4b).
