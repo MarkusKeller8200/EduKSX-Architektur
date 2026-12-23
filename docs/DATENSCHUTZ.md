@@ -74,8 +74,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
-- Organisation einer Anmeldung über Ident (KONZEPT-ANMELDUNG §4b, AN17, #335): Inhalt von `eduksx_orgs` und der Weg für
-  Installationen mit mehreren Organisationen (OA3) sind festzulegen. ZU PRÜFEN. Status: OFFEN.
+- Aktive Organisation in Ident (KONZEPT-ANMELDUNG §4b, AN17, OA3, OA7, OA9, #335): Wahl der Person je Installation, nur von
+  ihr änderbar, protokolliert, gelöscht mit Zuweisung, Konto, Austritt der Schule oder Ende der Installation; Anzeige der
+  Organisation im Modul. Inhalt von `eduksx_orgs` ZU PRÜFEN. Status: OFFEN.
 - Verknüpfung je Konto und Aussteller (KONZEPT-ANMELDUNG §4a, AN16, #336): Protokollfelder, neue Verknüpfung nach dem
   Lösen, Rolle der Kontoverwaltung, Ruhen und Auskunft zu nicht zuordenbaren Einträgen nach den Auflagen der Prüfung.
   Frist der Klärung (VK9) ZU PRÜFEN. Status: OFFEN.

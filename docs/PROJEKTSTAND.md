@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 32): OA3 entschieden (#335): Wahl der Organisation in Ident, OA9 neu (KONZEPT-ANMELDUNG
+> §4b); GS3 präzisiert, GS12 neu (KONZEPT-IDENT §3a): Gestaltung je Schule bleibt aus, Weg offen. Im Test; Inhalt von `eduksx_orgs` (OA7) ZU PRÜFEN.
+>
 > Stand 23.12.2026 (Nachtrag 31): I17 und I18 entschieden (#345, #242): Portal der Schule in Ident, Einladungen, Konten
 > aus Entra ID und Google über Abgleich mit einer Personalgruppe, Einladung (auch aus einer Liste) oder Anfrage über den
 > Mandanten (KONZEPT-IDENT §3b, §3c). EL-O1 entschieden, #345 und #242 geschlossen; Technik des Abgleichs ZU PRÜFEN.

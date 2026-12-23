@@ -18,7 +18,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| I16, GS1 bis GS11 | Entschieden per Kachel am 23.12.2026 («Logo und eigene Farben»), eingetragen in KONZEPT-IDENT §3a; Datenschutz geprüft, Auflagen eingearbeitet | Erprobung auf test, wann der Anbieter die Gestaltung einer Organisation zeigt (GS3); Umsetzung in EduKSX-Ident und im Betrieb | Im Test |
+| I16, GS1 bis GS12 | Entschieden per Kachel am 23.12.2026 («Logo und eigene Farben»), eingetragen in KONZEPT-IDENT §3a; Datenschutz geprüft, Auflagen eingearbeitet; auf test erprobt | Mit der Anmeldeseite ab Werk hält kein Weg GS3 ein: Weg nach GS12 entscheiden (eigene oder angepasste Seite, Seite je Anwendung), bis dahin nichts einstellen; Einstellung der Anmeldeseite auf test prüfen (Issue im Betrieb) | Offen |
 
 ## Nachtrag 23.12.2026 (14): Abmelden beim Anbieter ohne Rückfrage (#340)
 
@@ -31,7 +31,7 @@ danach wird er geschlossen.
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | AN17, OA1, OA2, OA4 bis OA8 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §4b; Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung in EduKSX-Ident und in der Registry (Issues dort folgen) | Im Test |
-| OA3, mehrere Organisationen je Installation (Glossary) | Wege beschrieben | Erprobung auf test durch EduKSX-Ident, danach Entscheid per Kachel; dabei auch den Inhalt von `eduksx_orgs` (OA7) entscheiden | Offen |
+| OA3 und OA9, mehrere Organisationen je Installation (Glossary) | Entschieden per Kachel am 23.12.2026: Wahl in Ident, Organisation der Sitzung im Modul sichtbar; Datenschutz geprüft, Auflagen eingearbeitet | Oberfläche im Portal von Ident (#345); Umsetzung in EduKSX-Ident, Core und Glossary; Inhalt von `eduksx_orgs` (OA7) entscheiden | Im Test |
 
 ## Nachtrag 23.12.2026 (12): Eine Verknüpfung je Konto und Aussteller (#336)
 
