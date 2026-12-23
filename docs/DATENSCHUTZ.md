@@ -74,6 +74,11 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Konten aus Ident in Modulen ohne Zugangsrolle (KONZEPT-ROLLEN GR11, KONZEPT-ANMELDUNG VK4, VK14, #375–#377): Zu klären
+  sind Rechtsgrundlage und Zweck der Schule am Konto, die Aufbewahrung gesperrter Konten (Höchstfrist 90 Tage, Ergebnis
+  der Prüfung, Archiv), die Frist des Verweises an der Sperre je Identität (12 Monate) und seine Aufnahme in die Auskunft,
+  die Zulässigkeit von «Behalten» bei verlangter Löschung sowie die Bedingung, unter der Ident Name und Adresse liefert.
+  Status: OFFEN.
 - Klärungen aus Ident (#373): Vermerk nach VK13 setzen mit zweiter Person, entfernen allein; Antrag durch Begünstigte,
   Bestätigung nie; zweite Person bei neuer Kennzeichnung «fachlich». Aufbewahrungsfrist der Protokolleinträge mit beiden
   Personen ZU PRÜFEN. Status: OFFEN.

@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 44): Regeln für verknüpfte und neue Konten (#375, #376, #377): BA17, VK4, VK5, VK14, FA8,
+> GR11 (Module ohne Zugangsrolle); `access.access_role` im Manifest (#378). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 43): Klärungen aus Ident (#373): FA8 (Vermerk allein entfernen), FS9 (Antrag durch
 > Begünstigte, zweite Person bei fachlichen Plattformrollen). Im Test.
 >
