@@ -15,7 +15,7 @@ Verbindlichkeit: Stufen nach [KONZEPT-VORLAGE.md](KONZEPT-VORLAGE.md).
 
 ## 1. Ziel
 
-Wer in einem Modul eine Rolle vergibt, findet in jedem Modul dieselben Zugangsrollen, dieselbe Schreibweise der Rechte und
+Wer in einem Modul eine Rolle vergibt, findet in jedem Modul dieselben Grundrollen, dieselbe Schreibweise der Rechte und
 dieselben Regeln für Befristung, Stellvertretung und Austritt. Eine Schule kann jährlich nachweisen, wer was darf.
 
 **Nichtziele:**
