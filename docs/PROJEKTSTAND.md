@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 57): VM22 (#406): Festlegungen aus dem Bau in EduKSX-Ident #183 vorläufig übernommen,
+> dazu Nachweis der Sitzung bei der Abfrage und Userinfo. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 56): Bereinigung (#403): zehn Widersprüche in den Nachträgen zu GR11 und §8m behoben.
 > Im Test.
 >

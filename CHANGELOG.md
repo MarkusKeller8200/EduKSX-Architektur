@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ROLLEN VM22 (#406, Anlass EduKSX-Ident #183): vorläufige Festlegungen zur Vergabe im Modul (Geltungsbereich
+  nur die ganze Organisation, Recht nach VM4 im Bestand von Ident, immer Passkey, Spur für die Fristen, Ende einer
+  Aussetzung, Übergang bis zum Schulportal, Nachweis der Sitzung bei der Abfrage, Userinfo).
 - Bereinigung der Nachträge vom 23.12.2026 (#403): GR11 (Merkmal mit zwei Stufen, Löschung von Merkmal und Zahl,
   Rolle mit Zugang, 12 Monate beim Öffnen nach Prüfung), RU5 und RU6 um §8m ergänzt, Beschreibung von
   `access.assignable_roles` zum Aussetzen berichtigt.
