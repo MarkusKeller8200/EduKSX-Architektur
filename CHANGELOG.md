@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- I17 und I18 als Vorschlag (23.12.2026, Entscheid mit dem Merge): Portal der Schule in Ident in Etappen, mit Passkey und
+- I17 und I18, entschieden am 23.12.2026 (Kacheln): Portal der Schule in Ident in Etappen, mit Passkey und
   zweiter Person für privilegierte Rollen; Einladungen gelten einmal und 14 Tage; Konten aus Entra ID und Google entstehen
   nur über einen eingetragenen Mandanten: Hauptweg ist der Abgleich mit einer Personalgruppe der Schule (Austritte wirken
   von selbst), daneben Einladungen, auch gesammelt aus einer Liste, und je Schule einschaltbar die Anfrage über den

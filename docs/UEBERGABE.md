@@ -9,8 +9,8 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| I17, VS1 bis VS16, EL1 bis EL13 | Vorschlag in KONZEPT-IDENT §3b; Konzept am 23.12.2026 per Kachel freigegeben (nicht der Bau); Datenschutz geprüft («mit Auflagen»), Auflagen eingearbeitet | Entscheid mit dem Merge; EL-O1; Folge-Issues in EduKSX-Ident und EduKSX-UI; Nachtrag Folgenabschätzung und Verzeichnis von Ident (VS16) | In Arbeit |
-| I18, ZK1 bis ZK22, AG1 bis AG15, SL1 bis SL5 | Vorschlag in KONZEPT-IDENT §3c. Kacheln vom 23.12.2026: Anfrage über den Mandanten «Ja, je Schule einschaltbar»; «Abgleich und Liste» (Personalgruppe als Hauptweg, Sammeleinladung für die anderen); Datenschutz geprüft, Auflagen eingearbeitet | Entscheid mit dem Merge; Technik des Abgleichs und Angaben der Anbieter auf test erproben (EduKSX-Ident #63); Ausschluss der Lernenden (#22); Schwellen AG7, AG8, SL3 | In Arbeit |
+| I17, VS1 bis VS16, EL1 bis EL13 | Beschlossen per Kachel am 23.12.2026 (nur das Konzept, nicht der Bau), eingetragen in KONZEPT-IDENT §3b; Datenschutz geprüft («mit Auflagen»), Auflagen eingearbeitet | EL-O1; Folge-Issues in EduKSX-Ident und EduKSX-UI; Nachtrag Folgenabschätzung und Verzeichnis von Ident (VS16) | Im Test |
+| I18, ZK1 bis ZK22, AG1 bis AG15, SL1 bis SL5 | Beschlossen, eingetragen in KONZEPT-IDENT §3c. Kacheln vom 23.12.2026: Anfrage über den Mandanten «Ja, je Schule einschaltbar»; «Abgleich und Liste» (Personalgruppe als Hauptweg, Sammeleinladung für die anderen); Datenschutz geprüft, Auflagen eingearbeitet | Technik des Abgleichs und Angaben der Anbieter auf test erproben (EduKSX-Ident #63); Ausschluss der Lernenden (#22); Schwellen AG7, AG8, SL3 | Im Test |
 | VS15, Bereich der Person | Ort für die Wahl der Organisation nach KONZEPT-ANMELDUNG §4b OA3 vorgesehen | OA3 ist nicht entschieden (#335) | Offen |
 
 ## Nachtrag 23.12.2026 (15): Gestaltung der Anmeldeseite je Schule (#343)
