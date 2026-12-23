@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 55): GR11 (#401): sechs Randfälle beim Öffnen gesperrter Konten geregelt (Zahl am Konto,
+> weiteres Öffnen nach Prüfung, 12 Monate, «Behalten», Ruhen bei Ausfall von Ident). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 54): GR11 (#399): Nach Ablauf der 12 Monate gibt das Öffnen von Hand einmal 90 Tage,
 > danach wird es abgelehnt; #399 geschlossen. Erledigt.
 >

@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ROLLEN GR11, Nachtrag #401 (Anlass EduKSX-Registry #481): sechs Randfälle beim Öffnen gesperrter Konten
+  (Zahl der Öffnungen am Konto, weiteres Öffnen nach Prüfung mit zweiter Person, Zählung der 12 Monate, Konten ohne
+  Verknüpfung, Öffnen nach «Behalten», Ruhen der Frist bei Ausfall von Ident).
 - KONZEPT-ROLLEN GR11, Nachtrag #399 (Anlass EduKSX-Registry #481): Sind die 12 Monate ohne Anmeldung beim Öffnen von
   Hand schon abgelaufen, gilt einmal die volle Frist von 90 Tagen; ein weiteres Öffnen lehnt das Modul ab.
 - KONZEPT-ROLLEN GR11, Nachtrag #397 (Anlass EduKSX-Registry #432): Öffnet die Kontoverwaltung ein nach Ablauf der
