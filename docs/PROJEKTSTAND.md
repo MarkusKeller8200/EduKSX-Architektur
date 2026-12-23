@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 35): RO27 (EduKSX-Glossary #185, #186): Grundrolle eines Moduls, Konto bei der ersten
+> Anmeldung über Ident für Mitarbeitende mit einer Funktionsrolle ihrer Schule (KONZEPT-ROLLEN §8j). Vorschlag, offen.
+>
 > Stand 23.12.2026 (Nachtrag 34): VK4 präzisiert (#336): Freigabe zum neuen Verknüpfen gilt 7 Tage (KONZEPT-ANMELDUNG
 > §4a). Im Test.
 >

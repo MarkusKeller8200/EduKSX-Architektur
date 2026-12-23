@@ -397,7 +397,8 @@ Schärfungen (AN6, beschlossen 17.12.2026; Herleitung in EduKSX-Core
 - Bestehende Konten bestätigen die Verknüpfung einmalig mit dem lokalen Passwort (§2), Konten mit Verwaltungsrechten
   zusätzlich mit dem zweiten Faktor; Konten unter der Passkey-Pflicht mit dem Passkey (§3d PP8). Die Bestätigung ist ratenbegrenzt; die Antwort verrät nicht, ob ein Konto besteht.
 - Neue Konten legt nur das Modul an. Ohne Zuweisung entsteht kein Datensatz, bis F1 geklärt ist
-  ([PLAN-S3-S6-S7-2026-12](PLAN-S3-S6-S7-2026-12.md) §5, D2).
+  ([PLAN-S3-S6-S7-2026-12](PLAN-S3-S6-S7-2026-12.md) §5, D2). Als Zuweisung zählt auch die Grundrolle eines Moduls
+  (KONZEPT-ROLLEN §8j, RO27).
 - Sicherheitsprotokoll mit fester Feldliste: Ereignis (`login.succeeded`, `login.failed`,
   `identity.linked`, `identity.unlinked`, `identity.link_refused`), Zeitpunkt, Anbieter, interne Konto-ID, Fehlercode. Nie das
   Subjekt im Klartext, eine E-Mail-Adresse, ein Token oder Rohmeldungen des Anbieters. Aufbewahrung: 1 Jahr
