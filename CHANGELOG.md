@@ -8,11 +8,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- Bereinigung der Nachträge vom 23.12.2026 (#403): GR11 (Merkmal mit zwei Stufen, Löschung von Merkmal und Zahl,
+  Rolle mit Zugang, 12 Monate beim Öffnen nach Prüfung), RU5 und RU6 um §8m ergänzt, Beschreibung von
+  `access.assignable_roles` zum Aussetzen berichtigt.
 - KONZEPT-ROLLEN GR11, Nachtrag #401 (Anlass EduKSX-Registry #481): sechs Randfälle beim Öffnen gesperrter Konten
   (Zahl der Öffnungen am Konto, weiteres Öffnen nach Prüfung mit zweiter Person, Zählung der 12 Monate, Konten ohne
   Verknüpfung, Öffnen nach «Behalten», Ruhen der Frist bei Ausfall von Ident).
 - KONZEPT-ROLLEN GR11, Nachtrag #399 (Anlass EduKSX-Registry #481): Sind die 12 Monate ohne Anmeldung beim Öffnen von
-  Hand schon abgelaufen, gilt einmal die volle Frist von 90 Tagen; ein weiteres Öffnen lehnt das Modul ab.
+  Hand schon abgelaufen, gilt einmal die volle Frist von 90 Tagen; ein weiteres Öffnen lehnt das Modul ab, ausgenommen das Öffnen nach
+  Prüfung (#401).
 - KONZEPT-ROLLEN GR11, Nachtrag #397 (Anlass EduKSX-Registry #432): Öffnet die Kontoverwaltung ein nach Ablauf der
   Frist gesperrtes Konto von Hand, beginnt eine neue Frist von 90 Tagen; die 12 Monate ohne Anmeldung laufen weiter.
 - `spec/v1/module-manifest`: freiwilliger Schlüssel `access.overview_roles` für die Rollen, die die Rechteübersicht

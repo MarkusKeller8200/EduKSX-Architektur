@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 56): Bereinigung (#403): zehn Widersprüche in den Nachträgen zu GR11 und §8m behoben.
+> Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 55): GR11 (#401): sechs Randfälle beim Öffnen gesperrter Konten geregelt (Zahl am Konto,
 > weiteres Öffnen nach Prüfung, 12 Monate, «Behalten», Ruhen bei Ausfall von Ident). Im Test.
 >

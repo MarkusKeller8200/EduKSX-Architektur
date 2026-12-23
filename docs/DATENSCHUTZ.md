@@ -113,11 +113,13 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Öffnen von Hand nach abgelaufener Frist (KONZEPT-ROLLEN GR11, #397): Zu klären sind die Gesamtdauer ohne
   Obergrenze, Grund oder zweite Person ab der dritten Öffnung, das Verhältnis zu den 12 Monaten ohne Anmeldung, das
   Öffnen bei gelöster Verknüpfung sowie die Aufbewahrung der Protokolleinträge (#22). Nach Ablauf der 12 Monate gibt
-  es je Konto nur ein Öffnen mit 90 Tagen (#399); zu klären ist, ob eine Wartezeit des Moduls das Ende der 12 Monate
+  es je Konto nur ein Öffnen mit 90 Tagen (#399), dazu eines nach Prüfung (#401); zu klären ist, ob eine Wartezeit des Moduls das Ende der 12 Monate
   verschieben darf. Status: OFFEN.
 - Randfälle beim Öffnen gesperrter Konten (KONZEPT-ROLLEN GR11, #401): Zu klären sind die Zahl der Öffnungen am Konto
   und ihr Zweck, das weitere Öffnen nach Prüfung mit zweiter Person, das Öffnen nach «Behalten» bei verlangter
-  Löschung sowie die Höchstdauer des Ruhens bei Ausfall von Ident, vorläufig 30 Tage (#22). Status: OFFEN.
+  Löschung sowie die Höchstdauer des Ruhens bei Ausfall von Ident, vorläufig 30 Tage (#22). Merkmal (zwei Stufen)
+  und Zahl bleiben bis zur nächsten angenommenen Anmeldung oder zur Löschung des Kontos, auch nach «Behalten»
+  (#403); zu klären sind die Höchstdauer bei behaltenen Konten ohne Anmeldung sowie Sicherungen (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
