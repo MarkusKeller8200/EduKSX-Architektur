@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 48): `access.overview_roles` im Manifest für die Rechteübersicht (#386, RU5); zwei
+> Präzisierungen im Wortlaut von VK4 b und d. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 47): RO29 (#384): Rechteübersicht der Person in jedem Modul (KONZEPT-ROLLEN §8l, RU1–RU8).
 > Offen (Bau in Core, UI und Modulen).
 >

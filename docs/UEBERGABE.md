@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (33): Manifest-Schlüssel für die Rechteübersicht (#386)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RU5: `access.overview_roles` | Schema `spec/v1/module-manifest` und Beispiele ergänzt, Regeln des Core in RU5 genannt; Datenschutz geprüft | Übernahme in EduKSX-Core #506; Module erst, wenn Ident und Core den Schlüssel kennen | Im Test |
+| VK4 b, d: Wortlaut | Präzisiert wie im Core gebaut (EduKSX-Core #500): Sperre der Identität bleibt beim Verfall; Bestätigung durch die Kontoverwaltung nur ohne eigenes Anmeldemittel | – | Im Test |
+
 ## Nachtrag 23.12.2026 (32): Rechteübersicht der Person (#384)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
