@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- Öffentlicher Service der Connectors (#419, Entscheid 23.12.2026): KONZEPT-PLATTFORM §4.2, zwei Einträge im Ausnahmeregister
+  (API D8) und REGISTER-MODULE nennen Zweck, Grenzen und Adresse.
 - KONZEPT-ANMELDUNG VK4 e präzisiert (#407): Der Eintrag im Sicherheitsprotokoll zum Verknüpfen trägt die Organisation
   weiter nach KONZEPT-ROLLEN AI1; ein abgewiesener Versuch nach (d) trägt keine Organisation aus dem Token.
 - `spec/v2/access-assignment`: freiwilliges Feld `origin`; bei `module` (im Modul vergebene Rolle, KONZEPT-ROLLEN

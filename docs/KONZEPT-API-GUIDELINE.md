@@ -805,6 +805,8 @@ Schlank gehalten – keine Gremien, sondern Prüfungen, die automatisch laufen:
 | `intranet` | D3 Vertrag zuerst | Beschreibung wird aus dem Code erzeugt (API-E11) | Umbau des Intranets | Projektverantwortliche:r |
 | `glossary` | B5 Kopfzeilen | `X-Glossary-Release` parallel zu `EduKSX-Release` (API-E7) | Release 1.0 | Projektverantwortliche:r |
 | `connectors` | Stack ST1 | Python und FastAPI statt PHP und Laravel: Anpassungsschicht zu Fremdsystemen im internen Netz, ohne Oberfläche und ohne eigene Datenhaltung (Entscheid 17.12.2026, Connectors #242) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | Stack ST1, öffentlicher Service | wie oben, aber öffentlich und mit schlanker Oberfläche ohne Bauschritt; weiterhin ohne eigene Datenhaltung (Entscheid 23.12.2026, #419, Connectors #317) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
+| `connectors` | C1 Anmeldung, öffentlicher Service | Sitzungstoken nach der Anmeldung am Fremdsystem statt Token aus Ident; Rechte je Sitzung, Vorgabe nur lesen (Entscheid 23.12.2026, #419) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 | `connectors` | A1 Pfade | deutsche Pfade ohne `/api/v1/` aus dem Bestand | Umstellung in einem Schritt (Connectors #250) | Projektverantwortliche:r |
 | `connectors` | A2 Hülle und Feldnamen | Beim Durchreichen bleiben Aufbau und Feldnamen des Fremdsystems (Entscheid 17.12.2026) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 | `connectors` | A5 Pagination | Listen folgen dem Fremdsystem (Seiten, CSV) statt Cursor | Überprüfung 31.12.2027 | Projektverantwortliche:r |
