@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (27): Anwendungen ohne Eintrag im Modulverzeichnis (#371)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| OA10 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §4b; Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung in EduKSX-Ident #174; vor dem Abweisen Beleg auf test, dass der Betrieb nie ausgesperrt wird | Im Test |
+
 ## Nachtrag 23.12.2026 (26): Übertrittsformular, AHV-Nummer, Klärungen aus Ident (#368, #369)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

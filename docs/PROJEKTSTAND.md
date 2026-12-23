@@ -1,5 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 42): OA10 (#371): Ohne Eintrag im Modulverzeichnis stellt Ident kein Token aus. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 41): DB-E37 (#368): Ausnahme für das Übertrittsformular, Nachtragen der AHV-Nummer (RS10,
 > RS11). Klärungen aus Ident (#369): FA8, Token «nur Anmeldung» im Schema, FS9 mit zweiter Person. Im Test.
 >
