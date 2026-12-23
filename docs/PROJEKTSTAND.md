@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 23.12.2026 (Nachtrag 54): GR11 (#399): Nach Ablauf der 12 Monate gibt das Öffnen von Hand einmal 90 Tage,
-> danach wird es abgelehnt. Im Test.
+> danach wird es abgelehnt; #399 geschlossen. Erledigt.
 >
 > Stand 23.12.2026 (Nachtrag 53): GR11 (#397): Öffnet die Kontoverwaltung ein nach Ablauf gesperrtes Konto von Hand,
 > laufen wieder 90 Tage; #388 und #397 geschlossen. Erledigt.

@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| GR11 | Per Kachel am 23.12.2026 entschieden («Einmal 90 Tage, dann Schluss»), eingetragen; Datenschutz geprüft, drei Auflagen eingearbeitet | ZU PRÜFEN: Wartezeit eines Moduls und die 12 Monate; Umsetzung in EduKSX-Registry #481 | Im Test |
+| GR11 | Per Kachel am 23.12.2026 entschieden («Einmal 90 Tage, dann Schluss»), eingetragen; Datenschutz geprüft, drei Auflagen eingearbeitet | ZU PRÜFEN: Wartezeit eines Moduls und die 12 Monate; Umsetzung in EduKSX-Registry #481; #399 per Kachel am 23.12.2026 geschlossen | Erledigt |
 
 ## Nachtrag 23.12.2026 (38): Konto von Hand öffnen nach abgelaufener Frist (#397)
 
