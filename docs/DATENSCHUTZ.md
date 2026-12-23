@@ -74,6 +74,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Falsche Verknüpfung (KONZEPT-ANMELDUNG VK4 d, #382): Hatte eine Person Zugriff auf ein fremdes Konto, prüft die Schule,
+  ob das ein meldepflichtiger Vorfall ist und wie die betroffene Person informiert wird (ZU PRÜFEN). Status: OFFEN.
 - Wecken im Bestandsabgleich und Verknüpfen nach der Freigabe (KONZEPT-BESTANDSABGLEICH §4.2, KONZEPT-ANMELDUNG VK4 a–c,
   KONZEPT-ROLLEN GR11, #380): Zu klären sind das Vier-Augen-Prinzip bei der Bestätigung durch die Kontoverwaltung (auch
   bei nur einer berechtigten Person), der Verbleib des bisherigen Kontos bei freigegebenem neuem Konto, das Wecken in
