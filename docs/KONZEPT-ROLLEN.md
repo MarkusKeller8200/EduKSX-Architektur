@@ -576,7 +576,7 @@ halbjährliche Überprüfung. Entschieden per Kachel am 22.12.2026 nach den Empf
 | EduKSX-Ident | Meldung vor dem Ablauf (DT5) prüfen: heute Morgenbericht 30 Tage vorher; verantwortliche Person je Vergabe (DT8) | Offen |
 | `spec/v2/access-assignment` | Beschreibt für Dienste weiter eine Modulrolle; anpassen, sobald Ident die Vergabe an Dienste darüber führt | Offen |
 
-### 8j. Zugangsrolle eines Moduls für Mitarbeitende einer Schule (RO27, VORSCHLAG 23.12.2026 – EduKSX-Glossary #185, #186)
+### 8j. Zugangsrolle eines Moduls für Mitarbeitende einer Schule (RO27, BESCHLOSSEN 23.12.2026 – EduKSX-Glossary #185, #186)
 
 **Anlass:** Bei der ersten Anmeldung über Ident legt ein Modul ein Konto an (KONZEPT-PLATTFORM S3). Bisher entstand es nur
 für Personen mit einer Rolle im Modul; im Glossary also für Moderation, Redaktion, Verwaltung und Organisations-Admins,
@@ -660,7 +660,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO24 | Anmeldungen über Ident und Halt der Schule | Schule eintragen, Rest ohne Halt / Einträge ohne Organisation ebenfalls anhalten / unverändert bei der Plattform | mit bekannter Organisation im Protokoll der Schule und vom Halt erfasst; ohne bekannte Organisation bei der Plattform, ohne Halt (§8g, AI1–AI9) | BESCHLOSSEN 22.12.2026 (#322, EduKSX-Core #428), AI7 bis AI9 am selben Tag; ZU PRÜFEN (#22); Umsetzung von AI7 bis AI9 offen |
 | RO25 | Lokale Zuweisungen neben Zuweisungen aus Ident (Modus `mixed`, Notfallkonten, Übergang) | eine Quelle je Sitzung / beide vereinigen / lokale Rollen enden mit Ident (P6 unverändert) | eine Quelle je Sitzung, verknüpfte Konten lokal nur mit Grundrechten, lokale Zuweisungen ruhen (§8h, MX1–MX20) | MX2, MX5, MX6 BESCHLOSSEN 22.12.2026 (Kachel, EduKSX-Glossary #185); MX8 und MX9 BESCHLOSSEN 22.12.2026 (Kacheln, MX-O1, MX-O2); übrige Punkte mit dem Merge freigegeben (#325); ZU PRÜFEN (#22) |
 | RO26 | Dienste mit Token von Ident | Scopes statt Rollen, 90 Tage im Plattformkontext / Modulrollen wie bisher, halbjährliche Überprüfung / beides zulassen | Scopes statt Rollen, leeres `modules`, Befristung statt Überprüfung im Plattformkontext (§8i, DT1–DT8) | BESCHLOSSEN 22.12.2026 (Kachel, #330, EduKSX-Ident #132); Core-Konzept nachzuführen |
-| RO27 | Konto im Modul bei der ersten Anmeldung über Ident | nur mit einer Rolle im Modul / alle mit einer Rolle ihrer Schule / alle mit einem Konto bei Ident | alle Mitarbeitenden mit einer Funktionsrolle ihrer Schule, über eine Zugangsrolle ohne Rechte; Lernende nie (§8j, GR1–GR10) | VORSCHLAG 23.12.2026 (Kachel, EduKSX-Glossary #185, #186); Fassung zu bestätigen |
+| RO27 | Konto im Modul bei der ersten Anmeldung über Ident | nur mit einer Rolle im Modul / alle mit einer Rolle ihrer Schule / alle mit einem Konto bei Ident | alle Mitarbeitenden mit einer Funktionsrolle ihrer Schule, über eine Zugangsrolle ohne Rechte; Lernende nie (§8j, GR1–GR10) | BESCHLOSSEN 23.12.2026 (Kacheln, EduKSX-Glossary #185, #186); Ausgestaltung **Im Test** |
 
 ## 11. Verlauf
 

@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| RO27, GR1 bis GR10 | Entscheid per Kachel am 23.12.2026, Fassung in KONZEPT-ROLLEN §8j, mit dem Glossary-Thread abgestimmt, Datenschutz geprüft («mit Auflagen», eingearbeitet) | Umsetzung im Glossary (Paket C), Abwahl je Organisation in Ident (GR3), Fristen (GR8), Mehrfachzugehörigkeit und Berufslernende (GR2, GR7) ZU PRÜFEN (#22); Fassung noch zu bestätigen | Offen |
+| RO27, GR1 bis GR10 | Entscheid per Kachel am 23.12.2026, Fassung in KONZEPT-ROLLEN §8j, mit dem Glossary-Thread abgestimmt, Datenschutz geprüft («mit Auflagen», eingearbeitet) | Umsetzung im Glossary (Paket C), Abwahl je Organisation in Ident (GR3), Fristen (GR8), Mehrfachzugehörigkeit und Berufslernende (GR2, GR7) ZU PRÜFEN (#22); Zuständigkeit Core oder Modul für GR8 (EduKSX-Core #470) | Im Test |
 
 ## Nachtrag 23.12.2026 (18): Frist der Freigabe in VK4 (#336)
 
