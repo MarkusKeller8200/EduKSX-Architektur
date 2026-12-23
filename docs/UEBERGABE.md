@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (35): Rückweg, wenn Ident stillsteht (#392)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| PP16, OA10 | Per Kachel am 23.12.2026 entschieden («Erst im Notfall einrichten»), eingetragen; Datenschutz geprüft, acht Auflagen eingearbeitet | Beleg beider Stufen auf test vor der fertigen Ident 0.4.0 (Betrieb, EduKSX-Ident); Punkte mit ZU PRÜFEN in PP16; dauernder Zugang auf test danach entfernen | Im Test |
+
 ## Nachtrag 23.12.2026 (34): Rollen im Modul vergeben, in Ident gespeichert (#389)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

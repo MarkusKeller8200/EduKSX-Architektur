@@ -100,8 +100,12 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Bestätigung nie; zweite Person bei neuer Kennzeichnung «fachlich». Aufbewahrungsfrist der Protokolleinträge mit beiden
   Personen ZU PRÜFEN. Status: OFFEN.
 - Anwendungen ohne Eintrag im Modulverzeichnis (KONZEPT-ANMELDUNG OA10, #371): kein Token, Liste der Anwendungen des
-  Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten, Nachweis des Zugangs
-  nach PP15 vor dem Abweisen. Status: OFFEN.
+  Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten; vor dem Abweisen
+  der Beleg nach PP16 (#392). Status: OFFEN.
+- Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
+  wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
+  von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
+  Prüfung, Information der Schulen. Status: OFFEN.
 - Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
   wird nachgetragen und danach nicht mehr gezeigt. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
