@@ -5,13 +5,19 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (17): Verwaltung des Anmeldedienstes (PP15)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| PP15 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ANMELDUNG §3d; Datenschutz geprüft, Auflagen eingearbeitet | Umsetzung im Betrieb; ob der Anmeldedienst die Anmeldung ohne Passkey sperren kann (PP-O4) | Im Test |
+
 ## Nachtrag 23.12.2026 (16): Portal der Schule, Einladungen, Konten ausserhalb von Edulog (#345, #242)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | I17, VS1 bis VS16, EL1 bis EL13 | Beschlossen per Kachel am 23.12.2026 (nur das Konzept, nicht der Bau), eingetragen in KONZEPT-IDENT §3b; EL-O1 entschieden («Ja, nur für Mitglieder»); #345 und #242 geschlossen; Datenschutz geprüft («mit Auflagen»), Auflagen eingearbeitet | Folge-Issues in EduKSX-Ident und EduKSX-UI; Nachtrag Folgenabschätzung und Verzeichnis von Ident (VS16) | Im Test |
 | I18, ZK1 bis ZK22, AG1 bis AG15, SL1 bis SL5 | Beschlossen, eingetragen in KONZEPT-IDENT §3c. Kacheln vom 23.12.2026: Anfrage über den Mandanten «Ja, je Schule einschaltbar»; «Abgleich und Liste» (Personalgruppe als Hauptweg, Sammeleinladung für die anderen); Datenschutz geprüft, Auflagen eingearbeitet | Technik des Abgleichs und Angaben der Anbieter auf test erproben (EduKSX-Ident #63); Ausschluss der Lernenden (#22); Schwellen AG7, AG8, SL3 | Im Test |
-| VS15, Bereich der Person | Ort für die Wahl der Organisation nach KONZEPT-ANMELDUNG §4b OA3 vorgesehen | OA3 ist nicht entschieden (#335) | Offen |
+| VS15, Bereich der Person | Ort für die Wahl der Organisation nach KONZEPT-ANMELDUNG §4b OA3 vorgesehen | OA3 ist seit dem 23.12.2026 entschieden (Wahl in Ident, #335); Bau mit dem Portal | Offen |
 | Folge-Issues (alle `triage`) | EduKSX-Ident #150 bis #155, EduKSX-UI #255 angelegt | Freigabe durch Projektverantwortliche:n; Beginn empfohlen mit Ident #155 und der Erprobung in #153 | Offen |
 
 ## Nachtrag 23.12.2026 (15): Gestaltung der Anmeldeseite je Schule (#343)
