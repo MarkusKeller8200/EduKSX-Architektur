@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (31): Falsch verknüpftes Konto korrigieren (#382)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| VK4 d | Entschieden per Kachel am 23.12.2026, eingetragen; Datenschutz geprüft | Umsetzung in EduKSX-Core #500 | Im Test |
+
 ## Nachtrag 23.12.2026 (30): Wecken im Bestandsabgleich, VK4 nach der Freigabe (#380)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

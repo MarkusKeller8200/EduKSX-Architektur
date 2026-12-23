@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 46): VK4 d (#382): Eine falsch verknüpfte Identität lässt sich mit zwei Personen einem
+> anderen bestehenden Konto zuordnen. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 45): #380: Bestandsabgleich weckt ruhende Konten (§4.2), VK4 nach der Freigabe nur das
 > bisherige Konto, Ausnahme bei VK8, Höchstfrist in GR11 ab Beginn des Ruhens. Im Test.
 >
