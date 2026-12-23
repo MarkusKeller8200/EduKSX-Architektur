@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- FA8 und FS9 präzisiert (Kachel vom 23.12.2026, #373, Anlass EduKSX-Ident #173): Den Vermerk für VK13 entfernt eine
+  Person des Betriebs allein; den Antrag auf Genehmigung neuer Plattformrechte darf auch eine begünstigte Person
+  stellen; zweite Person auch bei neuer Kennzeichnung als fachliche Plattformrolle (KONZEPT-ANMELDUNG §4,
+  KONZEPT-ROLLEN §8k).
 - OA10 (Kachel vom 23.12.2026, #371, Anlass EduKSX-Ident #174): Für Anwendungen ohne Eintrag im Modulverzeichnis stellt
   Ident kein Token aus; ausgenommen sind die Anwendungen des Anmeldedienstes in einer abschliessenden Liste
   (KONZEPT-ANMELDUNG §4b).
