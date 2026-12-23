@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- DB-Standard B13 EB6, Vorschlag DB-E38 (#417, noch nicht entschieden): Bei eingeschränkter Bearbeitung läuft die
+  Löschfrist weiter, die Löschung wartet bis zum Ende der Einschränkung, danach gilt eine Nachfrist von 30 Tagen; das
+  Datum der Überprüfung wird Pflicht. Prüfauftrag Frage 17 um neun Teilfragen ergänzt.
 - KONZEPT-ANMELDUNG VK4 e präzisiert (#407): Der Eintrag im Sicherheitsprotokoll zum Verknüpfen trägt die Organisation
   weiter nach KONZEPT-ROLLEN AI1; ein abgewiesener Versuch nach (d) trägt keine Organisation aus dem Token.
 - `spec/v2/access-assignment`: freiwilliges Feld `origin`; bei `module` (im Modul vergebene Rolle, KONZEPT-ROLLEN

@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 61): DB B13 EB6, Vorschlag DB-E38 (#417): Löschfrist läuft bei eingeschränkter
+> Bearbeitung weiter, die Löschung wartet, Nachfrist 30 Tage, Datum der Überprüfung Pflicht. Offen (Entscheid durch
+> Projektverantwortliche:r, rechtlich ZU PRÜFEN #22).
+>
 > Stand 23.12.2026 (Nachtrag 60): VM23 (#414): Herkunftsabfrage kennt Modulzuweisungen (`origin` = `module`),
 > Aussetzen nur mit mindestens einer freigegebenen Rolle. Im Test.
 >
