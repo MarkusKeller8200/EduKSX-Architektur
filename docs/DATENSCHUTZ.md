@@ -74,6 +74,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Anwendungen ohne Eintrag im Modulverzeichnis (KONZEPT-ANMELDUNG OA10, #371): kein Token, Liste der Anwendungen des
+  Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten, Nachweis des Zugangs
+  nach PP15 vor dem Abweisen. Status: OFFEN.
 - Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
   wird nachgetragen und danach nicht mehr gezeigt. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag

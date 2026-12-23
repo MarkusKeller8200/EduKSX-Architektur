@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- OA10 (Kachel vom 23.12.2026, #371, Anlass EduKSX-Ident #174): Für Anwendungen ohne Eintrag im Modulverzeichnis stellt
+  Ident kein Token aus; ausgenommen sind die Anwendungen des Anmeldedienstes in einer abschliessenden Liste
+  (KONZEPT-ANMELDUNG §4b).
 - DB-E37 (Kachel vom 23.12.2026, #368, Anlass EduKSX-Registry #322): Ausnahme von RS7 für das Übertrittsformular als
   Dokument (B2b RS10); die Klassenlehrperson trägt eine fehlende AHV-Nummer nach und sieht sie danach nicht mehr (RS11).
 - Klärungen aus EduKSX-Ident #170 (Kachel vom 23.12.2026, #369): FA8 wirkt als Abweisung der Anfrage, Ausnahme für die
