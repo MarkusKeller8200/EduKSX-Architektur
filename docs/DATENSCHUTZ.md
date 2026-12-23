@@ -74,6 +74,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- `access.overview_roles` (#386) liegt ausserhalb des freigegebenen Stands der Rechte; Restrisiko: Anzeige neuer
+  Rollenbezeichnungen nach einem Update. Status: OFFEN.
 - Rechteübersicht der Person (KONZEPT-ROLLEN §8l, RO29, #384): eigene Rollen samt ruhenden als Auskunft, ausgegraut nur
   gekennzeichnete Rollen und nur für Mitarbeitende, abschliessende Gründe ohne Sperre und Halt, Abruf nur aus der
   Sitzung, Kontaktangabe der Stelle als neuer Datenbestand. Restrisiko Kontoübernahme in die Folgenabschätzung je Modul.

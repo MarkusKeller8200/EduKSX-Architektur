@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- `spec/v1/module-manifest`: freiwilliger Schlüssel `access.overview_roles` für die Rollen, die die Rechteübersicht
+  ausgegraut zeigt (RU5, #386, Anlass EduKSX-Core #506); bestehende Manifeste bleiben gültig. VK4 b und d im Wortlaut
+  präzisiert.
 - RO29 (Kachel vom 23.12.2026, #384): Rechteübersicht der Person in jedem Modul: eigene Rollen mit Herkunft, Gültigkeit
   und ruhenden Rollen, übrige von der Schule vergebbare Rollen ausgegraut, Stelle statt Name (KONZEPT-ROLLEN §8l,
   RU1–RU8).
