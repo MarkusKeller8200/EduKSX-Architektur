@@ -21,6 +21,36 @@
       "required": [
         "eduksx_platform"
       ]
+    },
+    {
+      "description": "Token «nur Anmeldung» (KONZEPT-ANMELDUNG OA4 c): keine Rollen, keine Organisation, nur für Personen.",
+      "required": [
+        "eduksx_orgs"
+      ],
+      "properties": {
+        "eduksx_orgs": {
+          "maxItems": 0
+        }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "eduksx_roles"
+            ]
+          },
+          {
+            "required": [
+              "eduksx_platform"
+            ]
+          },
+          {
+            "required": [
+              "scope"
+            ]
+          }
+        ]
+      }
     }
   ],
   "dependentRequired": {

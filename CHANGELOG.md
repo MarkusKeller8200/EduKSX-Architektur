@@ -8,6 +8,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- DB-E37 (Kachel vom 23.12.2026, #368, Anlass EduKSX-Registry #322): Ausnahme von RS7 für das Übertrittsformular als
+  Dokument (B2b RS10); die Klassenlehrperson trägt eine fehlende AHV-Nummer nach und sieht sie danach nicht mehr (RS11).
+- Klärungen aus EduKSX-Ident #170 (Kachel vom 23.12.2026, #369): FA8 wirkt als Abweisung der Anfrage, Ausnahme für die
+  E-Mail-Adresse nach VK13; Token «nur Anmeldung» als eigene Form in `spec/v2/oidc-claims`; neue Plattformrechte aus
+  einer Fassung des Manifests brauchen eine zweite Person des Betriebs (KONZEPT-ROLLEN FS9).
 - MX22 präzisiert (Kachel vom 23.12.2026, #366): Eine Sperre des Kontos setzt `valid_from` nicht neu; die spätere
   Zuordnung einer Modulrolle zu einer Funktionsrolle löst keine neue Wartefrist aus (KONZEPT-ROLLEN §8h).
 - Nachträge vom 23.12.2026 (Kacheln, #352, #361, #362, #363): OA4 bis OA7 (Vermerk «Wahl entfallen», Plattformrolle
