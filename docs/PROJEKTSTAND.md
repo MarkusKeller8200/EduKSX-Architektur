@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 59): VK4 e bis h (#407): vier Auslegungen zum Zugang nach dem Lösen (Organisation,
+> eigenes Anmeldemittel, keine zweite Person, Bestätigung des Bestandsabgleichs). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 58): VM22 k und l berichtigt (#410): Nachweis nur beim Ausstellen eines Tokens,
 > Restrisiko Userinfo vorläufig angenommen, Aussetzen bis zur Bestätigung aus. Im Test.
 >

@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ANMELDUNG VK4 e bis h (#407, Anlass EduKSX-Glossary #836): «selbe Organisation» ohne Schule am Konto,
+  «eigenes Anmeldemittel», Zustand ohne zweite Person, Angabe zur Bestätigung des Bestandsabgleichs im Protokoll.
 - KONZEPT-ROLLEN VM22 k und l berichtigt (#410, Anlass EduKSX-Ident #183): Als Nachweis der Sitzung zählt nur das
   Ausstellen eines Tokens; ausgesetzte Rollen über Userinfo sind ein vorläufig angenommenes Restrisiko, das Aussetzen
   bleibt bis zur Bestätigung ausgeschaltet.
