@@ -80,6 +80,11 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   gekennzeichnete Rollen und nur für Mitarbeitende, abschliessende Gründe ohne Sperre und Halt, Abruf nur aus der
   Sitzung, Kontaktangabe der Stelle als neuer Datenbestand. Restrisiko Kontoübernahme in die Folgenabschätzung je Modul.
   Status: OFFEN.
+- Rollen im Modul vergeben, in Ident gespeichert (KONZEPT-ROLLEN §8m, RO30, #389): neuer Bestand Modulzuweisung und
+  Aussetzung in Ident; Abruf der Rollen anderer Konten durch das Modul nur im Durchlauf; Bestätigung bei Ident; zweite
+  Person und Sichtung durch eine unabhängige Stelle; Grenzen, Dauer und neutrale Gründe des Aussetzens. Zu klären:
+  Rechtsgrundlage der Schule, Anhörung vor einer Aussetzung, Rollen mit besonders schützenswerten Daten, Vorabkontrolle,
+  Mailversand aus Ident (#22). Nachtrag der Folgenabschätzungen von Ident und je Modul. Status: OFFEN.
 - Falsche Verknüpfung (KONZEPT-ANMELDUNG VK4 d, #382): Hatte eine Person Zugriff auf ein fremdes Konto, prüft die Schule,
   ob das ein meldepflichtiger Vorfall ist und wie die betroffene Person informiert wird (ZU PRÜFEN). Status: OFFEN.
 - Wecken im Bestandsabgleich und Verknüpfen nach der Freigabe (KONZEPT-BESTANDSABGLEICH §4.2, KONZEPT-ANMELDUNG VK4 a–c,

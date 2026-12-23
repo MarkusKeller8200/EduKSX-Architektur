@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (34): Rollen im Modul vergeben, in Ident gespeichert (#389)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO30, VM1–VM17 | Grundsatz per Kachel am 23.12.2026 entschieden, §8m eingetragen; Datenschutz geprüft, zwölf Auflagen eingearbeitet | Punkte mit ZU PRÜFEN in VM3, VM4, VM6, VM7, VM8, VM10, VM12, VM14, VM16; Schlüssel im Manifest; Umsetzung in Ident, Core und UI (Folge-Issues, `triage`) | Im Test |
+
 ## Nachtrag 23.12.2026 (33): Manifest-Schlüssel für die Rechteübersicht (#386)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
