@@ -67,10 +67,19 @@ Modul (Core)                                   Ident (Brücke)
 
    | Status | Bedeutung in Ident | Schritt 1 (sofort) | Schritt 2 (nach Bestätigung) |
    | --- | --- | --- | --- |
-   | `active` | Konto besteht, Zugehörigkeit zur Organisation bestätigt, dem Modul zugewiesen | keine Wirkung; eine Sperre aus Schritt 1 eines früheren Laufs wird aufgehoben | – |
+   | `active` | Konto besteht, Zugehörigkeit zur Organisation bestätigt, dem Modul zugewiesen | keine Wirkung; eine Sperre aus Schritt 1 eines früheren Laufs wird aufgehoben. Ebenso endet ein Ruhen des Kontos, das auf einer Meldung von Ident beruht (Ereignis, KONZEPT-ROLLEN GR8 und GR11), innerhalb der Frist (#380, Einzelheiten unter der Tabelle) | – |
    | `unassigned` | Konto besteht, Zugehörigkeit bestätigt, aber in Ident keine Zuweisung zum Modul | führt das Modul für die Person eine eigene, lokale Zuweisung: keine Wirkung; sonst wie `removed` (BA10) | wie `removed` |
    | `removed` | Konto besteht, aber keine bestätigte Zugehörigkeit zu dieser Organisation; ebenso, wenn die Organisation nicht mehr besteht oder nicht zur Instanz gehört | Zugehörigkeit ruht: kein Zugriff auf diese Organisation, Sitzungen dort beendet | wie ein verpasstes `ident.membership.removed`: Zugehörigkeit entfernen; ohne weitere Zugehörigkeit bleibt das Konto gesperrt und wird nach 30 Tagen gelöscht (K2, BA8) |
    | `unknown` | kein Konto zu Aussteller und Subjekt | Konto gesperrt, alle Sitzungen beendet | wie ein verpasstes `ident.user.deleted`: Löschung nach dem Löschkonzept des Moduls |
+
+   **Wecken bei `active` (entschieden am 23.12.2026, Kachel, #380, EduKSX-Core #495):** Der Abgleich hebt nur ein Ruhen
+   auf, das auf einer Meldung von Ident beruht. Nie aufgehoben werden eine Sperre durch die Kontoverwaltung, ein Halt,
+   eine Sperre nach KONZEPT-ANMELDUNG VK4, das Ruhen wegen ungeklärter mehrfacher Verknüpfungen (VK8), die Sperre nach
+   12 Monaten ohne Anmeldung, ruhende lokale Zuweisungen (MX6), eine verlangte Löschung und das Ende nach Ablauf der
+   Frist. Bestehen mehrere Gründe, endet nur der aus Ident. Frist ist bei GR8 die von 30 Tagen, bei GR11 die Zeit bis
+   zum Abschluss der Prüfung; das Modul prüft sie. Ändert sich die Stand-Kennung, wird nicht geweckt (BA15). Rechte
+   entstehen erst wieder mit einem gültigen Token (MX2). Jedes Wecken steht im Sicherheitsprotokoll
+   des Moduls, ohne Namen und ohne Kennung der Identität; die Person wird benachrichtigt.
 
 4. Ident kann «gelöscht» und «nie gekannt» nicht unterscheiden: Nach der Löschung bleibt dort nur die interne Konto-ID
    im Löschregister, kein Subjekt. Das ist gewollt (Datenminimierung) und genügt, weil ein Modul jedes Subjekt aus

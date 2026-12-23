@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- Bestandsabgleich und Verknüpfung (Kachel vom 23.12.2026, #380, Anlass EduKSX-Core #495 und #497): Der Abgleich weckt
+  ein Ruhen aus einer Meldung von Ident (§4.2); nach der Freigabe verknüpft die Person nur mit dem bisherigen Konto
+  (VK4), Ausnahme beim Bereinigen nach VK8; Höchstfrist in GR11 zählt ab Beginn des Ruhens.
 - Regeln für verknüpfte und neue Konten aus Ident (Kachel vom 23.12.2026, #375, #376, #377): BA17 präzisiert (Lauf ohne
   Organisation), VK4 (Sperre je Identität), VK5, VK14 (vier weitere Anlässe), FA8 (Adresse als Voraussetzung je Modul),
   GR11 (Module ohne Zugangsrolle).

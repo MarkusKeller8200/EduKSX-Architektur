@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (30): Wecken im Bestandsabgleich, VK4 nach der Freigabe (#380)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| §4.2: Wecken bei `active` | Eingetragen wie im Core gebaut (EduKSX-Core #495), mit Grenzen; Datenschutz geprüft | – | Im Test |
+| VK4 a, b: nach der Freigabe nur das bisherige Konto | Entschieden per Kachel, eingetragen | Core baut die Wahl zurück (EduKSX-Core PR 499) | Offen |
+| VK4 c: Ausnahme beim Bereinigen nach VK8 | Eingetragen, im Core so gebaut | – | Im Test |
+| GR11: Höchstfrist ab Beginn des Ruhens | Eingetragen | Registry zieht nach (EduKSX-Registry PR 474); 90 Tage weiter ZU PRÜFEN | Offen |
+
 ## Nachtrag 23.12.2026 (29): Verknüpfte und neue Konten aus Ident (#375, #376, #377, #378)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
