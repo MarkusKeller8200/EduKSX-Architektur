@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (32): Rechteübersicht der Person (#384)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO29, RU1–RU7 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ROLLEN §8l; Datenschutz geprüft | Bau: Baustein im Core, Darstellung in EduKSX-UI, Übernahme in den Modulen (Folge-Issues) | Offen |
+| RU8: Antrag auf eine Rolle | Entschieden: später im Schulportal von Ident | Eigenes Issue in EduKSX-Ident nach dem Portal (I17) | Offen |
+
 ## Nachtrag 23.12.2026 (31): Falsch verknüpftes Konto korrigieren (#382)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

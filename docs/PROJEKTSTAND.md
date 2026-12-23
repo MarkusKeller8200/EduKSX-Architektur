@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 47): RO29 (#384): Rechteübersicht der Person in jedem Modul (KONZEPT-ROLLEN §8l, RU1–RU8).
+> Offen (Bau in Core, UI und Modulen).
+>
 > Stand 23.12.2026 (Nachtrag 46): VK4 d (#382): Eine falsch verknüpfte Identität lässt sich mit zwei Personen einem
 > anderen bestehenden Konto zuordnen. Im Test.
 >
