@@ -14,6 +14,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - RO29 (Kachel vom 23.12.2026, #384): Rechteübersicht der Person in jedem Modul: eigene Rollen mit Herkunft, Gültigkeit
   und ruhenden Rollen, übrige von der Schule vergebbare Rollen ausgegraut, Stelle statt Name (KONZEPT-ROLLEN §8l,
   RU1–RU8).
+- RO30, VM1 bis VM17 (Kachel vom 23.12.2026, #389): Rollen eines Moduls lassen sich im Modul vergeben, entziehen und
+  aussetzen; gespeichert und bestätigt wird in Ident, ein zweites Register entsteht nicht (KONZEPT-ROLLEN §8m).
 - VK4 d (Kachel vom 23.12.2026, #382, Anlass EduKSX-Core #497): Eine falsch verknüpfte Identität darf die
   Kontoverwaltung mit zweiter Person für ein anderes bestehendes Konto freigeben; die Person des Zielkontos bestätigt
   selbst (KONZEPT-ANMELDUNG §4a).
