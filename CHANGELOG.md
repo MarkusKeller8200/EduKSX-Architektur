@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- VK13 (EduKSX-Core #455, EduKSX-Glossary #808): Die Seite zum Verknüpfen darf die bestätigte E-Mail-Adresse des
+  Ident-Kontos zeigen, nur für diesen Vorgang, ab Werk aus, ohne Speicherung (KONZEPT-ANMELDUNG §4a).
 - RO27 (Kachel vom 23.12.2026, EduKSX-Glossary #185, #186): Zugangsrolle eines Moduls. Mitarbeitende mit einer
   Funktionsrolle ihrer Schule erhalten bei der ersten Anmeldung über Ident ein Konto mit Grundrechten; Lernende nie
   (KONZEPT-ROLLEN §8j, GR1 bis GR10).

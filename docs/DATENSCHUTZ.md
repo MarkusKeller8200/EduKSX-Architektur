@@ -74,6 +74,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Bezeichnung des Ident-Kontos beim Verknüpfen (KONZEPT-ANMELDUNG §4a, VK13, EduKSX-Core #455): bestätigte E-Mail-Adresse,
+  nur für diesen Vorgang, höchstens 10 Minuten in der Sitzung, nie gespeichert oder protokolliert; ab Werk aus. Status: OFFEN.
 - Zugangsrolle eines Moduls (KONZEPT-ROLLEN §8j, RO27, EduKSX-Glossary #185, #186): Konto im Modul für Mitarbeitende bei der
   ersten Anmeldung über Ident, abschliessende Feldliste, Hinweis vor dem Anlegen, Freigabe und Information durch die
   Schule, Sperre und Löschung nach dem Bestandsabgleich. Ausschluss Lernender bei mehreren Personengruppen, Berufslernende
