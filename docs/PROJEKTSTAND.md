@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 50): PP16 (#392): Rückweg bei stehendem Ident in zwei Stufen, Notzugang erst im Notfall;
+> OA10 angepasst. Beleg auf test vor der fertigen Ident 0.4.0. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 49): RO30 (#389): Rollen eines Moduls im Modul vergeben, entziehen und aussetzen,
 > gespeichert in Ident (KONZEPT-ROLLEN §8m, VM1–VM17). Grundsatz entschieden, Ausgestaltung offen. Im Test.
 >
