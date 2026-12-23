@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (21): Felder zu Herkunft und Sprache von Lernenden (#355)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| DB-E36, RS7 bis RS9 | Entschieden per Kachel am 23.12.2026, eingetragen im DB-Standard B2a und B2b; Datenschutz geprüft | Umsetzung in der Registry (EduKSX-Registry #322); Einstufung der Aufenthaltsbewilligung durch die Fachperson (#22) | Im Test |
+
 ## Nachtrag 23.12.2026 (20): Bezeichnung des Ident-Kontos beim Verknüpfen (VK13)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

@@ -340,8 +340,9 @@ aber besonders treffen kann. Die Stufe des Kantons bleibt «intern» (DB-E19).
 | AHV-Nummer | eindeutiger Personenidentifikator über alle Behörden | Im Test |
 | Sperrvermerke (Auskunfts- und Adresssperre) | Schutz vor einer bestimmten Person | Im Test |
 | Sorge- und Auskunftsrecht, «wohnt bei», «abholberechtigt» | Familienverhältnisse, Folgen bei falscher Auskunft | Im Test |
-| Nationalität, Heimatort | lässt auf Herkunft schliessen | Im Test |
-| Sprachen, Dolmetschbedarf | lässt auf Herkunft schliessen | Im Test |
+| Nationalität, Heimatort, Herkunftsland | lässt auf Herkunft schliessen | Im Test |
+| Sprachen (Erstsprache, Umgangssprache), Dolmetschbedarf | lässt auf Herkunft schliessen | Im Test |
+| Aufenthaltsbewilligung | sagt mehr aus als die Herkunft (Aufenthaltsstatus); bis zur Einstufung durch die Fachperson wie «besonders schützenswert» geführt (DB-E35, RS7) | ZU PRÜFEN (#22) |
 | Freitext-Notizen zur Person | kann heikle Inhalte aufnehmen | Im Test |
 
 Die Liste ist ein Vorschlag; die Einstufung der Grenzfälle sieht die Fachperson Datenschutz (#22,
@@ -435,7 +436,10 @@ Tabelle (B9).
 | RS3 | **Kein Umbau im Core.** Die Schlüsselform und die Eigenschaft `elevated` bleiben (Rollenkonzept im Core, E77 a und b). Der Schnitt entsteht allein durch die Wahl der Ressourcen im Manifest des Moduls | Im Test |
 | RS4 | **Rollen bündeln, Rechte nicht.** Eine Modulrolle kann mehrere dieser Rechte enthalten; jedes steht ausdrücklich in der Rolle (E77 e). Eine Delegation, etwa an eine Stellvertretung, umfasst nur die einzeln gewählten Rechte, befristet und mit zweiter Person (E77 f). Rechte zum Export solcher Felder (E77 d) sind gleich geschnitten; Zusatzfelder der Schule mit dem Merkmal werden bei der Definition einer Zweckgruppe zugeordnet | Im Test |
 | RS5 | **Gruppen, nicht Einzelfelder.** Geschnitten wird nach Zweck, nicht je Feld, damit die Rechte-Matrix bedienbar bleibt | Im Test |
-| RS6 | **Geltung.** Die Regel gilt für jede Ressource, die neu Felder mit dem Merkmal erhält. Stand heute sieht nur `connect` solche Felder vor (KONZEPT-CONNECT §4) | Im Test |
+| RS6 | **Geltung.** Die Regel gilt für jede Ressource, die neu Felder mit dem Merkmal erhält. Stand heute sehen `connect` (KONZEPT-CONNECT §4) und die Registry (RS7 bis RS9) solche Felder vor | Im Test |
+| RS7 | **Angaben zu Herkunft und Sprache von Lernenden (DB-E36).** Verbindlich drei Zweckgruppen, je mit eigenem Recht: «Verständigung» (Erstsprache, Umgangssprache, Dolmetschbedarf) für Klassenlehrperson und Schulverwaltung für Lernende; «Herkunft» (Nationalität, Heimatort, Herkunftsland) nur für die Schulverwaltung für Lernende (KONZEPT-ROLLEN MX20); «Aufenthalt» (Aufenthaltsbewilligung) nur für die Schulverwaltung für Lernende, geführt wie «besonders schützenswert» (SE1) und nur, wenn die Schule eine Aufgabe benennt, die das Feld verlangt, sonst wird es nicht erfasst: Das Feld ist ab Werk ausgeschaltet, Aufgabe und Rechtsgrundlage stehen im Steckbrief, eingeschaltet wird mit zweiter Person. Die Klassenlehrperson sieht die Verständigung nur für die eigene Klasse. Ein gemeinsames Recht für «erweiterte Personalien» gibt es nicht. Wer nur die Verständigung braucht, sieht Herkunft und Aufenthalt nicht, auch nicht in Listen, Suche, Sortierung, Filtern, Druck, Serienbriefen, Exporten, Ereignissen, Abgleich und Auswertungen (wie SV1) | Im Test |
+| RS8 | **Import (DB-E36).** Ein allgemeines Recht zum Importieren öffnet keine Felder mit erhöhtem Schutz. Der Import prüft je Feldgruppe das Schreibrecht der handelnden Person (`write_protected` bzw. `*_sensitive`). Fehlt es, weist er die Spalten dieser Gruppe ab und nennt sie, ohne die Werte zu zeigen oder zu speichern; die übrigen Spalten laufen weiter. Das gilt auch für Vorschau, Prüf- und Fehlermeldungen, Fehlerdatei und Zwischenablage; die hochgeladene Datei wird nach dem Lauf gelöscht. Bestehende Werte zeigt die Vorschau nur mit Leserecht. Abgewiesene oder leere Spalten überschreiben nichts, und der Abgleich von Dubletten nutzt keine Felder ohne Recht. Im Protokoll steht, wer Felder welcher Gruppe geschrieben hat und welche Gruppen abgewiesen wurden, ohne die Werte. Dasselbe gilt für jede Sammelerfassung und jede Schnittstelle, die schreibt; bei Schnittstellen gilt das Recht des technischen Kontos | Im Test |
+| RS9 | **Erfassung durch die liefernde Stelle (DB-E36).** Begründete Ausnahme als zustandsgebundene Sicht, kein Recht nach RS1 und nicht delegierbar (RS4): Eine Stelle, die Angaben zu Lernenden liefert (in der Registry die Primarverwaltung), sieht in der Erfassung die Felder mit erhöhtem Schutz, die sie in dieser Lieferung selbst erfasst hat, und nur bis die Lieferung abgeschlossen oder übernommen ist, längstens bis zu einer im Steckbrief festgelegten Frist; danach schliesst die Lieferung selbsttätig, und die Stelle sieht die Felder nicht mehr. Die Sicht haben nur Personen der liefernden Stelle mit Erfassungsrecht, ohne Druck, Suche oder Liste über diese Felder. Felder, die wie «besonders schützenswert» geführt sind (SE1, etwa AHV-Nummer und Aufenthaltsbewilligung), zeigt die Maske nach dem Speichern nicht mehr an; sonst gälte das Protokoll der Lesezugriffe nach SE1. Sie sieht nie, was die übernehmende Schule ergänzt oder geändert hat, nie Kinder anderer Lieferungen und nie Angaben, die von einer Sperre gedeckt sind (SV1). Protokolliert wird die Lieferung (wer, wann, Anzahl), nicht jeder Blick in die eigene Maske; ein Export aus der Maske ist nicht Teil der Ausnahme. Die Ausnahme steht mit Zweck, Feldern und Frist im Steckbrief (RS2) | Im Test |
 
 Vorschlag für die Zweckgruppen in `connect` (Namen der Ressourcen legt #43 fest; die letzte Spalte ist ein Beispiel,
 keine Zuweisung ab Werk). Die Gruppen selbst bleiben ein Vorschlag bis #43:
@@ -445,8 +449,9 @@ keine Zuweisung ab Werk). Die Gruppen selbst bleiben ein Vorschlag bis #43:
 | Identifikator | AHV-Nummer | Schulverwaltung | Offen |
 | Sorge und Auskunft | Sorge- und Auskunftsrecht, «wohnt bei» | Klassenlehrperson, Schulverwaltung | Offen |
 | Abholung | «abholberechtigt» | Klassenlehrperson, Stellvertretung, Betreuung | Offen |
-| Verständigung | Sprachen, Dolmetschbedarf | Klassenlehrperson, Schulverwaltung | Offen |
-| Herkunft | Nationalität, Heimatort | Schulverwaltung | Offen |
+| Verständigung | Sprachen (Erstsprache, Umgangssprache), Dolmetschbedarf | Klassenlehrperson, Schulverwaltung | Offen |
+| Herkunft | Nationalität, Heimatort, Herkunftsland | Schulverwaltung | Offen |
+| Aufenthalt | Aufenthaltsbewilligung | Schulverwaltung; nur mit benannter Aufgabe (RS7) | Offen |
 | Gesperrte Angaben | von einer Sperre gedeckte Adressen und Kommunikationswege (Ziffer 1) | Schulverwaltung, Klassenlehrperson | Offen |
 | Sperrvermerke | Einzelheiten der Sperre: Art, Gegenpartei, Zeitraum (Ziffer 1) | Schulverwaltung, Schulleitung | Offen |
 | Notizen | Freitext zur Person | keine Rolle ab Werk, bis KONZEPT-CONNECT §7 entschieden ist | Offen |
@@ -911,7 +916,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 - [ ] Tabelle im Schema des Moduls; Zweck, Rechtsgrundlage, Geltungsbereich und Löschfrist im Code (B9, E2)
 - [ ] Personenbezug für Auskunft/Export erfasst (B8); Felder «besonders schützenswert» mit Lese-Protokoll (B11)
 - [ ] Merkmal «erhöhter Schutz» geprüft (B2a); solche Felder und «besonders schützenswert» nicht in Standardexport, Suche und Standardantwort (DB-E22)
-- [ ] Sperrvermerke wirken ohne Recht (B2b SV1–SV14); Rechte `*_protected` je Zweck geschnitten (B2b RS1–RS6)
+- [ ] Sperrvermerke wirken ohne Recht (B2b SV1–SV14); Rechte `*_protected` je Zweck geschnitten (B2b RS1–RS9)
 - [ ] Referenzlisten als Tabellen nach E4a; mitgelieferte Einträge schreibgeschützt, nichts gelöscht
 - [ ] Anonymisierung deckt neue personenbezogene Felder ab (B12)
 - [ ] Modulübergreifende Bezüge nur über Plattform-IDs (E3); Konformitätstests aus `eduksx/core` grün (E5)
@@ -955,6 +960,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E33 | Protokoll des abgewiesenen Schreibversuchs bei eingeschränkter Bearbeitung | Der Core protokolliert einheitlich `access.processing.write_refused`, 12 Monate, ohne Nutzdaten, je Sammelaufruf ein Eintrag (B13 EB8); verworfen: nicht protokollieren / Sache des Moduls | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #346); ZU PRÜFEN (#22, Frage 19); Umsetzung **Offen** (EduKSX-Core #373) |
 | DB-E34 | Leeren einer einzelnen Angabe im verketteten Protokoll | Verweis mit Salz: im Hash nur `HMAC(Salz, Name \| Wert)`, Wert und Salz ausserhalb, beim Leeren beide leer (A7a Regel 10); verworfen: ungesalzener Verweis wie bei Akteur und Ziel (mit bekannter Kennung nachrechenbar) / ganzer Eintrag zur Hülle (Geschäftsnummer, wer und wann gingen verloren, widerspricht DB-E32) | BESCHLOSSEN 19.12.2026 (Kachel, EduKSX-Core #372); Ausgestaltung **Im Test**; Umsetzung **Offen** (EduKSX-Core #372) |
 | DB-E35 | Strenger einstufen als B2a | erlaubt: Ein Modul darf einen Grenzfall als «besonders schützenswert» führen, mit allen Folgen der Klasse und Begründung im Steckbrief (B2a, SE1 bis SE5) | BESCHLOSSEN 22.12.2026 (Kachel, #332); ZU PRÜFEN (#22) |
+| DB-E36 | Angaben zu Herkunft und Sprache von Lernenden: Schnitt, Import, Erfassung | **Nach Zweck aufteilen** (verworfen: wie heute ein Paket «erweiterte Personalien»): Verständigung für Klassenlehrperson und Schulverwaltung, Herkunft nur für die Schulverwaltung, Aufenthalt streng; der Import prüft die Schreibrechte je Feldgruppe; die liefernde Stelle sieht in der Erfassung nur selbst Erfasstes, bis die Lieferung abgeschlossen ist (B2b RS7 bis RS9) | BESCHLOSSEN 23.12.2026 (Kachel, #355, Anlass EduKSX-Registry #322); Aufenthaltsbewilligung ZU PRÜFEN (#22); Ausgestaltung **Im Test** |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.
@@ -1002,3 +1008,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   Steckbrief (#136, #232); E3 – `platform_id` für befristet selbst geführte Stammdaten (#135, #229).
 - 22.12.2026: B2a – ein Modul darf einen Grenzfall strenger einstufen; die Klasse gilt dann ganz (DB-E35, SE1 bis SE5,
   entschieden per Kachel, #332; Anlass AHV-Nummer in der Registry).
+- 23.12.2026: B2b RS7 bis RS9 – Angaben zu Herkunft und Sprache von Lernenden nach Zweck geschnitten, Import prüft
+  Schreibrechte je Feldgruppe, Erfassung der liefernden Stelle als begründete Ausnahme (DB-E36, Kachel, #355).

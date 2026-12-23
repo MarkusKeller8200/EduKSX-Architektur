@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- DB-E36 (Kachel vom 23.12.2026, #355): Angaben zu Herkunft und Sprache von Lernenden nach Zweck geschnitten
+  (Verständigung, Herkunft, Aufenthalt), Import prüft Schreibrechte je Feldgruppe, Erfassung der liefernden Stelle als
+  begründete Ausnahme (DB-Standard B2b, RS7 bis RS9).
 - VK13 (EduKSX-Core #455, EduKSX-Glossary #808): Die Seite zum Verknüpfen darf die bestätigte E-Mail-Adresse des
   Ident-Kontos zeigen, nur für diesen Vorgang, ab Werk aus, ohne Speicherung (KONZEPT-ANMELDUNG §4a).
 - RO27 (Kachel vom 23.12.2026, EduKSX-Glossary #185, #186): Zugangsrolle eines Moduls. Mitarbeitende mit einer

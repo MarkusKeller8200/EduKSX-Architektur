@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 37): DB-E36 (#355): Felder zu Herkunft und Sprache von Lernenden nach Zweck geschnitten,
+> Import und Erfassung geregelt (DB-Standard B2b, RS7 bis RS9). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 36): VK13 (EduKSX-Core #455, EduKSX-Glossary #808): Die Seite zum Verknüpfen darf die
 > Adresse des Ident-Kontos zeigen (KONZEPT-ANMELDUNG §4a). Im Test.
 >
