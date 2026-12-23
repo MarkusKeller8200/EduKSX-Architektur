@@ -56,6 +56,19 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   nicht zur Auswertung von Verhalten oder Leistung (EduKSX-Core #373). ZU PRÜFEN (Prüfauftrag Frage 19). Status: OFFEN.
 - Konten Dritter im Ident der Schule (KONZEPT-ROLLEN §8h MX19, #329): Grundlage, die Konten der Primarschulgemeinden im
   Ident der Schule zu führen, ZU PRÜFEN. Status: OFFEN.
+- Portal der Schule und Einladungen (KONZEPT-IDENT §3b, I17, #345): Zweck und Grundlage, Rolle `admin` nur mit
+  zweiter Person, Fristen des Protokolls, Rolle des Betriebs, Auskunft bis Etappe 4; Nachtrag der Folgenabschätzung von
+  Ident, Vorabkontrolle ZU PRÜFEN. Status: OFFEN.
+- Konten aus Entra ID und Google (KONZEPT-IDENT §3c, I18, #242): Ausschluss Lernender nur organisatorisch
+  (#22), Nachweis des Mandanten, Austritt und Befristung, Löschfrist ohne Zugehörigkeit. Status: OFFEN.
+- Anfrage über den Mandanten (KONZEPT-IDENT ZK13–ZK22, #242): Ausschluss Lernender im geteilten Mandanten, Angaben
+  unbestätigter Personen (14 Tage), Vermerk nach Ablehnung 30 Tage, Rechtsgrundlage der Anfrage (wie RG11), Nachtrag der
+  Folgenabschätzung von Ident, Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
+- Abgleich mit einer Personalgruppe und Sammeleinladung (KONZEPT-IDENT AG1–AG15, SL1–SL5, #242): Angaben aller
+  Mitarbeitenden der Gruppe auch ohne Anmeldung (Vormerkung), Lieferung durch den Mandanten der Schule, falsch gepflegte
+  Gruppe, Massenaustritte, Rechtsgrundlage je Schule; Frist und Umfang der Vormerkung, Information der Mitarbeitenden vor
+  dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
+  Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
 - Gestaltung der Anmeldeseite je Schule (KONZEPT-IDENT §3a, I16, #343): Zugehörigkeit nicht ableitbar (GS3), Logo ohne
   Metadaten, Protokoll der Einstellungen; Erprobung ZU PRÜFEN. Status: OFFEN.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
@@ -100,6 +113,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 - KI-Werkzeuge in der Entwicklung (KONZEPT-KI-WERKZEUGE KW17, #286): Anbieter, Vertrag, Datenstandort, Ausschluss des
   Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
+- Mailversand aus Ident (KONZEPT-IDENT EL12) sowie Entra ID und Google als Anmeldewege (ZK5, ZK11): Vertrag, Standort,
+  gelieferte Angaben. Status: OFFEN.
 
 ## 5. Backups und Wiederherstellung
 

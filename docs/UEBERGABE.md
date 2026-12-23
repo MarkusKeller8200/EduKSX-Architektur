@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (16): Portal der Schule, Einladungen, Konten ausserhalb von Edulog (#345, #242)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| I17, VS1 bis VS16, EL1 bis EL13 | Beschlossen per Kachel am 23.12.2026 (nur das Konzept, nicht der Bau), eingetragen in KONZEPT-IDENT §3b; Datenschutz geprüft («mit Auflagen»), Auflagen eingearbeitet | EL-O1; Folge-Issues in EduKSX-Ident und EduKSX-UI; Nachtrag Folgenabschätzung und Verzeichnis von Ident (VS16) | Im Test |
+| I18, ZK1 bis ZK22, AG1 bis AG15, SL1 bis SL5 | Beschlossen, eingetragen in KONZEPT-IDENT §3c. Kacheln vom 23.12.2026: Anfrage über den Mandanten «Ja, je Schule einschaltbar»; «Abgleich und Liste» (Personalgruppe als Hauptweg, Sammeleinladung für die anderen); Datenschutz geprüft, Auflagen eingearbeitet | Technik des Abgleichs und Angaben der Anbieter auf test erproben (EduKSX-Ident #63); Ausschluss der Lernenden (#22); Schwellen AG7, AG8, SL3 | Im Test |
+| VS15, Bereich der Person | Ort für die Wahl der Organisation nach KONZEPT-ANMELDUNG §4b OA3 vorgesehen | OA3 ist nicht entschieden (#335) | Offen |
+
 ## Nachtrag 23.12.2026 (15): Gestaltung der Anmeldeseite je Schule (#343)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

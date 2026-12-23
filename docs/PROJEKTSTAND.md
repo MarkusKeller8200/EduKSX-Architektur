@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 31): I17 und I18 entschieden (#345, #242): Portal der Schule in Ident, Einladungen, Konten
+> aus Entra ID und Google über Abgleich mit einer Personalgruppe, Einladung (auch aus einer Liste) oder Anfrage über den
+> Mandanten (KONZEPT-IDENT §3b, §3c). Im Test; EL-O1 offen, Technik des Abgleichs ZU PRÜFEN.
+>
 > Stand 23.12.2026 (Nachtrag 30): I16 entschieden (#343): Name, Logo und Farben je Schule auf der Anmeldeseite von Ident
 > (KONZEPT-IDENT §3a, GS1 bis GS11). Im Test; Erprobung auf test ZU PRÜFEN.
 >

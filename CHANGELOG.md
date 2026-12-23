@@ -8,6 +8,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- I17 und I18, entschieden am 23.12.2026 (Kacheln): Portal der Schule in Ident in Etappen, mit Passkey und
+  zweiter Person für privilegierte Rollen; Einladungen gelten einmal und 14 Tage; Konten aus Entra ID und Google entstehen
+  nur über einen eingetragenen Mandanten: Hauptweg ist der Abgleich mit einer Personalgruppe der Schule (Austritte wirken
+  von selbst), daneben Einladungen, auch gesammelt aus einer Liste, und je Schule einschaltbar die Anfrage über den
+  Mandanten mit Bestätigung der Schule (`docs/KONZEPT-IDENT.md` §3b, §3c, VS1 bis VS16, EL1 bis EL13, ZK1 bis ZK22,
+  AG1 bis AG15, SL1 bis SL5, #345, #242). Offen: EL-O1; die Technik des Abgleichs ist ZU PRÜFEN.
 - I16, entschieden am 23.12.2026 (Kachel): Eine Schule darf auf der Anmeldeseite von Ident Name, Logo und Farben setzen,
   im festen EduKSX-Aufbau und nach bestandener Kontrastprüfung (`docs/KONZEPT-IDENT.md` §3a, GS1 bis GS11, #343).
 - AN18, entschieden am 23.12.2026 (Kachel): Ein Modul darf das letzte ID-Token der Sitzung verschlüsselt aufbewahren, nur
