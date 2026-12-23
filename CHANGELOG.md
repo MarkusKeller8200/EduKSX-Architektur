@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- `spec/v2/access-assignment`: freiwilliges Feld `origin`; bei `module` (im Modul vergebene Rolle, KONZEPT-ROLLEN
+  VM23, #414) fehlen `function_role` und `source_role`, die Zuweisung ist befristet und gilt für die ganze
+  Organisation. Bestehende Antworten bleiben gültig. Aussetzen im Modul nur mit mindestens einer freigegebenen Rolle.
 - KONZEPT-ANMELDUNG VK4 e bis h (#407, Anlass EduKSX-Glossary #836): «selbe Organisation» ohne Schule am Konto,
   «eigenes Anmeldemittel», Zustand ohne zweite Person, Angabe zur Bestätigung des Bestandsabgleichs im Protokoll.
 - KONZEPT-ROLLEN VM22 k und l berichtigt (#410, Anlass EduKSX-Ident #183): Als Nachweis der Sitzung zählt nur das
