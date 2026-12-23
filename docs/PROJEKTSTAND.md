@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 23.12.2026 (Nachtrag 31): OA3 entschieden (#335): Wahl der Organisation in Ident, OA9 neu (KONZEPT-ANMELDUNG
-> §4b); GS3 präzisiert (KONZEPT-IDENT §3a). Im Test; Inhalt von `eduksx_orgs` (OA7) ZU PRÜFEN.
+> §4b); GS3 präzisiert, GS12 neu (KONZEPT-IDENT §3a): Gestaltung je Schule bleibt aus, Weg offen. Im Test; Inhalt von `eduksx_orgs` (OA7) ZU PRÜFEN.
 >
 > Stand 23.12.2026 (Nachtrag 30): I16 entschieden (#343): Name, Logo und Farben je Schule auf der Anmeldeseite von Ident
 > (KONZEPT-IDENT §3a, GS1 bis GS11). Im Test; Erprobung auf test ZU PRÜFEN.
