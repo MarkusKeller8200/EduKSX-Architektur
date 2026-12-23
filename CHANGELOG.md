@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- RO28 (Kachel vom 23.12.2026, #359, EduKSX-Core #468): Ident liefert dem Core den freigegebenen Stand der Rechte je
+  Modulrolle (`released` in `spec/v2/access-state`, auf Wunsch mit `released=1`); der Core lässt bei Rollen aus Ident nur
+  freigegebene, unveränderte Rechte gelten (KONZEPT-ROLLEN §8k, FS1 bis FS11; KONZEPT-IDENT IA10).
 - AI10, MX21, MX22 und VK14 (Kacheln vom 23.12.2026, #356, #357): Organisation beim Lösen und Freigeben einer
   Verknüpfung nur, wo sie eindeutig ist; keine neuen Meldungen von Ident ohne eingetragene Adresse; Wartefrist der
   zweiten Person ab `valid_from` im Token (`spec/v2/oidc-claims`, neues optionales Feld); Lösen als Folge einer

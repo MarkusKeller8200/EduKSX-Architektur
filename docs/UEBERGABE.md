@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (23): Freigegebener Stand der Rechte bei Rollen aus Ident (#359)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| RO28, FS1 bis FS11, IA10 | Entschieden per Kachel am 23.12.2026, eingetragen in KONZEPT-ROLLEN §8k und KONZEPT-IDENT; Schema `spec/v2/access-state` mit Beispielen ergänzt; Datenschutz geprüft, Auflagen eingearbeitet | Ident liefert das Feld (EduKSX-Ident #166), danach verlangt es der Core (EduKSX-Core #468); vorher kein Einsatz von Ident ausserhalb von test (FS11) | Im Test |
+
 ## Nachtrag 23.12.2026 (21): Felder zu Herkunft und Sprache von Lernenden (#355)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
