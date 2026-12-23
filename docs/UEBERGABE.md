@@ -15,7 +15,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| VK4 e bis h | Vom Koordinator im Rahmen des Auftrags vom 23.12.2026 19:07 freigegeben, nach eigener Empfehlung eingetragen; Datenschutz geprüft, fünf Auflagen eingearbeitet | Von Projektverantwortliche:r zu bestätigen; (g) zweite Person aus dem Betrieb nicht entschieden (Fachperson, #22); (f) Entfernen eines Anmeldemittels erst nach Entscheid zur Wartefrist; Folge-Issues in EduKSX-Core und EduKSX-Glossary | Im Test |
+| VK4 e bis h | Vom Koordinator im Rahmen des Auftrags vom 23.12.2026 19:07 freigegeben, nach eigener Empfehlung eingetragen; (e) präzisiert: der Eintrag im Sicherheitsprotokoll nach AI1 bleibt; Datenschutz geprüft, fünf Auflagen eingearbeitet | Von Projektverantwortliche:r zu bestätigen; (g) zweite Person aus dem Betrieb nicht entschieden (Fachperson, #22); (f) Entfernen eines Anmeldemittels erst nach Entscheid zur Wartefrist; Folge-Issues in EduKSX-Core und EduKSX-Glossary | Im Test |
 
 ## Nachtrag 23.12.2026 (43): VM22 k und l berichtigt (#410)
 

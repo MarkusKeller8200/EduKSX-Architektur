@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ANMELDUNG VK4 e präzisiert (#407): Der Eintrag im Sicherheitsprotokoll zum Verknüpfen trägt die Organisation
+  weiter nach KONZEPT-ROLLEN AI1; ein abgewiesener Versuch nach (d) trägt keine Organisation aus dem Token.
 - `spec/v2/access-assignment`: freiwilliges Feld `origin`; bei `module` (im Modul vergebene Rolle, KONZEPT-ROLLEN
   VM23, #414) fehlen `function_role` und `source_role`, die Zuweisung ist befristet und gilt für die ganze
   Organisation. Bestehende Antworten bleiben gültig. Aussetzen im Modul nur mit mindestens einer freigegebenen Rolle.
