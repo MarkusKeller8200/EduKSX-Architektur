@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 33): PP15 entschieden: Verwaltung des Anmeldedienstes mit höchstens zwei Konten mit vollen
+> Rechten, Überprüfung alle drei Monate (KONZEPT-ANMELDUNG §3d). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 32): OA3 entschieden (#335): Wahl der Organisation in Ident, OA9 neu (KONZEPT-ANMELDUNG
 > §4b); GS3 präzisiert, GS12 neu (KONZEPT-IDENT §3a): Gestaltung je Schule bleibt aus, Weg offen. Im Test; Inhalt von `eduksx_orgs` (OA7) ZU PRÜFEN.
 >
