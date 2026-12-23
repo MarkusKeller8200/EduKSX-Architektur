@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 51): GR11 (#388): `active` öffnet auch ohne erkennbare Funktion, neue Frist von 90 Tagen
+> bis zur angenommenen Anmeldung. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 50): PP16 (#392): Rückweg bei stehendem Ident in zwei Stufen, Notzugang erst im Notfall;
 > OA10 angepasst. Beleg auf test vor der fertigen Ident 0.4.0. Im Test.
 >
