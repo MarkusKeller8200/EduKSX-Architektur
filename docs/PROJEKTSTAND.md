@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 41): DB-E37 (#368): Ausnahme für das Übertrittsformular, Nachtragen der AHV-Nummer (RS10,
+> RS11). Klärungen aus Ident (#369): FA8, Token «nur Anmeldung» im Schema, FS9 mit zweiter Person. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 40): MX22 präzisiert (#366): Sperre des Kontos und spätere Zuordnung einer Modulrolle
 > ändern `valid_from` nicht. Im Test.
 >

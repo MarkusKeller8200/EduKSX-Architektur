@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (26): Übertrittsformular, AHV-Nummer, Klärungen aus Ident (#368, #369)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| DB-E37, RS10, RS11 (#368) | Entschieden per Kachel, eingetragen im DB-Standard B2b; Datenschutz geprüft | Umsetzung in der Registry (EduKSX-Registry #322); Erforderlichkeit der Nationalität im Formular durch die Fachperson (#22) | Im Test |
+| FA8, OA4 c, OA5, FS9 (#369) | Entschieden per Kachel, eingetragen; `spec/v2/oidc-claims` um das Token «nur Anmeldung» ergänzt; Datenschutz geprüft | Umsetzung in EduKSX-Ident #170; zweite Person bei neuen Plattformrechten in Ident noch nicht gebaut (bis dahin nur auf test) | Im Test |
+
 ## Nachtrag 23.12.2026 (25): Wartefrist der zweiten Person präzisiert (#366)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

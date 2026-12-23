@@ -74,6 +74,13 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
+  Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
+  wird nachgetragen und danach nicht mehr gezeigt. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
+  mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#22). Status: OFFEN.
+- Klärungen aus Ident (#369): Profilangaben nur über Abweisung steuerbar, E-Mail-Adresse nach VK13 mit eigenem Vermerk
+  (zweite Person, bei fester Organisation Zustimmung der Schule),
+  Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: OFFEN.
 - MX22 präzisiert (#366): Eine Sperre des Kontos setzt `valid_from` nicht neu; eine spätere Zuordnung mit Freigaberecht
   wirkt ohne neue Wartefrist nur, weil eine zweite Person sie bestätigt (Core-Konzept R15). Frist nach dem Zurücksetzen
   von Anmeldemitteln ZU PRÜFEN. Status: OFFEN.
