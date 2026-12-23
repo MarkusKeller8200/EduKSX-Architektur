@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ROLLEN VM22 k und l berichtigt (#410, Anlass EduKSX-Ident #183): Als Nachweis der Sitzung zählt nur das
+  Ausstellen eines Tokens; ausgesetzte Rollen über Userinfo sind ein vorläufig angenommenes Restrisiko, das Aussetzen
+  bleibt bis zur Bestätigung ausgeschaltet.
 - KONZEPT-ROLLEN VM22 (#406, Anlass EduKSX-Ident #183): vorläufige Festlegungen zur Vergabe im Modul (Geltungsbereich
   nur die ganze Organisation, Recht nach VM4 im Bestand von Ident, immer Passkey, Spur für die Fristen, Ende einer
   Aussetzung, Übergang bis zum Schulportal, Nachweis der Sitzung bei der Abfrage, Userinfo).

@@ -108,7 +108,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Modulzuweisung. Status: OFFEN.
 - Festlegungen aus dem Bau der Vergabe im Modul (KONZEPT-ROLLEN VM22, #406): Spur für die Fristen (f), Zeitpunkt der
   letzten Lieferung (k), Userinfo (l) und Aufträge an den Betrieb (j) in Verzeichnis und Folgenabschätzung von Ident
-  aufnehmen; alle Festlegungen sind vorläufig. Status: OFFEN.
+  aufnehmen; alle Festlegungen sind vorläufig. Restrisiko Userinfo (#410): Wer das Zugriffstoken eines Moduls
+  erlangt, liest Rolle, Beginn und Ende ausgesetzter Rollen; das Aussetzen bleibt aus, bis das bestätigt ist.
+  Status: OFFEN.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum

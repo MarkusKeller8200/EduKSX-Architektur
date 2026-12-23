@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (43): VM22 k und l berichtigt (#410)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| VM22 k, l | Nach Befund aus EduKSX-Ident (Quelltext des Anmeldedienstes): Nachweis zählt nur beim Ausstellen eines Tokens; Beleg zu Userinfo entfällt, Restrisiko vorläufig angenommen; Datenschutz geprüft, drei Auflagen eingearbeitet | Projektverantwortliche:r bestätigt das Restrisiko, bis dahin bleibt das Aussetzen aus; Erprobung auf test | Im Test |
+
 ## Nachtrag 23.12.2026 (42): Festlegungen aus dem Bau in Ident (#406)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
