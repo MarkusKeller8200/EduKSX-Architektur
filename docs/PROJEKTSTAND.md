@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 39): Nachträge zu #352, #361, #362 und #363: OA4 bis OA7, GR1, NK6, FA8, BA17;
+> `eduksx_orgs` nennt nur noch die Organisation des Tokens, Bestandsabgleich auch je Konto ohne Organisation. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 38): RO28 (#359, EduKSX-Core #468): Ident liefert den freigegebenen Stand der Rechte im
 > Abgleich (`released`, `spec/v2/access-state`), der Core lässt nur freigegebene, unveränderte Rechte gelten
 > (KONZEPT-ROLLEN §8k, KONZEPT-IDENT IA10). Im Test.

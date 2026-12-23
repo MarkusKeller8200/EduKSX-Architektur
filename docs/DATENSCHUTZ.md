@@ -74,6 +74,11 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Nachträge vom 23.12.2026 (#352, #361, #362, #363): Vermerk «Wahl entfallen» ohne Organisation und Grund, eng begrenzte
+  Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung (KONZEPT-ANMELDUNG OA4 bis OA7); Name und Adresse
+  erst in einer zweiten Anfrage nach bestätigtem Hinweis (FA8); Bestandsabgleich je Konto ohne Organisation
+  (KONZEPT-BESTANDSABGLEICH BA17); 5 Jahre für Rolleneinträge der Notfallkonten (NK6). Datenschutz geprüft, Auflagen
+  eingearbeitet; Nachführen geänderter Profilangaben und Fristen bei verlangter Löschung ZU PRÜFEN (#22). Status: OFFEN.
 - Freigegebener Stand der Rechte aus Ident (KONZEPT-ROLLEN §8k, RO28, FS1 bis FS11, #359): nur Schlüssel und Fingerabdrücke,
   keine Personendaten; Notfallkonten folgen dem lokalen Stand, Übergangsrechte brauchen beide Stände, kein Rückfall auf eine
   ältere Version; Einsatz ausserhalb von test erst, wenn jedes angeschlossene Modul den Stand verlangt. Ob ein Nachtrag zur
@@ -92,7 +97,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   und Fristen ZU PRÜFEN (#22). Status: OFFEN.
 - Aktive Organisation in Ident (KONZEPT-ANMELDUNG §4b, AN17, OA3, OA7, OA9, #335): Wahl der Person je Installation, nur von
   ihr änderbar, protokolliert, gelöscht mit Zuweisung, Konto, Austritt der Schule oder Ende der Installation; Anzeige der
-  Organisation im Modul. Inhalt von `eduksx_orgs` ZU PRÜFEN. Status: OFFEN.
+  Organisation im Modul. `eduksx_orgs` nennt seit dem 23.12.2026 nur die Organisation des Tokens (#352). Status: OFFEN.
 - Verknüpfung je Konto und Aussteller (KONZEPT-ANMELDUNG §4a, AN16, #336): Protokollfelder, neue Verknüpfung nach dem
   Lösen, Rolle der Kontoverwaltung, Ruhen und Auskunft zu nicht zuordenbaren Einträgen nach den Auflagen der Prüfung.
   Frist der Klärung (VK9) ZU PRÜFEN. Status: OFFEN.

@@ -8,6 +8,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- Nachträge vom 23.12.2026 (Kacheln, #352, #361, #362, #363): OA4 bis OA7 (Vermerk «Wahl entfallen», Plattformrolle
+  öffnet keine Installation einer Schule, Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung,
+  `eduksx_orgs` höchstens ein Eintrag); GR1 und NK6 präzisiert; FA8 (Name und Adresse erst in einer zweiten Anfrage nach
+  dem Hinweis); BA17 (Bestandsabgleich je Konto ohne Organisation, `organization_id` in `spec/v2/account-status-request`
+  und `account-status` freiwillig).
 - RO28 (Kachel vom 23.12.2026, #359, EduKSX-Core #468): Ident liefert dem Core den freigegebenen Stand der Rechte je
   Modulrolle (`released` in `spec/v2/access-state`, auf Wunsch mit `released=1`); der Core lässt bei Rollen aus Ident nur
   freigegebene, unveränderte Rechte gelten (KONZEPT-ROLLEN §8k, FS1 bis FS11; KONZEPT-IDENT IA10).
