@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 36): VK13 (EduKSX-Core #455, EduKSX-Glossary #808): Die Seite zum Verknüpfen darf die
+> Adresse des Ident-Kontos zeigen (KONZEPT-ANMELDUNG §4a). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 35): RO27 (EduKSX-Glossary #185, #186): Zugangsrolle eines Moduls, Konto bei der ersten
 > Anmeldung über Ident für Mitarbeitende mit einer Funktionsrolle ihrer Schule (KONZEPT-ROLLEN §8j). Im Test.
 >
