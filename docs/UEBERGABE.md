@@ -5,11 +5,17 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (37): Manifest und Token für im Modul vergebene Rollen (#391)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| VM18–VM21, Schemas | Freigegeben per Kachel am 23.12.2026; Schlüssel, Felder und Beispiele eingetragen; Datenschutz geprüft, sechs Auflagen eingearbeitet | Umsetzung in EduKSX-Ident #183, EduKSX-Core #509, EduKSX-UI #264; Module ergänzen den Schlüssel erst danach | Im Test |
+
 ## Nachtrag 23.12.2026 (36): Konto öffnen ohne erkennbare Funktion (#388)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| GR11, Bestandsabgleich §4.2 | Per Kachel am 23.12.2026 entschieden («Öffnen, mit neuer Frist»), eingetragen; Datenschutz geprüft, sechs Auflagen eingearbeitet | Erneute Sperre nach Ablauf und Frist von 90 Tagen ZU PRÜFEN; Umsetzung in EduKSX-Registry (#432) | Im Test |
+| GR11, Bestandsabgleich §4.2 | Per Kachel am 23.12.2026 entschieden («Öffnen, mit neuer Frist»), eingetragen; Datenschutz geprüft, sechs Auflagen eingearbeitet | Erneute Sperre nach Ablauf per Kachel bestätigt; Frist von 90 Tagen ZU PRÜFEN; Umsetzung in EduKSX-Registry (#432) | Im Test |
 
 ## Nachtrag 23.12.2026 (35): Rückweg, wenn Ident stillsteht (#392)
 

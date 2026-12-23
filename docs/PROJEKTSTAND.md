@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 52): VM18–VM21 (#391): Manifest, freigegebener Stand und Token für Rollen, die im Modul
+> vergeben werden. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 51): GR11 (#388): `active` öffnet auch ohne erkennbare Funktion, neue Frist von 90 Tagen
 > bis zur angenommenen Anmeldung. Im Test.
 >
