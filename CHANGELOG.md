@@ -14,6 +14,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - RO29 (Kachel vom 23.12.2026, #384): Rechteübersicht der Person in jedem Modul: eigene Rollen mit Herkunft, Gültigkeit
   und ruhenden Rollen, übrige von der Schule vergebbare Rollen ausgegraut, Stelle statt Name (KONZEPT-ROLLEN §8l,
   RU1–RU8).
+- VM18 bis VM21 und Schemas (Kachel vom 23.12.2026, #391): Manifest-Schlüssel `access.assignable_roles`, Feld
+  `released.assignable_roles` im freigegebenen Stand, im Token `origin` je Eintrag und `eduksx_roles.suspended`
+  (`spec/v1/module-manifest`, `spec/v2/access-state`, `spec/v2/oidc-claims`; alle freiwillig).
 - GR11 und Bestandsabgleich §4.2 (Kachel vom 23.12.2026, #388, Anlass EduKSX-Registry #432): `active` öffnet ein
   gesperrtes Konto auch ohne erkennbare passende Funktion; ohne angenommene Anmeldung innert 90 Tagen prüft die Schule
   das Konto wieder.

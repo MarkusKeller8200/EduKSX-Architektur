@@ -192,6 +192,15 @@
           },
           "description": "Modulrollen, die eine Schule an Personen vergibt und die die Rechteübersicht Mitarbeitenden ausgegraut zeigt, wenn sie sie nicht haben (KONZEPT-ROLLEN RU5). Fehlt die Angabe, erscheint keine. Das Schema prüft nur die Form; die Regeln prüft der Core."
         },
+        "assignable_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": "Modulrollen, die die Verwaltung des Moduls an einer Schule im Modul vergeben, entziehen und aussetzen darf; gespeichert wird in Ident (KONZEPT-ROLLEN §8m VM3, VM18). Fehlt die Angabe, ist keine Rolle im Modul vergebbar. Wirksam wird eine Rolle erst, wenn die Schule sie dafür freigegeben hat (`released.assignable_roles` in spec/v2/access-state). Anders als `overview_roles` zählt die Angabe zum freigegebenen Stand der Rechte (§8k). Das Schema prüft nur die Form; die Regeln prüfen Core und Ident."
+        },
         "function_roles": {
           "type": "object",
           "description": "Vorlage der Zuordnung Funktionsrolle → Modulrollen (fehlt bei mode = platform).",

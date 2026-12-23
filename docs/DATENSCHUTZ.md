@@ -102,6 +102,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Anwendungen ohne Eintrag im Modulverzeichnis (KONZEPT-ANMELDUNG OA10, #371): kein Token, Liste der Anwendungen des
   Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten; vor dem Abweisen
   der Beleg nach PP16 (#392). Status: OFFEN.
+- Im Modul ausgesetzte Rollen im Token (KONZEPT-ROLLEN VM21, #391): Das Feld `eduksx_roles.suspended` zeigt dem Modul,
+  dass und bis wann eine Rolle einer Person ruht; Zweck ist allein die Anzeige für die betroffene Person. Zu klären:
+  Aufnahme in die Folgenabschätzung von Ident und der Module, Signal für die Ausstellung, Geltungsbereich einer
+  Modulzuweisung. Status: OFFEN.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
