@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (46): Öffentlicher Service der Connectors (#419)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Plattform §4.2, Ausnahmeregister, Register der Module | Abweichung «öffentlich statt intern» nach dem Entscheid vom 23.12.2026 eingetragen | Satz «Module nutzen weiterhin den internen Connector-Server» von Projektverantwortliche:r zu bestätigen; Folgenabschätzung EduKSX-Connectors #301 | Im Test |
+
 ## Nachtrag 23.12.2026 (45): Herkunftsabfrage für Modulzuweisungen (#414)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

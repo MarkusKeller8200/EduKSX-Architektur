@@ -56,7 +56,8 @@ Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.
 
 **Kein Modul:** Repo **EduKSX-Suite** (angelegt 13.11.2026, leer) ist das Verteilpaket für das Selbst-Hosting (Installer, Update-Dienst,
 VM-Vorlage; [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md)) und erhält keinen Modulschlüssel. Ebenso ohne Schlüssel
-(22.11.2026, Gesamtprüfung W13): **EduKSX-Connectors** (Sammlung der Anbindungen an Fremd-APIs, Grundlage für `connect`)
+(22.11.2026, Gesamtprüfung W13): **EduKSX-Connectors** (Sammlung der Anbindungen an Fremd-APIs, Grundlage für `connect`;
+öffentlicher Service unter `connectors.eduksx.ch` geplant, #419)
 und **EduKSX-Prototyp** (Prototypen und Umsetzungsgrundlagen, kein produktives Modul). Ebenso ohne Schlüssel das Repo
 **EduKSX-UI** (npm-Paket `@eduksx/ui`, Design-System, [KONZEPT-DESIGN.md](KONZEPT-DESIGN.md); Repo angelegt 22.11.2026, öffentlich).
 Veröffentlichte Versionen dieser Repos (Stand 17.12.2026): EduKSX-Connectors 0.1.0, EduKSX-UI 0.13.0.

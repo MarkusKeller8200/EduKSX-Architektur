@@ -1,5 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 61): Öffentlicher Service der Connectors als Abweichung eingetragen (#419). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 60): VM23 (#414): Herkunftsabfrage kennt Modulzuweisungen (`origin` = `module`),
 > Aussetzen nur mit mindestens einer freigegebenen Rolle. Im Test.
 >
