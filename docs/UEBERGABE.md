@@ -5,7 +5,7 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Nachtrag 23.12.2026 (19): Grundrolle eines Moduls (RO27)
+## Nachtrag 23.12.2026 (19): Zugangsrolle eines Moduls (RO27)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |

@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- RO27 (Kachel vom 23.12.2026, EduKSX-Glossary #185, #186): Grundrolle eines Moduls. Mitarbeitende mit einer
+- RO27 (Kachel vom 23.12.2026, EduKSX-Glossary #185, #186): Zugangsrolle eines Moduls. Mitarbeitende mit einer
   Funktionsrolle ihrer Schule erhalten bei der ersten Anmeldung über Ident ein Konto mit Grundrechten; Lernende nie
   (KONZEPT-ROLLEN §8j, GR1 bis GR10).
 - VK4 präzisiert (#336): Die Freigabe der Kontoverwaltung zum neuen Verknüpfen gilt 7 Tage, wie im Core gebaut
