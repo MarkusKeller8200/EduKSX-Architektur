@@ -15,7 +15,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| GR11, Bestandsabgleich §4.2 | Per Kachel am 23.12.2026 entschieden («Öffnen, mit neuer Frist»), eingetragen; Datenschutz geprüft, sechs Auflagen eingearbeitet | Erneute Sperre nach Ablauf und Frist von 90 Tagen ZU PRÜFEN; Umsetzung in EduKSX-Registry (#432) | Im Test |
+| GR11, Bestandsabgleich §4.2 | Per Kachel am 23.12.2026 entschieden («Öffnen, mit neuer Frist»), eingetragen; Datenschutz geprüft, sechs Auflagen eingearbeitet | Erneute Sperre nach Ablauf per Kachel bestätigt; Frist von 90 Tagen ZU PRÜFEN; Umsetzung in EduKSX-Registry (#432) | Im Test |
 
 ## Nachtrag 23.12.2026 (35): Rückweg, wenn Ident stillsteht (#392)
 
