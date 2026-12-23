@@ -115,6 +115,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Öffnen bei gelöster Verknüpfung sowie die Aufbewahrung der Protokolleinträge (#22). Nach Ablauf der 12 Monate gibt
   es je Konto nur ein Öffnen mit 90 Tagen (#399); zu klären ist, ob eine Wartezeit des Moduls das Ende der 12 Monate
   verschieben darf. Status: OFFEN.
+- Randfälle beim Öffnen gesperrter Konten (KONZEPT-ROLLEN GR11, #401): Zu klären sind die Zahl der Öffnungen am Konto
+  und ihr Zweck, das weitere Öffnen nach Prüfung mit zweiter Person, das Öffnen nach «Behalten» bei verlangter
+  Löschung sowie die Höchstdauer des Ruhens bei Ausfall von Ident, vorläufig 30 Tage (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster

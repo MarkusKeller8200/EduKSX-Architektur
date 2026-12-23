@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (40): Randfälle beim Öffnen gesperrter Konten (#401)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| GR11, sechs Randfälle | Per Kachel am 23.12.2026 freigegeben («Ja, nach den Empfehlungen»), eingetragen; Datenschutz geprüft, fünf Auflagen eingearbeitet; Merge ohne Kachel nach dem Auftrag vom 23.12.2026 19:07 | ZU PRÜFEN: zweite Person an kleinen Schulen, Öffnen nach «Behalten», Feststellen des Ausfalls; Höchstdauer des Ruhens vorläufig 30 Tage (selbst gewählt); Umsetzung in EduKSX-Registry #481 | Im Test |
+
 ## Nachtrag 23.12.2026 (39): Öffnen von Hand nach Ablauf der 12 Monate (#399)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
