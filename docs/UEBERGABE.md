@@ -5,6 +5,18 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (29): Verknüpfte und neue Konten aus Ident (#375, #376, #377, #378)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| BA17: Lauf ohne Organisation (#375) | Sitzungsende ausdrücklich; Konto von vor Ident nach GR8 (ruht nicht, verliert nach 30 Tagen die Verknüpfung) | Konto von vor Ident ohne eigenen zulässigen Anmeldeweg: ZU PRÜFEN | Im Test |
+| VK14: weitere Anlässe (#376, #377) | Umstellen auf Passwort, Anlässe der Registry, Behalten, Bestandsabgleich; eingetragen, Datenschutz geprüft | Zulässigkeit des Behaltens bei verlangter Löschung: ZU PRÜFEN; Umsetzung in EduKSX-Registry | Im Test |
+| VK4, GR5: Sperre je Identität (#377) | Eingetragen | Frist des Verweises (12 Monate) ZU PRÜFEN; Umsetzung in EduKSX-Core, Folge für das Glossary | Offen |
+| FA8: Adresse als Voraussetzung (#377) | Eingetragen | Umsetzung in EduKSX-Registry | Im Test |
+| GR11: Module ohne Zugangsrolle (#377) | Schule am Konto, Rolle nie; Sperre sofort, Löschen nach Prüfung | Höchstfrist 90 Tage und Bedingung für die Lieferung von Name und Adresse: ZU PRÜFEN | Offen |
+| GR1: `access.access_role` im Manifest (#378) | Schema `spec/v1/module-manifest` und Beispiele ergänzt | Übernahme in EduKSX-Core #493 | Im Test |
+| FS9 (b) | Leerer Fall gestrichen: jede neue fachliche Plattformrolle braucht die zweite Person (Core-Konzept E65) | – | Im Test |
+
 ## Nachtrag 23.12.2026 (28): Klärungen aus dem Bau von Ident 173 (#373)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
