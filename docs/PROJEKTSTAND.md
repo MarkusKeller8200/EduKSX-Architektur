@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 40): MX22 präzisiert (#366): Sperre des Kontos und spätere Zuordnung einer Modulrolle
+> ändern `valid_from` nicht. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 39): Nachträge zu #352, #361, #362 und #363: OA4 bis OA7, GR1, NK6, FA8, BA17;
 > `eduksx_orgs` nennt nur noch die Organisation des Tokens, Bestandsabgleich auch je Konto ohne Organisation. Im Test.
 >

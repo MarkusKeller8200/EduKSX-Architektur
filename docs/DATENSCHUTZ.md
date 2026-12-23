@@ -74,6 +74,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- MX22 präzisiert (#366): Eine Sperre des Kontos setzt `valid_from` nicht neu; eine spätere Zuordnung mit Freigaberecht
+  wirkt ohne neue Wartefrist nur, weil eine zweite Person sie bestätigt (Core-Konzept R15). Frist nach dem Zurücksetzen
+  von Anmeldemitteln ZU PRÜFEN. Status: OFFEN.
 - Nachträge vom 23.12.2026 (#352, #361, #362, #363): Vermerk «Wahl entfallen» ohne Organisation und Grund, eng begrenzte
   Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung (KONZEPT-ANMELDUNG OA4 bis OA7); Name und Adresse
   erst in einer zweiten Anfrage nach bestätigtem Hinweis (FA8); Bestandsabgleich je Konto ohne Organisation

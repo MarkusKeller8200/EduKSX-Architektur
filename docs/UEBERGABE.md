@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (25): Wartefrist der zweiten Person präzisiert (#366)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| MX22 | Entschieden per Kachel am 23.12.2026: Sperre des Kontos setzt den Tag nicht neu; spätere Zuordnung einer Modulrolle ohne neue Wartefrist | Umsetzung in EduKSX-Ident #168; Core und Registry prüfen den Tag | Im Test |
+| Folge-Issues aus Nachtrag 24 | Angelegt und freigegeben: EduKSX-Core #487, #488, #489; EduKSX-Ident #169, #170 | Umsetzung dort; EduKSX-Glossary #820 nach Core #488 | In Arbeit |
+
 ## Nachtrag 23.12.2026 (24): Organisation im Token, Zugangsrolle, Kontoanlage, Bestandsabgleich (#352, #361, #362, #363)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
