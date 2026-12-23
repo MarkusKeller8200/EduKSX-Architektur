@@ -1,7 +1,7 @@
 # Konzept: Rollen und Rechte (0.4.0, #77)
 
 Stand: 22.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (RO1–RO4) und 10.12.2026 (RO5, RO6);
-RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23 und RO24: 22.12.2026 (§8f, §8g). RO25 und RO26: 22.12.2026 (§8h, §8i).
+RO1 ist seit 17.12.2026 **ABGELÖST**, RO3 und §6 sind im Core-Konzept weitergeführt (#195). RO17–RO22: Entscheide vom 18. und 20.12.2026 (§8e); RO23 und RO24: 22.12.2026 (§8f, §8g). RO25 und RO26: 22.12.2026 (§8h, §8i). RO27 und RO28: 23.12.2026 (§8j, §8k).
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt; **ZU PRÜFEN** klärt die Fachperson (#22).
 
 **Vorrang (#195):** Für Rollen, Geltungsbereiche, Zuweisung, Stellvertretung, Claim und Entzug gilt das
@@ -611,6 +611,39 @@ des Core-Konzepts (die Rolle, von der eine eigene Rolle erbt); von einer Zugangs
 | EduKSX-Ident | Zuordnung im Portal sichtbar und je Organisation abwählbar (GR3) | Offen |
 | EduKSX-Core, Konzept | Rolle ohne Rechte als Zugangsrolle beschreiben; erste Anmeldung (F1) nachführen | Offen |
 
+### 8k. Freigegebener Stand der Rechte bei Rollen aus Ident (RO28, BESCHLOSSEN 23.12.2026 – #359, EduKSX-Core #468)
+
+**Anlass:** Ein neues oder erweitertes Recht aus dem Update eines Moduls wirkt erst, wenn die Schule es freigegeben hat
+(Core-Konzept R29, E24). Ident hält je Schule und Modul fest, welcher Stand des Berechtigungsmanifests freigegeben ist, und
+hält neue Zuordnungen der Vorlage selbst zurück. Das Token nennt aber nur die Modulrolle. Kommt mit einem Update ein Recht
+**innerhalb** einer Modulrolle dazu, kann nur der Core im Modul es zurückhalten, und ihm fehlte dafür der freigegebene
+Stand. Entschieden per Kachel am 23.12.2026 nach dem Vorschlag in #359.
+
+| Nr. | Punkt | Festlegung | Status |
+| --- | --- | --- | --- |
+| FS1 | Inhalt | Ident liefert dem Core den freigegebenen Stand der Schule für das anfragende Modul: je Modulrolle die freigegebenen Rechte mit ihrem Fingerabdruck (Core-Konzept F7, gleiche Berechnung wie im Core). Der Stand enthält nur Schlüssel von Rollen und Rechten und Fingerabdrücke, keine Personendaten, keine Zuweisungen und keine Angabe, wer wann freigegeben hat | Im Test |
+| FS2 | Schnittstelle | Kein neuer Endpunkt: `GET /api/v1/access/state` liefert mit `released=1` zusätzlich das Feld `released` ([`spec/v2/access-state`](../spec/v2/access-state.schema.json), KONZEPT-IDENT IA10). Ohne den Parameter bleibt die Antwort unverändert. Stand und Version stammen so immer aus demselben Lesevorgang | Im Test |
+| FS3 | Version | `configuration_version` ändert sich mit **jeder** Freigabe und jedem Widerruf einer Freigabe, auch wenn nur Rechte innerhalb einer Modulrolle betroffen sind. Der Core fragt den Stand nur ab, wenn er zur gemeldeten Version noch keinen kennt, und hält ihn je Organisation und Version | Im Test |
+| FS4 | Wirkung im Core | Ein Recht aus einer Modulrolle von Ident gilt nur, wenn es im freigegebenen Stand unter dieser Modulrolle steht **und** sein Fingerabdruck mit dem Manifest des laufenden Moduls übereinstimmt. Fehlt es oder weicht es ab, gilt es nicht, bis die Schule freigibt; alle übrigen Rechte der Rolle wirken weiter. Aus dem Stand entfernte Rechte sind mit der neuen Version sofort weg | Im Test |
+| FS5 | Kein Stand bekannt | Kennt der Core zur gemeldeten Version keinen Stand (noch nie abgerufen, Antwort ohne `released`, Antwort ungültig), gibt keine Modulrolle aus Ident ein Recht, wie lokal (Core-Konzept F45). Ein leerer Stand ist ein gültiger Stand: nichts ist freigegeben. Massgebend ist die Version des jüngsten Abgleichs; ein Stand aus einer Antwort mit tieferer `security_version` wird verworfen, und der Core verwendet nie den Stand einer anderen Version. Nennt ein Token eine andere Version als der jüngste Abgleich, gilt für dieses Token ebenfalls, dass keine Modulrolle aus Ident ein Recht gibt, bis es erneuert ist | Im Test |
+| FS6 | Ausfall von Ident | Ist Ident nicht erreichbar und die Version unverändert bekannt, gilt der gehaltene Stand weiter, solange der Sperr- und Sicherheitsversionsstand als frisch gilt (Core-Konzept R18); danach greifen dessen Regeln. Der Stand wird nie aus dem Token, aus dem Steckbrief oder aus einer lokalen Freigabe ergänzt | Im Test |
+| FS7 | Lokale Zuweisungen | Für lokale Zuweisungen neben Ident (§8h) gilt weiter der lokale freigegebene Stand des Moduls. In einer Organisation, die Ident führt, zählt für Rollen aus Ident nur der Stand aus Ident; die beiden Stände werden nicht vermischt. Ein Recht aus einer lokalen Zuweisung, die nach MX9 noch übergangsweise gilt, wirkt nur, wenn es in beiden Ständen freigegeben ist | Im Test |
+| FS8 | Notfallzugriff | Für Notfallzugriffe von Personen mit Rollen aus Ident richtet sich der Umfang in einer Organisation, die Ident führt, nach dem Stand aus Ident, sonst nach dem lokalen; ohne bekannten Stand gilt FS5. Notfallkonten (MX10) folgen immer dem lokalen Stand und wirken darum auch bei einem Ausfall von Ident | Im Test |
+| FS9 | Plattformrechte | Keine Schule passt sie an. Freigegeben ist die Fassung, die der Plattformbetrieb in Ident genehmigt hat; `context=platform` liefert sie im gleichen Feld, und die Prüfung nach FS4 und FS5 gilt auch hier. So wirkt ein neues Plattformrecht aus einem Update erst nach der Genehmigung des Betriebs | Im Test |
+| FS10 | Protokoll und Nachweis | Der Abruf wird wie bisher protokolliert (KONZEPT-IDENT IA3), dazu nur, ob der Stand verlangt wurde. Der Core hält Version, Fingerabdruck des übernommenen Stands und Zeitpunkt fest, ohne Kennungen von Personen und mit der Frist des Sicherheitsprotokolls; den Stand selbst löscht er, sobald eine neuere Version gilt. Ein Recht, das wegen FS4 nicht gilt, ist eine gewöhnliche Abweisung mit eigenem Grund; es erzeugt keinen Eintrag je Person über das hinaus, was eine Abweisung heute erzeugt | Im Test |
+| FS11 | Reihenfolge | Zuerst liefert Ident das Feld, dann verlangt es der Core. Bis der Core es verlangt, gilt auf test das heutige Verhalten. Ausserhalb von test schliesst Ident ein Modul erst an, wenn dessen Instanz den Stand verlangt (sichtbar im Protokoll nach IA3). Die Lücke auf test ist bekannt; dort stehen nur erfundene Daten | Offen |
+
+Verworfen: nur ein Fingerabdruck des ganzen Manifests (zeigt, dass etwas abweicht, aber nicht was; der Core müsste alle
+Rechte sperren oder alle gelten lassen); Rechte statt Modulrollen im Token (grösseres Token, widerspricht dem Vertrag der
+Claims); ein eigener Endpunkt (Stand und Version könnten auseinanderlaufen).
+
+**Folgearbeiten:**
+
+| Wo | Was | Status |
+| --- | --- | --- |
+| EduKSX-Ident #166 | `released=1` an `GET /api/v1/access/state`, `configuration_version` ändert sich mit jeder Freigabe (FS2, FS3, FS9) | Offen |
+| EduKSX-Core #468 | Stand abrufen, je Version halten und bei der Prüfung anwenden (FS3 bis FS10) | Offen |
+
 ## 9. Beispielmatrix: Glossary
 
 Übersetzung der heutigen Rechte des Glossary (`docs/KONZEPT-BENUTZER.md` dort) in das Schema; die Umstellung im
@@ -664,6 +697,7 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 | RO25 | Lokale Zuweisungen neben Zuweisungen aus Ident (Modus `mixed`, Notfallkonten, Übergang) | eine Quelle je Sitzung / beide vereinigen / lokale Rollen enden mit Ident (P6 unverändert) | eine Quelle je Sitzung, verknüpfte Konten lokal nur mit Grundrechten, lokale Zuweisungen ruhen (§8h, MX1–MX20) | MX2, MX5, MX6 BESCHLOSSEN 22.12.2026 (Kachel, EduKSX-Glossary #185); MX8 und MX9 BESCHLOSSEN 22.12.2026 (Kacheln, MX-O1, MX-O2); übrige Punkte mit dem Merge freigegeben (#325); ZU PRÜFEN (#22) |
 | RO26 | Dienste mit Token von Ident | Scopes statt Rollen, 90 Tage im Plattformkontext / Modulrollen wie bisher, halbjährliche Überprüfung / beides zulassen | Scopes statt Rollen, leeres `modules`, Befristung statt Überprüfung im Plattformkontext (§8i, DT1–DT8) | BESCHLOSSEN 22.12.2026 (Kachel, #330, EduKSX-Ident #132); Core-Konzept nachzuführen |
 | RO27 | Konto im Modul bei der ersten Anmeldung über Ident | nur mit einer Rolle im Modul / alle mit einer Rolle ihrer Schule / alle mit einem Konto bei Ident | alle Mitarbeitenden mit einer Funktionsrolle ihrer Schule, über eine Zugangsrolle ohne Rechte; Lernende nie (§8j, GR1–GR10) | BESCHLOSSEN 23.12.2026 (Kacheln, EduKSX-Glossary #185, #186); Ausgestaltung **Im Test** |
+| RO28 | Neues Recht innerhalb einer Modulrolle bei Rollen aus Ident | nur Fingerabdruck des Manifests / Rechte im Token / eigener Endpunkt / freigegebener Stand im Abgleich | Ident liefert den freigegebenen Stand je Modulrolle im Sperr- und Sicherheitsversionsstand, der Core lässt nur freigegebene, unveränderte Rechte gelten (§8k, FS1–FS11) | BESCHLOSSEN 23.12.2026 (Kachel, #359); Ausgestaltung **Im Test** |
 
 ## 11. Verlauf
 
@@ -691,3 +725,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 22.12.2026: RO26 – Dienste mit Token von Ident: Scopes statt Rollen, leeres `modules`, 90 Tage Befristung statt Überprüfung im Plattformkontext (§8i, `spec/v2/oidc-claims`, #330, EduKSX-Ident #132).
 - 23.12.2026: RO27 – Zugangsrolle eines Moduls: Mitarbeitende mit einer Funktionsrolle ihrer Schule erhalten bei der ersten Anmeldung über Ident ein Konto mit Grundrechten; Lernende nie (§8j, Kachel, EduKSX-Glossary #185, #186).
 - 23.12.2026: AI10, MX21 und MX22 (Kacheln, #356, #357): Organisation beim Lösen und Freigeben nur, wo sie eindeutig ist; keine neuen Meldungen von Ident ohne eingetragene Adresse; Wartefrist der zweiten Person ab `valid_from` im Token.
+- 23.12.2026: RO28 – freigegebener Stand der Rechte bei Rollen aus Ident: Ident liefert ihn im Abgleich, der Core lässt nur freigegebene, unveränderte Rechte gelten (§8k, FS1–FS11, Kachel, #359, EduKSX-Core #468).

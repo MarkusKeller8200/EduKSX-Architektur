@@ -74,6 +74,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
+- Freigegebener Stand der Rechte aus Ident (KONZEPT-ROLLEN §8k, RO28, FS1 bis FS11, #359): nur Schlüssel und Fingerabdrücke,
+  keine Personendaten; Notfallkonten folgen dem lokalen Stand, Übergangsrechte brauchen beide Stände, kein Rückfall auf eine
+  ältere Version; Einsatz ausserhalb von test erst, wenn jedes angeschlossene Modul den Stand verlangt. Ob ein Nachtrag zur
+  Folgenabschätzung von Ident nötig ist: ZU PRÜFEN (#22). Status: OFFEN.
 - Nachträge zu verknüpften Konten (KONZEPT-ROLLEN AI10, MX21, MX22; KONZEPT-ANMELDUNG VK14; #356, #357): Organisation im
   Protokoll nur, wo eindeutig; keine Meldungen und Sitzungen über Ident ohne eingetragene Adresse; `valid_from` im Token nur
   für die Wartefrist, auf 30 Tage begrenzt, ohne Speicherung; Lösen als Folge nur mit Absicherung nach VK6. Status: OFFEN.

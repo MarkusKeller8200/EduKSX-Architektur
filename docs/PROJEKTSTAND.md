@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 38): RO28 (#359, EduKSX-Core #468): Ident liefert den freigegebenen Stand der Rechte im
+> Abgleich (`released`, `spec/v2/access-state`), der Core lässt nur freigegebene, unveränderte Rechte gelten
+> (KONZEPT-ROLLEN §8k, KONZEPT-IDENT IA10). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 37): DB-E36 (#355): Felder zu Herkunft und Sprache von Lernenden nach Zweck geschnitten,
 > Import und Erfassung geregelt (DB-Standard B2b, RS7 bis RS9). AI10, MX21, MX22, VK14 (#356, #357): Nachträge zu
 > verknüpften Konten und zur Wartefrist der zweiten Person, `valid_from` im Token. Im Test.

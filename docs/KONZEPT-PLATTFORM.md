@@ -187,7 +187,8 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
   Sicherheitsversion ([`spec/v2/event`](../spec/v2/event.schema.json)). Daneben holt der Core den Stand mindestens jede
   Minute bei Ident ab (`GET /api/v1/access/state`, [`spec/v2/access-state`](../spec/v2/access-state.schema.json)); die
   vollständige Herkunft einer Zuweisung liefert `GET /api/v1/access/assignments/{id}`
-  ([`spec/v2/access-assignment`](../spec/v2/access-assignment.schema.json), E53). Status: Im Test.
+  ([`spec/v2/access-assignment`](../spec/v2/access-assignment.schema.json), E53). Auf Wunsch (`released=1`) liefert der
+  Abgleich auch den freigegebenen Stand der Rechte je Modulrolle (KONZEPT-ROLLEN §8k, #359). Status: Im Test.
 - Maschinenlesbar in [`spec/`](../spec/README.md) (#3). Signatur: `EduKSX-Signature: t=<Unix-Sekunden>,v1=<hex>`
   über `<t>.<Body>` (SP6). Arten mit Präfix und Feld `role` (S1) BESCHLOSSEN 13.11.2026 (SP4/SP5; vorher ohne Präfix
   bzw. «rolle»).
