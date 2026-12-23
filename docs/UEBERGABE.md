@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| Plattform §4.2, Ausnahmeregister, Register der Module | Abweichung «öffentlich statt intern» nach dem Entscheid vom 23.12.2026 eingetragen | Satz «Module nutzen weiterhin den internen Connector-Server» von Projektverantwortliche:r zu bestätigen; Folgenabschätzung EduKSX-Connectors #301 | Im Test |
+| Plattform §4.2, Ausnahmeregister, Register der Module | Abweichung «öffentlich statt intern» nach dem Entscheid vom 23.12.2026 eingetragen | Satz «Module nutzen weiterhin den internen Connector-Server» am 23.12.2026 bestätigt; offen: Folgenabschätzung EduKSX-Connectors #301 | Im Test |
 
 ## Nachtrag 23.12.2026 (45): Herkunftsabfrage für Modulzuweisungen (#414)
 

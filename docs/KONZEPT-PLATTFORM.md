@@ -94,7 +94,7 @@ Konto am Fremdsystem an und erhält ein Sitzungstoken. Einzelheiten: EduKSX-Conn
 - Bis zur Folgenabschätzung (DB B10, EduKSX-Connectors #301) sind nur Systeme ohne Personendaten öffentlich (SBB,
   Schulferien, GeoAdmin, Glossary). Status: Offen.
 - Module nutzen weiterhin den internen Connector-Server, nie den öffentlichen Service. Er ersetzt weder Ident noch
-  `connect`. Status: Offen, von Projektverantwortliche:r zu bestätigen.
+  `connect` (bestätigt 23.12.2026). Status: Erledigt.
 
 ### 4.3 Gemeinsamer Unterbau «eduksx/core»
 
