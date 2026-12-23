@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (24): Organisation im Token, Zugangsrolle, Kontoanlage, Bestandsabgleich (#352, #361, #362, #363)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| OA4 bis OA7 (#352) | Entschieden per Kachel, eingetragen; `spec/v2/oidc-claims`: `eduksx_orgs` höchstens ein Eintrag | Core prüft die Organisation bei jeder Erneuerung (Folge-Issue im Core); Ident führt Vermerk und «nur Anmeldung» | Im Test |
+| GR1, NK6 (#361) | Präzisiert, ohne inhaltliche Änderung | Ident, Core (#470) und Registry kennen die Fassung | Im Test |
+| FA8 (#362) | Entschieden per Kachel: Name und Adresse erst in einer zweiten Anfrage nach dem Hinweis | Folge-Issues in Core und Glossary; Nachführen geänderter Profilangaben offen; Übergang nur auf test | Im Test |
+| BA17 (#363) | Entschieden per Kachel: Abfrage je Konto ohne Organisation; Schemas ergänzt | Folge-Issues in Ident (Abfrage) und Core (Lauf je Konto), danach EduKSX-Glossary #820; vor prod Pflicht | Im Test |
+
 ## Nachtrag 23.12.2026 (23): Freigegebener Stand der Rechte bei Rollen aus Ident (#359)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
