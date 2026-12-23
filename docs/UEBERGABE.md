@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (28): Klärungen aus dem Bau von Ident 173 (#373)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| FA8: Vermerk für VK13 entfernen | Entschieden per Kachel am 23.12.2026: Setzen mit zweiter Person, Entfernen allein; eingetragen, Datenschutz geprüft | Meldung an die verantwortliche Stelle und Grund im Protokoll in EduKSX-Ident | Im Test |
+| FS9 (a): Antrag durch Begünstigte | Entschieden per Kachel, eingetragen; in Ident so gebaut (#173) | – | Im Test |
+| FS9 (b): fachliche Plattformrollen | Entschieden per Kachel, eingetragen | Bau in EduKSX-Ident (Folge-Issue); bis dahin nur auf test | Offen |
+| FS9: Ausschluss der nach E88 vergebenden Person; Entfernen der Kennzeichnung «fachlich» | Als ZU PRÜFEN vermerkt | Entscheid von Projektverantwortlichem | Offen |
+
 ## Nachtrag 23.12.2026 (27): Anwendungen ohne Eintrag im Modulverzeichnis (#371)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

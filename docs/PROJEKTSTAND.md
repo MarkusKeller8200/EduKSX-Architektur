@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 43): Klärungen aus Ident (#373): FA8 (Vermerk allein entfernen), FS9 (Antrag durch
+> Begünstigte, zweite Person bei fachlichen Plattformrollen). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 42): OA10 (#371): Ohne Eintrag im Modulverzeichnis stellt Ident kein Token aus. Im Test.
 >
 > Stand 23.12.2026 (Nachtrag 41): DB-E37 (#368): Ausnahme für das Übertrittsformular, Nachtragen der AHV-Nummer (RS10,
