@@ -5,11 +5,17 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (39): Öffnen von Hand nach Ablauf der 12 Monate (#399)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| GR11 | Per Kachel am 23.12.2026 entschieden («Einmal 90 Tage, dann Schluss»), eingetragen; Datenschutz geprüft, drei Auflagen eingearbeitet | ZU PRÜFEN: Wartezeit eines Moduls und die 12 Monate; Umsetzung in EduKSX-Registry #481; #399 per Kachel am 23.12.2026 geschlossen | Erledigt |
+
 ## Nachtrag 23.12.2026 (38): Konto von Hand öffnen nach abgelaufener Frist (#397)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| GR11 | Per Kachel am 23.12.2026 freigegeben (neue Frist von 90 Tagen je Öffnen), eingetragen; Datenschutz geprüft, vier Auflagen eingearbeitet | ZU PRÜFEN: Grund oder zweite Person ab der dritten Öffnung, Öffnen bei gelöster Verknüpfung; in EduKSX-Registry gebaut (PR 480), Abgleich mit dem Wortlaut dort | Im Test |
+| GR11 | Per Kachel am 23.12.2026 freigegeben (neue Frist von 90 Tagen je Öffnen), eingetragen; Datenschutz geprüft, vier Auflagen eingearbeitet | ZU PRÜFEN: Grund oder zweite Person ab der dritten Öffnung, Öffnen bei gelöster Verknüpfung; in EduKSX-Registry gebaut (PR 480), Abweichungen in EduKSX-Registry #481; #397 per Kachel am 23.12.2026 geschlossen | Erledigt |
 
 ## Nachtrag 23.12.2026 (37): Manifest und Token für im Modul vergebene Rollen (#391)
 

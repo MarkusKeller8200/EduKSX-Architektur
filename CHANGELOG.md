@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ROLLEN GR11, Nachtrag #399 (Anlass EduKSX-Registry #481): Sind die 12 Monate ohne Anmeldung beim Öffnen von
+  Hand schon abgelaufen, gilt einmal die volle Frist von 90 Tagen; ein weiteres Öffnen lehnt das Modul ab.
 - KONZEPT-ROLLEN GR11, Nachtrag #397 (Anlass EduKSX-Registry #432): Öffnet die Kontoverwaltung ein nach Ablauf der
   Frist gesperrtes Konto von Hand, beginnt eine neue Frist von 90 Tagen; die 12 Monate ohne Anmeldung laufen weiter.
 - `spec/v1/module-manifest`: freiwilliger Schlüssel `access.overview_roles` für die Rollen, die die Rechteübersicht
