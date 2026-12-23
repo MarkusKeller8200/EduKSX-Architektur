@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 60): VM23 (#414): Herkunftsabfrage kennt Modulzuweisungen (`origin` = `module`),
+> Aussetzen nur mit mindestens einer freigegebenen Rolle. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 59): VK4 e bis h (#407): vier Auslegungen zum Zugang nach dem Lösen (Organisation,
 > eigenes Anmeldemittel, keine zweite Person, Bestätigung des Bestandsabgleichs). Im Test.
 >

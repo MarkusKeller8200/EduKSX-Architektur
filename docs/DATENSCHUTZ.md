@@ -106,6 +106,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   dass und bis wann eine Rolle einer Person ruht; Zweck ist allein die Anzeige für die betroffene Person. Zu klären:
   Aufnahme in die Folgenabschätzung von Ident und der Module, Signal für die Ausstellung, Geltungsbereich einer
   Modulzuweisung. Status: OFFEN.
+- Herkunftsabfrage für Modulzuweisungen (KONZEPT-ROLLEN VM23, #414): Zweck, Protokollierung und Verhalten bei
+  einer Aussetzung in die Folgenabschätzung (VM16) aufnehmen. Status: OFFEN.
 - Zugang nach dem Lösen (KONZEPT-ANMELDUNG VK4 e bis h, #407): Zu klären sind das Entfernen eines Anmeldemittels
   durch die Kontoverwaltung (Gründe, Wartefrist), die zweite Person aus dem Betrieb (Vertrag zur
   Auftragsbearbeitung) und die Aufbewahrung der Angabe zur Bestätigung des Bestandsabgleichs (#22). Status: OFFEN.

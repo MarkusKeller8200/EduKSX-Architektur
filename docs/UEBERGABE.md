@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (45): Herkunftsabfrage für Modulzuweisungen (#414)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| VM23, `spec/v2/access-assignment` | Feld `origin` und Regeln für Modulzuweisungen im Schema, sechs Beispiele; Aussetzen ohne vergebbare Rolle festgehalten; Datenschutz geprüft, drei Auflagen eingearbeitet; Merge ohne Kachel nach dem Auftrag vom 23.12.2026 19:07 | Von Projektverantwortliche:r zu bestätigen; Umsetzung EduKSX-Ident #183, EduKSX-Core #509 | Im Test |
+
 ## Nachtrag 23.12.2026 (44): Zugang nach dem Lösen, vier Auslegungen (#407)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
