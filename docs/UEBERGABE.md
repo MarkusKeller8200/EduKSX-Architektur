@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 23.12.2026 (18): Frist der Freigabe in VK4 (#336)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| VK4 | Frist von 7 Tagen eingetragen, wie im Core gebaut (EduKSX-Core #453) | Prüfung auf test mit der Core-Beta, danach #336 abhaken | Im Test |
+
 ## Nachtrag 23.12.2026 (17): Verwaltung des Anmeldedienstes (PP15)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

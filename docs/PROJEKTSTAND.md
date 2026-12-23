@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 34): VK4 präzisiert (#336): Freigabe zum neuen Verknüpfen gilt 7 Tage (KONZEPT-ANMELDUNG
+> §4a). Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 33): PP15 entschieden: Verwaltung des Anmeldedienstes mit höchstens zwei Konten mit vollen
 > Rechten, Überprüfung alle drei Monate (KONZEPT-ANMELDUNG §3d). Im Test.
 >
