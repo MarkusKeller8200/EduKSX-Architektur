@@ -61,6 +61,14 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Ident, Vorabkontrolle ZU PRÜFEN. Status: OFFEN.
 - Konten aus Entra ID und Google (KONZEPT-IDENT §3c, I18, #242, Vorschlag): Ausschluss Lernender nur organisatorisch
   (#22), Nachweis des Mandanten, Austritt und Befristung, Löschfrist ohne Zugehörigkeit. Status: OFFEN.
+- Anfrage über den Mandanten (KONZEPT-IDENT ZK13–ZK22, #242): Ausschluss Lernender im geteilten Mandanten, Angaben
+  unbestätigter Personen (14 Tage), Vermerk nach Ablehnung 30 Tage, Rechtsgrundlage der Anfrage (wie RG11), Nachtrag der
+  Folgenabschätzung von Ident, Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
+- Abgleich mit einer Personalgruppe und Sammeleinladung (KONZEPT-IDENT AG1–AG15, SL1–SL5, #242): Angaben aller
+  Mitarbeitenden der Gruppe auch ohne Anmeldung (Vormerkung), Lieferung durch den Mandanten der Schule, falsch gepflegte
+  Gruppe, Massenaustritte, Rechtsgrundlage je Schule; Frist und Umfang der Vormerkung, Information der Mitarbeitenden vor
+  dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
+  Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
 - Gestaltung der Anmeldeseite je Schule (KONZEPT-IDENT §3a, I16, #343): Zugehörigkeit nicht ableitbar (GS3), Logo ohne
   Metadaten, Protokoll der Einstellungen; Erprobung ZU PRÜFEN. Status: OFFEN.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
