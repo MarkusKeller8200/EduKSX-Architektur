@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- MX22 präzisiert (Kachel vom 23.12.2026, #366): Eine Sperre des Kontos setzt `valid_from` nicht neu; die spätere
+  Zuordnung einer Modulrolle zu einer Funktionsrolle löst keine neue Wartefrist aus (KONZEPT-ROLLEN §8h).
 - Nachträge vom 23.12.2026 (Kacheln, #352, #361, #362, #363): OA4 bis OA7 (Vermerk «Wahl entfallen», Plattformrolle
   öffnet keine Installation einer Schule, Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung,
   `eduksx_orgs` höchstens ein Eintrag); GR1 und NK6 präzisiert; FA8 (Name und Adresse erst in einer zweiten Anfrage nach
