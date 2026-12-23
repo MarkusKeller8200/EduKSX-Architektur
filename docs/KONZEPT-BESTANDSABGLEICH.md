@@ -82,7 +82,8 @@ Modul (Core)                                   Ident (Brücke)
    des Moduls, ohne Namen und ohne Kennung der Identität; die Person wird benachrichtigt.
    **Nachtrag vom 23.12.2026 (Kachel, #388):** `active` weckt auch dann, wenn das Modul für die Anmeldung eine
    bestimmte Rolle verlangt und nicht erkennen kann, ob die Person sie hat. Ab dem Wecken läuft dann die Frist von
-   90 Tagen nach KONZEPT-ROLLEN GR11; die Sperre nach ihrem Ablauf zählt zu den Sperren, die der Abgleich nie aufhebt.
+   90 Tagen nach KONZEPT-ROLLEN GR11; die Sperre nach ihrem Ablauf zählt zu den Sperren, die der Abgleich nie aufhebt. Öffnet die Kontoverwaltung
+   ein so gesperrtes Konto von Hand, gilt der Nachtrag #397 in GR11 (neue Frist von 90 Tagen).
 
 4. Ident kann «gelöscht» und «nie gekannt» nicht unterscheiden: Nach der Löschung bleibt dort nur die interne Konto-ID
    im Löschregister, kein Subjekt. Das ist gewollt (Datenminimierung) und genügt, weil ein Modul jedes Subjekt aus

@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 23.12.2026 (Nachtrag 53): GR11 (#397): Öffnet die Kontoverwaltung ein nach Ablauf gesperrtes Konto von Hand,
+> laufen wieder 90 Tage; #388 geschlossen. Im Test.
+>
 > Stand 23.12.2026 (Nachtrag 52): VM18–VM21 (#391): Manifest, freigegebener Stand und Token für Rollen, die im Modul
 > vergeben werden. Im Test.
 >

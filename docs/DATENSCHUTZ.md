@@ -110,6 +110,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
   Datum am Konto (#22). Status: OFFEN.
+- Öffnen von Hand nach abgelaufener Frist (KONZEPT-ROLLEN GR11, #397): Zu klären sind die Gesamtdauer ohne
+  Obergrenze, Grund oder zweite Person ab der dritten Öffnung, das Verhältnis zu den 12 Monaten ohne Anmeldung, das
+  Öffnen bei gelöster Verknüpfung sowie die Aufbewahrung der Protokolleinträge (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
