@@ -5,6 +5,13 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (52): Entwicklermodus für UI-Bausteine (EduKSX-UI #280, #281)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-DESIGN DS39 | Variante A am 24.12.2026 im Chat gewählt, nur DEV und TEST | Bau in EduKSX-UI (#280, danach #281), dann Übernahme je Modul mit eigenem Issue | Offen |
+| KONZEPT-ROLLEN §4, Recht `system.develop` | Als Empfehlung eingetragen, getrennt von `system.admin` | Name bestätigen; im Steckbrief der Module ergänzen | Offen |
+
 ## Nachtrag 24.12.2026 (51): Schemas zum Übertritt und zur Übergabe lokaler Rollen (#427, #430)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

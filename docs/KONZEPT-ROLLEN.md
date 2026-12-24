@@ -87,6 +87,9 @@ Jedes Modul bietet **mindestens** diese drei Rollen an; die Namen sind in allen 
   Scope-Aktion (Schema `module-manifest`, ab dieser Version).
 - Beispiele: `terms.read`, `terms.publish`, `proposals.write`, `instances.report`, `people.read_sensitive`.
 - Der Zugang zur Administration heisst in jedem Modul `administration.access` (RO17, §8e).
+- Der Entwicklermodus der Oberfläche (KONZEPT-DESIGN DS39) heisst in jedem Modul `system.develop` (Fachaktion,
+  Scope-Aktion `read`). Das Recht ist getrennt von `system.admin`: Wer entwickelt, braucht dafür keine Betriebsrolle. Es
+  gibt keinen Zugang zu Daten und wirkt nur in DEV und TEST. **EMPFOHLEN** 24.12.2026.
 
 ## 5. Rechte auf Datenebene (BESCHLOSSEN, RO3)
 
@@ -847,3 +850,4 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 23.12.2026: MX22 präzisiert (Kachel, #366): Eine Sperre des Kontos setzt `valid_from` nicht neu; die spätere Zuordnung einer Modulrolle zu einer Funktionsrolle löst keine neue Wartefrist aus.
 - 23.12.2026: FS9 ergänzt (Kachel, #369): Neue Plattformrechte aus einer Fassung des Manifests genehmigt eine zweite Person des Plattformbetriebs.
 - 24.12.2026: RO31, §8n (beschlossen per Kachel, #428, Anlass EduKSX-Ident #159): lokal geführte Rollen eines Moduls gehen als Vorschlag von Server zu Server an Ident; Regeln UE1 bis UE13.
+- 24.12.2026: §4 Recht `system.develop` für den Entwicklermodus der Oberfläche (KONZEPT-DESIGN DS39).
