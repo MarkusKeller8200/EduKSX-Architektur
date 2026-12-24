@@ -32,7 +32,7 @@
       "type": "integer",
       "minimum": 2020,
       "maximum": 2100,
-      "description": "Schuljahr der Aufnahme als Jahr, in dem es beginnt (2027 = Schuljahr 2027/28, in das die Kinder übertreten). Daraus leitet Ident die Obergrenze für das Enddatum jeder Zuweisung ab: der 31. Juli des folgenden Jahres (UT8). Ein eigenes Enddatum trägt die Meldung nicht. Nach dem Eröffnen unveränderlich."
+      "description": "Schuljahr der Aufnahme als Jahr, in dem es beginnt (2027 = Schuljahr 2027/28, in das die Kinder übertreten). Daraus leitet Ident die Obergrenze für das Enddatum jeder Zuweisung ab: der 31. Juli dieses Jahres, also das Ende des Schuljahres, in dem der Übertritt läuft, vor Beginn des Schuljahres der Aufnahme (UT8). Ein eigenes Enddatum trägt die Meldung nicht. Nach dem Eröffnen unveränderlich."
     },
     "state": {
       "enum": [
