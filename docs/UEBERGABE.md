@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-ROLLEN §8n, RO31, UE1 bis UE13 | Vorschlag geschrieben (Anlass EduKSX-Ident #159, für 0.5.0 freigegeben); Datenschutz geprüft («unbedenklich mit Auflagen», sechs Auflagen eingearbeitet) | Entscheid von Projektverantwortliche:r mit dem Merge; Schema der Übergabe in `spec/`; Umsetzung in EduKSX-Ident #159 und im Core (Issue mit `triage`) nach der fertigen Ident 0.4.0; Geltungsbereiche und Aufbewahrung ZU PRÜFEN | Offen |
+| KONZEPT-ROLLEN §8n, RO31, UE1 bis UE13 | Beschlossen per Kachel am 24.12.2026 («Ja, so beschliessen und mergen»; Anlass EduKSX-Ident #159, für 0.5.0 freigegeben); Datenschutz geprüft («unbedenklich mit Auflagen», sechs Auflagen eingearbeitet); MX6 und MX17 nachgeführt | Schema der Übergabe in `spec/`; Umsetzung in EduKSX-Ident #159 und im Core (Issue mit `triage`) nach der fertigen Ident 0.4.0; Geltungsbereiche und Aufbewahrung ZU PRÜFEN | Im Test |
 
 ## Nachtrag 24.12.2026 (49): Übertritt zwischen Registry und Ident (#409)
 

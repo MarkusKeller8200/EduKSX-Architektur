@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-ROLLEN §8n, RO31 (Vorschlag, #428, Anlass EduKSX-Ident #159): Lokal geführte Rollen eines Moduls gehen als
+- KONZEPT-ROLLEN §8n, RO31 (beschlossen per Kachel am 24.12.2026, #428, Anlass EduKSX-Ident #159): Lokal geführte Rollen eines Moduls gehen als
   Vorschlag von Server zu Server an Ident; nur verknüpfte Konten, nie mehr Rechte als zuvor, Bestätigung je Vorschlag
   durch die Rechteverwaltung. Regeln UE1 bis UE13.
 - KONZEPT-IDENT §3d, I19 (#409): Die Registry führt den Übertritt, Ident nur die Zuweisungen. Regeln UT1 bis UT13:

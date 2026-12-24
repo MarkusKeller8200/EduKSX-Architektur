@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 24.12.2026 (Nachtrag 65): KONZEPT-ROLLEN §8n, RO31 (Vorschlag, #428): Übergabe lokal geführter Rollen an
-> Ident als Vorschlag, UE1 bis UE13. Offen (Entscheid durch Projektverantwortliche:r).
+> Stand 24.12.2026 (Nachtrag 65): KONZEPT-ROLLEN §8n, RO31 (beschlossen per Kachel, #428): Übergabe lokal geführter Rollen an
+> Ident als Vorschlag, UE1 bis UE13. Im Test; Fristen und Rechtsgrundlage ZU PRÜFEN (#22).
 >
 > Stand 24.12.2026 (Nachtrag 64): KONZEPT-IDENT §3d, I19 (#409, Kacheln): Die Registry führt den Übertritt, Ident nur
 > die Zuweisungen; UT1 bis UT13. Im Test (Umsetzung offen, Recht ZU PRÜFEN #22).
