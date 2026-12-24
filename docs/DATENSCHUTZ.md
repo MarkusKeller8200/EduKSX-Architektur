@@ -143,6 +143,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
+- Übertritt zwischen Registry und Ident (KONZEPT-IDENT §3d, UT1 bis UT13, #409): Ident erhält nur Kennungen und
+  Zustand; die Kennung im Fall C ist ein Pseudonym. Zu klären sind Folgenabschätzung, Auftragsverhältnis,
+  Rechtsgrundlage der Weitergabe, Personaldaten der abgebenden Gemeinde, Aufbewahrung der Kennungen in Protokollen
+  und das Restrisiko im Fall C (#22). Status: OFFEN.
 - Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
   wird nachgetragen und danach nicht mehr gezeigt. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag

@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 24.12.2026 (Nachtrag 64): KONZEPT-IDENT §3d, I19 (#409, Kacheln): Die Registry führt den Übertritt, Ident nur
+> die Zuweisungen; UT1 bis UT13. Im Test (Umsetzung offen, Recht ZU PRÜFEN #22).
+>
 > Stand 24.12.2026 (Nachtrag 63): GR11, Nachtrag #422 (Kachel «Ja, nach den Empfehlungen»): sechs Punkte aus dem Bau
 > in der Registry (Zahl und Merkmal nach dem Ende der Zuordnung, Konto nur für den Halt, Ruhetage, Grund zum
 > Behalten, Sperre von Hand, Löschung nach 12 Monaten). Im Test.
