@@ -80,7 +80,7 @@
             "type": "string",
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
-            "description": "Fall B: Kennung eines Einlösecodes, den die Person eingelöst hat (`v2/transition-claims`). Ist er nicht eingelöst, entsteht nichts."
+            "description": "Fall B: Kennung eines Einlösecodes, den die Person eingelöst hat (`v2/transition-claims`). Ist er nicht eingelöst, entsteht nichts. Verbraucht ist der Code erst mit Bestätigung oder Abweisung des Eintrags, nicht mit dem Verfall der Übergabe."
           },
           "role": {
             "type": "string",

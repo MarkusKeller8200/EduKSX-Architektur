@@ -9,7 +9,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Hinzugefügt
 
 - KONZEPT-IDENT UT14, IA13 (Vorschlag, #439): Weg der in der Registry bestätigten Zuweisungen im Übertritt zu Ident
-  (Übergabe und Bestätigung auf einer Seite von Ident, Einlösecode für Personen anderer Schulgemeinden), vier neue
+  (Übergabe und Bestätigung auf einer Seite von Ident, Einlösecode für Personen anderer Schulgemeinden), fünf neue
   Schemas in `spec/v2`. UT15 (Vorschlag, #441): Grenzen für das Schuljahr beim Eröffnen. Berichtigung UT3 und
   KONZEPT-ROLLEN UE3: Module rufen Ident mit dem Dienst-Token der Instanz auf, nicht mit einem Token nach §8i.
 - KONZEPT-BESTANDSABGLEICH BA18 (beschlossen 24.12.2026, #436): Eine gültige Zuweisung im Übertritt gilt im Abgleich der Registry

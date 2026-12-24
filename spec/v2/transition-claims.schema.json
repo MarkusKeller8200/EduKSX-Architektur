@@ -31,7 +31,8 @@
     },
     "claims": {
       "type": "array",
-      "maxItems": 200,
+      "maxItems": 1000,
+      "description": "Höchstens 1000 hinterlegte Codes je Übertritt (IA13).",
       "items": {
         "type": "object",
         "required": [

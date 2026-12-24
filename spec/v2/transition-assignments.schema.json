@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://docs.eduksx.ch/spec/v2/transition-assignments.schema.json",
   "title": "EduKSX – Bestätigte Zuweisungen im Übertritt, Antwort (Version 2)",
-  "description": "Antwort von Ident auf `POST /api/v1/transitions/{transition_id}/assignments` (KONZEPT-IDENT §3d UT14, IA13). Ident bestätigt nur den Empfang; die Registry leitet die handelnde Person mit `transfer_id` auf die Seite von Ident. Ohne Bestätigung verfällt die Übergabe zum Zeitpunkt `expires_at` und wird gelöscht. Die Antwort sagt nie, welche Einträge zu Zuweisungen werden oder ob ein Konto bekannt ist. Was entstanden ist, liest die Registry danach über die bestehende Abfrage der Zuweisungen (IA2, `v2/access-assignment`). Ident sendet `Cache-Control: no-store`.",
+  "description": "Antwort von Ident auf `POST /api/v1/transitions/{transition_id}/assignments` (KONZEPT-IDENT §3d UT14, IA13). Ident bestätigt nur den Empfang; die Registry leitet die handelnde Person mit `transfer_id` auf die Seite von Ident. Ohne Bestätigung verfällt die Übergabe zum Zeitpunkt `expires_at` und wird gelöscht. Die Antwort sagt nie, welche Einträge zu Zuweisungen werden oder ob ein Konto bekannt ist. Was entstanden ist, liest die Registry danach mit `GET` auf denselben Pfad (`v2/transition-assignment-list`). Ident sendet `Cache-Control: no-store`.",
   "type": "object",
   "required": [
     "transfer_id",
