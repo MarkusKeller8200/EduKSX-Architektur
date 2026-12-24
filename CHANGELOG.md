@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- `spec/v2` (#427, #430, Vorschlag): Schemas `transition-report` und `transition-state` (Meldung zum Übertritt, KONZEPT-IDENT
+- `spec/v2` (#427, #430, beschlossen per Kachel am 24.12.2026): Schemas `transition-report` und `transition-state` (Meldung zum Übertritt, KONZEPT-IDENT
   IA11), `access-proposals-request` und `access-proposals` (Übergabe lokal geführter Rollen, IA12); eigener
   Geltungsbereich `transition_case` für Fall C (UT7). Festlegungen SP20 und SP21.
 - KONZEPT-ROLLEN §8n, RO31 (beschlossen per Kachel am 24.12.2026, #428, Anlass EduKSX-Ident #159): Lokal geführte Rollen eines Moduls gehen als

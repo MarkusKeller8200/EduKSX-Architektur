@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 24.12.2026 (Nachtrag 66): Schemas in `spec/v2` zur Meldung zum Übertritt (#427, IA11, SP20) und zur Übergabe
-> lokal geführter Rollen (#430, IA12, SP21); Geltungsbereich `transition_case` für Fall C. Offen (Entscheid mit dem Merge).
+> lokal geführter Rollen (#430, IA12, SP21); Geltungsbereich `transition_case` für Fall C. Beschlossen per Kachel, im Test; UT12 bleibt ZU PRÜFEN.
 >
 > Stand 24.12.2026 (Nachtrag 65): KONZEPT-ROLLEN §8n, RO31 (beschlossen per Kachel, #428): Übergabe lokal geführter Rollen an
 > Ident als Vorschlag, UE1 bis UE13. Im Test; Fristen und Rechtsgrundlage ZU PRÜFEN (#22).
