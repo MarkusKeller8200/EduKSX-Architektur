@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-IDENT UT8, zwei Prüfpunkte | Nach der Kachel «Grund und Schliessen nach 30 Tagen» (EduKSX-Registry #510) nachgeführt; das Schliessen gilt als spätestes Enddatum neuer Zugänge; Datenschutz geprüft («unbedenklich mit Auflagen», vier Auflagen eingearbeitet) | Merge durch Projektverantwortliche:r; gebaut in EduKSX-Registry PR 514 | Offen |
+| KONZEPT-IDENT UT8, zwei Prüfpunkte | Nach der Kachel «Grund und Schliessen nach 30 Tagen» (EduKSX-Registry #510) nachgeführt; das Schliessen gilt als spätestes Enddatum neuer Zugänge; Datenschutz geprüft («unbedenklich mit Auflagen», vier Auflagen eingearbeitet) | Gebaut in EduKSX-Registry PR 514 | Im Test |
 
 ## Nachtrag 24.12.2026 (54): Organisation der Anmeldung im Übertritt (#427 Punkt 3)
 
