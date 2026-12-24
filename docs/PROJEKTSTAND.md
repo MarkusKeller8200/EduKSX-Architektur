@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 24.12.2026 (Nachtrag 71): KONZEPT-BESTANDSABGLEICH BA18 (beschlossen, #436): Zuweisung im Übertritt ohne
+> Zugehörigkeit gilt als `active`. Im Test.
+>
 > Stand 24.12.2026 (Nachtrag 70): KONZEPT-IDENT UT8 (beschlossen per Kachel, #432): Wiederöffnen mit Grund aus fester Liste, Schliessen
 > nach 30 Tagen von selbst. Im Test.
 >
