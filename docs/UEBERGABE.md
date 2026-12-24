@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (57): Zuweisungen im Übertritt zu Ident, Grenzen für das Schuljahr (#439, #441)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-IDENT UT14, IA13 (#439) | Vorschlag geschrieben (freigegeben per Kachel «Beide freigeben»): Auswahl in der Registry, Bestätigung auf einer Seite von Ident mit Passkey; Fall B mit Einlösecode, Ident erhält keine Adresse; vier Schemas mit Beispielen in `spec/v2`; Datenschutz geprüft («unbedenklich mit Auflagen», 15 Auflagen eingearbeitet) | Merge durch Projektverantwortliche:r; Umsetzung mit EduKSX-Ident #37 (Teil 3) und EduKSX-Registry #510 (Paket 6) | Offen |
+| KONZEPT-IDENT UT15 (#441) | Vorschlag geschrieben: beim Eröffnen höchstens zwei Jahre voraus, 31. Juli nicht vorbei, sonst 422 | Merge; Umsetzung mit EduKSX-Ident #37 und EduKSX-Registry #510 | Offen |
+| UT3, IA11, KONZEPT-ROLLEN UE3 | Verweis auf §8i berichtigt: Dienst-Token der Instanz, eigenes Token je schreibendem Scope, höchstens 90 Tage | Merge; die 90 Tage erzwingt Ident erst mit EduKSX-Ident #37 | Offen |
+
 ## Nachtrag 24.12.2026 (56): Bestandsabgleich im Übertritt (#436)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |

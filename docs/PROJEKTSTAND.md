@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 24.12.2026 (Nachtrag 72): KONZEPT-IDENT UT14, IA13 (Vorschlag, #439): bestätigte Zuweisungen im Übertritt gehen
+> als Übergabe an Ident und gelten erst nach Bestätigung auf einer Seite von Ident; UT15 (Vorschlag, #441): Grenzen für
+> das Schuljahr; UT3 und UE3 berichtigt (Dienst-Token der Instanz). Offen (Entscheid mit dem Merge).
+>
 > Stand 24.12.2026 (Nachtrag 71): KONZEPT-BESTANDSABGLEICH BA18 (beschlossen, #436): Zuweisung im Übertritt ohne
 > Zugehörigkeit gilt als `active`. Im Test.
 >
