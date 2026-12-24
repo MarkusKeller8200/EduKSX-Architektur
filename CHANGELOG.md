@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-IDENT UT6, IA13 (Vorschlag, #443 Punkt 1): Die Leitung einer abgebenden Schulverwaltung erhält ihre Rolle über
+  Ident mit Einlösecode; Geltungsbereich `sending_organization` in `spec/v2/transition-assignments-request` und
+  `transition-assignment-list`. UT14 (Punkt 2): Rollen des Übertritts über Ident ohne Rechte mit zweiter Person.
 - KONZEPT-IDENT UT14, IA13 (beschlossen 24.12.2026, #439): Weg der in der Registry bestätigten Zuweisungen im Übertritt zu Ident
   (Übergabe und Bestätigung auf einer Seite von Ident, Einlösecode für Personen anderer Schulgemeinden), fünf neue
   Schemas in `spec/v2`. UT15 (beschlossen, #441): Grenzen für das Schuljahr beim Eröffnen. Berichtigung UT3 und

@@ -105,6 +105,12 @@
                 "format": "uuid",
                 "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
                 "description": "Einzelnes Kind, Fall C (UT7); gilt als Personendatum und steht nie in einer Fehlerantwort."
+              },
+              "sending_organization": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+                "description": "Ganze abgebende Schulgemeinde in diesem Übertritt, nur für die Rolle der Leitung einer abgebenden Schulverwaltung (UT6) und nur mit `claim_id`. Der Wert ist die zufällige Kennung aus der Meldung zum Übertritt (UT2) und muss gleich `sending_organization` des Eintrags sein; das prüft Ident."
               }
             }
           },
@@ -125,6 +131,18 @@
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
             "description": "Wahlweise: Organisation in Ident, zu der die Person als Mitarbeitende gehört und an der die Zuweisung hängt; entfällt oder ruht diese Zugehörigkeit, endet die Zuweisung sofort (UT12). Die Registry führt sie je abgebender Schulgemeinde fest, nie je Person wählbar (UT14). Fehlt die Angabe, führt Ident die abgebende Schulgemeinde nicht (UT12, ZU PRÜFEN). Gehört die Person der genannten Organisation nicht als Mitarbeitende an, entsteht nichts. Ident verwendet die Angabe nur dafür und zeigt sie niemandem ausser der Person selbst."
+          }
+        },
+        "not": {
+          "required": [
+            "sub"
+          ],
+          "properties": {
+            "scope": {
+              "required": [
+                "sending_organization"
+              ]
+            }
           }
         }
       }

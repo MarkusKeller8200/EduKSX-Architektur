@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 25.12.2026 (Nachtrag 73): KONZEPT-IDENT UT6, IA13 (Vorschlag, #443 Punkt 1): Rolle der Leitung einer abgebenden
+> Schulverwaltung über Ident mit Einlösecode, Geltungsbereich abgebende Schulgemeinde. Offen (Entscheid mit dem Merge).
+>
 > Stand 24.12.2026 (Nachtrag 72): KONZEPT-IDENT UT14, IA13 (beschlossen, #439): bestätigte Zuweisungen im Übertritt gehen
 > als Übergabe an Ident und gelten erst nach Bestätigung auf einer Seite von Ident; UT15 (beschlossen, #441): Grenzen für
 > das Schuljahr; UT3 und UE3 berichtigt (Dienst-Token der Instanz). Im Test.

@@ -5,6 +5,14 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 25.12.2026 (58): Rolle der Leitung im Übertritt (#443 Punkt 1)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-IDENT UT6, IA13 (#443 Punkt 1) | Vorschlag geschrieben (Weg entschieden per Kachel «Über Ident, Konzept ergänzen»): Leitung erhält die Rolle mit Einlösecode wie in UT14 Fall B, Geltungsbereich `sending_organization` in zwei Schemas, höchstens drei Leitungen je Gemeinde; Datenschutz geprüft («unbedenklich mit Auflagen», eingearbeitet bis auf die kürzere Befristung ohne Bindung, ZU PRÜFEN) | Merge durch Projektverantwortliche:r; Umsetzung mit EduKSX-Ident #37 und EduKSX-Registry #510 | Offen |
+| KONZEPT-IDENT UT14 (#443 Punkt 2) | Festgehalten (entschieden per Kachel «Vorerst nein, dafür der Link»): Rollen des Übertritts über Ident ohne Rechte mit zweiter Person | Merge durch Projektverantwortliche:r | Offen |
+| #443 Punkte 3 bis 9 | Nicht bearbeitet | Freigabe durch Projektverantwortliche:r | Offen |
+
 ## Nachtrag 24.12.2026 (57): Zuweisungen im Übertritt zu Ident, Grenzen für das Schuljahr (#439, #441)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
