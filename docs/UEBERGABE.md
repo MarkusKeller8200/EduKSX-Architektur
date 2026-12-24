@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (55): Wiederöffnen mit Grund und Schliessen nach 30 Tagen (#432)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-IDENT UT8, zwei Prüfpunkte | Nach der Kachel «Grund und Schliessen nach 30 Tagen» (EduKSX-Registry #510) nachgeführt; das Schliessen gilt als spätestes Enddatum neuer Zugänge; Datenschutz geprüft («unbedenklich mit Auflagen», vier Auflagen eingearbeitet) | Gebaut in EduKSX-Registry PR 514 | Im Test |
+
 ## Nachtrag 24.12.2026 (54): Organisation der Anmeldung im Übertritt (#427 Punkt 3)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
@@ -15,7 +21,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-IDENT UT8, Nachtrag | Beschlossen per Kachel am 24.12.2026 («Nur für Korrekturen in der Registry», «Ja, mergen» (EduKSX-Registry #510): in Ident bleibt der Übertritt abgeschlossen, nichts lebt wieder auf, neue Zugänge nur durch die aufnehmende Schule und längstens bis 31. Juli vor der Aufnahme; Datenschutz geprüft («unbedenklich mit Auflagen», eingearbeitet) | Umsetzung in EduKSX-Registry #510 (Paket 2); Grund aus fester Liste und selbsttätiges Schliessen ZU PRÜFEN | Im Test |
+| KONZEPT-IDENT UT8, Nachtrag | Beschlossen per Kachel am 24.12.2026 («Nur für Korrekturen in der Registry», «Ja, mergen» (EduKSX-Registry #510): in Ident bleibt der Übertritt abgeschlossen, nichts lebt wieder auf, neue Zugänge nur durch die aufnehmende Schule und längstens bis 31. Juli vor der Aufnahme; Datenschutz geprüft («unbedenklich mit Auflagen», eingearbeitet) | Umsetzung in EduKSX-Registry #510 (Paket 2); Grund und Schliessen siehe Nachtrag 55 | Im Test |
 
 ## Nachtrag 24.12.2026 (52): Entwicklermodus für UI-Bausteine (EduKSX-UI #280, #281)
 

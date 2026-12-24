@@ -147,7 +147,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   abgebenden Gemeinde, Status im Bestandsabgleich, Löschung des Kontos in der Registry; die Rechtsgrundlage der
   Bekanntgabe bleibt ZU PRÜFEN (UT13, #22). Status: OFFEN.
 - Wiederöffnen eines abgeschlossenen Übertritts (KONZEPT-IDENT UT8, Nachtrag, #432): gilt nur für Korrekturen in der
-  Registry, verlängert keine Frist; zu klären sind ein Grund aus fester Liste und das selbsttätige Schliessen.
+  Registry, verlängert keine Frist; Grund aus fester Liste und selbsttätiges Schliessen nach 30 Tagen sind
+  festgelegt (Dauer ZU PRÜFEN, #22).
   Status: OFFEN.
 - Schemas zur Übergabe und zum Übertritt (KONZEPT-IDENT IA11, IA12, #427, #430): Ident hält übergebene Subjekte und
   Rollen vor der Bestätigung höchstens 10 Minuten vor; zu klären sind die Zulässigkeit dieses Vorhaltens, die Fristen

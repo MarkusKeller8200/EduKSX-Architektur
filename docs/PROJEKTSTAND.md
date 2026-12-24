@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 24.12.2026 (Nachtrag 70): KONZEPT-IDENT UT8 (beschlossen per Kachel, #432): Wiederöffnen mit Grund aus fester Liste, Schliessen
+> nach 30 Tagen von selbst. Im Test.
+>
 > Stand 24.12.2026 (Nachtrag 69): KONZEPT-IDENT UT12, Nachtrag (beschlossen per Kachel, #427): Für die Anmeldung an der Registry der
 > aufnehmenden Schule genügt die Zuweisung im Übertritt, ohne Zugehörigkeit. Im Test.
 >
