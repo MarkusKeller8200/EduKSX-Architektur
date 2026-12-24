@@ -50,7 +50,7 @@
       "items": {
         "type": "object",
         "required": [
-          "role",
+          "function_role",
           "scope",
           "sending_organization",
           "valid_until"
@@ -82,17 +82,12 @@
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
             "description": "Fall B: Kennung eines Einlösecodes, den die Person eingelöst hat (`v2/transition-claims`). Ist er nicht eingelöst, entsteht nichts. Verbraucht ist der Code erst mit Bestätigung oder Abweisung des Eintrags, nicht mit dem Verfall der Übergabe."
           },
-          "role": {
-            "type": "string",
-            "pattern": "^[a-z][a-z0-9_]{0,49}$",
-            "description": "Modulrolle des Übertritts aus dem Manifest der Registry. Ident leitet die Funktionsrolle aus dem genehmigten Steckbrief ab und nimmt nur Rollen, die dort auf Geltungsbereiche des Übertritts beschränkt sind."
-          },
           "scope": {
             "type": "object",
             "minProperties": 1,
             "maxProperties": 1,
             "additionalProperties": false,
-            "description": "Genau ein Geltungsbereich des Übertritts; die Kennung muss im gemeldeten Stand dieses Übertritts stehen (UT2, IA11).",
+            "description": "Genau ein Geltungsbereich des Übertritts; die Kennung muss im gemeldeten Stand dieses Übertritts stehen (UT2, IA11). Den Bereich `transition` nennt die Registry nicht: Ident ergänzt ihn an jeder Zuweisung aus dem Pfad, und das Token trägt ihn zusammen mit diesem Bereich.",
             "properties": {
               "transition_class": {
                 "type": "string",
@@ -131,6 +126,11 @@
             "format": "uuid",
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
             "description": "Wahlweise: Organisation in Ident, zu der die Person als Mitarbeitende gehört und an der die Zuweisung hängt; entfällt oder ruht diese Zugehörigkeit, endet die Zuweisung sofort (UT12). Die Registry führt sie je abgebender Schulgemeinde fest, nie je Person wählbar (UT14). Fehlt die Angabe, führt Ident die abgebende Schulgemeinde nicht (UT12, ZU PRÜFEN). Gehört die Person der genannten Organisation nicht als Mitarbeitende an, entsteht nichts. Ident verwendet die Angabe nur dafür und zeigt sie niemandem ausser der Person selbst."
+          },
+          "function_role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*){1,2}$",
+            "description": "Funktionsrolle des Übertritts aus dem Core-Konzept, z. B. `transition.teacher`; nie eine Modulrolle, weil eine Modulrolle mehreren Funktionsrollen zugeordnet sein kann. Ident nimmt nur Funktionsrollen des Übertritts, denen der genehmigte Steckbrief der Registry eine Modulrolle zuordnet, und nur, wenn jedes Recht dieser Modulrolle den Geltungsbereich des Eintrags in `scope_types` führt. `sending_organization` ist nur für die Funktionsrolle der Leitung einer abgebenden Schulverwaltung zulässig (UT6)."
           }
         },
         "not": {
