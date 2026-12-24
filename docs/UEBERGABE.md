@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (50): Lokal geführte Rollen an Ident übergeben (#428)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-ROLLEN §8n, RO31, UE1 bis UE13 | Vorschlag geschrieben (Anlass EduKSX-Ident #159, für 0.5.0 freigegeben); Datenschutz geprüft («unbedenklich mit Auflagen», sechs Auflagen eingearbeitet) | Entscheid von Projektverantwortliche:r mit dem Merge; Schema der Übergabe in `spec/`; Umsetzung in EduKSX-Ident #159 und im Core (Issue mit `triage`) nach der fertigen Ident 0.4.0; Geltungsbereiche und Aufbewahrung ZU PRÜFEN | Offen |
+
 ## Nachtrag 24.12.2026 (49): Übertritt zwischen Registry und Ident (#409)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
