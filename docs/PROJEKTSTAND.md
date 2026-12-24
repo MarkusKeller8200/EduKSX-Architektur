@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 24.12.2026 (Nachtrag 68): KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel, #432): Wiederöffnen nur für Korrekturen in der
+> Registry, in Ident bleibt der Übertritt abgeschlossen. Im Test.
+>
 > Stand 24.12.2026 (Nachtrag 67): KONZEPT-DESIGN DS39 (im Chat entschieden, EduKSX-UI #280, #281): Entwicklermodus zeigt
 > in den Modulen die verwendeten UI-Bausteine, nur DEV und TEST. Recht `system.develop` beschlossen. Umsetzung offen.
 >

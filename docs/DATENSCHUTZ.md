@@ -143,6 +143,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
+- Wiederöffnen eines abgeschlossenen Übertritts (KONZEPT-IDENT UT8, Nachtrag, #432): gilt nur für Korrekturen in der
+  Registry, verlängert keine Frist; zu klären sind ein Grund aus fester Liste und das selbsttätige Schliessen.
+  Status: OFFEN.
 - Schemas zur Übergabe und zum Übertritt (KONZEPT-IDENT IA11, IA12, #427, #430): Ident hält übergebene Subjekte und
   Rollen vor der Bestätigung höchstens 10 Minuten vor; zu klären sind die Zulässigkeit dieses Vorhaltens, die Fristen
   der Protokolle und die Sichtbarkeit von `transition_case` (#22). Status: OFFEN.

@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (53): Wiederöffnen eines abgeschlossenen Übertritts (#432)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-IDENT UT8, Nachtrag | Beschlossen per Kachel am 24.12.2026 («Nur für Korrekturen in der Registry», «Ja, mergen» (EduKSX-Registry #510): in Ident bleibt der Übertritt abgeschlossen, nichts lebt wieder auf, neue Zugänge nur durch die aufnehmende Schule und längstens bis 31. Juli vor der Aufnahme; Datenschutz geprüft («unbedenklich mit Auflagen», eingearbeitet) | Umsetzung in EduKSX-Registry #510 (Paket 2); Grund aus fester Liste und selbsttätiges Schliessen ZU PRÜFEN | Im Test |
+
 ## Nachtrag 24.12.2026 (52): Entwicklermodus für UI-Bausteine (EduKSX-UI #280, #281)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
