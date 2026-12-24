@@ -143,6 +143,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
+- Anmeldung im Übertritt ohne Zugehörigkeit (KONZEPT-IDENT UT12, #427): Wirkung von Sperre und Austritt bei der
+  abgebenden Gemeinde, Status im Bestandsabgleich, Löschung des Kontos in der Registry; die Rechtsgrundlage der
+  Bekanntgabe bleibt ZU PRÜFEN (UT13, #22). Status: OFFEN.
 - Wiederöffnen eines abgeschlossenen Übertritts (KONZEPT-IDENT UT8, Nachtrag, #432): gilt nur für Korrekturen in der
   Registry, verlängert keine Frist; zu klären sind ein Grund aus fester Liste und das selbsttätige Schliessen.
   Status: OFFEN.
