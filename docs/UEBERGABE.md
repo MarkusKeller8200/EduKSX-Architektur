@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-IDENT UT12, Nachtrag | Entschieden per Kachel am 24.12.2026 («Zuweisung genügt»); Nachtrag geschrieben, Verweis in KONZEPT-ANMELDUNG OA2; Datenschutz geprüft («unbedenklich mit Auflagen», acht Auflagen eingearbeitet) | Merge durch Projektverantwortliche:r; Umsetzung in EduKSX-Ident #37 nach der fertigen Ident 0.4.0; KONZEPT-BESTANDSABGLEICH nachführen; Austritt bei einer Gemeinde ausserhalb von Ident ZU PRÜFEN | Offen |
+| KONZEPT-IDENT UT12, Nachtrag | Entschieden per Kachel am 24.12.2026 («Zuweisung genügt»); Nachtrag geschrieben, Verweis in KONZEPT-ANMELDUNG OA2; Datenschutz geprüft («unbedenklich mit Auflagen», acht Auflagen eingearbeitet) | Umsetzung in EduKSX-Ident #37 nach der fertigen Ident 0.4.0; KONZEPT-BESTANDSABGLEICH nachführen; Austritt bei einer Gemeinde ausserhalb von Ident ZU PRÜFEN | Im Test |
 
 ## Nachtrag 24.12.2026 (53): Wiederöffnen eines abgeschlossenen Übertritts (#432)
 
@@ -30,7 +30,7 @@ danach wird er geschlossen.
 | --- | --- | --- | --- |
 | Meldung zum Übertritt (#427 Punkt 1, IA11, SP20) | Beschlossen per Kachel am 24.12.2026 («Ja, so mergen»): Schemas `transition-report` und `transition-state` mit Beispielen; Ende spätestens 31. Juli vor der Aufnahme (UT8 präzisiert); Scope `ident:transitions.report`; Rückmeldungen aus der Planung von EduKSX-Registry #510 eingearbeitet (eigene Kennung je Schulgemeinde, Schuljahr der Aufnahme, Antwort bei älterer Nummer) | Wiederöffnen eines abgeschlossenen Übertritts (Kachel der Registry offen, allenfalls Nachtrag zu UT8); danach EduKSX-Registry #510 und EduKSX-Ident #37 | Im Test |
 | Geltungsbereich für Fall C (#427 Punkt 2, UT7) | Eigener Bereich `transition_case` in `oidc-claims` und `access-assignment` | Eintrag in `ScopeTypes` im Core | Im Test |
-| Organisation der Anmeldung (#427 Punkt 3, UT12) | Nicht bearbeitet, bleibt ZU PRÜFEN | Mit OA3 bis OA7 klären, vor dem Bau von EduKSX-Ident #37 | Offen |
+| Organisation der Anmeldung (#427 Punkt 3, UT12) | Entschieden am 24.12.2026, siehe Nachtrag 54 | – | Im Test |
 | Übergabe lokal geführter Rollen (#430, IA12, SP21) | Schemas `access-proposals-request` und `access-proposals` mit Beispielen; Scope `ident:access.proposals`; UE3 präzisiert (Vorhalten höchstens 10 Minuten); Datenschutz geprüft («unbedenklich mit Auflagen», neun Auflagen eingearbeitet, gilt für beide Schemas) | danach EduKSX-Core #528 und EduKSX-Ident #159; Abbildung lokaler Geltungsbereiche bleibt ZU PRÜFEN (UE12) | Im Test |
 
 ## Nachtrag 24.12.2026 (50): Lokal geführte Rollen an Ident übergeben (#428)

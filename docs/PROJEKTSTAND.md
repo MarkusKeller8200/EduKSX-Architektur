@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 24.12.2026 (Nachtrag 69): KONZEPT-IDENT UT12, Nachtrag (Vorschlag, #427): Für die Anmeldung an der Registry der
-> aufnehmenden Schule genügt die Zuweisung im Übertritt, ohne Zugehörigkeit. Offen (Entscheid mit dem Merge).
+> Stand 24.12.2026 (Nachtrag 69): KONZEPT-IDENT UT12, Nachtrag (beschlossen per Kachel, #427): Für die Anmeldung an der Registry der
+> aufnehmenden Schule genügt die Zuweisung im Übertritt, ohne Zugehörigkeit. Im Test.
 >
 > Stand 24.12.2026 (Nachtrag 68): KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel, #432): Wiederöffnen nur für Korrekturen in der
 > Registry, in Ident bleibt der Übertritt abgeschlossen. Im Test.
