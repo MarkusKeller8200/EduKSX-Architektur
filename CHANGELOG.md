@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-BESTANDSABGLEICH BA18 (Vorschlag, #436): Eine gültige Zuweisung im Übertritt gilt im Abgleich der Registry
+- KONZEPT-BESTANDSABGLEICH BA18 (beschlossen 24.12.2026, #436): Eine gültige Zuweisung im Übertritt gilt im Abgleich der Registry
   als `active`, auch ohne Zugehörigkeit, nach ihrem Ende als `removed`; Beschreibung in `spec/v2/account-status` ergänzt.
 - KONZEPT-IDENT UT8 (beschlossen per Kachel am 24.12.2026, #432, Anlass EduKSX-Registry #510): Wiederöffnen verlangt einen Grund aus einer festen
   Liste; die Registry schliesst nach 30 Tagen von selbst; dieses Schliessen gilt als spätestes Enddatum neuer Zugänge.

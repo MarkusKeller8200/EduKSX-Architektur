@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-BESTANDSABGLEICH BA18 | Vorschlag geschrieben (freigegeben per Kachel «Ja, jetzt nachtragen»): Zuweisung im Übertritt ohne Zugehörigkeit gilt als `active`, danach `removed`; Notbremse zählt Konten eines selbst abgeschlossenen Übertritts nicht; Beschreibung in `spec/v2/account-status` ergänzt; Datenschutz geprüft («unbedenklich mit Auflagen», fünf Auflagen eingearbeitet) | Merge durch Projektverantwortliche:r; Umsetzung mit EduKSX-Ident #37 und EduKSX-Registry #510 | Offen |
+| KONZEPT-BESTANDSABGLEICH BA18 | Beschlossen per Kachel «Ja, so beschliessen und mergen» (freigegeben per Kachel «Ja, jetzt nachtragen»): Zuweisung im Übertritt ohne Zugehörigkeit gilt als `active`, danach `removed`; Notbremse zählt Konten eines selbst abgeschlossenen Übertritts nicht; Beschreibung in `spec/v2/account-status` ergänzt; Datenschutz geprüft («unbedenklich mit Auflagen», fünf Auflagen eingearbeitet) | Umsetzung mit EduKSX-Ident #37 und EduKSX-Registry #510; Testliste #436 | Im Test |
 
 ## Nachtrag 24.12.2026 (55): Wiederöffnen mit Grund und Schliessen nach 30 Tagen (#432)
 

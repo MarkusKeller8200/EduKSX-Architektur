@@ -144,7 +144,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
 - Bestandsabgleich im Übertritt (KONZEPT-BESTANDSABGLEICH BA18, #436): Die Abfrage erfasst neu auch Personen anderer
-  Gemeinden mit einer Zuweisung im Übertritt; die Antwort nennt weiterhin nur den Status. Status: OFFEN.
+  Gemeinden mit einer Zuweisung im Übertritt; die Antwort nennt weiterhin nur den Status. Status: BESCHLOSSEN 24.12.2026, Umsetzung offen.
 - Anmeldung im Übertritt ohne Zugehörigkeit (KONZEPT-IDENT UT12, #427): Wirkung von Sperre und Austritt bei der
   abgebenden Gemeinde, Status im Bestandsabgleich, Löschung des Kontos in der Registry; die Rechtsgrundlage der
   Bekanntgabe bleibt ZU PRÜFEN (UT13, #22). Status: OFFEN.
