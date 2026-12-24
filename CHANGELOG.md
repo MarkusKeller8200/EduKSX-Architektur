@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- DB-Standard B13 EB6, DB-E38 (#417, Kachel vom 24.12.2026): Bei eingeschränkter Bearbeitung läuft die
+  Löschfrist weiter, die Löschung wartet bis zum Ende der Einschränkung, danach gilt eine Nachfrist von 30 Tagen; das
+  Datum der Überprüfung wird Pflicht. Prüfauftrag Frage 17 um neun Teilfragen ergänzt.
 - Öffentlicher Service der Connectors (#419, Entscheid 23.12.2026): KONZEPT-PLATTFORM §4.2, zwei Einträge im Ausnahmeregister
   (API D8) und REGISTER-MODULE nennen Zweck, Grenzen und Adresse.
 - KONZEPT-ANMELDUNG VK4 e präzisiert (#407): Der Eintrag im Sicherheitsprotokoll zum Verknüpfen trägt die Organisation
