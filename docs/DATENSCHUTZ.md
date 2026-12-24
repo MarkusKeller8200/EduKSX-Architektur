@@ -147,7 +147,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Geltungsbereich und Enddatum, für Personen anderer Gemeinden nur über einen Einlösecode, den sie selbst einlösen;
   keine Adresse. Bei Personen mit Konto erfährt Ident die abgebende Organisation (für Fall C ZU PRÜFEN). Die
   aufnehmende Schulverwaltung erfährt durch das Einlösen, dass eine externe Person ein Konto hat (bewusste Ausnahme zu
-  EL10, nur durch Handlung der Person). Status: OFFEN.
+  EL10, nur durch Handlung der Person). Status: BESCHLOSSEN 24.12.2026, Umsetzung offen.
 - Bestandsabgleich im Übertritt (KONZEPT-BESTANDSABGLEICH BA18, #436): Die Abfrage erfasst neu auch Personen anderer
   Gemeinden mit einer Zuweisung im Übertritt; die Antwort nennt weiterhin nur den Status. Status: BESCHLOSSEN 24.12.2026, Umsetzung offen.
 - Anmeldung im Übertritt ohne Zugehörigkeit (KONZEPT-IDENT UT12, #427): Wirkung von Sperre und Austritt bei der
