@@ -82,6 +82,20 @@ Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über K
   trägt `platform_id` (DB E3) für den späteren Wechsel und hat Zweck und Frist (DB B9); beim Wechsel zu `connect`
   wird die eigene Kopie gelöscht. Status: Im Test.
 
+**Öffentlicher Service der Connectors (BESCHLOSSEN 23.12.2026, #419):** Neben dem Connector-Server im internen Netz gibt es
+einen getrennten, öffentlichen Service unter `connectors.eduksx.ch`. Eine Person meldet sich dort mit ihrem eigenen
+Konto am Fremdsystem an und erhält ein Sitzungstoken. Einzelheiten: EduKSX-Connectors,
+`docs/KONZEPT-OEFFENTLICHER-SERVICE.md` (#317).
+
+- Der Service speichert nichts. Zugang, Token und kurze Zwischenspeicher liegen nur im Arbeitsspeicher der Sitzung;
+  sein Container kennt keine Zugangsdaten des Connector-Servers. Status: Im Test.
+- Zugelassen sind nur freigegebene Schulen; ohne Freigabe ist keine Anmeldung an Systemen mit Personendaten möglich.
+  Status: Im Test.
+- Bis zur Folgenabschätzung (DB B10, EduKSX-Connectors #301) sind nur Systeme ohne Personendaten öffentlich (SBB,
+  Schulferien, GeoAdmin, Glossary). Status: Offen.
+- Module nutzen weiterhin den internen Connector-Server, nie den öffentlichen Service. Er ersetzt weder Ident noch
+  `connect` (bestätigt 23.12.2026). Status: Erledigt.
+
 ### 4.3 Gemeinsamer Unterbau «eduksx/core»
 
 Composer- und npm-Paket, von jedem Modul eingebunden (Herkunft: heutiges Glossary). **Entscheid 13.11.2026:** Core ist

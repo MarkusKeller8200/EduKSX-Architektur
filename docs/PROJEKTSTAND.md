@@ -1,8 +1,11 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 23.12.2026 (Nachtrag 61): DB B13 EB6, Vorschlag DB-E38 (#417): Löschfrist läuft bei eingeschränkter
-> Bearbeitung weiter, die Löschung wartet, Nachfrist 30 Tage, Datum der Überprüfung Pflicht. Offen (Entscheid durch
-> Projektverantwortliche:r, rechtlich ZU PRÜFEN #22).
+> Stand 24.12.2026 (Nachtrag 62): DB B13 EB6, DB-E38 (#417, Kachel «Weg A, mergen»): Löschfrist läuft bei
+> eingeschränkter Bearbeitung weiter, die Löschung wartet, Nachfrist 30 Tage, Datum der Überprüfung Pflicht. Im Test
+> (Umsetzung in den Modulen offen, rechtlich ZU PRÜFEN #22). Die selbst gewählten Punkte der Nachträge 40 bis 45 hat
+> Projektverantwortliche:r am 24.12.2026 bestätigt (Kachel); das Aussetzen von Rollen im Modul bleibt aus.
+>
+> Stand 23.12.2026 (Nachtrag 61): Öffentlicher Service der Connectors als Abweichung eingetragen (#419). Im Test.
 >
 > Stand 23.12.2026 (Nachtrag 60): VM23 (#414): Herkunftsabfrage kennt Modulzuweisungen (`origin` = `module`),
 > Aussetzen nur mit mindestens einer freigegebenen Rolle. Im Test.

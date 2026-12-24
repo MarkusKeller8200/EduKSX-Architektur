@@ -5,13 +5,19 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Nachtrag 23.12.2026 (46): Löschfristen bei eingeschränkter Bearbeitung (#417)
+## Nachtrag 24.12.2026 (47): Löschfristen bei eingeschränkter Bearbeitung (#417)
 
 | Punkt | Status |
 | --- | --- |
-| DB-Standard B13 EB6, Vorschlag DB-E38 (a bis g): Frist läuft weiter, Löschung wartet bis zum Ende der Einschränkung, Nachfrist 30 Tage, Datum der Überprüfung Pflicht (höchstens ein Jahr), nach Fristablauf Überprüfung alle 90 Tage mit zweiter Person; gilt nur für Einschränkungen mit Geschäftsnummer, nicht für vom Modul selbst gesetzte. Datenschutz geprüft («unbedenklich mit Auflagen» als Entscheidvorlage, sechs Auflagen eingearbeitet). **Nicht entschieden und nicht freigegeben:** Projektverantwortliche:r entscheidet vor der fertigen EduKSX-Glossary 0.24.0 zwischen Weg A und Weg B | Offen |
+| DB-Standard B13 EB6, DB-E38 (a bis g), entschieden am 24.12.2026 (Kachel «Weg A, mergen»): Frist läuft weiter, Löschung wartet bis zum Ende der Einschränkung, Nachfrist 30 Tage, Datum der Überprüfung Pflicht (höchstens ein Jahr), nach Fristablauf Überprüfung alle 90 Tage mit zweiter Person; gilt nur für Einschränkungen mit Geschäftsnummer, nicht für vom Modul selbst gesetzte. Datenschutz geprüft («unbedenklich mit Auflagen» als Entscheidvorlage, sechs Auflagen eingearbeitet). | Im Test |
 | Fachperson Datenschutz: Prüfauftrag Frage 17, neun Teilfragen zu DB-E38 (#22) | Offen |
-| Folgen bei Weg A, je als Issue mit `triage` im Repository, erst nach dem Entscheid: EduKSX-Core (Nachfrist und Abfrage «Löschung wartet» am Baustein der Einschränkung, Vorlage am Datum der Überprüfung), EduKSX-Glossary (Datum der Überprüfung führen, Nachfrist und Mitteilung; #860), EduKSX-Registry (Fristenlauf prüft die Einschränkung) | Offen |
+| Folgen bei Weg A, je als Issue mit `triage` im Repository: EduKSX-Core (Nachfrist und Abfrage «Löschung wartet» am Baustein der Einschränkung, Vorlage am Datum der Überprüfung), EduKSX-Glossary (Datum der Überprüfung führen, Nachfrist und Mitteilung; #860), EduKSX-Registry (Fristenlauf prüft die Einschränkung) | Offen |
+| Selbst gewählte Punkte der Nachträge 40 bis 45 (#401, #403, #406, #407, #410, #414): von Projektverantwortliche:r am 24.12.2026 bestätigt (Kachel «Bestätigen, Aussetzen bleibt aus»). Das Restrisiko Userinfo (#410) ist nicht angenommen: Das Aussetzen von Rollen im Modul bleibt aus, bis der Beleg auf test vorliegt und neu gefragt ist | Im Test |
+## Nachtrag 23.12.2026 (46): Öffentlicher Service der Connectors (#419)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Plattform §4.2, Ausnahmeregister, Register der Module | Abweichung «öffentlich statt intern» nach dem Entscheid vom 23.12.2026 eingetragen | Satz «Module nutzen weiterhin den internen Connector-Server» am 23.12.2026 bestätigt; offen: Folgenabschätzung EduKSX-Connectors #301 | Im Test |
 
 ## Nachtrag 23.12.2026 (45): Herkunftsabfrage für Modulzuweisungen (#414)
 

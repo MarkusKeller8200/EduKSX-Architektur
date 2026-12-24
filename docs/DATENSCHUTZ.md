@@ -48,7 +48,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
 - Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
   ZU PRÜFEN (Prüfauftrag Frage 17). Status: OFFEN.
-- Eingeschränkte Bearbeitung und Löschfristen (DB B13 EB6, Vorschlag DB-E38, #417): Die Frist läuft weiter, die
+- Eingeschränkte Bearbeitung und Löschfristen (DB B13 EB6, DB-E38, entschieden am 24.12.2026, #417): Die Frist läuft weiter, die
   Löschung wartet bis zum Ende der Einschränkung, danach 30 Tage Nachfrist. Restrisiko: Daten bleiben über die Frist
   hinaus bestehen; dagegen wirken das Pflichtdatum der Überprüfung (höchstens ein Jahr, nach Fristablauf 90 Tage) und die
   Verlängerung mit zweiter Person. Eine Höchstdauer fehlt; ob das Zurückspielen einer Sicherung den Stand der
