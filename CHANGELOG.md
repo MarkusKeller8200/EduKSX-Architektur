@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-IDENT §3d, I19 (#409): Die Registry führt den Übertritt, Ident nur die Zuweisungen. Regeln UT1 bis UT13:
+  Angaben an Ident (nur Kennungen und Zustand), Meldung von Server zu Server, Vorschlag und Bestätigung in den Fällen
+  A und B, zufällige Kennung im Fall C, Enddatum und Abgleich, Zugang ohne Konto.
 - KONZEPT-ROLLEN GR11, Nachtrag #422 (Anlass EduKSX-Registry #481): Zahl und Merkmal der Öffnungen bleiben über das
   Ende der Zuordnung hinaus und werden 12 Monate danach gelöscht; Ausnahme für Konten nur mit einer Funktion für den
   Halt; Ruhetage und Grund zum Behalten am Konto; der Grund «die Schule hatte gesperrt» gilt für jede Sperre von Hand.
