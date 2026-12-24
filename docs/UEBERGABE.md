@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (54): Organisation der Anmeldung im Übertritt (#427 Punkt 3)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-IDENT UT12, Nachtrag | Entschieden per Kachel am 24.12.2026 («Zuweisung genügt»); Nachtrag geschrieben, Verweis in KONZEPT-ANMELDUNG OA2; Datenschutz geprüft («unbedenklich mit Auflagen», acht Auflagen eingearbeitet) | Merge durch Projektverantwortliche:r; Umsetzung in EduKSX-Ident #37 nach der fertigen Ident 0.4.0; KONZEPT-BESTANDSABGLEICH nachführen; Austritt bei einer Gemeinde ausserhalb von Ident ZU PRÜFEN | Offen |
+
 ## Nachtrag 24.12.2026 (53): Wiederöffnen eines abgeschlossenen Übertritts (#432)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
