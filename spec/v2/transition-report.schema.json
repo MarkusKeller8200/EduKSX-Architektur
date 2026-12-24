@@ -32,7 +32,7 @@
       "type": "integer",
       "minimum": 2020,
       "maximum": 2100,
-      "description": "Schuljahr des Übertritts als Jahr, in dem es beginnt (2027 = Schuljahr 2027/28). Obergrenze für das Enddatum jeder Zuweisung (UT8); nach dem Eröffnen unveränderlich."
+      "description": "Schuljahr der Aufnahme als Jahr, in dem es beginnt (2027 = Schuljahr 2027/28, in das die Kinder übertreten). Daraus leitet Ident die Obergrenze für das Enddatum jeder Zuweisung ab: der 31. Juli des folgenden Jahres (UT8). Ein eigenes Enddatum trägt die Meldung nicht. Nach dem Eröffnen unveränderlich."
     },
     "state": {
       "enum": [
@@ -45,7 +45,7 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 2147483647,
-      "description": "Fortlaufende Nummer der Registry je Übertritt. Ident übernimmt nur eine höhere Nummer; bei gleicher Nummer und gleichem Inhalt antwortet es mit dem übernommenen Stand, bei gleicher Nummer mit anderem Inhalt oder einer tieferen Nummer mit 409."
+      "description": "Fortlaufende Nummer der Registry je Übertritt. Ident übernimmt nur eine höhere Nummer; bei gleicher Nummer und gleichem Inhalt antwortet es mit dem übernommenen Stand, bei gleicher Nummer mit anderem Inhalt oder einer tieferen Nummer mit 409; die Antwort 409 trägt den übernommenen Stand (`transition-state`), damit die Registry nach dem Zurückspielen einer Sicherung aufholen kann."
     },
     "sending_organizations": {
       "type": "array",
@@ -56,7 +56,7 @@
         "format": "uuid",
         "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
       },
-      "description": "Kennungen der abgebenden Schulgemeinden (Geltungsbereich `sending_organization`). Fällt eine weg, enden ihre Zuweisungen sofort (UT3)."
+      "description": "Eigene zufällige Kennungen der abgebenden Schulgemeinden je Übertritt (Geltungsbereich `sending_organization`), nie die Kennung der Gemeinde auf der Plattform: Ident erfährt nicht, welche Gemeinden beteiligt sind. Fällt eine weg, enden ihre Zuweisungen sofort (UT3)."
     },
     "classes": {
       "type": "array",
