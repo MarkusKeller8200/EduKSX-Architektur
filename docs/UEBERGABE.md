@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-IDENT §3d, I19, UT1 bis UT13 | Variante A und Fragen 1 bis 6 von Projektverantwortliche:r per Kachel entschieden (24.12.2026); Datenschutz geprüft («unbedenklich mit Auflagen», sechs Auflagen eingearbeitet) | Core-Konzept zu Fall A nachführen (Issue in EduKSX-Core); Frage 7 (UT9) vorläufig nach Empfehlung, Kachel offen; Schema der Meldung und Geltungsbereich für Fall C (UT3, UT7); Organisation der Anmeldung (UT12); Fachperson (UT13, #22); Umsetzung EduKSX-Ident #37 und Issue in EduKSX-Registry | Im Test |
+| KONZEPT-IDENT §3d, I19, UT1 bis UT13 | Variante A und Fragen 1 bis 7 von Projektverantwortliche:r per Kachel entschieden (24.12.2026); Datenschutz geprüft («unbedenklich mit Auflagen», sechs Auflagen eingearbeitet) | Core-Konzept zu Fall A nachführen (Issue in EduKSX-Core); Schema der Meldung und Geltungsbereich für Fall C (UT3, UT7); Organisation der Anmeldung (UT12); Fachperson (UT13, #22); Umsetzung EduKSX-Ident #37 und Issue in EduKSX-Registry | Im Test |
 
 ## Nachtrag 24.12.2026 (48): GR11, sechs Punkte aus dem Bau in der Registry (#422)
 
