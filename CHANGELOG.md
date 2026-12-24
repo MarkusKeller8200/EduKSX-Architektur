@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-IDENT UT8 (Vorschlag, #432, Anlass EduKSX-Registry #510): Wiederöffnen verlangt einen Grund aus einer festen
+  Liste; die Registry schliesst nach 30 Tagen von selbst; dieses Schliessen gilt als spätestes Enddatum neuer Zugänge.
 - KONZEPT-IDENT UT12, Nachtrag (entschieden per Kachel am 24.12.2026, #427, «Zuweisung genügt»): Für die Anmeldung an der Registry der
   aufnehmenden Schule genügt die befristete Zuweisung im Übertritt; es entsteht keine Zugehörigkeit. Verweis in
   KONZEPT-ANMELDUNG OA2.
