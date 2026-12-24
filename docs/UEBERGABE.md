@@ -10,7 +10,7 @@ danach wird er geschlossen.
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | KONZEPT-DESIGN DS39 | Variante A am 24.12.2026 im Chat gewählt, nur DEV und TEST | Bau in EduKSX-UI (#280, danach #281), dann Übernahme je Modul mit eigenem Issue | Offen |
-| KONZEPT-ROLLEN §4, Recht `system.develop` | Als Empfehlung eingetragen, getrennt von `system.admin` | Name bestätigen; im Steckbrief der Module ergänzen | Offen |
+| KONZEPT-ROLLEN §4, Recht `system.develop` | Beschlossen per Kachel am 24.12.2026, getrennt von `system.admin` | Im Steckbrief der Module ergänzen | Offen |
 
 ## Nachtrag 24.12.2026 (51): Schemas zum Übertritt und zur Übergabe lokaler Rollen (#427, #430)
 

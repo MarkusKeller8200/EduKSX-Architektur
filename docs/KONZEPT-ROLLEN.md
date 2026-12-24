@@ -89,7 +89,7 @@ Jedes Modul bietet **mindestens** diese drei Rollen an; die Namen sind in allen 
 - Der Zugang zur Administration heisst in jedem Modul `administration.access` (RO17, §8e).
 - Der Entwicklermodus der Oberfläche (KONZEPT-DESIGN DS39) heisst in jedem Modul `system.develop` (Fachaktion,
   Scope-Aktion `read`). Das Recht ist getrennt von `system.admin`: Wer entwickelt, braucht dafür keine Betriebsrolle. Es
-  gibt keinen Zugang zu Daten und wirkt nur in DEV und TEST. **EMPFOHLEN** 24.12.2026.
+  gibt keinen Zugang zu Daten und wirkt nur in DEV und TEST. **BESCHLOSSEN** 24.12.2026 (Kachel).
 
 ## 5. Rechte auf Datenebene (BESCHLOSSEN, RO3)
 
