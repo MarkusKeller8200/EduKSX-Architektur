@@ -143,6 +143,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
+- Übergabe lokal geführter Rollen an Ident (KONZEPT-ROLLEN §8n, UE1 bis UE13, #428): Vorschläge ohne Namen und
+  Adressen, nur für verknüpfte Konten; zu klären sind die Aufbewahrung bestätigter Vorschläge, die Abbildung der
+  Geltungsbereiche, die Zweckänderung ruhender Zuweisungen (MX6), der Merker abgelehnter Vorschläge und die
+  Voraussetzungen wie VM16 (#22). Status: OFFEN.
 - Übertritt zwischen Registry und Ident (KONZEPT-IDENT §3d, UT1 bis UT13, #409): Ident erhält nur Kennungen und
   Zustand; die Kennung im Fall C ist ein Pseudonym. Zu klären sind Folgenabschätzung, Auftragsverhältnis,
   Rechtsgrundlage der Weitergabe, Personaldaten der abgebenden Gemeinde, Aufbewahrung der Kennungen in Protokollen
