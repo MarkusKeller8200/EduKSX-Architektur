@@ -5,6 +5,15 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (51): Schemas zum Übertritt und zur Übergabe lokaler Rollen (#427, #430)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Meldung zum Übertritt (#427 Punkt 1, IA11, SP20) | Schemas `transition-report` und `transition-state` mit Beispielen; Scope `ident:transitions.report` | Entscheid mit dem Merge; danach EduKSX-Registry #510 und EduKSX-Ident #37 | Offen |
+| Geltungsbereich für Fall C (#427 Punkt 2, UT7) | Eigener Bereich `transition_case` in `oidc-claims` und `access-assignment` | Entscheid mit dem Merge; Eintrag in `ScopeTypes` im Core | Offen |
+| Organisation der Anmeldung (#427 Punkt 3, UT12) | Nicht bearbeitet, bleibt ZU PRÜFEN | Mit OA3 bis OA7 klären, vor dem Bau von EduKSX-Ident #37 | Offen |
+| Übergabe lokal geführter Rollen (#430, IA12, SP21) | Schemas `access-proposals-request` und `access-proposals` mit Beispielen; Scope `ident:access.proposals`; UE3 präzisiert (Vorhalten höchstens 10 Minuten); Datenschutz geprüft («unbedenklich mit Auflagen», neun Auflagen eingearbeitet, gilt für beide Schemas) | Entscheid mit dem Merge; danach EduKSX-Core #528 und EduKSX-Ident #159; Abbildung lokaler Geltungsbereiche bleibt ZU PRÜFEN (UE12) | Offen |
+
 ## Nachtrag 24.12.2026 (50): Lokal geführte Rollen an Ident übergeben (#428)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
