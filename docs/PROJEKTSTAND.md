@@ -1,5 +1,9 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 24.12.2026 (Nachtrag 63): GR11, Nachtrag #422 (Kachel «Ja, nach den Empfehlungen»): sechs Punkte aus dem Bau
+> in der Registry (Zahl und Merkmal nach dem Ende der Zuordnung, Konto nur für den Halt, Ruhetage, Grund zum
+> Behalten, Sperre von Hand, Löschung nach 12 Monaten). Im Test.
+>
 > Stand 24.12.2026 (Nachtrag 62): DB B13 EB6, DB-E38 (#417, Kachel «Weg A, mergen»): Löschfrist läuft bei
 > eingeschränkter Bearbeitung weiter, die Löschung wartet, Nachfrist 30 Tage, Datum der Überprüfung Pflicht. Im Test
 > (Umsetzung in den Modulen offen, rechtlich ZU PRÜFEN #22). Die selbst gewählten Punkte der Nachträge 40 bis 45 hat

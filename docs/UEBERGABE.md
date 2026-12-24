@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 24.12.2026 (48): GR11, sechs Punkte aus dem Bau in der Registry (#422)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-ROLLEN GR11, Nachtrag #422 (1 bis 6) | Freigegeben am 24.12.2026 (Kachel «Ja, nach den Empfehlungen»); Datenschutz geprüft («unbedenklich mit Auflagen», fünf Auflagen eingearbeitet) | Umsetzung EduKSX-Registry (Punkt 1 dort im Entwurf, Punkte 5 und 6 als Issue mit `triage`); Konto nur für den Halt und Dauer von 12 Monaten ZU PRÜFEN (#22) | Im Test |
+
 ## Nachtrag 24.12.2026 (47): Löschfristen bei eingeschränkter Bearbeitung (#417)
 
 | Punkt | Status |

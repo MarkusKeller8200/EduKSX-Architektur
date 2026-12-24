@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-ROLLEN GR11, Nachtrag #422 (Anlass EduKSX-Registry #481): Zahl und Merkmal der Öffnungen bleiben über das
+  Ende der Zuordnung hinaus und werden 12 Monate danach gelöscht; Ausnahme für Konten nur mit einer Funktion für den
+  Halt; Ruhetage und Grund zum Behalten am Konto; der Grund «die Schule hatte gesperrt» gilt für jede Sperre von Hand.
 - DB-Standard B13 EB6, DB-E38 (#417, Kachel vom 24.12.2026): Bei eingeschränkter Bearbeitung läuft die
   Löschfrist weiter, die Löschung wartet bis zum Ende der Einschränkung, danach gilt eine Nachfrist von 30 Tagen; das
   Datum der Überprüfung wird Pflicht. Prüfauftrag Frage 17 um neun Teilfragen ergänzt.
