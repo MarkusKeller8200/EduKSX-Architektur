@@ -143,6 +143,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
+- Schemas zur Übergabe und zum Übertritt (KONZEPT-IDENT IA11, IA12, #427, #430): Ident hält übergebene Subjekte und
+  Rollen vor der Bestätigung höchstens 10 Minuten vor; zu klären sind die Zulässigkeit dieses Vorhaltens, die Fristen
+  der Protokolle und die Sichtbarkeit von `transition_case` (#22). Status: OFFEN.
 - Übergabe lokal geführter Rollen an Ident (KONZEPT-ROLLEN §8n, UE1 bis UE13, #428): Vorschläge ohne Namen und
   Adressen, nur für verknüpfte Konten; zu klären sind die Aufbewahrung bestätigter Vorschläge, die Abbildung der
   Geltungsbereiche, die Zweckänderung ruhender Zuweisungen (MX6), der Merker abgelehnter Vorschläge und die
