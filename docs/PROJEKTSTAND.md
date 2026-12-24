@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 24.12.2026 (Nachtrag 67): KONZEPT-IDENT UT8, Nachtrag (Vorschlag, #432): Wiederöffnen nur für Korrekturen in der
-> Registry, in Ident bleibt der Übertritt abgeschlossen. Offen (Entscheid mit dem Merge).
+> Stand 24.12.2026 (Nachtrag 67): KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel, #432): Wiederöffnen nur für Korrekturen in der
+> Registry, in Ident bleibt der Übertritt abgeschlossen. Im Test.
 >
 > Stand 24.12.2026 (Nachtrag 66): Schemas in `spec/v2` zur Meldung zum Übertritt (#427, IA11, SP20) und zur Übergabe
 > lokal geführter Rollen (#430, IA12, SP21); Geltungsbereich `transition_case` für Fall C. Beschlossen per Kachel, im Test; UT12 bleibt ZU PRÜFEN.

@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-IDENT UT8, Nachtrag | Vorschlag geschrieben nach der Kachel «Nur für Korrekturen in der Registry» (EduKSX-Registry #510): in Ident bleibt der Übertritt abgeschlossen, nichts lebt wieder auf, neue Zugänge nur durch die aufnehmende Schule und längstens bis 31. Juli vor der Aufnahme; Datenschutz geprüft («unbedenklich mit Auflagen», eingearbeitet) | Entscheid mit dem Merge; Umsetzung in EduKSX-Registry #510 (Paket 2); Grund aus fester Liste und selbsttätiges Schliessen ZU PRÜFEN | Offen |
+| KONZEPT-IDENT UT8, Nachtrag | Beschlossen per Kachel am 24.12.2026 («Nur für Korrekturen in der Registry», «Ja, mergen» (EduKSX-Registry #510): in Ident bleibt der Übertritt abgeschlossen, nichts lebt wieder auf, neue Zugänge nur durch die aufnehmende Schule und längstens bis 31. Juli vor der Aufnahme; Datenschutz geprüft («unbedenklich mit Auflagen», eingearbeitet) | Umsetzung in EduKSX-Registry #510 (Paket 2); Grund aus fester Liste und selbsttätiges Schliessen ZU PRÜFEN | Im Test |
 
 ## Nachtrag 24.12.2026 (51): Schemas zum Übertritt und zur Übergabe lokaler Rollen (#427, #430)
 

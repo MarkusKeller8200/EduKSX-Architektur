@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-IDENT UT8, Nachtrag (Vorschlag, #432, Anlass EduKSX-Registry #510): Wiederöffnen einer abgeschlossenen
+- KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel am 24.12.2026, #432, Anlass EduKSX-Registry #510): Wiederöffnen einer abgeschlossenen
   Einschulung gilt nur für Korrekturen in der Registry; in Ident bleibt der Übertritt abgeschlossen.
 - `spec/v2` (#427, #430, beschlossen per Kachel am 24.12.2026): Schemas `transition-report` und `transition-state` (Meldung zum Übertritt, KONZEPT-IDENT
   IA11), `access-proposals-request` und `access-proposals` (Übergabe lokal geführter Rollen, IA12); eigener
