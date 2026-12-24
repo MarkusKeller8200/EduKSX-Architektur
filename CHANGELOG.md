@@ -10,6 +10,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel am 24.12.2026, #432, Anlass EduKSX-Registry #510): Wiederöffnen einer abgeschlossenen
   Einschulung gilt nur für Korrekturen in der Registry; in Ident bleibt der Übertritt abgeschlossen.
+- KONZEPT-DESIGN DS39 (beschlossen am 24.12.2026, EduKSX-UI #280, #281): Entwicklermodus, der in den Modulen die
+  verwendeten UI-Bausteine mit ihrer Kennung zeigt; nur DEV und TEST. KONZEPT-ROLLEN §4: Recht `system.develop`
+  (beschlossen per Kachel).
 - `spec/v2` (#427, #430, beschlossen per Kachel am 24.12.2026): Schemas `transition-report` und `transition-state` (Meldung zum Übertritt, KONZEPT-IDENT
   IA11), `access-proposals-request` und `access-proposals` (Übergabe lokal geführter Rollen, IA12); eigener
   Geltungsbereich `transition_case` für Fall C (UT7). Festlegungen SP20 und SP21.

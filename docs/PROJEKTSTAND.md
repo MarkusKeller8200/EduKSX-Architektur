@@ -1,7 +1,10 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 24.12.2026 (Nachtrag 67): KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel, #432): Wiederöffnen nur für Korrekturen in der
+> Stand 24.12.2026 (Nachtrag 68): KONZEPT-IDENT UT8, Nachtrag (beschlossen per Kachel, #432): Wiederöffnen nur für Korrekturen in der
 > Registry, in Ident bleibt der Übertritt abgeschlossen. Im Test.
+>
+> Stand 24.12.2026 (Nachtrag 67): KONZEPT-DESIGN DS39 (im Chat entschieden, EduKSX-UI #280, #281): Entwicklermodus zeigt
+> in den Modulen die verwendeten UI-Bausteine, nur DEV und TEST. Recht `system.develop` beschlossen. Umsetzung offen.
 >
 > Stand 24.12.2026 (Nachtrag 66): Schemas in `spec/v2` zur Meldung zum Übertritt (#427, IA11, SP20) und zur Übergabe
 > lokal geführter Rollen (#430, IA12, SP21); Geltungsbereich `transition_case` für Fall C. Beschlossen per Kachel, im Test; UT12 bleibt ZU PRÜFEN.
