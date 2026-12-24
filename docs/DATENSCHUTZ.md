@@ -134,7 +134,11 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   und ihr Zweck, das weitere Öffnen nach Prüfung mit zweiter Person, das Öffnen nach «Behalten» bei verlangter
   Löschung sowie die Höchstdauer des Ruhens bei Ausfall von Ident, vorläufig 30 Tage (#22). Merkmal (zwei Stufen)
   und Zahl bleiben bis zur nächsten angenommenen Anmeldung oder zur Löschung des Kontos, auch nach «Behalten»
-  (#403); zu klären sind die Höchstdauer bei behaltenen Konten ohne Anmeldung sowie Sicherungen (#22). Status: OFFEN.
+  (#403), längstens 12 Monate nach dem Ende der Zuordnung (#422); zu klären sind die Höchstdauer bei behaltenen Konten ohne Anmeldung sowie Sicherungen (#22). Status: OFFEN.
+- Konto nur für den Halt, Angaben nach dem Ende der Zuordnung (KONZEPT-ROLLEN GR11, #422): Zu klären sind, ob und wie
+  lange eine Person, die nur den Halt bedient, ein Konto behalten darf, und die Dauer von 12 Monaten für Zahl, Merkmal
+  und Ruhetage nach dem Ende der Zuordnung, die Wirkung der Anmeldung nur für den Halt auf Frist, Zahl und Merkmal
+  sowie die Einsicht der Seiten zum Halt in Protokolle mit Personenbezug (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
   wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
