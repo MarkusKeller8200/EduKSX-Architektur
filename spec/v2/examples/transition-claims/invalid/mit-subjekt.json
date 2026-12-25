@@ -8,5 +8,6 @@
       "state": "redeemed",
       "sub": "312345678901234567"
     }
-  ]
+  ],
+  "redeem_url": "https://ident.schule.example/uebertritt/einloesen"
 }

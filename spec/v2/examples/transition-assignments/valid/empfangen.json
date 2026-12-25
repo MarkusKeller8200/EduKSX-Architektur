@@ -5,5 +5,6 @@
   "nonce": "Zk3vQ9s1LmN8pR2tUwXy",
   "state": "awaiting_confirmation",
   "received": 1,
-  "expires_at": "2027-03-02T08:25:00Z"
+  "expires_at": "2027-03-02T08:25:00Z",
+  "confirmation_url": "https://ident.schule.example/uebertritt/bestaetigen?transfer=7c6b5a49-3827-4615-a504-f3e2d1c0b9a8"
 }

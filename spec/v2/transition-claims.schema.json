@@ -8,7 +8,8 @@
     "transition_id",
     "organization_id",
     "generated_at",
-    "claims"
+    "claims",
+    "redeem_url"
   ],
   "additionalProperties": false,
   "properties": {
@@ -56,6 +57,13 @@
           }
         }
       }
+    },
+    "redeem_url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 300,
+      "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?/[^?#@]*$",
+      "description": "Adresse der Einlöseseite von Ident, ohne Code, ohne Abfrage und ohne Fragment (UT16). Die Registry hängt den Einlösecode als Fragment an und verwendet die Adresse nur, wenn sie beim eingetragenen Ursprung von Ident liegt. Kein Benutzerteil in der Adresse; die Registry vergleicht Schema, Host und Port nach dem Zerlegen, nie als Zeichenfolge."
     }
   }
 }

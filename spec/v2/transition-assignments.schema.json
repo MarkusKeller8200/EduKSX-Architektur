@@ -11,7 +11,8 @@
     "nonce",
     "state",
     "received",
-    "expires_at"
+    "expires_at",
+    "confirmation_url"
   ],
   "additionalProperties": false,
   "properties": {
@@ -55,6 +56,13 @@
       "format": "date-time",
       "pattern": "Z$",
       "description": "Ende der Frist für die Bestätigung, höchstens 10 Minuten nach dem Empfang."
+    },
+    "confirmation_url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 300,
+      "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?/[^?#@]*\\?transfer=[0-9a-f-]{36}$",
+      "description": "Adresse der Bestätigungsseite von Ident für diese Übergabe (UT16). Sie enthält nur `transfer_id`. Die Registry leitet die handelnde Person nur dorthin, wenn die Adresse beim eingetragenen Ursprung von Ident liegt. Nach der Bestätigung oder dem Abbruch schickt Ident die Person an die für die Instanz eingetragene Rücksprungadresse, mit `transfer_id` als einziger Angabe und ohne Ergebnis. Kein Benutzerteil in der Adresse; die Registry vergleicht Schema, Host und Port nach dem Zerlegen, nie als Zeichenfolge."
     }
   }
 }
