@@ -1,6 +1,6 @@
 # Architekturbewertung der EduKSX-Plattform (Dezember 2026)
 
-Stand: 17.12.2026 (Kapitel 1 bis 11), Stand der Umsetzung in Kapitel 12: 20.12.2026 · Verantwortlich: Markus Keller · Status: **ANALYSE** – die Kapitel 1 bis 10 halten den Befund vom 17.12.2026 fest und ändern kein Konzept. Was seither umgesetzt wurde, steht in Kapitel 12.
+Stand: 17.12.2026 (Kapitel 1 bis 11), Stand der Umsetzung in Kapitel 12: 25.12.2026 · Verantwortlich: Markus Keller · Status: **ANALYSE** – die Kapitel 1 bis 10 halten den Befund vom 17.12.2026 fest und ändern kein Konzept. Was seither umgesetzt wurde, steht in Kapitel 12.
 
 > **Gekürzte Fassung.** Dieses Repository ist öffentlich. Einzelheiten zu Befunden der Sicherheit und des Datenschutzes (betroffene Dateien, Einstellungen, Wege) stehen deshalb nicht hier, sondern im vollständigen Bericht bei Projektverantwortliche:r. Betroffene Stellen sind mit «Einzelheiten nicht öffentlich» gekennzeichnet.
 
@@ -389,38 +389,36 @@ Der vollständige Plan mit jedem einzelnen Issue steht in [UMSETZUNGSPLAN-2026-1
 
 | Nr. | Vorhaben | Stand | Repo und Meilenstein | Issues | Bemerkung |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Registry für den Echtbetrieb im Januar | Erledigt | Registry, [Entschlackung vor dem Echtbetrieb](https://github.com/MarkusKeller8200/EduKSX-Registry/milestone/10) | 332, 333, 336 bis 341, 343 bis 347, 350 | Alle 14 Issues sind geschlossen. Offen ist das Folge-Issue 371 (Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen). |
+| 1 | Registry für den Echtbetrieb im Januar | Erledigt 🟢 | Registry, [Entschlackung vor dem Echtbetrieb](https://github.com/MarkusKeller8200/EduKSX-Registry/milestone/10) | 332, 333, 336 bis 341, 343 bis 347, 350 | Alle 14 Issues sind geschlossen. Offen ist das Folge-Issue 371 (Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen). |
 | 2 | Connectors: Vertrag nach Plattform-Standard | In Arbeit | Connectors, [Vertrag nach Plattform-Standard](https://github.com/MarkusKeller8200/EduKSX-Connectors/milestone/20) | 239, 242 bis 245, 247 bis 251, 263 | Erledigt: 239, 242, 244, 245, 247 bis 250 (Vertrag 2.0 mit englischen Pfaden). In Arbeit: 243 (PHP-Client). Offen: 251 (nach dem Echtbetrieb der Registry) und 263 (Webhook Deepsign). |
-| 3 | Architektur nachführen | Erledigt | Architektur, [Nachführen nach Architekturbewertung 12/2026](https://github.com/MarkusKeller8200/EduKSX-Architektur/milestone/10) | 183 bis 193, 207 | 183 bis 193 sind geschlossen. Offen ist das Folge-Issue 207 (Edulog: OIDC statt SAML klären). |
-| 4 | Core: Schnittstelle stabil, S1, S2, S5 | Erledigt | Core, [Stabile Schnittstelle und Plattform-Bausteine](https://github.com/MarkusKeller8200/EduKSX-Core/milestone/12) | 158, 161 bis 166, 184, 185, 187, 188 | Alle 11 Issues sind geschlossen, auch die Folge-Issues 184, 185, 187 und 188. `eduksx/core` liegt auf Packagist. |
-| 5 | Glossary auf Core und UI heben | Im Test | Glossary, [Auf Core und UI heben](https://github.com/MarkusKeller8200/EduKSX-Glossary/milestone/30) | 681 bis 684, 692 bis 704, 708 | 17 von 18 Issues sind geschlossen. 682 (Rechte über die Rechte-Matrix aus Core) ist umgesetzt und wartet auf das Abhaken. |
-| 6 | UI: Stufen und Verteilung | Erledigt | UI, [Stabile Schnittstelle und Verteilung](https://github.com/MarkusKeller8200/EduKSX-UI/milestone/19) | 222 bis 224, 231 | 222 bis 224 sind geschlossen. Offen ist das Folge-Issue 231 (ModuleSwitcher gegen den Vertrag von S7 prüfen). |
+| 3 | Architektur nachführen | Erledigt 🟢 | Architektur, [Nachführen nach Architekturbewertung 12/2026](https://github.com/MarkusKeller8200/EduKSX-Architektur/milestone/10) | 183 bis 193, 207, 289 | 183 bis 193 und 289 sind geschlossen. Offen ist das Folge-Issue 207 (Edulog: OIDC statt SAML klären). |
+| 4 | Core: Schnittstelle stabil, S1, S2, S5 | Erledigt 🟢 | Core, [Stabile Schnittstelle und Plattform-Bausteine](https://github.com/MarkusKeller8200/EduKSX-Core/milestone/12) | 158, 161 bis 166, 184, 185, 187, 188 | Alle 11 Issues sind geschlossen, auch die Folge-Issues 184, 185, 187 und 188. `eduksx/core` liegt auf Packagist. |
+| 5 | Glossary auf Core und UI heben | Erledigt 🟢 | Glossary, [Auf Core und UI heben](https://github.com/MarkusKeller8200/EduKSX-Glossary/milestone/30) | 681 bis 684, 692 bis 704, 708 | Alle 18 Issues sind geschlossen, auch 682 (Rechte über die Rechte-Matrix aus Core). |
+| 6 | UI: Stufen und Verteilung | Erledigt 🟢 | UI, [Stabile Schnittstelle und Verteilung](https://github.com/MarkusKeller8200/EduKSX-UI/milestone/19) | 222 bis 224, 231 | Alle vier Issues sind geschlossen, auch das Folge-Issue 231. |
 | 7 | Lieferkette im Betrieb | In Arbeit | Operation, [Lieferkette schliessen](https://github.com/MarkusKeller8200/MarKusSX-Operation/milestone/11) | 173 bis 176, 186, 189 | Erledigt: 173, 174, 175, 186. In Arbeit: 176 (Wiederanlauf des Wächters; die Übung macht Projektverantwortliche:r). Offen: 189. |
-| 8 | Blueprint: Referenz statt Kopie | Erledigt | Blueprint, [Referenz statt Kopie](https://github.com/MarkusKeller8200/my-github-blueprint/milestone/26) | 165 bis 167 | Alle drei sind geschlossen. |
-| 9 | Ident | Erledigt | Ident, bestehende Meilensteine | 54, 24, 9, 10, 62 bis 64 | 54, 24, 9, 10, 62 und 64 sind geschlossen. Offen ist das Folge-Issue 63 (PoC nachholen). |
+| 8 | Blueprint: Referenz statt Kopie | Erledigt 🟢 | Blueprint, [Referenz statt Kopie](https://github.com/MarkusKeller8200/my-github-blueprint/milestone/26) | 165 bis 167 | Alle drei sind geschlossen. |
+| 9 | Ident | Erledigt 🟢 | Ident, bestehende Meilensteine | 54, 24, 9, 10, 62 bis 64 | 54, 24, 9, 10, 62 und 64 sind geschlossen. Offen ist das Folge-Issue 63 (PoC nachholen). |
 
 ### Stand der Umsetzung
 
-Stand 20.12.2026: Von 83 Issues aus der Bewertung und ihren Folgen sind 73 erledigt und geschlossen, 1 im Test, 2 in Arbeit und 7 offen. «Im Test» heisst: umgesetzt, wartet auf das Abhaken. Alle 83 tragen in ihrem Repo das Label `architekturbewertung`.
+Stand 25.12.2026: Von 84 Issues aus der Bewertung und ihren Folgen sind 76 erledigt und geschlossen, 2 in Arbeit und 6 offen; im Test wartet keines. Alle 84 tragen in ihrem Repo das Label `architekturbewertung`.
 
 | Stand | Repo | Issues | Bemerkung |
 | --- | --- | --- | --- |
-| Erledigt | Registry | 332, 333, 336 bis 341, 343 bis 347, 350 | 14 Issues |
-| Erledigt | Architektur | 183 bis 193 | 11 Issues |
-| Erledigt | Connectors | 239, 242, 244, 245, 247 bis 250 | 8 Issues |
-| Erledigt | Core | 158, 161 bis 166, 184, 185, 187, 188 | 11 Issues |
-| Erledigt | Glossary | 681, 683, 684, 692 bis 704, 708 | 17 Issues |
-| Erledigt | UI | 222 bis 224 | 3 Issues |
-| Erledigt | Blueprint | 165 bis 167 | 3 Issues |
-| Erledigt | Operation | 174, 175, 186 | 3 Issues |
-| Erledigt | Ident | 54, 62, 64 | 3 Issues |
-| Im Test | Glossary | 682 | Rechte über die Rechte-Matrix aus Core: umgesetzt, wartet auf das Abhaken |
+| Erledigt 🟢 | Registry | 332, 333, 336 bis 341, 343 bis 347, 350 | 14 Issues |
+| Erledigt 🟢 | Architektur | 183 bis 193, 289 | 12 Issues |
+| Erledigt 🟢 | Connectors | 239, 242, 244, 245, 247 bis 250 | 8 Issues |
+| Erledigt 🟢 | Core | 158, 161 bis 166, 184, 185, 187, 188 | 11 Issues |
+| Erledigt 🟢 | Glossary | 681 bis 684, 692 bis 704, 708 | 18 Issues |
+| Erledigt 🟢 | UI | 222 bis 224, 231 | 4 Issues |
+| Erledigt 🟢 | Blueprint | 165 bis 167 | 3 Issues |
+| Erledigt 🟢 | Operation | 174, 175, 186 | 3 Issues |
+| Erledigt 🟢 | Ident | 54, 62, 64 | 3 Issues |
 | In Arbeit | Connectors | 243 | PHP-Client als Paket |
 | In Arbeit | Operation | 176 | Wiederanlauf des Wächters: Anleitung steht, die Übung fehlt |
 | Offen | Registry | 371 | Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen |
-| Offen | Architektur | 207 | Edulog: OIDC statt SAML klären |
+| Offen | Architektur | 207 | Edulog: OIDC statt SAML klären (freigegeben, `_1 bereit`) |
 | Offen | Connectors | 251, 263 | Schlüssel je Abnehmer (nach dem Echtbetrieb der Registry), Webhook Deepsign |
-| Offen | UI | 231 | ModuleSwitcher gegen den Vertrag von S7 prüfen |
 | Offen | Operation | 189 | Zustand der Module in die Lagekarte holen |
 | Offen | Ident | 63 | PoC nachholen (Entra ID, Google, Passkeys) |
 
