@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-IDENT UT6, IA13 (Vorschlag, #443 Punkt 1): Die Leitung einer abgebenden Schulverwaltung erhält ihre Rolle über
+- KONZEPT-IDENT UT6, IA13 (beschlossen 25.12.2026, #443 Punkt 1): Die Leitung einer abgebenden Schulverwaltung erhält ihre Rolle über
   Ident mit Einlösecode; Geltungsbereich `sending_organization` in `spec/v2/transition-assignments-request` und
   `transition-assignment-list`. UT14 (Punkt 2): Rollen des Übertritts über Ident ohne Rechte mit zweiter Person.
   Berichtigung IA13: Die Übergabe nennt die Funktionsrolle (`function_role`) statt der Modulrolle; `transition` ergänzt Ident.
