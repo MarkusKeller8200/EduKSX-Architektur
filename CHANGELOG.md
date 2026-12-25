@@ -197,6 +197,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-DESIGN DS19 (beschlossen per Kachel am 25.12.2026, Variante A, EduKSX-UI #286): Theme «EduKSX - Orange» hell mit
   CI-Orange `#FF8A00` auf Flächen, `#D97400` nur noch für dünne Markierungen (Token `primary-mark`). Dunkler Modus,
   Kontrastmodus und übrige Themes unverändert; §3, §5 und KONZEPT-IDENT GS4 angeglichen.
+- KONZEPT-DESIGN DS20 ergänzt (25.12.2026, #450): Technik, Modul-Symbole, Startbild und Vorgabe der Stile, umgesetzt mit
+  EduKSX-UI #296.
 - KONZEPT-DESIGN DS20 (beschlossen am 25.12.2026, EduKSX-UI #287): wählbare Stile neben dem Theme, Start mit Klassisch,
   Campus und Bühne; Space Grotesk für Titel in Campus und Bühne, Fliesstext bleibt Inter. DS29 angeglichen.
 - Blueprint 0.16.0-beta.6 übernommen und hier geprüft (MarkusKeller8200/my-github-blueprint#217); der Kanal steht
