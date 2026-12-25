@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 25.12.2026 (Nachtrag 77): KONZEPT-DESIGN DS20 ergänzt (#450): Technik, Modul-Symbole, Startbild und Vorgabe der
+> Stile, umgesetzt mit EduKSX-UI #296 (im Test).
+>
 > Stand 25.12.2026 (Nachtrag 76): KONZEPT-DESIGN DS20 geändert (beschlossen, EduKSX-UI #287): wählbare Stile neben dem
 > Theme (Klassisch, Campus, Bühne). Technik und Vorgaben offen, nichts gebaut.
 >

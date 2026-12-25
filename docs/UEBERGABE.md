@@ -5,11 +5,17 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 25.12.2026 (62): Technik der Stile (DS20, #450)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-DESIGN DS20 (#450) | Technik, Modul-Symbole, Startbild und Vorgabe ergänzt; freigegeben von Markus per Kachel «Alles auf einmal» und im Chat, umgesetzt mit EduKSX-UI #296 | Testliste in EduKSX-UI #287 | Im Test |
+
 ## Nachtrag 25.12.2026 (61): Wählbare Stile (DS20, EduKSX-UI #287)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-DESIGN DS20 | Beschlossen am 25.12.2026: Umschaltung «Stil» mit Klassisch, Campus und Bühne, später Clay und Glas, Papier nicht; Space Grotesk für Titel in Campus und Bühne; §3 und DS29 angeglichen | Technik, Modul-Symbole und Vorgabe durch Modul oder Organisation entscheiden (EduKSX-UI #287), danach Umsetzung | Offen |
+| KONZEPT-DESIGN DS20 | Beschlossen am 25.12.2026: Umschaltung «Stil» mit Klassisch, Campus und Bühne, später Clay und Glas, Papier nicht; Space Grotesk für Titel in Campus und Bühne; §3 und DS29 angeglichen | Technik, Modul-Symbole und Vorgabe: siehe Nachtrag 62 | Erledigt |
 
 ## Nachtrag 25.12.2026 (60): CI-Orange im hellen Modus (DS19, EduKSX-UI #286)
 
