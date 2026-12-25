@@ -144,7 +144,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
   Prüfung, Information der Schulen. Status: OFFEN.
 - Übertritt Fall B, Klärungen (KONZEPT-IDENT UT16, #443): Beenden einzelner Zuweisungen durch die Registry mit
-  Dienst-Token (nur beendend); Frist des Protokolls dazu ZU PRÜFEN (#22). Status: OFFEN.
+  Dienst-Token (nur beendend); Frist des Protokolls dazu ZU PRÜFEN (#22). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
 - Zuweisungen im Übertritt zu Ident (KONZEPT-IDENT UT14, IA13, #439): Ident erhält je Zuweisung Konto, Rolle,
   Geltungsbereich und Enddatum, für Personen anderer Gemeinden nur über einen Einlösecode, den sie selbst einlösen;
   keine Adresse. Bei Personen mit Konto erfährt Ident die abgebende Organisation (für Fall C ZU PRÜFEN). Die

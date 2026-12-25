@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-IDENT UT16 (Vorschlag, #443 Punkte 3 bis 9): Klärungen zu Fall B des Übertritts (Fristen, neuer Link,
+- KONZEPT-IDENT UT16 (beschlossen 25.12.2026, #443 Punkte 3 bis 9): Klärungen zu Fall B des Übertritts (Fristen, neuer Link,
   Adressen und Prüfkennzeichen, Beenden einer einzelnen Zuweisung, Inhalt des Tokens); `redeem_url` und
   `confirmation_url` in `spec/v2/transition-claims` und `transition-assignments`, `expires_at` je Einlösecode.
 - KONZEPT-IDENT UT6, IA13 (beschlossen 25.12.2026, #443 Punkt 1): Die Leitung einer abgebenden Schulverwaltung erhält ihre Rolle über
