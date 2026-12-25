@@ -41,10 +41,11 @@ immer vor** (WCAG 2.1 AA, eCH-0059).
   - das Theme für Tailwind 4,
   - die Variablen `--eduksx-*` für Web-Komponenten der Plugins (P5),
   - die Liste der bekannten Tokens für Themes (5).
-- **Standardwerte «EduKSX»** wie im Glossary (DEC-015): Orange `#FF8A00` als Fläche mit dunkler Schrift, Link und Fokus
+- **Standardwerte «EduKSX»** wie im Glossary (DEC-015): Orange `#FF8A00` als Fläche mit dunkler Schrift, dünne
+  Markierungen hell `#D97400` (`primary-mark`, DS19), Link und Fokus
   `#0272AD` (dunkel `#32B8F2`), Sekundärtext `#5A6678`, Schrift **Inter** selbst gehostet; Status-Farben wie im
   Intranet.
-- **Kontrastprüfung** in der CI: Text ≥ 4,5 : 1, Linien und Fokus ≥ 3 : 1, hell und dunkel (Paare aus dem
+- **Kontrastprüfung** in der CI: Text ≥ 4,5 : 1, Linien, Fokus und dünne Markierungen (`primary-mark`) ≥ 3 : 1, hell und dunkel (Paare aus dem
   Kontrasttest des Glossary).
 - **Penpot** (Intranet-Konzept Stufe 2/3) darf `tokens.json` lesen und schreiben; Änderungen kommen als Pull Request.
   Nicht Pflicht.
@@ -70,7 +71,7 @@ immer vor** (WCAG 2.1 AA, eCH-0059).
 
 | Theme | Wer | Regel |
 | --- | --- | --- |
-| **EduKSX - Orange (Standard)** | alle | aus `tokens.json`, nicht änderbar ausser im Code |
+| **EduKSX - Orange (Standard)** | alle | aus `tokens.json`, nicht änderbar ausser im Code; hell CI-Orange `#FF8A00` auf Flächen, `#D97400` für dünne Markierungen (DS19) |
 | **EduKSX - Blau** | alle | mitgeliefert (DS11), hell und dunkel, wählbar; Primär hell `#007BB6` (Markenblau `#007EBB` erreicht mit Weiss nur 4,47 : 1) |
 | **EduKSX - Violett** | alle | mitgeliefert (DS11), hell und dunkel, wählbar; Markenfarbe `#7952B3` / `#B59AFF` |
 | **EduKSX - Neutral** | alle | mitgeliefert (DS11), hell und dunkel, wählbar; `#222222` / `#F2F5F8` |
@@ -163,7 +164,7 @@ Intranet (#83), nicht rückwirkend.
 | DS16 | Farbschema-Speicherung und Zugänge für Externe (EduKSX-UI #71, Vorschlag Registry AD20/AD21) | Weg der Registry verbindlich: nur `localStorage` mit gleichem Speicher in allen Modulen (`eduksx:ansicht`, `eduksx:farbschema`, EduKSX-UI #72), kein Cookie, Skript gegen Aufblitzen, PDFs immer hell; Externe ohne Einschränkung (Ansicht und Farbschema umschaltbar); Glossary stellt um | BESCHLOSSEN 06.12.2026 |
 | DS17 | Kleinzahlregel in Statistiken (EduKSX-UI #73, Vorschlag Registry U33) | Pflicht für jedes Modul, das in Statistiken Personen zählt: Baustein `StatCount` («< 5» für 1–4, «–» für sekundär unterdrückte Zellen, 0 sichtbar), Schwelle je Modul mit Vorgabe 5, Unterdrückung im Backend, gilt für jede Ausgabe; Einzelheiten EduKSX-UI KONZEPT-BAUSTEINE 2.8 | BESCHLOSSEN 06.12.2026 |
 | DS18 | Schuljahr (EduKSX-UI #74, Vorschlag Registry U36) | Pflicht für alle Module mit Schuljahren: kurz «SJ 27/28», lang «Schuljahr 2027/28»; gespeichert nur das Startjahr; Stichtag je Modul (Vorgabe 1. August), Quelle einmalig durch den Admin (eigene Einstellung oder zentrales Modul, holen/abgleichen); TS in `@eduksx/ui`, PHP als Muster; EduKSX-UI Guideline §6.1 | BESCHLOSSEN 06.12.2026 |
-| DS19 | Primärfarbe hell und Kontrastmodus (EduKSX-UI PR #97) | UI-Orange `#D97400` als `primary` hell in allen Modulen (Marken-Orange `#FF8A00` nur Wortmarke, Icons, dunkel); eigener Kontrastmodus wie GUI-EX: Schalter `ContrastToggle`, `localStorage` `eduksx:kontrast`, Attribut `data-kontrast="an"`, Primär hell `#A85400` mit weisser Schrift | BESCHLOSSEN 06.12.2026 |
+| DS19 | Primärfarbe hell und Kontrastmodus (EduKSX-UI PR #97, geändert mit EduKSX-UI #286) | Theme «EduKSX - Orange» hell, in allen Modulen: **CI-Orange `#FF8A00` auf Flächen** mit dunkler Schrift `#222222` (`primary`, 6,73 : 1; z. B. Knöpfe, Abzeichen, Zähler, gewählter Tag); **`#D97400` nur für dünne Markierungen** (neues Token `primary-mark`, 3,26 : 1 auf Weiss; z. B. Reiterstrich, Schalter, Kontrollkästchen, Fortschritt, aktiver Menüpunkt, Rahmen). Die Fläche selbst hebt sich mit 2,36 : 1 nur schwach von Weiss ab; erkennbar ist das Element an seiner Schrift, darum trägt eine Fläche in `primary` immer Text oder Symbol in `primary-foreground` und ist nie der einzige Hinweis auf einen Zustand. Ersetzt `#D97400` als `primary` hell (06.12.2026). Dunkler Modus (`#FF8A00`), Kontrastmodus und die übrigen Themes bleiben gleich. Verworfen: CI-Orange überall mit dunkler Kontur (wirkt härter, mehr Umbau) und CI-Orange überall ohne Ausgleich (dünne Teile unter 3 : 1). Eigener Kontrastmodus wie GUI-EX: Schalter `ContrastToggle`, `localStorage` `eduksx:kontrast`, Attribut `data-kontrast="an"`, Primär hell `#A85400` mit weisser Schrift | BESCHLOSSEN 06.12.2026, Orange hell geändert 25.12.2026 (Markus, Variante A, per Kachel) |
 | DS20 | Erscheinungsbild aus GUI-EX (EduKSX-UI #107) | Vorerst **keine wählbaren Stile** (eine Formensprache, Tokens bleiben stilfähig); **Theme = Akzent**, nur die Themes je Wortmarkenfarbe (DS11), kein Grün/Rot als Hauptfarbe; Kopfzeile Farbschema, Ansicht, Kontrast; Fenster «Erscheinungsbild» (`AppearanceDialog`) für Theme, Dichte, Bewegung, Transparenz und «Auf Vorgabe zurücksetzen»; Speicher nur `localStorage` `eduksx:*` wie DS15/DS16; Rangfolge Kontrast vor Theme vor Dichte; Druck immer hell, Standard, Normal | BESCHLOSSEN 06.12.2026 |
 | DS21 | Informationsdichte (EduKSX-UI #107) | Schalter der Person: Kompakt / Normal (Vorgabe) / Komfortabel, `eduksx:dichte`, `data-dichte`; verschiebt die Grunddichte des Profils (DS12) um eine Stufe; Kompakt nur ab `desk`, nie auf Touch, nicht auf öffentlichen Leseseiten | BESCHLOSSEN 06.12.2026 |
 | DS22 | Animationen und Transparenz (EduKSX-UI #107) | Schalter «Animationen reduzieren» (`eduksx:bewegung`, zusätzlich zu `prefers-reduced-motion`) und «Transparenz deaktivieren» (`eduksx:transparenz`), beide über jedem Theme | BESCHLOSSEN 06.12.2026 |
@@ -206,3 +207,4 @@ Intranet (#83), nicht rückwirkend.
 - 16.12.2026: DS15 ergänzt um die Seitenart (Info bis Breit, Arbeitsseiten bis Voll, schmale Seiten), Formulare und Detailseiten dürfen neu «Voll» (EduKSX-UI #215).
 - 18.12.2026: An KONZEPT-MARKE angeglichen (#89): DS4 mit Marke links oben und abschaltbarer Signatur (M3, M4), neu DS38 Verbindlichkeit für Module (M0).
 - 24.12.2026: DS39 Entwicklermodus, der die verwendeten UI-Bausteine in den Modulen zeigt, nur DEV und TEST (EduKSX-UI #280, #281).
+- 25.12.2026: DS19 geändert: Theme «EduKSX - Orange» hell mit CI-Orange `#FF8A00` auf Flächen, `#D97400` nur noch für dünne Markierungen (`primary-mark`, EduKSX-UI #286).

@@ -194,6 +194,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-DESIGN DS19 (beschlossen per Kachel am 25.12.2026, Variante A, EduKSX-UI #286): Theme «EduKSX - Orange» hell mit
+  CI-Orange `#FF8A00` auf Flächen, `#D97400` nur noch für dünne Markierungen (Token `primary-mark`). Dunkler Modus,
+  Kontrastmodus und übrige Themes unverändert; §3, §5 und KONZEPT-IDENT GS4 angeglichen.
 - Blueprint 0.16.0-beta.6 übernommen und hier geprüft (MarkusKeller8200/my-github-blueprint#217); der Kanal steht
   danach wieder auf `stabil`.
 - PP-O6 a bis c entschieden (Kacheln vom 22.12.2026): Merkmal `eduksx_passkey_required` im ID-Token von Ident mit den Regeln
