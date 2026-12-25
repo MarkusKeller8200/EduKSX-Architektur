@@ -1,5 +1,11 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 25.12.2026 (Nachtrag 76): KONZEPT-DESIGN DS20 geändert (beschlossen, EduKSX-UI #287): wählbare Stile neben dem
+> Theme (Klassisch, Campus, Bühne). Technik und Vorgaben offen, nichts gebaut.
+>
+> Stand 25.12.2026 (Nachtrag 75): KONZEPT-DESIGN DS19 geändert (beschlossen per Kachel, EduKSX-UI #286): CI-Orange
+> `#FF8A00` auf Flächen im hellen Modus, `#D97400` nur für dünne Markierungen. Umsetzung in EduKSX-UI offen.
+>
 > Stand 25.12.2026 (Nachtrag 74): KONZEPT-IDENT UT16 (beschlossen, #443 Punkte 3 bis 9): Klärungen zu Fall B des Übertritts.
 > Im Test.
 >

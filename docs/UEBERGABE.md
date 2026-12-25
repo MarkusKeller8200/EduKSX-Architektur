@@ -5,6 +5,19 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 25.12.2026 (61): Wählbare Stile (DS20, EduKSX-UI #287)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-DESIGN DS20 | Beschlossen am 25.12.2026: Umschaltung «Stil» mit Klassisch, Campus und Bühne, später Clay und Glas, Papier nicht; Space Grotesk für Titel in Campus und Bühne; §3 und DS29 angeglichen | Technik, Modul-Symbole und Vorgabe durch Modul oder Organisation entscheiden (EduKSX-UI #287), danach Umsetzung | Offen |
+
+## Nachtrag 25.12.2026 (60): CI-Orange im hellen Modus (DS19, EduKSX-UI #286)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-DESIGN DS19 | Beschlossen per Kachel am 25.12.2026 (Variante A): `#FF8A00` auf Flächen, `#D97400` nur für dünne Markierungen (`primary-mark`); §3, §5 und KONZEPT-IDENT GS4 angeglichen | Umsetzung in EduKSX-UI #286, dort auch KONZEPT-MARKE §5.2 | In Arbeit |
+| Projektseite `site/` | – | Dünne Linien auf `primary-mark` umstellen, sobald `@eduksx/ui` das Token enthält (#446) | Offen |
+
 ## Nachtrag 25.12.2026 (59): Klärungen zu Fall B des Übertritts (#443 Punkte 3 bis 9)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
