@@ -194,6 +194,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 - **Architekturbewertung:** Stand der Umsetzung in Kapitel 12 auf den 25.12.2026 nachgeführt (#454)
+- **Architekturbewertung:** Kapitel 12 nennt je offenes Issue, woran es hängt, und die Freigaben vom 25.12.2026 (#456)
 
 - KONZEPT-DESIGN DS19 (beschlossen per Kachel am 25.12.2026, Variante A, EduKSX-UI #286): Theme «EduKSX - Orange» hell mit
   CI-Orange `#FF8A00` auf Flächen, `#D97400` nur noch für dünne Markierungen (Token `primary-mark`). Dunkler Modus,

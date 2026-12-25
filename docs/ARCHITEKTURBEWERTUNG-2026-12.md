@@ -401,7 +401,7 @@ Der vollständige Plan mit jedem einzelnen Issue steht in [UMSETZUNGSPLAN-2026-1
 
 ### Stand der Umsetzung
 
-Stand 25.12.2026: Von 84 Issues aus der Bewertung und ihren Folgen sind 76 erledigt und geschlossen, 2 in Arbeit und 6 offen; im Test wartet keines. Alle 84 tragen in ihrem Repo das Label `architekturbewertung`.
+Stand 25.12.2026: Von 84 Issues aus der Bewertung und ihren Folgen sind 76 erledigt und geschlossen, 2 in Arbeit und 6 offen; im Test wartet keines. An keinem der acht nicht erledigten Issues wird zurzeit gebaut; woran jedes hängt, steht in der Tabelle. Alle 84 tragen in ihrem Repo das Label `architekturbewertung`.
 
 | Stand | Repo | Issues | Bemerkung |
 | --- | --- | --- | --- |
@@ -414,13 +414,14 @@ Stand 25.12.2026: Von 84 Issues aus der Bewertung und ihren Folgen sind 76 erled
 | Erledigt 🟢 | Blueprint | 165 bis 167 | 3 Issues |
 | Erledigt 🟢 | Operation | 174, 175, 186 | 3 Issues |
 | Erledigt 🟢 | Ident | 54, 62, 64 | 3 Issues |
-| In Arbeit | Connectors | 243 | PHP-Client als Paket |
-| In Arbeit | Operation | 176 | Wiederanlauf des Wächters: Anleitung steht, die Übung fehlt |
-| Offen | Registry | 371 | Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen |
-| Offen | Architektur | 207 | Edulog: OIDC statt SAML klären (freigegeben, `_1 bereit`) |
-| Offen | Connectors | 251, 263 | Schlüssel je Abnehmer (nach dem Echtbetrieb der Registry), Webhook Deepsign |
-| Offen | Operation | 189 | Zustand der Module in die Lagekarte holen |
-| Offen | Ident | 63 | PoC nachholen (Entra ID, Google, Passkeys) |
+| In Arbeit | Connectors | 243 | PHP-Client als Paket: Das Paket `eduksx/connectors-client` liegt vor. Das Issue bleibt in Arbeit, bis ein Modul es einbindet; das folgt mit Registry 371. |
+| In Arbeit | Operation | 176 | Wiederanlauf des Wächters: Die Anleitung steht, die Übung auf dem Server fehlt (macht Projektverantwortliche:r). |
+| Offen | Registry | 371 | Aufrufe der Connectors auf die Pfade des Vertrags 2.0 umstellen (am 25.12.2026 freigegeben, `_1 bereit`) |
+| Offen | Architektur | 207 | Edulog: OIDC statt SAML klären (freigegeben, `_1 bereit`); wartet auf die Anfrage bei der Geschäftsstelle Edulog durch Projektverantwortliche:n |
+| Offen | Connectors | 251 | Schlüssel je Abnehmer: beginnt laut Entscheid erst nach dem Echtbetrieb der Registry |
+| Offen | Connectors | 263 | Webhook Deepsign hinter dem Connector-Server (am 25.12.2026 freigegeben, `_1 bereit`) |
+| Offen | Operation | 189 | Zustand der Module in die Lagekarte holen (`triage`, nicht freigegeben) |
+| Offen | Ident | 63 | PoC nachholen (Entra ID, Google, Passkeys): am 25.12.2026 zurückgestellt, braucht Testmandanten und ein Schulgerät |
 
 ### Abhängigkeiten
 
