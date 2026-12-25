@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 25.12.2026 (Nachtrag 74): KONZEPT-IDENT UT16 (Vorschlag, #443 Punkte 3 bis 9): Klärungen zu Fall B des Übertritts.
+> Offen (Entscheid mit dem Merge).
+>
 > Stand 25.12.2026 (Nachtrag 73): KONZEPT-IDENT UT6, IA13 (beschlossen, #443 Punkt 1): Rolle der Leitung einer abgebenden
 > Schulverwaltung über Ident mit Einlösecode, Geltungsbereich abgebende Schulgemeinde. Im Test.
 >

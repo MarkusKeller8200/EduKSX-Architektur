@@ -24,7 +24,8 @@
         "type": "object",
         "required": [
           "claim_id",
-          "claim_hash"
+          "claim_hash",
+          "expires_at"
         ],
         "additionalProperties": false,
         "properties": {
@@ -38,6 +39,12 @@
             "type": "string",
             "pattern": "^[0-9a-f]{64}$",
             "description": "SHA-256 des Einlösecodes, hexadezimal in Kleinbuchstaben. Der Code ist ein Zufallswert von mindestens 32 Bytes; er steht nie in einer Anfrage der Registry an Ident und nie in einem Protokoll."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "Fristende des Vorschlags in der Registry (UT6, UT16), höchstens 14 Tage nach dem Hinterlegen. Ident lässt den Code danach nicht mehr einlösen und löscht ihn, auch wenn das Löschen durch die Registry ausbleibt; ein späteres Datum weist Ident ab."
           }
         }
       }
