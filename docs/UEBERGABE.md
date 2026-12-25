@@ -5,6 +5,12 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 25.12.2026 (61): Wählbare Stile (DS20, EduKSX-UI #287)
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-DESIGN DS20 | Beschlossen am 25.12.2026: Umschaltung «Stil» mit Klassisch, Campus und Bühne, später Clay und Glas, Papier nicht; Space Grotesk für Titel in Campus und Bühne; §3 und DS29 angeglichen | Technik, Modul-Symbole und Vorgabe durch Modul oder Organisation entscheiden (EduKSX-UI #287), danach Umsetzung | Offen |
+
 ## Nachtrag 25.12.2026 (60): CI-Orange im hellen Modus (DS19, EduKSX-UI #286)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
