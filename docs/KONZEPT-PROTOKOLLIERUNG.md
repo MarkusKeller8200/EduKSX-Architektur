@@ -42,9 +42,9 @@ den Protokollen und ohne Debug-Modus in prod.
 Fristen gelten im Protokollspeicher des Betriebs und bei Selbst-Hosting in der Instanz. Sie sind **Höchstfristen**
 (BESCHLOSSEN 25.11.2026): Ein Modul darf kürzer aufbewahren, wenn sein Löschkonzept es verlangt (z. B. Glossary:
 Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister. Ausgenommen
-ist der Eintrag nach KONZEPT-ANMELDUNG VK4 (h), der eine Mindestfrist hat (Vorschlag, #449).
+ist der Eintrag nach KONZEPT-ANMELDUNG VK4 (h), der eine Mindestfrist hat (#449).
 
-### 3a. Anzeige geschützter Werte (PR5, BESCHLOSSEN 28.12.2026, Kachel – #461)
+### 3a. Anzeige geschützter Werte (PR5, BESCHLOSSEN 28.12.2026, Kachel, #461)
 
 Gilt für jede Anzeige eines geschützten Werts nach [KONZEPT-ROLLEN §5](KONZEPT-ROLLEN.md) (GW1 bis GW6).
 

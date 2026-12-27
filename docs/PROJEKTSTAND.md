@@ -1,7 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 27.12.2026 (Nachtrag 81): Entwurf zu allen 16 Issues von 0.8.0. Frühere Entscheide sind nachgeführt; die übrigen Punkte
-> stehen als Vorschlag im Konzept und warten auf den Entscheid (Übergabe, Nachtrag 66).
+> sind am 28.12.2026 per Kachel beschlossen. Offen: Schlüssel für `organization` (#421) und die Umsetzung in den Modulen
+> (Übergabe, Nachtrag 66).
 >
 > Stand 27.12.2026 (Nachtrag 80): Release 0.7.0 «Module und Plattform». Alle Issues des Meilensteins sind geschlossen; weiter mit
 > 0.8.0 «Offene Entscheide zu Ident und Rechten».

@@ -645,7 +645,7 @@
         },
         "scopes_by_reference": {
           "const": true,
-          "description": "Vorschlag (#318, KONZEPT-IDENT IA14): Die Zuweisung trägt zusätzlich einen Geltungsbereich pupil oder relation, der nie im Token steht. scopes nennt dann nur die übrigen Bereiche und fehlt, wenn es keine gibt. Der Core löst den Verweis über v2/access-assignment auf; bis dahin und bei jedem Fehler gibt der Eintrag kein Recht. Fehlt das Feld, sind die Geltungsbereiche vollständig. Ident liefert es nur an Module, deren Steckbrief eine passende Version des Core nennt."
+          "description": "Beschlossen am 28.12.2026 (#318, KONZEPT-IDENT IA14): Die Zuweisung trägt zusätzlich einen Geltungsbereich pupil oder relation, der nie im Token steht. scopes nennt dann nur die übrigen Bereiche und fehlt, wenn es keine gibt. Der Core löst den Verweis über v2/access-assignment auf; bis dahin und bei jedem Fehler gibt der Eintrag kein Recht. Fehlt das Feld, sind die Geltungsbereiche vollständig. Ident liefert es nur an Module, deren Steckbrief eine passende Version des Core nennt."
         },
         "inherited": {
           "type": "boolean",

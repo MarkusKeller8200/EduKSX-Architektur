@@ -94,22 +94,22 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
 - **Standort (BESCHLOSSEN 24.12.2026, Chat; EduKSX-Time TIM-NF-04, TIM-F-19):** Der Standort wird zuerst nur auf dem Handy
   ausgewertet; eine native App folgt später (EduKSX-Time #29). Freiwillig und abschaltbar, keine Koordinaten auf dem
   Server, keine Überwachung. Status: Im Test.
-- **Klarstellung dazu (Vorschlag vom 27.12.2026):** Auch Ankunft und Verlassen gehen nicht als solche an den Server. Startet die
+- **Klarstellung dazu (BESCHLOSSEN 28.12.2026, Kachel):** Auch Ankunft und Verlassen gehen nicht als solche an den Server. Startet die
   App die Zeit auf Wunsch selbst, entspricht die Buchung ungefähr der Ankunft; das steht vor dem Einschalten, und die
-  Buchung nennt den Auslöser nicht. Stempeln geht immer auch ohne Standort. Status: Offen (Entscheid, #424).
-- **Web Push (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-18; Beurteilung hier: Vorschlag vom 27.12.2026):** zulässig für Mittagshinweise, nur wenn die Person sie einschaltet, mit neutralem
+  Buchung nennt den Auslöser nicht. Stempeln geht immer auch ohne Standort. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+- **Web Push (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-18; Beurteilung hier: BESCHLOSSEN 28.12.2026, Kachel, #424):** zulässig für Mittagshinweise, nur wenn die Person sie einschaltet, mit neutralem
   Text ohne Namen und Zeiten. Der Inhalt ist verschlüsselt; Apple, Google und Mozilla erfahren trotzdem Adresse des
   Geräts und Zeitpunkt, und das Eintreffen lässt auf Arbeit schliessen. Das steht vor dem Einschalten auf der Seite. Die
   Adresse wird beim Ausschalten, beim Trennen des Geräts und beim Austritt gelöscht. Bekanntgabe ins Ausland und
-  Freiwilligkeit im Arbeitsverhältnis sind **ZU PRÜFEN** (#22); bis dahin nur auf dev und test. Status: Offen (Entscheid, #424).
-- **Karte von swisstopo (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-19; Beurteilung hier: Vorschlag vom 27.12.2026):** zulässig
+  Freiwilligkeit im Arbeitsverhältnis sind **ZU PRÜFEN** (#22); bis dahin nur auf dev und test. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+- **Karte von swisstopo (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-19; Beurteilung hier: BESCHLOSSEN 28.12.2026, Kachel, #424):** zulässig
   beim Erfassen von Orten der Schule, nie von Wohnadressen, nur für die Schulverwaltung
   und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
-  Karte lässt sich der Ort als Koordinate erfassen. Status: Offen (Entscheid, #424).
-- **`Permissions-Policy` (Vorschlag vom 27.12.2026):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
+  Karte lässt sich der Ort als Koordinate erfassen. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+- **`Permissions-Policy` (BESCHLOSSEN 28.12.2026, Kachel):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
   gibt es eine Einstellung im Core, mit der ein Modul `geolocation` für einzelne benannte Seiten auf die eigene Herkunft
   (`self`) öffnet; nie für alle Seiten, nie für fremde Herkunft, und die Systemprüfung zeigt es an. Module
-  überschreiben die Kopfzeile nicht selbst. Status: Offen (Entscheid, #424).
+  überschreiben die Kopfzeile nicht selbst. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
 
 **Öffentlicher Service der Connectors (BESCHLOSSEN 23.12.2026, #419):** Neben dem Connector-Server im internen Netz gibt es
 einen getrennten, öffentlichen Service unter `connectors.eduksx.ch`. Eine Person meldet sich dort mit ihrem eigenen

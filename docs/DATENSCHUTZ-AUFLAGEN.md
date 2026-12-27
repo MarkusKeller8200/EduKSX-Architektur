@@ -43,7 +43,7 @@ die Umsetzung.
 | 13 | P1 | vor dem Echtbetrieb | Verweis im Token, beendete Zuweisungen | IDENT IA14, IA16 | Im Test |
 | 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; ZU PRÜFEN (#22) | Offen |
 | 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; Höchstdauer ZU PRÜFEN (#22) | Offen |
-| 16 | P1 | vor dem Echtbetrieb | Link und Code immer aus zwei Händen | IDENT VS12, Entscheid ausstehend | Offen |
+| 16 | P1 | vor dem Echtbetrieb | Link und Code immer aus zwei Händen | IDENT VS12 (beschlossen 28.12.2026) | Im Test |
 | 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19, PLATTFORM 4.2 | Offen |
 | 18 | P1 | vor dem Echtbetrieb | `time`: Ankunft, Push, Karte | PLATTFORM 4.2 | Im Test |
 | 19 | P1 | vor dem Echtbetrieb | Datenschutzdokumente nachführen | diese Liste; Folgenabschätzung je Modul offen | Offen |
