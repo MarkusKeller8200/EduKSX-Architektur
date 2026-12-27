@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 27.12.2026 (Nachtrag 78): Alle Issues im Test abgehakt und in 0.7.0 geschlossen; offene Issues auf 0.7.0, 0.8.0,
+> 0.9.0 und 0.10.0 verteilt (Übergabe, Nachtrag 63).
+>
 > Stand 25.12.2026 (Nachtrag 77): KONZEPT-DESIGN DS20 ergänzt (#450): Technik, Modul-Symbole, Startbild und Vorgabe der
 > Stile, umgesetzt mit EduKSX-UI #296 (im Test).
 >
