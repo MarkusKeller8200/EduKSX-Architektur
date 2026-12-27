@@ -1,6 +1,6 @@
 # Konzept: Protokollierung und Fehlersuche (0.4.0, #76)
 
-Stand: 25.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide PR1–PR4);
+Stand: 27.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide PR1–PR4);
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt.
 
 Hebt [API-Standard C7](KONZEPT-API-GUIDELINE.md) auf BESCHLOSSEN und baut ihn aus. Ergänzt Plattform §6 «Betrieb»
@@ -42,6 +42,18 @@ den Protokollen und ohne Debug-Modus in prod.
 Fristen gelten im Protokollspeicher des Betriebs und bei Selbst-Hosting in der Instanz. Sie sind **Höchstfristen**
 (BESCHLOSSEN 25.11.2026): Ein Modul darf kürzer aufbewahren, wenn sein Löschkonzept es verlangt (z. B. Glossary:
 Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister.
+
+### 3a. Anzeige geschützter Werte (PR5, Vorschlag vom 27.12.2026 – #461)
+
+Gilt für jede Anzeige eines geschützten Werts nach [KONZEPT-ROLLEN §5](KONZEPT-ROLLEN.md) (GW1 bis GW6).
+
+| Punkt | Regel | Status |
+| --- | --- | --- |
+| Inhalt | Konto, Zeitpunkt, Organisation, Verweis auf den Datensatz, Name des Felds, verwendetes Recht, Ergebnis; bei besonders schützenswerten Feldern der Zweck. Nie der Wert, auch nicht gekürzt oder als Hash, und nicht, ob das Feld leer ist | Offen (Entscheid, #461) |
+| Menge | ein Eintrag je Anzeige; auch der abgewiesene Versuch. Listen und Exporte folgen DB B11 | Offen (Entscheid, #461) |
+| Frist | erhöhter Schutz **12 Monate**; besonders schützenswert **5 Jahre** (DB B9, Core-Konzept E81). Die «1 Jahr» in §3 sind die Grundfrist; für diese Kategorie geht B9 vor | Offen (Entscheid, #461) |
+| Einsicht | wer an der Schule `access.audit.read` hat, dazu die betroffene Person über die Auskunft. Wer den Wert anzeigen darf, sieht das Protokoll nicht von selbst. Der Betrieb sieht die Einträge der Schule nicht | Offen (Entscheid, #461) |
+| Zweck | Nachweis und Aufklärung von Missbrauch; keine Auswertung von Verhalten oder Leistung der Mitarbeitenden | Offen (Entscheid, #461) |
 
 ## 4. Stufen (EMPFOHLEN)
 
@@ -111,9 +123,11 @@ Folgeprojekte) für das Repo EduKSX-Core.
 | PR2 | Debug in prod | je Organisation befristet / je Anfrage / gar nicht | je Organisation, höchstens 60 Minuten, nur Super-Admin, protokolliert | BESCHLOSSEN 25.11.2026 |
 | PR3 | Fristen | nach Art / einheitlich 90 Tage / einheitlich 1 Jahr | Anwendung und Jobs 30 Tage, Zugriff 90 Tage, Sicherheit 1 Jahr, Historie nach DB-E15 | BESCHLOSSEN 25.11.2026 |
 | PR4 | Support bei Selbst-Hosting | Protokollpaket / Fernzugriff / beides | Protokollpaket, kein Fernzugriff | BESCHLOSSEN 25.11.2026 |
+| PR5 | Anzeige geschützter Werte | Fristen nach Schutzstufe (B9, E81) / einheitlich 1 Jahr | nach Schutzstufe: 12 Monate bei erhöhtem Schutz, 5 Jahre bei besonders schützenswerten Daten; Inhalt und Einsicht nach §3a | Offen (Vorschlag, #461) |
 
 ## 12. Verlauf
 
+- 27.12.2026: §3a und PR5 als Vorschlag (#461): Protokoll der Anzeige geschützter Werte.
 - 18.12.2026: Alarm und Protokoll für Download und Wiederherstellen einer Sicherung (§8, #246).
 - 25.11.2026: Fristen als Höchstfristen festgelegt (Abgleich mit MarKusSX-Operation #19).
 - 25.11.2026: Konzept angelegt (#76), PR1–PR4 im Chat entschieden; API C7 auf BESCHLOSSEN.

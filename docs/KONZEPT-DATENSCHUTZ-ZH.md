@@ -36,6 +36,10 @@ Tabelle ist die **einzige** Zuordnung:
 - **Je Modul** gilt die höchste Stufe seiner Felder; sie steht im Steckbrief (S5) und bestimmt die Betriebsart
   (Plattform §6, 4.2): «vertraulich» → isoliert oder zentral nur mit Folgenabschätzung (DB B10).
 - Plattform §6 nennt nur noch diese vier Stufen und verweist hierher.
+- **EduKSX-AI** führt vier eigene Schutzstufen je Unterhaltung (Entscheid 24.12.2026, EduKSX-AI AI4, #421; Zuordnung in
+  EduKSX-AI `docs/KONZEPT-AI.md` §2). Vorsicht beim Namen: «vertraulich» heisst dort Personendaten, beim Kanton «intern»;
+  «besonders schützenswert» entspricht «vertraulich» des Kantons. EduKSX-AI ist damit strenger. Für alle anderen
+  Module gilt nur die Tabelle oben.
 
 ## 3. Bearbeiten im Auftrag (BESCHLOSSEN, DZ2)
 

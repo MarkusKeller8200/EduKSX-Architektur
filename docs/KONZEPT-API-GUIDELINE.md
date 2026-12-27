@@ -804,6 +804,8 @@ Schlank gehalten – keine Gremien, sondern Prüfungen, die automatisch laufen:
 | --- | --- | --- | --- | --- |
 | `intranet` | D3 Vertrag zuerst | Beschreibung wird aus dem Code erzeugt (API-E11) | Umbau des Intranets | Projektverantwortliche:r |
 | `glossary` | B5 Kopfzeilen | `X-Glossary-Release` parallel zu `EduKSX-Release` (API-E7) | Release 1.0 | Projektverantwortliche:r |
+| `ai` | Plattform 4.2, Fremdsysteme nur über Connectors (#134) | Eigenes Gateway zu geprüften Schweizer KI-Anbietern: laufende Antworten und Prüfung der Schutzstufe je Anfrage (Entscheid 24.12.2026, EduKSX-AI AI5, #421) | Überprüfung 31.12.2027 (Datum vorgeschlagen) | Projektverantwortliche:r |
+| `time` | KONZEPT-ANMELDUNG AN5 | Lange, widerrufbare Gerätesitzung nur fürs Stempeln und den heutigen Tag (AN19; Entscheid 24.12.2026, EduKSX-Time TI4, #421) | Überprüfung 31.12.2027 (Datum vorgeschlagen) | Projektverantwortliche:r |
 | `connectors` | Stack ST1 | Python und FastAPI statt PHP und Laravel: Anpassungsschicht zu Fremdsystemen im internen Netz, ohne Oberfläche und ohne eigene Datenhaltung (Entscheid 17.12.2026, Connectors #242) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 | `connectors` | Stack ST1, öffentlicher Service | wie oben, aber öffentlich und mit schlanker Oberfläche ohne Bauschritt; weiterhin ohne eigene Datenhaltung (Entscheid 23.12.2026, #419, Connectors #317) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 | `connectors` | C1 Anmeldung, öffentlicher Service | Sitzungstoken nach der Anmeldung am Fremdsystem statt Token aus Ident; Rechte je Sitzung, Vorgabe nur lesen (Entscheid 23.12.2026, #419) | Überprüfung 31.12.2027 | Projektverantwortliche:r |

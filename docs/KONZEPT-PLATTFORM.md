@@ -82,6 +82,29 @@ Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über K
   trägt `platform_id` (DB E3) für den späteren Wechsel und hat Zweck und Frist (DB B9); beim Wechsel zu `connect`
   wird die eigene Kopie gelöscht. Status: Im Test.
 
+**Ausnahme `ai` (BESCHLOSSEN 24.12.2026, Kachel, EduKSX-AI AI5; nachgeführt mit #421):** EduKSX-AI spricht Schweizer
+KI-Anbieter über ein eigenes Gateway an statt über EduKSX-Connectors (#134), weil Antworten laufend übertragen werden und
+die Schutzstufe je Anfrage geprüft wird. Bedingungen: nur Anbieter in der Schweiz mit Vertrag zur Auftragsbearbeitung
+und bestandener Datenschutzprüfung; Personendaten erst danach; «besonders schützenswert» nur auf dem internen Server.
+Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leitet daraus etwas ab. Status: In Arbeit.
+
+**`time`: Standort, Hinweise und Karte (#424):**
+
+- **Standort (BESCHLOSSEN 24.12.2026, Chat; Fassung von TIM-NF-04):** Der Standort wird nur auf dem Gerät ausgewertet,
+  freiwillig und abschaltbar. Position, Ankunft und Verlassen gehen nie an den Server. Niemand wird überwacht; Stempeln
+  geht immer auch ohne Standort. Eine native App folgt später (EduKSX-Time #29). Status: Im Test.
+- **Web Push (Vorschlag vom 27.12.2026):** zulässig für Mittagshinweise, nur wenn die Person sie einschaltet, mit neutralem
+  Text ohne Namen und Zeiten. Der Inhalt ist verschlüsselt; Apple, Google und Mozilla erfahren trotzdem Adresse des
+  Geräts und Zeitpunkt, und das Eintreffen lässt auf Arbeit schliessen. Das steht vor dem Einschalten auf der Seite. Die
+  Bekanntgabe ins Ausland ist **ZU PRÜFEN** (#22); bis dahin nur auf dev und test. Status: Offen (Entscheid, #424).
+- **Karte von swisstopo (Vorschlag vom 27.12.2026):** zulässig beim Erfassen der Arbeitsorte, nur für die Schulverwaltung
+  und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
+  Karte lässt sich der Ort als Koordinate erfassen. Status: Offen (Entscheid, #424).
+- **`Permissions-Policy` (Vorschlag vom 27.12.2026):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
+  gibt es eine Einstellung im Core, mit der ein Modul `geolocation` für einzelne benannte Seiten auf die eigene Herkunft
+  (`self`) öffnet; nie für alle Seiten, nie für fremde Herkunft, und die Systemprüfung zeigt es an. Module
+  überschreiben die Kopfzeile nicht selbst. Status: Offen (Entscheid, #424).
+
 **Öffentlicher Service der Connectors (BESCHLOSSEN 23.12.2026, #419):** Neben dem Connector-Server im internen Netz gibt es
 einen getrennten, öffentlichen Service unter `connectors.eduksx.ch`. Eine Person meldet sich dort mit ihrem eigenen
 Konto am Fremdsystem an und erhält ein Sitzungstoken. Einzelheiten: EduKSX-Connectors,

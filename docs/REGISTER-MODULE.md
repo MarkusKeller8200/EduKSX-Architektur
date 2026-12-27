@@ -1,6 +1,6 @@
 # Modulregister der EduKSX-Plattform
 
-Stand: 10.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
+Stand: 27.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
 
 Einzige Quelle für die **Modulschlüssel**. DB-Standard (E1) und API-Standard (G2) verweisen hierher. Änderungen nur per
 Pull Request.
@@ -38,13 +38,14 @@ zuletzt veröffentlichte Version, Stand 17.12.2026 (#185); was davon umgesetzt i
 | `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | EduKSX-Licence | – | offen | geplant (#43: eigenständig oder Teil von `connect`) |
 | `portal` | Self-Service-Portal für Eltern, Ärztinnen, Zahnärzte und alle Externen der Schule | EduKSX-Portal | – | offen | geplant |
 | `shop` | interner Shop für Mitarbeitende und Lehrpersonen (Hard- und Software, Klassenbestellungen) | EduKSX-Shop | EduKSX-Shop | offen | aktiv (Repo angelegt 16.11.2026) |
-| `sign` | Oberfläche für Unterschriften; Anbieter (z. B. Deepsign) nur über EduKSX-Connectors (#134) | EduKSX-Sign | – | offen | geplant |
+| `sign` | Oberfläche für Unterschriften; Anbieter (z. B. Deepsign) nur über EduKSX-Connectors (#134) | EduKSX-Sign | EduKSX-Sign | offen | aktiv (Repo angelegt; #421) |
 | `time` | Zeiterfassung für Mitarbeitende und Lehrpersonen bzw. Anbindung externer Systeme | EduKSX-Time | EduKSX-Time | offen | aktiv (Repo angelegt 16.11.2026) |
-| `staffing` | Einsatzplanung von Mitarbeitenden und vor allem Lehrpersonen | EduKSX-Staffing | – | offen | geplant |
+| `staffing` | Einsatzplanung von Mitarbeitenden und vor allem Lehrpersonen | EduKSX-Staffing | EduKSX-Staffing | offen | aktiv (Repo angelegt 24.12.2026; #421) |
 | `flow` | fachliche Abläufe: Schritte, Zuständigkeiten und Fristen, die Vorgänge in den anderen Modulen aufrufen | EduKSX-Flow | EduKSX-Flow | offen | aktiv (Repo angelegt, Prototyp in EduKSX-Prototyp) |
-| `planner` | Jahreskalender und Jahresplanung: Ferien, Anlässe, Spezialwochen, Organisationsplanung | EduKSX-Planner | EduKSX-Planner | offen | aktiv (Repo angelegt, noch leer) |
+| `planner` | Jahreskalender und Jahresplanung: Ferien, Anlässe, Spezialwochen, Organisationsplanung | EduKSX-Planner | EduKSX-Planner | offen | aktiv (Repo angelegt; Konzept und erste Fassung) |
 | `registry` | Klasseneinteilung, Schullaufbahn, sonderpädagogische Massnahmen und Statistik der Lernenden | EduKSX-Registry | EduKSX-Registry | isoliert (mehrere Schulen je Instanz möglich, #151) | aktiv (0.4.0; #127) |
 | `healthcare` | Gesundheitsangaben, Schularzt, Schulzahnarzt | EduKSX-Healthcare | – | offen | geplant (#127) |
+| `ai` | Interne KI einer Schule: Chat, Assistenten und Wissenssammlungen mit Schutzstufen | EduKSX-AI | EduKSX-AI | offen (EMPFOHLEN: isoliert, eine Schule je Instanz) | aktiv (Repo angelegt; #421) |
 | `services` | Produktfamilie | – | – | – | reserviert (noch nicht definiert) |
 
 **`registry` eigenständig (BESCHLOSSEN 17.12.2026, #183):** `registry` läuft ohne `connect` und führt Lernende, Klassen und
@@ -53,6 +54,15 @@ Lehrpersonen selbst; Einordnung in [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md) 
 **`healthcare` statt `health` (BESCHLOSSEN 10.12.2026, #127):** Der Richtungsentscheid vom 28.11.2026 nannte `health`. Vergeben
 wurde `healthcare`, weil jedes Modul unter `/health` seinen Zustand meldet (Plattform S5) und beides in Protokollen und
 Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.
+
+**Vorgemerkt, Schlüssel noch nicht vergeben (#421):**
+
+| Vorschlag für den Schlüssel | Modul | Grundlage | Status |
+| --- | --- | --- | --- |
+| `organization` | EduKSX-Organization: Funktionendiagramm, Organigramm und Stellenbeschreibungen einer Schule. Bis dahin führt `flow` das Funktionendiagramm | EduKSX-Flow E15 vom 24.11.2026 | Offen: Name und Schlüssel ZU PRÜFEN. Ein Schlüssel ändert sich nie mehr, und `organization` heisst in Claims und Geltungsbereichen schon die Schule selbst |
+
+**`staffing` mit eigenem Repo (Entscheid vom 24.12.2026, EduKSX-Planner PL3; #421):** Zuerst sollte `staffing` im Repo
+EduKSX-Planner liegen. Der spätere Entscheid vom gleichen Tag gibt ihm ein eigenes; #421 nennt noch den ersten Stand.
 
 **Kein Modul:** Repo **EduKSX-Suite** (angelegt 13.11.2026, leer) ist das Verteilpaket für das Selbst-Hosting (Installer, Update-Dienst,
 VM-Vorlage; [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md)) und erhält keinen Modulschlüssel. Ebenso ohne Schlüssel
