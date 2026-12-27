@@ -8,11 +8,12 @@ danach wird er geschlossen.
 ## Nachtrag 27.12.2026 (66): Entwurf zu 0.8.0, alle 16 Issues
 
 Auftrag von Projektverantwortliche:r im Chat vom 27.12.2026 («Version 0.8.0 komplett umsetzen»). Was schon entschieden war, ist nachgeführt.
-Alles andere steht als «Vorschlag vom 27.12.2026» im Konzept und gilt erst nach dem Entscheid per Kachel.
+Alles andere steht als «Vorschlag vom 27.12.2026» im Konzept und gilt erst nach dem Entscheid per Kachel. Datenschutzprüfung aller 16
+Issues: «unbedenklich mit Auflagen», eingearbeitet, nicht erneut geprüft ([Auflagen](DATENSCHUTZ-AUFLAGEN.md)).
 
 | Issue | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #459 | KONZEPT-ANMELDUNG ZF2, ZF8 bis ZF10, AN20 | Entscheid; danach Core (Vertrag `compareRights()`) und EduKSX-Registry #532 (AD7) | Offen |
+| #459 | KONZEPT-ANMELDUNG ZF2, ZF8 bis ZF10, AN20 | Entscheid; danach Core (`compareRights()` nach Rang, Befehl mit zweiter Person) und EduKSX-Registry #532 (AD7) | Offen |
 | #440 | KONZEPT-ANMELDUNG PP17, AN21; KONZEPT-IDENT UT12 | Entscheid; Folge-Issue EduKSX-Ident | Offen |
 | #320 | PP1, PP10, PM4; Status von PP und PL | Entscheid zu PP1 und PM4 | Offen |
 | #317 | PM7 | Entscheid | Offen |
@@ -25,8 +26,8 @@ Alles andere steht als «Vorschlag vom 27.12.2026» im Konzept und gilt erst nac
 | #319 | KONZEPT-ROLLEN §8o, Schema SP25 | Entscheid; Folge-Issues EduKSX-Core und EduKSX-Ident | Offen |
 | #318 | KONZEPT-IDENT IA4, IA14 bis IA16, Schema SP24 | Entscheid zu a, c und d; Folge-Issues EduKSX-Core und EduKSX-Ident | Offen |
 | #452 | KONZEPT-IDENT SL1, SL3 | Entscheid zu den Grenzen | Offen |
-| #412 | KONZEPT-IDENT §3b und ZK2 | Entscheid zu Nr. 2, 4 und 11; Folge-Issue EduKSX-Ident (Mandant) | Offen |
-| #421 | Modulregister, Modulkarten, AN19, Plattform 4.2, Datenschutz §2 | Schlüssel für `organization`; Verweise in EduKSX-Flow (dort steht `staffing` noch bei EduKSX-Planner) | Offen |
+| #412 | KONZEPT-IDENT §3b und ZK2 | Entscheid zu Nr. 2, 4, 9 (immer zwei Personen) und 11; Folge-Issue EduKSX-Ident (Mandant) | Offen |
+| #421 | Modulregister, Modulkarten, AN19, Plattform 4.2, Datenschutz §2 | Schlüssel für `organization`; Verweise in EduKSX-Flow und EduKSX-Time (dort steht `staffing` noch bei EduKSX-Planner); Abgrenzung Flow und Planner in den Issues #1 beider Repositorys | Offen |
 | #424 | KONZEPT-PLATTFORM 4.2 | Entscheid zu Web Push, Karte und `Permissions-Policy`; Folge-Issue EduKSX-Core | Offen |
 
 ## Nachtrag 27.12.2026 (65): Release 0.7.0

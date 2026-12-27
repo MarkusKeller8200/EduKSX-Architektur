@@ -85,19 +85,25 @@ Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über K
 **Ausnahme `ai` (BESCHLOSSEN 24.12.2026, Kachel, EduKSX-AI AI5; nachgeführt mit #421):** EduKSX-AI spricht Schweizer
 KI-Anbieter über ein eigenes Gateway an statt über EduKSX-Connectors (#134), weil Antworten laufend übertragen werden und
 die Schutzstufe je Anfrage geprüft wird. Bedingungen: nur Anbieter in der Schweiz mit Vertrag zur Auftragsbearbeitung
-und bestandener Datenschutzprüfung; Personendaten erst danach; «besonders schützenswert» nur auf dem internen Server.
+(**ZU PRÜFEN**, #22) und bestandener Datenschutzprüfung, die auch Eigentümer, Unterauftragnehmer, Zugriff aus dem
+Ausland und das Verbot des Trainings mit den Daten umfasst; Personendaten erst danach; «besonders schützenswert» nur auf dem internen Server.
 Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leitet daraus etwas ab. Status: In Arbeit.
 
 **`time`: Standort, Hinweise und Karte (#424):**
 
-- **Standort (BESCHLOSSEN 24.12.2026, Chat; Fassung von TIM-NF-04):** Der Standort wird nur auf dem Gerät ausgewertet,
-  freiwillig und abschaltbar. Position, Ankunft und Verlassen gehen nie an den Server. Niemand wird überwacht; Stempeln
-  geht immer auch ohne Standort. Eine native App folgt später (EduKSX-Time #29). Status: Im Test.
-- **Web Push (Vorschlag vom 27.12.2026):** zulässig für Mittagshinweise, nur wenn die Person sie einschaltet, mit neutralem
+- **Standort (BESCHLOSSEN 24.12.2026, Chat; EduKSX-Time TIM-NF-04, TIM-F-19):** Der Standort wird zuerst nur auf dem Handy
+  ausgewertet; eine native App folgt später (EduKSX-Time #29). Freiwillig und abschaltbar, keine Koordinaten auf dem
+  Server, keine Überwachung. Status: Im Test.
+- **Klarstellung dazu (Vorschlag vom 27.12.2026):** Auch Ankunft und Verlassen gehen nicht als solche an den Server. Startet die
+  App die Zeit auf Wunsch selbst, entspricht die Buchung ungefähr der Ankunft; das steht vor dem Einschalten, und die
+  Buchung nennt den Auslöser nicht. Stempeln geht immer auch ohne Standort. Status: Offen (Entscheid, #424).
+- **Web Push (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-18; Beurteilung hier: Vorschlag vom 27.12.2026):** zulässig für Mittagshinweise, nur wenn die Person sie einschaltet, mit neutralem
   Text ohne Namen und Zeiten. Der Inhalt ist verschlüsselt; Apple, Google und Mozilla erfahren trotzdem Adresse des
   Geräts und Zeitpunkt, und das Eintreffen lässt auf Arbeit schliessen. Das steht vor dem Einschalten auf der Seite. Die
-  Bekanntgabe ins Ausland ist **ZU PRÜFEN** (#22); bis dahin nur auf dev und test. Status: Offen (Entscheid, #424).
-- **Karte von swisstopo (Vorschlag vom 27.12.2026):** zulässig beim Erfassen der Arbeitsorte, nur für die Schulverwaltung
+  Adresse wird beim Ausschalten, beim Trennen des Geräts und beim Austritt gelöscht. Bekanntgabe ins Ausland und
+  Freiwilligkeit im Arbeitsverhältnis sind **ZU PRÜFEN** (#22); bis dahin nur auf dev und test. Status: Offen (Entscheid, #424).
+- **Karte von swisstopo (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-19; Beurteilung hier: Vorschlag vom 27.12.2026):** zulässig
+  beim Erfassen von Orten der Schule, nie von Wohnadressen, nur für die Schulverwaltung
   und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
   Karte lässt sich der Ort als Koordinate erfassen. Status: Offen (Entscheid, #424).
 - **`Permissions-Policy` (Vorschlag vom 27.12.2026):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu

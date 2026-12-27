@@ -41,7 +41,8 @@ den Protokollen und ohne Debug-Modus in prod.
 
 Fristen gelten im Protokollspeicher des Betriebs und bei Selbst-Hosting in der Instanz. Sie sind **Höchstfristen**
 (BESCHLOSSEN 25.11.2026): Ein Modul darf kürzer aufbewahren, wenn sein Löschkonzept es verlangt (z. B. Glossary:
-Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister.
+Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister. Ausgenommen
+ist der Eintrag nach KONZEPT-ANMELDUNG VK4 (h), der eine Mindestfrist hat (Vorschlag, #449).
 
 ### 3a. Anzeige geschützter Werte (PR5, Vorschlag vom 27.12.2026 – #461)
 
@@ -50,9 +51,9 @@ Gilt für jede Anzeige eines geschützten Werts nach [KONZEPT-ROLLEN §5](KONZEP
 | Punkt | Regel | Status |
 | --- | --- | --- |
 | Inhalt | Konto, Zeitpunkt, Organisation, Verweis auf den Datensatz, Name des Felds, verwendetes Recht, Ergebnis; bei besonders schützenswerten Feldern der Zweck. Nie der Wert, auch nicht gekürzt oder als Hash, und nicht, ob das Feld leer ist | Offen (Entscheid, #461) |
-| Menge | ein Eintrag je Anzeige; auch der abgewiesene Versuch. Listen und Exporte folgen DB B11 | Offen (Entscheid, #461) |
-| Frist | erhöhter Schutz **12 Monate**; besonders schützenswert **5 Jahre** (DB B9, Core-Konzept E81). Die «1 Jahr» in §3 sind die Grundfrist; für diese Kategorie geht B9 vor | Offen (Entscheid, #461) |
-| Einsicht | wer an der Schule `access.audit.read` hat, dazu die betroffene Person über die Auskunft. Wer den Wert anzeigen darf, sieht das Protokoll nicht von selbst. Der Betrieb sieht die Einträge der Schule nicht | Offen (Entscheid, #461) |
+| Menge | ein Eintrag je Anzeige; auch der abgewiesene Versuch. Listen und Exporte folgen DB B11. Weil der Baustein jeden Wert einzeln lädt, ist jede Anzeige eine Anfrage und nennt ihr Feld; das ergänzt B11 | Offen (Entscheid, #461) |
+| Frist | erhöhter Schutz **12 Monate**; besonders schützenswert **5 Jahre** (DB B9, Core-Konzept E81). Die «1 Jahr» in §3 sind die Grundfrist; für diese Kategorie geht B9 vor. Beide Fristen **ZU PRÜFEN** (#22) | Offen (Entscheid, #461) |
+| Einsicht | wer an der Schule `access.audit.read` hat, dazu die betroffene Person über die Auskunft. Wer den Wert anzeigen darf, sieht das Protokoll nicht von selbst. Die Kopie im Protokollspeicher des Betriebs (§3) enthält für diese Einträge nur Zeitpunkt, Art und Anzahl, nie Datensatz, Feld oder Zweck. Einträge zu besonders schützenswerten Feldern gelten selbst als besonders schützenswert, und ihre Einsicht wird protokolliert. Ob die Auskunft Mitarbeitende mit Namen nennt, ist **ZU PRÜFEN** (#22) | Offen (Entscheid, #461) |
 | Zweck | Nachweis und Aufklärung von Missbrauch; keine Auswertung von Verhalten oder Leistung der Mitarbeitenden | Offen (Entscheid, #461) |
 
 ## 4. Stufen (EMPFOHLEN)
