@@ -5,6 +5,16 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 27.12.2026 (64): Rest von 0.7.0 nachgeführt
+
+Freigegeben per Kachel am 27.12.2026 («Mergen und 7 Issues freigeben»).
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-DESIGN DS15, DS24, DS31, DS40, DS41 (#453, #458, #460, #462, #464) | Entscheide vom 25. bis 27.12.2026 aus EduKSX-UI nachgeführt; DS40 Gerätevorschau und DS41 Farben für den Bearbeitungsstand sind neu | Testlisten der Issues | Im Test |
+| KONZEPT-ANMELDUNG NK4 (#448) | Notfallkonto bei gestörtem Protokoll: Anmelden und Sperren gehen, Meldung bleibt Pflicht (Kachel vom 25.12.2026). Datenschutzprüfung des Entwurfs: «unbedenklich mit Auflagen», fünf Auflagen danach eingearbeitet, nicht erneut geprüft | Nachführen von Hand und Regel bei ausgebliebener Meldung sind Vorschlag, von Projektverantwortliche:r zu bestätigen; doppelter Ausfall: EduKSX-Core #549 (`triage`) | Im Test |
+| Projektseite (#446) | Dünne Linien auf `primary-mark`, neu gebaut mit den Farben von EduKSX-UI 0.17.0; dunkler Modus im Bildvergleich unverändert | Testliste des Issues | Im Test |
+
 ## Nachtrag 27.12.2026 (63): Test-Issues geschlossen, offene Issues auf Versionen verteilt
 
 Auftrag von Projektverantwortliche:r im Chat vom 27.12.2026. Dieser Nachtrag geht den Angaben zu Issue-Status und Meilenstein in

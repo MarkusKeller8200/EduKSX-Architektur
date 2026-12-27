@@ -74,6 +74,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Gruppe, Massenaustritte, Rechtsgrundlage je Schule; Frist und Umfang der Vormerkung, Information der Mitarbeitenden vor
   dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
   Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
+- Notfallkonto bei gestörtem Sicherheitsprotokoll (KONZEPT-ANMELDUNG NK4, #448): Notiz von Hand beim Betrieb, 1 Jahr.
+  Zu klären: Erkennen des doppelten Ausfalls (Protokoll und Meldung), Zugriff auf die Notizen, Information der Schule.
+  Status: OFFEN.
 - Gestaltung der Anmeldeseite je Schule (KONZEPT-IDENT §3a, I16, #343): Zugehörigkeit nicht ableitbar (GS3), Logo ohne
   Metadaten, Protokoll der Einstellungen; Erprobung ZU PRÜFEN. Status: OFFEN.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,

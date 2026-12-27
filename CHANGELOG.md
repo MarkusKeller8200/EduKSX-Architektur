@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- KONZEPT-DESIGN DS40 (Gerätevorschau, #458) und DS41 (Farben für den Bearbeitungsstand, #464).
+- KONZEPT-ANMELDUNG NK4 (#448): Notfallkonto bei gestörtem Sicherheitsprotokoll, fehlender Eintrag von Hand aus der Meldung.
 - KONZEPT-IDENT UT16 (beschlossen 25.12.2026, #443 Punkte 3 bis 9): Klärungen zu Fall B des Übertritts (Fristen, neuer Link,
   Adressen und Prüfkennzeichen, Beenden einer einzelnen Zuweisung, Inhalt des Tokens); `redeem_url` und
   `confirmation_url` in `spec/v2/transition-claims` und `transition-assignments`, `expires_at` je Einlösecode.
@@ -453,6 +455,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-DESIGN: DS15 mit drei Stufen statt vier (#458), DS24 mit vorhandenen Bausteinen und Regel zum Wechsel der Ansicht
+  (#460), DS31 mit der Variante Schlicht (#453) und der Grenze für das Menü oben (#462).
+- Projektseite: CI-Orange auf Flächen, dünne Linien in `primary-mark`, Farben von EduKSX-UI 0.17.0 (#446).
 - **DZ3 Cloudflare an den Betrieb angeglichen (#185, Entscheid 17.12.2026):** Neben öffentlichen Inhalten sind Tunnel und Access vor Verwaltungsoberflächen des Betriebs erlaubt (MarKusSX-Operation E31). Personendaten der Module laufen weiterhin nie über Cloudflare.
 - **Claim-Schema `spec/v2/oidc-claims.schema.json` (#199):** `eduksx_roles` mit Zielorganisation, Version und Einträgen je Zuweisung (Geltungsbereiche, Herkunft, Delegation) nach dem Rollenkonzept im Core 1.4; `eduksx_orgs[].role` ist nur noch Anzeige. `v1` gilt parallel weiter, bis Ident und die Module umgestellt sind.
 - **Manifest-Schema (#199):** Beschreibung von `roles` nennt die Standardrollen nicht mehr als Pflicht (RO1 abgelöst, #195).
