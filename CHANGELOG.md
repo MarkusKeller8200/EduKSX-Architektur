@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.7.0] – 2026-12-27
+
+### In Kürze
+
+Diese Version regelt, wie die EduKSX-Module und die gemeinsame Anmeldung «Ident» zusammenarbeiten: wer welche Rolle erhält, wie Konten verbunden und gesperrt werden und wie der Übertritt in eine andere Schule abläuft. Neu steht auch fest, wie sich Lernende mit Passkey anmelden können und wie wir KI-Werkzeuge sicher einsetzen. Es sind Regeln und Beschreibungen; gebaut wird in den einzelnen Modulen.
+
 ### Hinzugefügt
 
 - KONZEPT-DESIGN DS40 (Gerätevorschau, #458) und DS41 (Farben für den Bearbeitungsstand, #464).

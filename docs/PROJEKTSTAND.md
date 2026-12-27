@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 27.12.2026 (Nachtrag 80): Release 0.7.0 «Module und Plattform». Alle Issues des Meilensteins sind geschlossen; weiter mit
+> 0.8.0 «Offene Entscheide zu Ident und Rechten».
+>
 > Stand 27.12.2026 (Nachtrag 79): Letzte sieben Issues von 0.7.0 nachgeführt (KONZEPT-DESIGN DS15, DS24, DS31, neu DS40 und
 > DS41; KONZEPT-ANMELDUNG NK4; Projektseite). Im Test.
 >
