@@ -5,6 +5,25 @@ Stand: **22.11.2026** – Release 0.3.0 «Konzept abgeschlossen» (eingefroren);
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
+## Nachtrag 27.12.2026 (63): Test-Issues geschlossen, offene Issues auf Versionen verteilt
+
+Auftrag von Projektverantwortliche:r im Chat vom 27.12.2026. Dieser Nachtrag geht den Angaben zu Issue-Status und Meilenstein in
+den älteren Nachträgen vor. Die Verteilung ist eine Planung, keine Freigabe: Issues mit `triage` bleiben `triage`.
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| 42 Issues auf `_3 Beta-Test` | Testlisten abgehakt, geschlossen, Meilenstein 0.7.0: #286, #335, #336, #340, #343, #352, #355, #356, #357, #359, #361, #362, #363, #366, #368, #369, #371, #373, #375, #376, #377, #378, #380, #382, #384, #386, #389, #391, #392, #401, #403, #406, #407, #409, #410, #414, #417, #422, #427, #428, #430, #432 | Umsetzung in den Modulen läuft über die Issues dort | 🟢 Erledigt |
+| #454 | War erledigt und nur mangels Version wieder offen; geschlossen in 0.7.0 | – | 🟢 Erledigt |
+| #183, #184, #195, #199 | Geschlossen ohne Version, jetzt in 0.7.0 | – | 🟢 Erledigt |
+
+| Version | Offene Issues | Warum hier | Status |
+| --- | --- | --- | --- |
+| 0.7.0 – Module und Plattform | #446, #448, #453, #458, #460, #462, #464 | Entscheid liegt vor, nur nachführen; danach ist 0.7.0 bereit für das Release | Offen |
+| 0.8.0 – Offene Entscheide zu Ident und Rechten | #317, #318, #319, #320, #337, #349, #405, #412, #421, #424, #426, #440, #449, #452, #459, #461 | Die Umsetzung in Ident, Core, Registry und weiteren Modulen braucht die Antworten; zuerst #459 (EduKSX-Registry #532 wartet) | Offen |
+| 0.9.0 – Entscheide nach Prototypen | #34, #35, #36, #37, #43, #51, #52, #207, #231, #236, #279, #280 | Braucht Prototyp, Testzugang oder Arbeit in anderen Repositorys | Offen |
+| 0.10.0 – Vor dem Einsatz mit echten Daten | #22, #234, #281, #284, #285, #287, #299, #353 | Vor der ersten echten Schule nötig | Offen |
+| Sammlung Verbesserungen | #278 | Bequemlichkeit im Betrieb, ohne Termin | Offen |
+
 ## Nachtrag 25.12.2026 (62): Technik der Stile (DS20, #450)
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
