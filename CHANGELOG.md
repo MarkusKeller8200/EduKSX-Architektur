@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- Vorschläge zu den offenen Entscheiden von 0.8.0 (Status Offen bis zum Entscheid): KONZEPT-ANMELDUNG ZF8 bis ZF10 (Rang der Konten
+- Vorschläge zu den offenen Entscheiden von 0.8.0 (Status Offen bis zum Entscheid; #459 und #461 am 28.12.2026 beschlossen): KONZEPT-ANMELDUNG ZF8 bis ZF10 (Rang der Konten
   beim Sperren und Zurücksetzen, #459) und PP17 (Passkey-Pflicht im Übertritt, #440); KONZEPT-ROLLEN §5 GW1 bis GW6 mit
   KONZEPT-PROTOKOLLIERUNG §3a (geschützte Werte, #461) und §8o SB1 bis SB7 (Befehle auf dem Server, Plattformrollen im
   Manifest, #319); KONZEPT-IDENT IA14 und IA16 (Verweis im Token, beendete Zuweisungen, #318).

@@ -13,12 +13,12 @@ Issues: «unbedenklich mit Auflagen», eingearbeitet, nicht erneut geprüft ([Au
 
 | Issue | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #459 | KONZEPT-ANMELDUNG ZF2, ZF8 bis ZF10, AN20 | Entscheid; danach Core (`compareRights()` nach Rang, Befehl mit zweiter Person) und EduKSX-Registry #532 (AD7) | Offen |
+| #459 | KONZEPT-ANMELDUNG ZF2, ZF8 bis ZF10, AN20 | Beschlossen am 28.12.2026 (Kachel); danach Core (`compareRights()` nach Rang, Befehl mit zweiter Person) und EduKSX-Registry #532 (AD7) | Offen |
 | #440 | KONZEPT-ANMELDUNG PP17, AN21; KONZEPT-IDENT UT12 | Entscheid; Folge-Issue EduKSX-Ident | Offen |
 | #320 | PP1, PP10, PM4; Status von PP und PL | Entscheid zu PP1 und PM4 | Offen |
 | #317 | PM7 | Entscheid | Offen |
 | #449 | VK4 (h), KONZEPT-DB-GUIDELINE B9 | Entscheid zur Obergrenze; Folge-Issues EduKSX-Core (heute 10 Jahre) und EduKSX-Glossary | Offen |
-| #461 | KONZEPT-ROLLEN §5 GW1 bis GW6, KONZEPT-PROTOKOLLIERUNG §3a | Entscheid; Prüfung durch die Datenschutzstelle der Schule | Offen |
+| #461 | KONZEPT-ROLLEN §5 GW1 bis GW6, KONZEPT-PROTOKOLLIERUNG §3a | Beschlossen am 28.12.2026 (Kachel, 1 und 5 Jahre); Prüfung durch die Datenschutzstelle der Schule | Offen |
 | #426 | KONZEPT-ROLLEN GR11 | Entscheid | Offen |
 | #405 | KONZEPT-ROLLEN DT7 | Entscheid; Folge-Issue EduKSX-Core (Einsicht der Schule) | Offen |
 | #349 | KONZEPT-ROLLEN MX6, MX15; VK4 | Entscheid; Folge-Issue EduKSX-Core (Register kürzen) | Offen |
