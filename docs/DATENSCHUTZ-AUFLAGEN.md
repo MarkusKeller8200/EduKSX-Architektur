@@ -19,11 +19,12 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | ------- | ----- | ---------------------------- | ------ | -------- |
 | P1 | 27.12.2026 | Entwurf der Konzepte zu 0.8.0 (#317 bis #320, #337, #349, #405, #412, #421, #424, #426, #440, #449, #452, #459, #461) | unbedenklich mit Auflagen; Einarbeitung geprüft mit P2 | 1 bis 19 |
 | P2 | 28.12.2026 | Einarbeitung der Auflagen und Entscheide zu 0.8.0 (PR #469) | unbedenklich mit Auflagen; 20 bis 24 danach eingearbeitet | 20 bis 25 |
+| P3 | 28.12.2026 | KONZEPT-ROLLEN §8p, Ende der lokalen Plattformrollen beim Anschluss an Ident (#468) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 26 bis 36 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 25.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36.
 
 ## Auflagen
 
@@ -54,5 +55,16 @@ die Umsetzung.
 | 23 | P2 | vor dem Echtbetrieb | Veralteter Stand beim Entsperren und bei PP7 | ANMELDUNG ZF8 | Im Test |
 | 24 | P2 | vor dem Echtbetrieb | Entsperren ohne zweite Person an der Schule | ANMELDUNG ZF9 | Im Test |
 | 25 | P2 | vor dem Echtbetrieb | Beleg, dass sich ein Passkey nicht mit dem Passwort allein einrichten lässt (T8) | ANMELDUNG PM4; ZU PRÜFEN | Offen |
+| 26 | P3 | blockierend | Betriebsrolle während des Übergangs nur zu zweit | ROLLEN §8p PE1 | Im Test |
+| 27 | P3 | blockierend | Beide Notfallkonten bereit | ROLLEN §8p PE3 | Im Test |
+| 28 | P3 | blockierend | Bestätigung trotz Wartefrist, Sperre oder veraltetem Stand | ROLLEN §8p PE3 | Im Test |
+| 29 | P3 | blockierend | Rückweg mit Austragen von Ident | ROLLEN §8p PE4, PE7 | Im Test |
+| 30 | P3 | blockierend | Funktionstrennung in beide Richtungen, Beginn der Karenz | ROLLEN §8p PE8 | Im Test |
+| 31 | P3 | vor dem Echtbetrieb | Verknüpfen jedes Kontos mit Betriebsrolle | ROLLEN §8p PE3 | Im Test |
+| 32 | P3 | vor dem Echtbetrieb | Gesperrte Rollen nie übergeben | ROLLEN §8p PE5 | Im Test |
+| 33 | P3 | vor dem Echtbetrieb | Plattformrollen von Servicekonten | ROLLEN §8p PE6 | Im Test |
+| 34 | P3 | vor dem Echtbetrieb | Kein Umschalten am Befehl vorbei | ROLLEN §8p PE2 | Im Test |
+| 35 | P3 | vor dem Echtbetrieb | Nachweis der Bestätigungen | ROLLEN §8p PE8 | Im Test |
+| 36 | P3 | vor dem Echtbetrieb | Dauer von Ruhen, Karenz und Aufbewahrung | ROLLEN §8p PE8; ZU PRÜFEN (#22) | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

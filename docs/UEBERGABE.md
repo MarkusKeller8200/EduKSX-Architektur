@@ -8,7 +8,7 @@ danach wird er geschlossen.
 ## Nachtrag 27.12.2026 (66): 0.8.0, alle 16 Issues entworfen und beschlossen
 
 Auftrag von Projektverantwortliche:r im Chat vom 27.12.2026 («Version 0.8.0 komplett umsetzen»). Was schon entschieden war, ist nachgeführt.
-Alles andere hat Projektverantwortliche:r am 28.12.2026 per Kachel beschlossen. Datenschutzprüfung aller 16
+Alles andere ausser #468 (später dazugekommen) hat Projektverantwortliche:r am 28.12.2026 per Kachel beschlossen. Datenschutzprüfung aller 16
 Issues: «unbedenklich mit Auflagen», eingearbeitet und nachgeprüft ([Auflagen](DATENSCHUTZ-AUFLAGEN.md)).
 
 | Issue | Was gemacht ist | Was offen ist | Status |
