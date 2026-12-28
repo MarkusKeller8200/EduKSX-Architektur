@@ -1,9 +1,18 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **28.12.2026** – Release 0.7.0 «Module und Plattform»; in Arbeit «0.8.0 – Offene Entscheide zu Ident und Rechten» (Nachtrag 66).
+Stand: **28.12.2026** – Release 0.8.0 «Offene Entscheide zu Ident und Rechten»; nächste Version «0.9.0 – Entscheide nach Prototypen» (Nachtrag 67).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 28.12.2026 (67): Release 0.8.0
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Release 0.8.0 «Offene Entscheide zu Ident und Rechten» | Freigegeben per Kachel am 28.12.2026 («Ja, 0.8.0 freigeben»); alle Issues des Meilensteins sind geschlossen | – | 🟢 Erledigt |
+| Umsetzung in den Modulen | Folge-Issues mit `triage` angelegt (Nachtrag 66) | Freigabe je Issue, zuerst EduKSX-Core #554 (EduKSX-Registry #532 wartet) | Offen |
+| Nächste Version 0.9.0 | Neu darin: #470 (Schema für beendete Zuweisungen), #471 (Schlüssel `organization`) | Freigabe der Issues | Offen |
+| Vor echten Daten (0.10.0) | #461 verschoben | Prüfung durch die Datenschutzstelle der Schule; Fachfragen #22 | Offen |
 
 ## Nachtrag 27.12.2026 (66): 0.8.0, alle 16 Issues entworfen und beschlossen
 
@@ -36,7 +45,7 @@ Issues: «unbedenklich mit Auflagen», eingearbeitet und nachgeprüft ([Auflagen
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | Release 0.7.0 «Module und Plattform» | Freigegeben per Kachel am 27.12.2026 («PR 463 mergen, 0.7.0 freigeben»); alle Issues des Meilensteins sind geschlossen | – | 🟢 Erledigt |
-| Nächste Version 0.8.0 | Alle Issues des Meilensteins beschlossen (Nachtrag 66) | Release-Freigabe durch Projektverantwortliche:r | Offen |
+| Nächste Version 0.8.0 | Freigegeben und veröffentlicht (Nachtrag 67) | – | 🟢 Erledigt |
 
 ## Nachtrag 27.12.2026 (64): Rest von 0.7.0 nachgeführt
 
