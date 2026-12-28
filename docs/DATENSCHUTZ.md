@@ -61,6 +61,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   nicht zur Auswertung von Verhalten oder Leistung (EduKSX-Core #373). ZU PRÜFEN (Prüfauftrag Frage 19). Status: OFFEN.
 - Konten Dritter im Ident der Schule (KONZEPT-ROLLEN §8h MX19, #329): Grundlage, die Konten der Primarschulgemeinden im
   Ident der Schule zu führen, ZU PRÜFEN. Status: OFFEN.
+- Abgleich von `connect` mit Fremdsystemen (KONZEPT-CONNECT §5b, #43): Rechtsgrundlage, Verträge, Auslandzugriff und Löschung im
+  Zielsystem ZU PRÜFEN. Dazu Fristen für beendete und unbestätigte Zuordnungen und für das Rückgängigmachen einer Zusammenführung
+  (Prüfung mit #22). Status: OFFEN.
 - Portal der Schule und Einladungen (KONZEPT-IDENT §3b, I17, #345): Zweck und Grundlage, Rolle `admin` nur mit
   zweiter Person, Fristen des Protokolls, Rolle des Betriebs, Auskunft bis Etappe 4; Nachtrag der Folgenabschätzung von
   Ident, Vorabkontrolle ZU PRÜFEN. Status: OFFEN.

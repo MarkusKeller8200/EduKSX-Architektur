@@ -1,7 +1,7 @@
 # Konzept: EduKSX-Ident mit Zitadel und Proof of Concept (#25)
 
 Stand: 13.11.2026 (Meilenstein 0.2.0) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** (13.11.2026, eingefroren mit 0.3.0) –
-offen bleiben nur Punkte, die der Proof of Concept (#36) entscheidet (I1-Vorbehalt, I8, I9, I13, I14); Änderungen
+offen bleibt der Vorbehalt zu I1 bis zum echten Edulog-Anschluss (Stand 28.12.2026); Änderungen
 nur über `konzept-anpassung`.
 
 Konkretisiert [Plattform 4.1, §5 S1–S4, S7 und §9.1](KONZEPT-PLATTFORM.md). Modulschlüssel `ident` laut
@@ -59,7 +59,8 @@ steht oder Z2 bis Z4 scheitern. Umsetzungsstand: [STAND-DER-UMSETZUNG.md](STAND-
 
 ### 2.1 Anmeldung über Edulog
 
-Edulog ist eine Föderation nach SAML 2.0; ein Dienstleistungsanbieter erhält höchstens 13 festgelegte Attribute, darunter
+Edulog ist eine Föderation nach SAML 2.0 und bietet Dienstleistungsanbietern seit 2023 auch OpenID Connect an (I13); ein
+Dienstleistungsanbieter erhält nur festgelegte Attribute, darunter
 `EdulogPersonRole`, `EdulogPersonTechID` (stabile Kennung, NameID), `o` (Institution), `EdulogPersonCanton`,
 `EdulogPersonLevel`, `EdulogPersonCycle` und `EdulogPersonAgeCategory`. Welche davon ein Dienst erhält, regelt der
 Föderationsvertrag mit der Geschäftsstelle Edulog je Zweck.
@@ -127,7 +128,7 @@ Festlegung bei der Planung von Ident #36 (Vorschlag 18.12.2026, Status: Offen bi
 | IA13 | Bestätigte Zuweisungen im Übertritt (Architektur #439; KONZEPT-IDENT §3d UT5, UT6, UT14; beschlossen am 24.12.2026, Kachel «Ja, so beschliessen und mergen») | Zwei Wege mit dem Dienst-Token der Instanz der Registry, Scope `ident:transitions.assign`. (a) `POST` und `GET /api/v1/transitions/{transition_id}/claims` ([`spec/v2/transition-claims-request`](../spec/v2/transition-claims-request.schema.json), [`spec/v2/transition-claims`](../spec/v2/transition-claims.schema.json)): Die Registry hinterlegt für Personen anderer Schulgemeinden (Fall B) je einen Einlösecode als Hashwert mit zufälliger Kennung; Ident erhält dazu weder Adresse noch Name, Rolle oder Geltungsbereich und antwortet je Kennung nur mit «offen» oder «eingelöst». Die Registry löscht einen Einlösecode mit `DELETE /api/v1/transitions/{transition_id}/claims/{claim_id}`, sobald der Vorschlag abgelehnt, zurückgezogen oder verfallen ist; Ident löscht eine Bindung ohne Zuweisung spätestens 14 Tage nach dem Hinterlegen. Verbraucht ist ein Code, sobald sein Eintrag nach (b) bestätigt oder bei der Bestätigung abgewiesen wurde; der blosse Verfall einer Übergabe verbraucht ihn nicht. Von verbrauchten, zurückgezogenen und verfallenen Codes behält Ident bis zum Löschen des Übertritts (UT11) nur die Kennung, ohne Hashwert und ohne Konto, und weist ein erneutes Hinterlegen derselben Kennung mit 409 ab. Je Übertritt gibt es höchstens 1000 hinterlegte Codes. (b) `POST /api/v1/transitions/{transition_id}/assignments` ([`spec/v2/transition-assignments-request`](../spec/v2/transition-assignments-request.schema.json), [`spec/v2/transition-assignments`](../spec/v2/transition-assignments.schema.json)): Die Registry übergibt die in der Registry getroffene Auswahl, je Eintrag Konto (Subjekt in Fall A, Kennung des eingelösten Codes in Fall B), Funktionsrolle (nie die Modulrolle, weil eine Modulrolle mehreren Funktionsrollen zugeordnet sein kann; Berichtigung vom 25.12.2026, beschlossen, #443), genau einen Geltungsbereich des Übertritts (Klasse, einzelnes Kind oder, nur für die Leitung einer abgebenden Schulverwaltung nach UT6, die abgebende Schulgemeinde; Nachtrag vom 25.12.2026, beschlossen, #443 Punkt 1), abgebende Schulgemeinde, Enddatum und wahlweise die Organisation in Ident, an der die Zuweisung hängt. Den Bereich `transition` nennt die Registry nicht: Ident ergänzt ihn an jeder Zuweisung aus dem Pfad, das Token trägt ihn zusammen mit dem einen Bereich des Eintrags. Ident hält die Übergabe höchstens 10 Minuten vor und löscht sie ohne Bestätigung; Zuweisungen entstehen erst mit der Bestätigung der handelnden Person auf einer Seite von Ident mit frischem Passkey (UT14). Die Antwort bestätigt nur den Empfang. (c) Was entstanden ist, liest die Registry mit `GET /api/v1/transitions/{transition_id}/assignments` ([`spec/v2/transition-assignment-list`](../spec/v2/transition-assignment-list.schema.json)): je gültiger Zuweisung dieses Übertritts deren Kennung, das Subjekt (Fall A) oder die Kennung des Einlösecodes (Fall B), Funktionsrolle, Geltungsbereich und Enddatum, also nur, was die Registry selbst übergeben hat; nie Name, nie die Organisation in Ident, an der die Zuweisung hängt, nie ein Grund für Fehlendes. Mit der Kennung der Zuweisung gilt danach die Abfrage nach IA2. Je Übertritt gibt es höchstens 1000 gültige Zuweisungen. **Nachtrag vom 25.12.2026 (beschlossen per Kachel «Ja, mergen», #443 Punkte 6 bis 8):** Die Antworten nennen die Adressen der Einlöseseite (`redeem_url`) und der Bestätigungsseite (`confirmation_url`); `DELETE` eines Einlösecodes löscht auch eine offene Übergabe, die ihn nennt; (d) `DELETE /api/v1/transitions/{transition_id}/assignments/{assignment_id}` beendet eine einzelne Zuweisung sofort und endgültig, unbekannte und fremde Kennungen beantwortet Ident ohne Unterschied mit 404 (UT16). Je Instanz und Übertritt gibt es höchstens eine offene Übergabe. Wiederholung: derselbe Einmalwert oder dieselbe Kennung mit gleichem Inhalt ändert nichts, mit anderem Inhalt 409. Fehlerantworten geben nie gesendete Werte zurück; unbekannte, fremde und abgeschlossene Übertritte beantwortet Ident ohne Unterschied mit 404. Höchstens 200 Einträge je Anfrage, die Höchstzahl je Tag setzt Ident (429). Im Protokoll von Ident stehen je Anfrage Instanz, Organisation, Kennung des Übertritts, Anzahl und Ergebnis, nie Einlösecodes, Hashwerte, Subjekte oder Kennungen nach Fall C. Zweck ist, ein fehlerhaftes oder übernommenes Modul zu erkennen; Frist wie das Sicherheitsprotokoll von Ident (ZU PRÜFEN, #22). Einlöseversuche stehen ohne Code und über 7 Tage hinaus ohne Herkunftsadresse. Mit der Sperre eines Tokens löscht Ident offene Übergaben dieser Instanz. Die handelnde Person und jede entstandene Zuweisung stehen im Sicherheitsprotokoll wie bei jeder Vergabe | Im Test |
 | IA14 | Verweis im Token (#318 a) | BESCHLOSSEN 28.12.2026 (Kachel): Betrifft eine Zuweisung ein einzelnes Kind oder eine Beziehung (`pupil`, `relation`), trägt ihr Eintrag im Token `scopes_by_reference: true` und nur die übrigen Geltungsbereiche; gibt es keine, fehlt `scopes`. Das Token nennt weder Kind noch Art der Beziehung. Der Core löst den Verweis über `v2/access-assignment` auf; bis dahin und bei jedem Fehler gibt der Eintrag kein Recht. Ident liefert solche Einträge nur an Module, deren Steckbrief (`standards.core`) eine Version nennt, die sie versteht; für alle anderen bleibt die Zuweisung gesperrt. Module speichern und protokollieren das Feld nicht: Zusammen mit der Funktionsrolle zeigt es, dass es eine Zuweisung zu einem einzelnen Kind gibt (Restrisiko für die Folgenabschätzung). Schema: SP24 | BESCHLOSSEN 28.12.2026 (Kachel, #318); Umsetzung Offen |
 | IA15 | Neues Recht in einer bestehenden Modulrolle (#318 b) | Das **Modul** hält es zurück: Der Core lässt nur Rechte gelten, die im freigegebenen Stand stehen (KONZEPT-ROLLEN §8k FS4). Ident liefert dafür den Stand (`released`, IA10) und hält selbst nichts zurück | BESCHLOSSEN 23.12.2026 (Kachel, #359); nachgeführt 27.12.2026; Im Test |
-| IA16 | Herkunft beendeter Zuweisungen (#318 c) | BESCHLOSSEN 28.12.2026 (Kachel): Ident liefert sie noch **30 Tage** nach dem Ende aus, aber nur Zustand und Enddatum, nie Kind, Beziehung oder Grundlage; danach lautet die Antwort 404 wie bei einer unbekannten. Der Core gibt aus einer beendeten Zuweisung nie ein Recht. Die 30 Tage dienen nur dem Erklären eines eben weggefallenen Zugangs; spätere Fragen beantwortet das Protokoll. Wie lange Ident die Zuweisung selbst aufbewahrt, ändert sich nicht. Die Form der verkürzten Antwort in `v2/access-assignment` ist noch festzulegen (Offen, #470); heute verlangt das Schema die volle Antwort. Frist **ZU PRÜFEN** (#22) | BESCHLOSSEN 28.12.2026 (Kachel, #318); Umsetzung Offen |
+| IA16 | Herkunft beendeter Zuweisungen (#318 c) | BESCHLOSSEN 28.12.2026 (Kachel): Ident liefert sie noch **30 Tage** nach dem Ende aus, aber nur Zustand und Enddatum, nie Kind, Beziehung oder Grundlage; danach lautet die Antwort 404 wie bei einer unbekannten. Der Core gibt aus einer beendeten Zuweisung nie ein Recht. Die 30 Tage dienen nur dem Erklären eines eben weggefallenen Zugangs; spätere Fragen beantwortet das Protokoll. Wie lange Ident die Zuweisung selbst aufbewahrt, ändert sich nicht. Form der verkürzten Antwort: zweite Form im Schema `v2/access-assignment` mit `state` und `ended_at` (SP26, BESCHLOSSEN 28.12.2026 (Kachel), #470); die volle Form mit `expired` oder `revoked` weist das Schema ab. Bei einem Entzug zählt der Zeitpunkt des Entzugs als Ende. Frist **ZU PRÜFEN** (#22) | BESCHLOSSEN 28.12.2026 (Kachel, #318); Umsetzung Offen |
 
 Verpasste Löschung und Entzug (#245, BESCHLOSSEN 18.12.2026): dritte Schnittstelle `POST /api/v1/accounts/status`, mit
 der ein Modul seinen eigenen Bestand prüft ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md); Schemas
@@ -148,7 +149,7 @@ Geschäftsstelle vor dem Anschluss. Abgleich mit dem PoC (Zitadel v4.20.3 als Di
 | SAML: AuthnRequest signiert | Pflicht | `AuthnRequestsSigned="true"`, SHA-256 | erfüllt |
 | SAML: Signaturzertifikat | eigenes Zertifikat (nicht TLS), höchstens 3 Jahre, RSA 2048/3072, SHA-2, **CN und SAN = FQDN, kein Wildcard** | von Zitadel je Anbieter erzeugt: RSA 4096, rund 1 Jahr, **CN «ZITADEL SP <id>»** (kein FQDN) | **Abweichung** – mit der Geschäftsstelle klären oder OIDC nutzen (I13) |
 | SAML: Metadaten | `Extensions` mit zulässigen Digest- und Signaturverfahren; nur HTTP-POST und HTTP-Redirect | ohne `Extensions`; ACS zusätzlich mit HTTP-Artifact | Metadaten für Edulog von Hand ergänzen bzw. kürzen (werden ohnehin per Datei ausgetauscht) |
-| OIDC (seit 1.2) | etablierte, zertifizierte Software statt Eigenbau | Zitadel als Client | erfüllt, falls Edulog OIDC für Dienstleistungsanbieter anbietet |
+| OIDC (seit 1.2) | etablierte, zertifizierte Software statt Eigenbau | Zitadel als Client | erfüllt: Edulog bietet OIDC für Dienstleistungsanbieter an (Leitfaden SP 1.5, Kapitel 5; I13) |
 
 ## 3. Entscheide
 
@@ -162,10 +163,10 @@ Geschäftsstelle vor dem Anschluss. Abgleich mit dem PoC (Zitadel v4.20.3 als Di
 | I6 | Anschluss Edulog | je Modul / einmal für die Plattform | einmal: Ident ist der Dienstleistungsanbieter gegenüber Edulog | BESCHLOSSEN 13.11.2026; Vertrag ZU PRÜFEN |
 | I7 | Rollen aus Edulog | automatisch / Vorschlag mit Bestätigung | Vorschlag, Bestätigung durch Organisations-Admin (2.1) | BESCHLOSSEN 13.11.2026 |
 | I8 | Konten in isolierte Instanzen (S3) | SCIM aus Zitadel / SCIM aus der Brücke / nur beim ersten Login | Zitadel liefert kein SCIM an Anwendungen (P8). Zuerst **Anlage beim ersten Login**, Sperren/Löschen über S4; SCIM aus der Brücke erst, wenn eine isolierte Instanz vorab angelegte Konten braucht | BESCHLOSSEN 22.11.2026 (Gesamtprüfung W9) |
-| I9 | An den Absender gebundene Tokens (#16) | DPoP / mTLS / keine | siehe [Prüfauftrag DPoP/mTLS](PRUEFAUFTRAG-DPOP-MTLS.md) | ZU PRÜFEN |
+| I9 | An den Absender gebundene Tokens (#16) | DPoP / mTLS / keine | Zitadel bietet DPoP nicht an. Bis dahin Bearer höchstens 5 Minuten mit `private_key_jwt`; DPoP Pflicht, sobald Ident es kann ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md) §3a) | BESCHLOSSEN 28.12.2026 (Kachel), #35 |
 | I10 | Lizenz AGPL-3.0 | unverändert betreiben / ändern | unverändert betreiben; eigene Teile (Brücke, Portal, Gestaltung) nur über API und Konfiguration – nach Auslegung von Zitadel löst das keine Pflicht zur Offenlegung aus; Restrisiko akzeptiert, Rückfall: Komponente ersetzen | BESCHLOSSEN 13.11.2026 |
 | I12 | Edulog-API (Föderieren von Identitäten) | Ident nur als Dienstleistungsanbieter / zusätzlich als Identitätsanbieter gegenüber Edulog | nur Dienstleistungsanbieter: Die Edulog-API (Version 1.4) richtet sich an Identitätsanbieter und verlangt je Person die AHV-Nummer (AHVN13); deren systematische Verwendung braucht eine gesetzliche Grundlage und wäre «besonders schützenswert». Konten bringen die Kantone bzw. Schulen über ihren eigenen Identitätsanbieter | BESCHLOSSEN 13.11.2026 |
-| I13 | Protokoll zwischen Edulog und Ident | SAML 2.0 / OpenID Connect | OpenID Connect, falls Edulog es Dienstleistungsanbietern anbietet (seit Sicherheitsanforderungen 1.2 vorgesehen): vermeidet die Abweichungen beim SAML-Signaturzertifikat (2.3); sonst SAML mit von Hand ergänzten Metadaten und geklärtem Zertifikat | EMPFOHLEN; bei der Geschäftsstelle ZU PRÜFEN |
+| I13 | Protokoll zwischen Edulog und Ident | SAML 2.0 / OpenID Connect | **OpenID Connect.** Edulog bietet es Dienstleistungsanbietern an: Der Leitfaden zu den Attributen für SP, Version 1.5 vom 20.10.2026, beschreibt es in Kapitel 5 (seit Version 1.4, 5.2023). Damit entfallen die Abweichungen beim SAML-Signaturzertifikat (2.3). Regeln: Discovery je Umgebung (Integration `https://go.int.edulog.ch/auth/realms/edulog`, Produktion `https://go.edulog.ch/auth/realms/edulog`); die Attribute kommen als Claims im ID-Token, mehrwertige als Liste; `sub` ist die `EdulogPersonTechID`. Ident nennt Client-ID und Rücksprungadresse, Edulog liefert das Geheimnis des Clients; es gehört in den Geheimnisspeicher. Ident übernimmt nur die Claims nach 2.1, verwirft die übrigen und protokolliert das ID-Token nicht. Die Abweisung von Lernenden (I4) wird über OpenID Connect erneut geprüft, weil P5 nur mit SAML lief. SAML bleibt Rückfall | BESCHLOSSEN 28.12.2026 (Kachel), #207; am echten Zugang zu erproben (P5) |
 | I14 | Wo Edulog-Konten und Schulzugehörigkeit leben | Konto in der Organisation der Schule / ein Plattform-Bereich, Zugehörigkeit in der Brücke | PoC: Konten aus Edulog entstehen in der Organisation des Anmeldekontexts (Plattform); Zitadel kann Konten nicht verschieben, und eine Lehrperson gehört oft mehreren Schulen. Daher Konten im Plattform-Bereich, Schulzugehörigkeit und Bestätigung in der Brücke (Quelle für `eduksx_orgs`); Zitadel nur für Anmeldung. Abbildung der Attribute mit Login V2 in der Brücke (Actions v2, im PoC bestätigt); das JavaScript für Login V1 entfällt | BESCHLOSSEN 13.11.2026 |
 | I11 | Sicherung | Datenbank allein / mit Masterkey | PostgreSQL-Sicherung **und** Masterkey (getrennt im Geheimnisspeicher); ohne Masterkey ist die Sicherung wertlos | BESCHLOSSEN 13.11.2026 |
 | I15 | Löschen von Konten in Ident (DB-Standard B3) | zuerst Papierkorb, nach Frist endgültig / sofort endgültig mit Löschregister | **Sofort endgültig** (Abweichung von B3 «Konten»): bei `user.removed` aus Zitadel und bei nie verknüpften Konten nach 30 Tagen (EduKSX-Ident #81); ebenso Konten, die ihre letzte wirksame Zugehörigkeit verlieren, nach 30 Tagen (VS7, Frist ZU PRÜFEN), und abgelehnte oder verfallene Anfragen sofort (ZK19). Begründung: Ident führt keine Fachdaten; nie verknüpfte Konten hatten nie Zugang, und die Frist von 30 Tagen ersetzt den Papierkorb; nach `user.removed` gibt es kein Konto mehr beim Anmeldedienst. Schutz vor dem Wiederbeleben: verschlüsseltes Löschregister mit eigener Sicherung, Erkennen einer zurückgespielten Datenbank und Anwenden vor der Annahme von Anfragen (EduKSX-Ident #84). Löschungen von Zugehörigkeiten und Rollen stehen nicht im Register (B3 Nr. 1 nennt «Löschungen»): Ausgleich über die Wächterkennung (jedes Zurückspielen wird erkannt) und den Bestandsabgleich (KONZEPT-BESTANDSABGLEICH, neue `state_id`) **Stand 27.12.2026 (#412):** VS7. | BESCHLOSSEN 18.12.2026 |
@@ -414,8 +415,9 @@ Entscheid 13.11.2026: Ident wird so weit wie möglich integriert und gegen einen
 gestellt, wenn der Anschluss ansteht.
 
 1. Anschluss als Dienstleistungsanbieter zuerst an die Integrationsumgebung (`go.int.edulog.ch`)?
-2. OpenID Connect für Dienstleistungsanbieter möglich (I13)? Kommen die Edulog-Attribute dann als Claims?
-3. Falls nur SAML: Wird ein Signaturzertifikat ohne FQDN im CN (von Zitadel erzeugt) und mit RSA 4096 akzeptiert (2.3)?
+2. ~~OpenID Connect für Dienstleistungsanbieter möglich (I13)?~~ Beantwortet am 28.12.2026 aus dem veröffentlichten Leitfaden SP 1.5: ja, mit
+   den Attributen als Claims im ID-Token (#207). Eine persönliche Antwort der Geschäftsstelle liegt nicht vor.
+3. Nur für den Rückfall auf SAML: Wird ein Signaturzertifikat ohne FQDN im CN (von Zitadel erzeugt) und mit RSA 4096 akzeptiert (2.3)?
 4. Genügt ein Website-Zertifikat von Let's Encrypt?
 5. Anforderungskatalog für Dienstleistungsanbieter und Föderationsvertrag (Ablauf, Fristen, Kosten).
 6. Attribute (Datensparsamkeit): `EdulogPersonTechID`, `EdulogPersonRole`, `o`, `EdulogPersonCanton`, `givenName`, `sn`,
@@ -448,7 +450,19 @@ Glossary selbst (#185–#187) folgt.
 | P7 | 13.11.2026 | **bestanden** | `pg_dumpall` in eine leere Umgebung zurückgespielt: Zitadel nach **8 s** bereit, Anmeldung ok, Signaturschlüssel unverändert (ausgestellte Tokens bleiben gültig). Mit falschem Masterkey startet Zitadel, stellt aber keine Tokens aus → I11 bestätigt |
 | P8 | 13.11.2026 | **festgehalten** | `private_key_jwt` angeboten; **DPoP nicht** angeboten (Discovery); SCIM nur als Server (eingehend), kein ausgehendes Provisioning an Anwendungen gefunden → I8: Brücke sendet SCIM |
 | P9 | 13.11.2026 | **angenommen** | Entscheid Projektverantwortliche:r: Auslegung I10 gilt als positiv (unveränderter Betrieb, eigene Teile über API; Module ohnehin AGPL, Plattform §9.7). Restrisiko akzeptiert – im schlimmsten Fall wird Zitadel ersetzt (Plan B Keycloak); deshalb sprechen Module Ident nur über Standards an. Schriftliche Anfrage an Zitadel optional |
-| P10 | – | offen | nach dem echten Edulog-Anschluss (Integrationsumgebung) |
+| P10 | 28.12.2026 | **Zwischenstand** | siehe «Stand am 28.12.2026» unten; der Vorbehalt zu I1 fällt erst mit dem echten Edulog-Anschluss |
+
+**Stand am 28.12.2026 (#36).** Seit dem Durchgang ist aus dem PoC ein laufender Dienst auf test geworden:
+
+| Punkt | Stand | Status |
+| --- | --- | --- |
+| P1 Admin-MFA | auf test für die Verwaltung des Anmeldedienstes erzwungen (MarKusSX-Operation #186) | Erledigt 🟢 |
+| P3 Anmeldung des Glossary | Anbindung im Glossary gebaut (EduKSX-Glossary #185 bis #189 geschlossen) | Erledigt 🟢 |
+| P6 Ereignisse | Empfänger in Laravel und Versand als S4-Ereignis in der Brücke gebaut (EduKSX-Ident, `_3 Beta-Test` bzw. geschlossen) | Erledigt 🟢 |
+| P5 Edulog | mit Ersatz bestanden; echter Anschluss braucht Vertrag und Zugang zur Integrationsumgebung (Projektverantwortliche:r) | Offen |
+| Belege auf test mit angebundenen Modulen | EduKSX-Ident #218 und #63 | Offen |
+| I2 bis I8, I10 bis I12, I14 | durch PoC und Betrieb auf test bestätigt, keine Änderung | BESCHLOSSEN 28.12.2026 (Kachel) |
+
 
 Weitere Befunde: Zwei-Faktor-Pflicht lässt sich je Organisation per Richtlinie setzen (API angenommen; Wirkung im
 Durchgang nicht abschliessend geprüft). Back-Channel-Logout-Adressen auf `localhost` lehnt Zitadel ab der
@@ -460,11 +474,18 @@ Sperrliste ab (Schutz vor SSRF). Bisher kein Abbruchgrund nach 4.2.
 |---|---|---|
 | #25 | Konzept und Drehbuch | `_3 Beta-Test` |
 | #36 | Durchführung des PoC nach §4 | `_2 in Arbeit` |
-| #16, #35 | Prüfauftrag DPoP/mTLS (I9); Entscheid nach P8 in #35 | Empfehlung im Beta-Test, #35 `triage` |
+| #16, #35 | Prüfauftrag DPoP/mTLS (I9); Entscheid nach P8 in #35 | beschlossen am 28.12.2026 (I9) |
 | #3 | Schemas S1, S4, S5, S6 | `_3 Beta-Test` |
 | Glossary #185–#189 | Anmeldung, Rollen, Logout/Ereignisse, Client Credentials, Steckbrief | `triage` |
 | EduKSX-Ident #2–#6 | Brücke 0.1: Datenmodell, Claims, Edulog-Abbildung, Ereignisse aus Zitadel | `_3 Beta-Test` |
 | (Projektverantwortliche:r) | Testzugang Edulog bei der Geschäftsstelle anfragen | offen |
+
+### 5.1 Umgebungen und Testclient (#279, #280)
+
+| Frage | Stand | Vorschlag | Status |
+| --- | --- | --- | --- |
+| Eigener Testclient für die Anmeldung auf test (#279) | Der Anlass ist weggefallen: EduKSX-Ident #62 und #66 sind geschlossen. Glossary und Registry haben die Anmeldung über Ident gebaut; ihre Probe auf test läuft über EduKSX-Ident #218 und EduKSX-Registry #539 | **Nicht bauen.** Geprüft wird mit den echten Modulen auf test und nur mit erfundenen Konten. Ein Testclient wäre ein weiterer Dienst, der Tokens sieht | BESCHLOSSEN 28.12.2026 (Kachel) |
+| DEV-Umgebung für Ident und Zitadel (#280) | lokal gibt es `poc/ident-zitadel/`, auf test läuft Ident mit zwei Instanzen der Brücke | **Variante 1, keine DEV-Instanz.** Neu beurteilen, wenn Arbeiten an Zitadel test für die Module spürbar stören | BESCHLOSSEN 28.12.2026 (Kachel) |
 
 ## 6. Quellen (Stand 13.11.2026)
 
@@ -476,13 +497,14 @@ Sperrliste ab (Schutz vor SSRF). Bisher kein Abbruchgrund nach 4.2.
 - Edulog: Sicherheitsanforderungen für IdP und SP 1.2 (5.2023); Leitfaden Hybrid-Infrastruktur AD/Azure AD für IdP 1.0
   (22.3.2021) – beide von Projektverantwortliche:r bereitgestellt; API-Referenz 1.4 (ELCA, 17.01.2022, von Projektverantwortliche:r bereitgestellt) – Föderieren für
   Identitätsanbieter, Integrations- und Produktionsumgebung; Leitfaden zu den Attributen für Identitätsanbieter, Version 1.2.1 (10.09.2020, von Projektverantwortliche:r
-  bereitgestellt); Attribute für Dienstleistungsanbieter – <https://www.edulog.ch/sites/default/files/2021-07/Leitfaden_Attribute_Dienstleistungsanbieter_0.pdf>,
+  bereitgestellt); Attribute für Dienstleistungsanbieter, Version 1.5 vom 20.10.2026 (gelesen 28.12.2026) – <https://www.edulog.ch/sites/default/files/2026-11/Attribute_SP_de_v1.5.pdf>,
   Datenschutz <https://www.edulog.ch/de/was-ist-edulog/umgang-mit-daten-und-datenschutz>
 - Keycloak (Plan B): Organisationen ab 26.0 <https://www.keycloak.org/2024/10/keycloak-2600-released.html>, DPoP ab 26.4
   unterstützt <https://www.keycloak.org/2025/10/dpop-support-26-4>
 
 ## 7. Verlauf
 
+- 28.12.2026: Beschlossen I9 (#35), I13 (OpenID Connect mit Edulog, #207), Testclient und DEV-Umgebung (§5.1, #279, #280); Stand des PoC nachgeführt (#36); IA16 mit der Form der verkürzten Antwort (#470).
 - 27.12.2026: Entscheide vom 23.12.2026 aus dem Bau des Portals nachgeführt (VS2, VS7, VS8, VS11, VS12, EL1, EL6, EL12; #412); Vorschläge zu EL1, EL6, ZK2 (#412), SL1 und SL3 (#452), UT12 (#440), IA4, IA14 und IA16 (#318). IA15 hält den Entscheid zu FS4 fest.
 - 28.12.2026: Beschlossen (Kachel): VS12 b (ausserhalb von test immer zwei Personen), EL1, EL6 und ZK2 (#412), SL1 und SL3 (#452), UT12 (#440), IA4, IA14 und IA16 (#318).
 - 24.12.2026: UT12, Nachtrag (beschlossen per Kachel «Zuweisung genügt», #427): Für die Anmeldung an der Registry der aufnehmenden Schule genügt die befristete Zuweisung im Übertritt, ohne Zugehörigkeit.

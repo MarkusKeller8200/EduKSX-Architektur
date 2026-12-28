@@ -7,6 +7,8 @@ und die Richtungsentscheide vom 28.11.2026 stehen in §6. Umgesetzt wird erst ü
 Datei: [`datenmodell/kontakt-kern.dbml`](datenmodell/kontakt-kern.dbml), Arbeitsweise:
 [`datenmodell/README.md`](datenmodell/README.md).
 
+Nachtrag 28.12.2026: Freie Notizen am Kontakt entfallen, und die Zuordnung zu Fremdsystemen folgt K5 (KONZEPT-CONNECT §5b und §7, #43).
+
 ## 1. Idee
 
 Ein Kontakt hat keine feste Rolle. Was er ist, ergibt sich aus der Verwendung.

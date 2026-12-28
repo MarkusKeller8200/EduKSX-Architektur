@@ -38,7 +38,7 @@ um `connect`.
 
 **Ausnahme `registry` (BESCHLOSSEN 17.12.2026, #183):** `registry` gilt als eigenständiges Modul, obwohl es viele
 Personendaten hält. Es führt Lernende, Klassen und Lehrpersonen selbst und läuft ohne `connect`; `connect` entsteht
-später aus dem, was die Registry schon hat. Wann und wie `connect` die Stammdaten übernimmt, klärt #43.
+später aus dem, was die Registry schon hat. Wann und wie `connect` die Stammdaten übernimmt: [KONZEPT-CONNECT](KONZEPT-CONNECT.md) K7.
 
 **Sitemap (BESCHLOSSEN 18.12.2026, #177):** Jedes Modul mit Oberfläche braucht eine Seite `/sitemap` und eine
 `sitemap.xml` nur mit öffentlichen Seiten ([KONZEPT-MODULVORLAGE](KONZEPT-MODULVORLAGE.md) §4.5). Stand: `registry` in
@@ -135,8 +135,8 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
 ### licence – Lizenzen und Zugänge
 - **Macht:** welche Person bzw. Klasse welche Software-Lizenz oder welchen Plattformzugang erhält; Zuweisung und
   Entzug beim Anbieter; Übersicht über Bestand.
-- **Nicht:** keine Bestellung und kein Einkauf (→ `shop`), keine Personenstammdaten (→ `connect`). Eigenständig oder
-  Teil von `connect`: OFFEN (#43).
+- **Nicht:** keine Bestellung und kein Einkauf (→ `shop`), keine Personenstammdaten (→ `connect`). Eigenständig, nicht Teil
+  von `connect`; IDA bleibt ein eigenes Produkt (BESCHLOSSEN 28.12.2026 (Kachel), #43, [KONZEPT-CONNECT](KONZEPT-CONNECT.md) K6).
 
 ### timetable – Stundenplan
 - **Macht:** Lektionen, Klassen, SuS-Gruppen, LP und Räume zu einem Stundenplan; Änderungen und Ausfälle. Liest

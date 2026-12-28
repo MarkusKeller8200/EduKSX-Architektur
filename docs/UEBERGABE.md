@@ -1,9 +1,33 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **28.12.2026** – Release 0.8.0 «Offene Entscheide zu Ident und Rechten»; nächste Version «0.9.0 – Entscheide nach Prototypen» (Nachtrag 67).
+Stand: **28.12.2026** – 0.9.0 «Entscheide nach Prototypen» entworfen und beschlossen, Merge und Release offen (Nachtrag 68); letztes Release 0.8.0.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 28.12.2026 (68): 0.9.0, alle 16 Issues entworfen und beschlossen
+
+Auftrag von Projektverantwortliche:r im Chat vom 28.12.2026 («Version 0.9.0 vollständig umsetzen»). Projektverantwortliche:r hat die Vorschläge am 28.12.2026 per Kachel
+beschlossen, die Reste sind Folge-Issues mit `triage`. Datenschutzprüfung P4: «unbedenklich mit Auflagen»; die Auflagen 37 bis 47 sind eingearbeitet und
+nachgeprüft, offen sind die Fristen zu 39 und 41 (#22) ([Auflagen](DATENSCHUTZ-AUFLAGEN.md)).
+
+| Issue | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #34 | Prototyp `poc/rls/` bestanden; DB-GUIDELINE B1, B5, DB-E5 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #566 | Im Test |
+| #35 | PRUEFAUFTRAG-DPOP-MTLS §3a, API C1, IDENT I9 | Beschlossen am 28.12.2026 (Kachel); Prüfung bei jeder Hauptversion von Zitadel | Im Test |
+| #36 | IDENT Kapitel 5, Stand des PoC | echter Edulog-Anschluss (Vertrag und Zugang): #36 verschoben nach 0.10.0 | Offen |
+| #37 | Probe-Modul von Hand erzeugt (MODULVORLAGE §4.4a) | weiter mit EduKSX-Core #567, my-github-blueprint #254 | Im Test |
+| #43 | CONNECT K4 bis K7 | Beschlossen am 28.12.2026 (Kachel); Bau von `connect` erst bei Bedarf | Im Test |
+| #51 | Stand der EduKSX-Suite (SELBSTHOSTING §4.5) | weiter mit EduKSX-Suite #31 | Im Test |
+| #52 | PLUGINS P10, Schema `search-result` (SP28) | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Glossary #953, EduKSX-Intranet #46 | Im Test |
+| #207 | IDENT I13: OpenID Connect mit Edulog, belegt im Leitfaden | Beschlossen am 28.12.2026 (Kachel); Probe am echten Zugang mit #36 | Im Test |
+| #231 | DB-GUIDELINE E4a, `third-party.json` | Beschlossen am 28.12.2026 (Kachel) | Im Test |
+| #236 | KONZEPT-ROLLEN nachgeführt | Beschlossen am 28.12.2026 (Kachel) | Im Test |
+| #279, #280 | IDENT §5.1: kein Testclient, keine DEV-Instanz | Beschlossen am 28.12.2026 (Kachel) | Im Test |
+| #470 | `v2/access-assignment` mit verkürzter Form (SP26) | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #230, EduKSX-Core #568 | Im Test |
+| #471 | Schlüssel `orgchart`, Überprüfung 31.12.2027 | Beschlossen am 28.12.2026 (Kacheln) | Im Test |
+| #474 | ANMELDUNG §6a, AN19 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Time #38 (dazu #30, #32) | Im Test |
+| #476 | Escola-Profil 1.1 (SP27) | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Connectors #378, EduKSX-Registry #729, EduKSX-Connectors-Client #10 | Im Test |
 
 ## Nachtrag 28.12.2026 (67): Release 0.8.0
 

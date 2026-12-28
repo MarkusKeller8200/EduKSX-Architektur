@@ -1,7 +1,7 @@
 # Konzept: Vorlage für neue Module (#28)
 
-Stand: 20.12.2026 (Meilenstein 0.2.0; §4.7 mit #294) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – abgenommen am 13.11.2026 (#28); Blueprint-Profil und
-Probe-Modul folgen mit #37
+Stand: 20.12.2026 (Meilenstein 0.2.0; §4.7 mit #294) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – abgenommen am 13.11.2026 (#28); Befehl und
+Prüfprofil bestehen, Probe-Modul am 28.12.2026 erzeugt (§4.4a, #37)
 
 Ein neues Modul soll nicht bei null beginnen und vom ersten Commit an die [Prüfliste der Plattform](KONZEPT-PLATTFORM.md)
 §6, den [DB-Standard](KONZEPT-DB-GUIDELINE.md) und den [API-Standard](KONZEPT-API-GUIDELINE.md) (Stufe 1 «Kern»)
@@ -75,8 +75,7 @@ Modulregister eingetragen ist – ohne Fachcode.
 ### 4.2 Teil in `eduksx/core`
 
 `php artisan eduksx:module-init` schreibt nur Dateien, die es noch nicht gibt, und meldet Abweichungen bei
-bestehenden (wiederholbar). Er kommt in Core erst, wenn das erste neue Modul ihn braucht (Core: «nichts auf Vorrat») –
-voraussichtlich mit `codex` oder `timetable`; bis dahin gilt dieser Abschnitt als Checkliste.
+bestehenden (wiederholbar). Er ist im Core gebaut (EduKSX-Core #63). Was er heute nicht anlegt, steht in §4.4a.
 
 ### 4.3 Datenschutz-Vorlagen
 
@@ -91,6 +90,24 @@ Die Vorlagen sind Arbeitshilfen, keine Rechtsberatung; die Prüfung durch eine F
 
 - Workflow im Blueprint (M5): Probe-Modul erzeugen, `composer test`, Konformitätstest, Steckbrief gegen das Schema.
 - Dieses Repo prüft nur, dass die Vorlagen und Verweise vorhanden sind (`tests/`).
+
+### 4.4a Probe-Modul vom 28.12.2026 (#37)
+
+Von Hand erzeugt nach §2 Schritt 4 (Laravel 13, PHP 8.5, SQLite, `eduksx/core` vom Stand `main`), danach gelöscht. Nicht dabei:
+Dateien aus dem Blueprint, Oberfläche, PostgreSQL und ein Lauf in GitHub Actions.
+
+| Prüfung | Ergebnis | Status |
+| --- | --- | --- |
+| Prüfprofil `eduksx-modul` im my-github-blueprint | vorhanden; «Konformität prüfen» verlangt damit Sitemap und Pflichtseiten | Erledigt 🟢 |
+| `eduksx:module-init` | legt 7 Dateien und 4 Skripte an, zweiter Lauf ändert nichts | Erledigt 🟢 |
+| Konformitätstest direkt danach | **6 von 10 Prüfungen scheitern**: Laravel und Vorlage passen noch nicht ohne Handarbeit zusammen (Liste unten) | Erledigt 🟢 |
+| Konformitätstest nach den Ergänzungen | grün, 2 Prüfungen übersprungen, weil der Core ohne Angabe vom DB-Standard 1.2.1 ausgeht; PHPStan Stufe 8 und Pint ohne Befund | Erledigt 🟢 |
+| Steckbrief gegen `spec/v1/module-manifest.schema.json` | gültig | Erledigt 🟢 |
+| Dauerhafter Lauf in der CI (M5) | fehlt; Folge-Issue im my-github-blueprint | Offen |
+
+Was von Hand nötig war und der Befehl künftig anlegen oder nennen soll (Folge-Issue in EduKSX-Core): `Problem::register()` in
+`bootstrap/app.php`, `UseEduksxFormat` am Kanal `stack`, `StrictSchema::harden('users')`, Datenklassen der Tabelle `users`,
+`classification` samt Standards im Steckbrief, erste Rechte und Rollen mit `eduksx:rollen-rechte`.
 
 ### 4.5 Sitemap
 
@@ -205,12 +222,13 @@ mit Lizenz (W9) und Fehler melden (W13). Die gemeinsamen Regeln gelten auch hier
 | Issue | Inhalt | Status |
 |---|---|---|
 | #28 | Dieses Konzept und die Datenschutz-Vorlagen | `_3 Beta-Test` |
-| #37 (0.3.0) | Profil `eduksx-modul` im my-github-blueprint und Probe-Modul (M1, M5) | `triage` |
-| (folgt, EduKSX-Core) | Befehl `eduksx:module-init` (4.2) | mit dem ersten neuen Modul |
+| #37 (0.3.0) | Profil `eduksx-modul` im my-github-blueprint und Probe-Modul (M1, M5) | Probe von Hand bestanden (§4.4a), Lauf in der CI Offen |
+| EduKSX-Core #63 | Befehl `eduksx:module-init` (4.2) | gebaut |
 | #294 | Pflichtseiten eines Moduls (§4.7, MV8) | `_2 in Arbeit` |
 
 ## 6. Verlauf
 
+- 28.12.2026: Probe-Modul von Hand erzeugt, Lücken des Befehls festgehalten (§4.4a, #37).
 - 20.12.2026: MV8-O1 entschieden: Testoberflächen verkürzt mit fünf Links (#294).
 - 20.12.2026: §4.7 mit MV8 «Pflichtseiten eines Moduls» (W1–W13), Ort der Links (Fusszeile, vorerst) und Regel zur Datenlizenz (#294).
 - 20.12.2026: §4.6 mit den Pflichtregeln MV1–MV7 aus den Prüfpunkten #132, #133, #136, #138, #139 und den Auslegungen aus #232 (#229).

@@ -23,7 +23,7 @@ Quelle: KONZEPT-IDENT, KONZEPT-PLATTFORM 4.1 und S1–S4, KONZEPT-ANMELDUNG, Rol
 | --- | --- | --- |
 | A1 | OIDC-Anbieter für die Module (Code mit PKCE, vertrauliche Clients, Abmeldung über Back-Channel, kurze Token) | Muss |
 | A2 | Anmeldung über Entra ID und Google (OIDC) | Muss |
-| A3 | Anmeldung über Edulog, Ident ist einmal Dienstleistungsanbieter; Abbildung der Edulog-Attribute, Rollen nur als Vorschlag. Protokoll: SAML 2.0, bevorzugt OIDC, falls Edulog es anbietet (I13, bei der Geschäftsstelle zu klären) | Muss, Anschluss noch nicht gestellt |
+| A3 | Anmeldung über Edulog, Ident ist einmal Dienstleistungsanbieter; Abbildung der Edulog-Attribute, Rollen nur als Vorschlag. Protokoll: SAML 2.0, bevorzugt OIDC; Edulog bietet es an (I13, Stand 28.12.2026) | Muss, Anschluss noch nicht gestellt |
 | A4 | Zweiter Faktor zentral, `acr` für privilegierte Rollen; Passkeys | Muss |
 | A5 | Eine Instanz für alle Kunden, Kunde = Organisation | Muss |
 | A6 | Claims `eduksx_orgs` und `eduksx_roles` nach `spec/v2` (ein Token gilt für eine Organisation und ein Modul); Sperren wirken sofort, Rechteänderungen innert 5 Minuten | Muss |
@@ -128,7 +128,7 @@ Damit Weg A tragbar bleibt:
 | Z1 | Erste Stufe ohne Ident: Anmeldung über Entra ID direkt im Core (#162 im Core); Module bleiben ohne Ident lauffähig (A13) (EduKSX-Core #162) | Offen |
 | Z2 | Brücke so bauen, dass ihr Ausfall die Anmeldung nicht blockiert (zwei Instanzen oder Zwischenspeicher der Claims) (EduKSX-Ident #62). Entscheid 18.12.2026: zwei Instanzen ohne Zwischenspeicher, siehe [VERGLEICH-BRUECKE-AUSFALL-2026-12.md](VERGLEICH-BRUECKE-AUSFALL-2026-12.md) | In Arbeit |
 | Z3 | Zitadel in MarKusSX-Operation aufnehmen: Sicherung mit Wiederherstellung auf einen Zeitpunkt, Update-Ablauf, Überwachung (MarKusSX-Operation #186) | Offen |
-| Z4 | Bei der Geschäftsstelle Edulog klären, ob OIDC möglich ist (I13); sonst Lösung für das SAML-Zertifikat (#207) | Offen |
+| Z4 | Bei der Geschäftsstelle Edulog klären, ob OIDC möglich ist (I13); sonst Lösung für das SAML-Zertifikat (#207). Stand 28.12.2026: Edulog bietet OIDC an (Leitfaden SP 1.5, KONZEPT-IDENT I13) | Im Test |
 | Z5 | Noch nicht geprüfte Teile nachholen: Entra ID, Google, Admin-MFA, Passkeys, `acr` (EduKSX-Ident #63) | Offen |
 | Z6 | Erneut beurteilen, sobald der echte Edulog-Anschluss steht oder Z2 bis Z4 scheitern; dann ist Weg C die Alternative | Offen |
 

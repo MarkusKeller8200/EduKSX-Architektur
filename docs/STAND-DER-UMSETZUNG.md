@@ -34,7 +34,7 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 | S1 Anmeldung (OIDC) | Ident liefert die Claims `eduksx_orgs` und `eduksx_roles`; OIDC-Client und JWT-Prüfung im Core fehlen | In Arbeit |
 | S2 Dienst-Token | Servicekonten mit modul-eigenen Tokens veröffentlicht (Core 0.5.0); Token-Wechsel gemergt (Core #163); JWT über JWKS folgt mit Ident | In Arbeit |
 | S3 Konten in isolierte Instanzen | nichts umgesetzt; [Plan](PLAN-S3-S6-S7-2026-12.md) §1: Anlage beim ersten Login, SCIM zurückgestellt | Offen |
-| S4 Ereignisse | Empfang, Signatur und CloudEvent veröffentlicht (Core 0.2.0); Absender-Pflicht gemergt (Core #158); Versand aus Ident fehlt | In Arbeit |
+| S4 Ereignisse | Empfang, Signatur und CloudEvent veröffentlicht (Core 0.2.0); Absender-Pflicht gemergt (Core #158); Versand aus Ident gebaut (Stand 28.12.2026) | In Arbeit |
 | S5 Steckbrief, `/health`, `/metrics` | Steckbrief und `/health` veröffentlicht (Core 0.2.0); `/metrics` gemergt (Core #161) | Im Test |
 | S6 Heartbeat und Aufträge | nur Schema in `spec/`; Glossary hat einen eigenen Update-Dienst; [Plan](PLAN-S3-S6-S7-2026-12.md) §2 | Offen |
 | S7 Modulwechsel und Navigation | nichts umgesetzt; [Plan](PLAN-S3-S6-S7-2026-12.md) §3 | Offen |
@@ -49,7 +49,7 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 | Konzept | Stand | Status |
 | --- | --- | --- |
 | [Core](KONZEPT-CORE.md) | veröffentlicht bis 0.8.0 (HTTP-Basis, Listen, Historie, E-Mail-Versand, Servicekonten, Protokolle). Offen ist der Teil nach dem PoC: OIDC-Client, JWT-Prüfung, Standardtabellen | In Arbeit |
-| [Ident](KONZEPT-IDENT.md) | **Aktives Vorhaben, wird hochgezogen** (Entscheid 17.12.2026). Brücke 0.1.0 veröffentlicht (Organisationen, Konten, Claims, Aktionen für Zitadel). PoC #36: P2–P5, P7–P9 bestanden bzw. festgehalten; offen Admin-MFA (P1), echter Edulog-Anschluss (P10). Zitadel bleibt, mit Auflagen Z1–Z6 ([Vergleich](VERGLEICH-IDENT-2026-12.md), Entscheid 17.12.2026) | In Arbeit |
+| [Ident](KONZEPT-IDENT.md) | **Aktives Vorhaben, wird hochgezogen** (Entscheid 17.12.2026). Brücke 0.1.0 veröffentlicht (Organisationen, Konten, Claims, Aktionen für Zitadel). PoC #36: P2–P5, P7–P9 bestanden bzw. festgehalten; Admin-MFA (P1) auf test erzwungen; offen echter Edulog-Anschluss (P10). Zitadel bleibt, mit Auflagen Z1–Z6 ([Vergleich](VERGLEICH-IDENT-2026-12.md), Entscheid 17.12.2026) | In Arbeit |
 | [Anmeldung](KONZEPT-ANMELDUNG.md) | Stufe 1 im Core veröffentlicht (TOTP, Wiederherstellungscodes, Passwortregeln, Sitzung: 0.4.0; Step-up: 0.5.0). Glossary und Registry melden noch selbst an; Umstellung auf Ident offen | In Arbeit |
 | [Rollen](KONZEPT-ROLLEN.md) | Massgebend ist das Rollenkonzept im Core (`docs/KONZEPT-ROLLEN.md` dort, Version 1.6, #195). Umgesetzt ist das alte Modell (Core 0.4.0); vom neuen Konzept noch kein Code (Etappe 2a: Core #148) | Offen |
 | [Protokollierung](KONZEPT-PROTOKOLLIERUNG.md) | Core: JSON-Protokolle, Maskierung, `traceparent`, befristetes Debug (0.3.0), Sicherheits- und Mail-Protokoll. Ablage der Protokolle im Betrieb: siehe Operation | 🟢 Erledigt |
@@ -59,10 +59,10 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 | [Design](KONZEPT-DESIGN.md) | `@eduksx/ui` 0.13.0 in Registry und Glossary. axe-core läuft im Endtest (QZ5) | In Arbeit |
 | [Stack](KONZEPT-STACK.md) | Core, Ident, Registry und Glossary auf PHP 8.5 und Laravel 13 (ST2). Connectors: Python ab 3.12 (Ausnahmeregister API D8). Node 26 und PostgreSQL 18 je Modul hier nicht geprüft (#83) | In Arbeit |
 | [Qualität](KONZEPT-QUALITAET.md) | `composer ci:check` in Core, Ident, Registry und Glossary (PHPStan Stufe 8, Abdeckung 80 %). Prüfstufen QZ5 beschlossen (#193); Endtest im Browser je Modul und Messung im Betrieb offen | In Arbeit |
-| [Modulvorlage](KONZEPT-MODULVORLAGE.md) | Grundgerüst als Befehl `eduksx:module-init` im Core. Blueprint in den Repos unterschiedlich weit; Probe-Modul offen (#37) | In Arbeit |
+| [Modulvorlage](KONZEPT-MODULVORLAGE.md) | Grundgerüst als Befehl `eduksx:module-init` im Core. Blueprint in den Repos unterschiedlich weit; Probe-Modul von Hand bestanden, Lauf in der CI offen (#37) | In Arbeit |
 | [Leitstand](KONZEPT-LEITSTAND.md) | kein Modul `ops`; die Lagekarte in Operation deckt den Zustand der Server ab | Offen |
-| [Selbst-Hosting](KONZEPT-SELBSTHOSTING.md) | Glossary bringt einen eigenen Update-Dienst mit Rücksprung und Sicherung ausser Haus mit; das Verteilpaket EduKSX-Suite ist leer (#51) | Offen |
-| [Plugins](KONZEPT-PLUGINS.md) | kein gemeinsamer Baustein umgesetzt | Offen |
+| [Selbst-Hosting](KONZEPT-SELBSTHOSTING.md) | Glossary bringt einen eigenen Update-Dienst mit Rücksprung und Sicherung ausser Haus mit; EduKSX-Suite: Installer, Update-Dienst und VM-Vorlage gebaut, Probe in der CI grün; Laienprobe und Update zwischen echten Versionen offen (#51) | In Arbeit |
+| [Plugins](KONZEPT-PLUGINS.md) | Glossary: Steckbrief mit `ui` und Web-Komponenten gebaut; einheitliche Suche (P10), Kacheln und gemeinsame Suche im Intranet offen | In Arbeit |
 | [Notfall](KONZEPT-NOTFALL.md) | Operation: Notfall-Export der Geheimnisse; Notfallübung geplant (Operation #85). Löschregister mit eigener Ablage nicht umgesetzt | In Arbeit |
 
 ## 4. Pflege

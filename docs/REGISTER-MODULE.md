@@ -1,6 +1,6 @@
 # Modulregister der EduKSX-Plattform
 
-Stand: 27.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
+Stand: 28.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
 
 Einzige Quelle für die **Modulschlüssel**. DB-Standard (E1) und API-Standard (G2) verweisen hierher. Änderungen nur per
 Pull Request.
@@ -35,7 +35,7 @@ zuletzt veröffentlichte Version, Stand 17.12.2026 (#185); was davon umgesetzt i
 | `intranet` | Intranet einer Schule | EduKSX-Intranet | sek-intranet | isoliert | aktiv |
 | `timetable` | Stundenplan | EduKSX-Timetable | – | isoliert | geplant |
 | `connect` | Stammdaten und Sync mit Fremdsystemen (M365, ASM, Escola, CMI, LMVZ …) | EduKSX-Connect | EduKSX-Connect | offen | aktiv (Repo angelegt 16.11.2026; #43) |
-| `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | EduKSX-Licence | – | offen | geplant (#43: eigenständig oder Teil von `connect`) |
+| `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | EduKSX-Licence | – | offen | geplant; eigenständig (BESCHLOSSEN 28.12.2026 (Kachel), #43, KONZEPT-CONNECT K6) |
 | `portal` | Self-Service-Portal für Eltern, Ärztinnen, Zahnärzte und alle Externen der Schule | EduKSX-Portal | – | offen | geplant |
 | `shop` | interner Shop für Mitarbeitende und Lehrpersonen (Hard- und Software, Klassenbestellungen) | EduKSX-Shop | EduKSX-Shop | offen | aktiv (Repo angelegt 16.11.2026) |
 | `sign` | Oberfläche für Unterschriften; Anbieter (z. B. Deepsign) nur über EduKSX-Connectors (#134) | EduKSX-Sign | EduKSX-Sign | offen | aktiv (Repo angelegt; #421) |
@@ -55,16 +55,16 @@ Lehrpersonen selbst; Einordnung in [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md) 
 wurde `healthcare`, weil jedes Modul unter `/health` seinen Zustand meldet (Plattform S5) und beides in Protokollen und
 Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.
 
-**Vorgemerkt, Schlüssel noch nicht vergeben (#421):**
+**Schlüssel vergeben, Modul noch nicht angelegt (#421, #471):**
 
-| Vorschlag für den Schlüssel | Modul | Grundlage | Status |
+| Schlüssel | Modul | Grundlage | Status |
 | --- | --- | --- | --- |
-| `organization` | EduKSX-Organization: Funktionendiagramm, Organigramm und Stellenbeschreibungen einer Schule. Bis dahin führt `flow` das Funktionendiagramm | EduKSX-Flow E15 vom 24.11.2026 | Offen: Name und Schlüssel ZU PRÜFEN. Ein Schlüssel ändert sich nie mehr, und `organization` heisst in Claims und Geltungsbereichen schon die Schule selbst |
+| `orgchart` | EduKSX-Orgchart: Funktionendiagramm, Organigramm und Stellenbeschreibungen einer Schule. Bis dahin führt `flow` das Funktionendiagramm | EduKSX-Flow E15 vom 24.11.2026 | BESCHLOSSEN 28.12.2026 (Kachel), #471. Nicht `organization`: So heisst in Claims, Geltungsbereichen und Fremdschlüsseln schon die Schule, und die Kopfzeile `EduKSX-Organization` (API-Standard C1) trüge denselben Namen wie das Modul. Ein Schlüssel ändert sich nie mehr |
 
 **`staffing` mit eigenem Repo (Entscheid vom 24.12.2026, EduKSX-Planner PL3; #421):** Zuerst sollte `staffing` im Repo
 EduKSX-Planner liegen. Der spätere Entscheid vom gleichen Tag gibt ihm ein eigenes; #421 nennt noch den ersten Stand.
 
-**Kein Modul:** Repo **EduKSX-Suite** (angelegt 13.11.2026, leer) ist das Verteilpaket für das Selbst-Hosting (Installer, Update-Dienst,
+**Kein Modul:** Repo **EduKSX-Suite** (angelegt 13.11.2026) ist das Verteilpaket für das Selbst-Hosting (Installer, Update-Dienst,
 VM-Vorlage; [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md)) und erhält keinen Modulschlüssel. Ebenso ohne Schlüssel
 (22.11.2026, Gesamtprüfung W13): **EduKSX-Connectors** (Sammlung der Anbindungen an Fremd-APIs, Grundlage für `connect`;
 öffentlicher Service unter `connectors.eduksx.ch` geplant, #419)

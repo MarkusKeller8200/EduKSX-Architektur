@@ -125,17 +125,29 @@ der VM.
   und Rücksprung; Wiederherstellung aus der Sicherung.
 - Probe mit einer Person ohne Docker-Kenntnisse (Testliste #40).
 
+**Stand am 28.12.2026 (#51),** aus dem Workflow `probe` von EduKSX-Suite, letzter Lauf vom 24.12.2026 grün:
+
+| Probe | Ergebnis | Status |
+|---|---|---|
+| Installation auf frischem Server in unter 15 Minuten | Paket mit Glossary und Registry installiert und durchgespielt in rund 1,5 Minuten (Server von GitHub, schnelle Leitung) | Erledigt 🟢 |
+| Update mit Rücksprung, Sicherung und Wiederherstellung | grün mit Attrappen, mit SQLite und PostgreSQL; zwischen zwei echten Versionen erst nach dem ersten Release möglich | In Arbeit |
+| VM-Vorlage | OVA, VHDX und qcow2 entstehen in der CI; Import in VMware, Hyper-V und Proxmox nicht geprüft | Offen |
+| Anleitung mit einer Person ohne Docker-Kenntnisse | nicht durchgeführt | Offen |
+
+Die offenen Proben brauchen Geräte und Personen ausserhalb der CI; sie laufen in EduKSX-Suite weiter (dort #4, #6 und #8).
+
 ## 5. Issues
 
 | Issue | Inhalt | Status |
 |---|---|---|
 | #40 | Dieses Konzept | abgenommen 13.11.2026 |
 | #48 | Leitstand, Update-Ringe, Heartbeat | abgenommen 13.11.2026 |
-| #51 | Repo EduKSX-Suite anlegen (Projektverantwortliche:r), Installer, Update-Dienst, VM-Vorlage; Proben | `triage`, Meilenstein «Anpassungen aus der Umsetzung» |
+| #51 | Repo EduKSX-Suite anlegen (Projektverantwortliche:r), Installer, Update-Dienst, VM-Vorlage; Proben | gebaut in EduKSX-Suite; Stand der Proben §4.5 |
 | (folgt, EduKSX-Core) | lokale Anmeldung mit zweitem Faktor, OIDC Entra/Google | mit dem ersten Modul, das selbst gehostet wird |
 
 ## 6. Verlauf
 
+- 28.12.2026: Stand der Proben aus EduKSX-Suite nachgeführt (§4.5, #51).
 - 18.12.2026: Einzelsnapshots über den Baustein «Datensicherung» des Core (§4.3a, #246).
 - 13.11.2026: Konzeptabschluss – alle Entscheide ausser den vom PoC abhängigen beschlossen; eingefroren mit 0.3.0.
 - 13.11.2026: Konzept angelegt; SH-E1–SH-E8 im Chat beschlossen.

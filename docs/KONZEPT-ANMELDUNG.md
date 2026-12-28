@@ -524,9 +524,29 @@ bestätigen; bis dahin gilt für diesen Anbieter AB7.
 | AN16 | Verknüpfung je Konto und Aussteller | Höchstens eine Identität je Konto und Aussteller, von der Datenbank erzwungen; Wechsel nur über Lösen und neu Verknüpfen; bestehende mehrfache Verknüpfungen löst nie das Modul von sich aus auf (§4a, VK1–VK12) | BESCHLOSSEN 23.12.2026 (Kachel, #336) |
 | AN17 | Organisation einer Anmeldung über Ident | Ident bestimmt die Organisation, der Wunsch des Moduls ist nur eine Auswahl. Eine Installation je Organisation: eigene Anwendung je Organisation und Modul. Nie ein Token ohne Rollen und nie raten; Wechsel nur über neue Anmeldung (§4b, OA1–OA9) | BESCHLOSSEN 23.12.2026 (Kachel, #335); OA3 entschieden am 23.12.2026 (Kachel, #335): Wahl in Ident; Inhalt von `eduksx_orgs` (OA7) ZU PRÜFEN |
 | AN18 | Abmelden beim Anbieter ohne Rückfrage | Das Modul darf das letzte ID-Token der Sitzung verschlüsselt aufbewahren, nur als Hinweis beim Abmelden, nie in einer Adresse, gelöscht mit dem Ende der Sitzung (§4c, AB1–AB11) | BESCHLOSSEN 23.12.2026 (Kachel, #340); AB5 und AB9 um den Weg von Server zu Server ergänzt (Kachel zum Nachtrag, #340); Erprobung und Sicherung (AB10) ZU PRÜFEN |
-| AN19 | Gerätesitzung in EduKSX-Time | Ausnahme zu AN5 nur für `time`: eine lange, je Gerät widerrufbare Sitzung mit kleinstem Recht (stempeln, heutiger Tag). Sie endet 90 Tage nach der letzten Benutzung; höchstens 5 Geräte je Person. Wird das Konto gesperrt, endet sie wie jede Sitzung. Verlauf, Anträge und Verwaltung verlangen eine normale Anmeldung nach AN5. Kein anderes Modul übernimmt sie ohne eigenen Entscheid | BESCHLOSSEN 24.12.2026 (Kachel, EduKSX-Time TI4; nachgeführt mit #421); Im Test (EduKSX-Time). Datenschutzprüfung vor dem Echtbetrieb und eine absolute Höchstdauer (empfohlen: 12 Monate, danach neu anmelden) **ZU PRÜFEN** (#22) |
+| AN19 | Gerätesitzung in EduKSX-Time | Ausnahme zu AN5 nur für `time`: eine lange, je Gerät widerrufbare Sitzung mit kleinstem Recht (stempeln, heutiger Tag). Sie endet 90 Tage nach der letzten Benutzung, spätestens nach der Höchstdauer; höchstens 5 Geräte je Person. Wird das Konto gesperrt, endet sie wie jede Sitzung. Verlauf, Anträge und Verwaltung verlangen eine normale Anmeldung nach AN5. Kein anderes Modul übernimmt sie ohne eigenen Entscheid | BESCHLOSSEN 24.12.2026 (Kachel, EduKSX-Time TI4; nachgeführt mit #421); Im Test (EduKSX-Time). Absolute Höchstdauer **12 Monate** ab der Anmeldung, danach neu anmelden (BESCHLOSSEN 28.12.2026, Kachel, EduKSX-Time #32). Datenschutzprüfung vor dem Echtbetrieb **ZU PRÜFEN** (#22) |
 | AN20 | Rang der Konten beim Sperren und Zurücksetzen | Rang statt Vergleich aller Rechte, geschützte Konten nur zu zweit und mit Code, zweite Person aus der Kontoverwaltung (§3c ZF8 bis ZF10) | BESCHLOSSEN 28.12.2026 (Kachel, #459) |
 | AN21 | Passkey-Pflicht im Übertritt ohne Zugehörigkeit | Die Pflicht der aufnehmenden Schule gilt (§3d PP17) | BESCHLOSSEN 28.12.2026 (Kachel, #440) |
+
+### 6a. Abweichungen in EduKSX-Time (#474)
+
+Stand der Umsetzung aus EduKSX-Time, KONZEPT-TIME Kapitel 6. Keine Abweichung bleibt auf Dauer: Jede fällt mit EduKSX-Time 0.2.0 weg,
+in jedem Fall **vor dem Echtbetrieb**. Ausnahmen ohne Mailserver sind ZF4, ZF5 und ZF7; sie brauchen vor dem Echtbetrieb einen eigenen Entscheid.
+Bis dahin arbeitet das Modul nur mit erfundenen Daten.
+
+| Regel | Heute in EduKSX-Time | Bleibt oder fällt weg | Verbindlichkeit | Status |
+| --- | --- | --- | --- | --- |
+| PP1, PP2, PP10 | Passkey freiwillig, Passwort mit zweitem Faktor bleibt | fällt weg in 0.2.0 (EduKSX-Time #30). Umfang und Fristen nach PP1 und PP10 wie in jedem Modul: 30 Tage, privilegierte Konten 7 Tage | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| PP7 | keine befristeten Ausnahmen | fällt weg in 0.2.0, zusammen mit der Pflicht; ohne PP7 wird die Pflicht nicht eingeschaltet | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| NK1 bis NK6 | keine Notfallkonten | fällt weg in 0.2.0 mit `eduksx/core` 0.13.0 | BESCHLOSSEN 28.12.2026 (Kachel, EduKSX-Time #30) | Offen |
+| ZF4, ZF7 | keine Mail, nur Protokoll und Hinweis | fällt weg in 0.2.0 über den Mailserver der Schule; ohne diese Einstellung bleibt der Hinweis in der Anwendung | BESCHLOSSEN 28.12.2026 (Kachel, EduKSX-Time #30) | Offen |
+| PP3 | Wiederherstellungscode meldet zusammen mit dem Passwort an | fällt weg in 0.2.0: Der Code führt nur noch zum Einrichten eines neuen Passkeys und gilt nur zusammen mit einem einmaligen Link an die bisherige Adresse | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| PP6 | Administration nur auf dem Server zurücksetzen, sonst Sperre von 24 Stunden | fällt weg in 0.2.0: zweite Person nach PP6 und ZF10; der Befehl auf dem Server bleibt als letzter Weg und braucht zwei Personen des Betriebs (ZF10) | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| ZF5 | Die Administration übergibt den Link persönlich; er wirkt nur mit dem Passwort | fällt weg, sobald der Mailserver eingerichtet ist: Link an die bisherige Adresse. Ohne Mailserver bleibt die persönliche Übergabe als Ausnahme für nicht privilegierte Konten, Überprüfung am 31.12.2027; privilegierte Konten werden dann nur mit dem Befehl auf dem Server nach PP6 zurückgesetzt | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+
+Zur Kenntnis, ohne Folge für dieses Konzept (Kacheln vom 24.12.2026): TI5 Stempeln mit einfachem NFC-Tag ohne Kennung, der keine Anwesenheit
+beweist; TI6 nur Saldovortrag und Ferienguthaben aus der bisherigen Zeiterfassung; TI7 vorgesetzte Person mit Beginn und Ende,
+gepflegt von der Schulverwaltung.
 
 ## 7. Quellen
 
@@ -536,6 +556,7 @@ bestätigen; bis dahin gilt für diesen Anbieter AB7.
 
 ## 8. Verlauf
 
+- 28.12.2026: AN19 mit Höchstdauer von 12 Monaten (Kachel, EduKSX-Time #32); §6a Abweichungen in EduKSX-Time (#474).
 - 27.12.2026: Vorschläge zu Version 0.8.0: ZF8 bis ZF10 und AN20 (#459), PP17 und AN21 (#440), Nachträge zu PP1, PP10 und PM4 (#320), PM7 (#317) und VK4 (#449, #349). Status von ZF1 bis ZF7, PP1 bis PP15 und PL1 bis PL13 nachgeführt (#320). AN19 aus dem Entscheid vom 24.12.2026 eingetragen (#421).
 - 28.12.2026: ZF2 (Präzisierung), ZF8 bis ZF10, der Nachtrag zu PP6 und AN20 beschlossen (Kachel, #459).
 - 28.12.2026: PP17 und AN21 (#440), Nachträge zu PP1, PP10 und PM4 (#320), PM7 (#317) und VK4 (#449, #349) beschlossen (Kachel).

@@ -50,7 +50,7 @@ Behördenmitglied.
 zugelassen sind. Beispiel: Time erhält Mitarbeitende und Lehrpersonen, aber keine Schülerinnen, Schüler oder Eltern. Die
 Zulassung begrenzt, welche Daten ein Modul bekommt; sie gibt **niemandem Zugang und keine Rechte** (Rollen: §3, Minderjährige: §7).
 
-OFFEN (mit #43, #126): wo die Zulassung gepflegt wird (Steckbrief des Moduls oder Katalog in `connect`) und ob
+OFFEN (mit dem Bau von `connect`, KONZEPT-CONNECT §7; #126): wo die Zulassung gepflegt wird (Steckbrief des Moduls oder Katalog in `connect`) und ob
 Schulleitung, Verwaltung, Lehrpersonen und IT zusätzlich als `employee` geführt werden.
 
 ## 3. Standardrollen (ABGELÖST, RO1)
@@ -755,7 +755,8 @@ Zweck der Bearbeitung ist allein, der Schule die Vergabe in Ident vorzubereiten.
 **Was sich an früheren Festlegungen ändert:** MX6 nannte als Zweck des Ruhens allein den
 Rückweg; neu dient eine ruhende Zuweisung befristet auch als Grundlage eines Vorschlags (UE5). RO10 und das
 Core-Konzept (E83) kennen Vorschläge ohne Geltungsbereich; hier trägt der Vorschlag den bisherigen Geltungsbereich als
-Obergrenze (UE4). MX6 und MX17 sind nachgeführt; das Core-Konzept (E83, F33) wird im Core nachgeführt.
+Obergrenze (UE4). Damit ist auch das Austauschformat aus #236 erledigt: Das Schema `spec/v2/access-proposals-request` ersetzt es, eine Datei
+gibt es bewusst nicht (UE3), und eine Adresse statt einer stabilen Referenz weist es ab. MX6 und MX17 sind nachgeführt; das Core-Konzept (E83, F33) wird im Core nachgeführt.
 
 | Nr. | Thema | Regel | Status |
 | --- | --- | --- | --- |

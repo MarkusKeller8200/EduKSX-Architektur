@@ -35,6 +35,18 @@ Enum person_group {
   board_member
 }
 
+Enum external_object_type {
+  person
+  class
+  school_building
+}
+
+Enum external_identifier_status {
+  proposed
+  confirmed
+  ended
+}
+
 Enum entry_source {
   delivered
   own
@@ -129,7 +141,7 @@ Enum custom_field_type {
 
 Table contacts {
   id uuid [pk, note: 'Datenklasse: personenbezogen. UUID v7']
-  platform_id uuid [unique, note: 'Datenklasse: personenbezogen. ID aus Ident, leer erlaubt (E3)']
+  platform_id uuid [unique, note: 'Datenklasse: personenbezogen. Vergibt das Modul, das die Person zuerst erfasst, nie Ident (E3, KONZEPT-CONNECT K4); leer erlaubt']
   contact_type contact_type [not null, note: 'Datenklasse: personenbezogen']
   status contact_status [not null, note: 'Datenklasse: personenbezogen']
   delete_on date [note: 'Datenklasse: personenbezogen. Löschfrist']
@@ -215,13 +227,18 @@ Table relationships {
 
 Table external_identifiers {
   id uuid [pk, note: 'Datenklasse: personenbezogen']
-  contact_id uuid [not null, ref: > contacts.id, note: 'Datenklasse: personenbezogen']
+  organization_id uuid [not null, note: 'Datenklasse: personenbezogen. Mandant (DB B1)']
+  object_type external_object_type [not null, note: 'Datenklasse: personenbezogen']
+  object_id uuid [not null, note: 'Datenklasse: personenbezogen. Person, Klasse oder Schulhaus je object_type, ohne Fremdschlüssel']
   source_system_id uuid [not null, ref: > source_systems.id, note: 'Datenklasse: personenbezogen']
-  external_key text [not null, note: 'Datenklasse: personenbezogen. Nummer im Fremdsystem']
+  external_key text [not null, note: 'Datenklasse: personenbezogen. Nummer im Fremdsystem, nie die AHV-Nummer']
+  status external_identifier_status [not null, note: 'Datenklasse: personenbezogen. Nur confirmed wird abgeglichen']
+  last_synced_at timestamptz [note: 'Datenklasse: personenbezogen']
+  ended_at timestamptz [note: 'Datenklasse: personenbezogen. Danach Löschung nach fester Frist (ZU PRÜFEN)']
   indexes {
-    (source_system_id, external_key) [unique]
+    (organization_id, source_system_id, object_type, external_key) [unique]
   }
-  Note: 'Bereich: connect: Kontakte. Datenart: Stammdaten.'
+  Note: 'Bereich: connect: Kontakte. Datenart: Stammdaten. KONZEPT-CONNECT K5.'
 }
 
 Table contact_restrictions {
@@ -341,14 +358,6 @@ Table contact_consents {
   consent_type consent_type [not null, note: 'Datenklasse: personenbezogen']
   is_granted boolean [not null, note: 'Datenklasse: personenbezogen']
   valid_from date [note: 'Datenklasse: personenbezogen']
-  Note: 'Bereich: connect: Stammdaten der Person. Datenart: Betriebsdaten.'
-}
-
-Table contact_notes {
-  id uuid [pk, note: 'Datenklasse: personenbezogen']
-  contact_id uuid [not null, ref: > contacts.id, note: 'Datenklasse: personenbezogen']
-  contact_person_group_id uuid [ref: > contact_person_groups.id, note: 'Datenklasse: personenbezogen. optional']
-  note text [not null, note: 'Datenklasse: personenbezogen, erhöhter Schutz. Freitext; Risiko für heikle Inhalte']
   Note: 'Bereich: connect: Stammdaten der Person. Datenart: Betriebsdaten.'
 }
 

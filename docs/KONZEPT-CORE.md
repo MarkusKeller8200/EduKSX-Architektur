@@ -88,7 +88,7 @@ Core 0.1.0 ist veröffentlicht (Repo EduKSX-Core). Weiter ohne auf Ident zu wart
 | | Historie `data_changes` mit Datenklassen (heute im Glossary `app/Data/DataChanges.php`, `DataClasses.php`) | Glossary | DB A7, B2 |
 | | Schemas aus `spec/` unverändert ausliefern; Konformitätstest prüft den Steckbrief | alle Module | C11 |
 | **0.3** (nach PoC #36) | OIDC-Client und Abmelden, JWT-/Scope-Prüfung (S2), Standardtabellen (C7) | Glossary #185, #186, #188 | S1, S2, Ident |
-| später | RLS-Helfer (nach #34), DPoP-Prüfung (nach #35) | zentrale Module | DB-E5, API C1 |
+| später | RLS-Baustein (beschlossen am 28.12.2026, #34, Muster in `poc/rls/`), DPoP-Prüfung (sobald Ident DPoP anbietet, #35) | zentrale Module | DB-E5, API C1 |
 | nach Freigabe der Issues | Baustein «Datensicherung» nach [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md): Liste, verschlüsselter Dump, Wiederherstellen per Befehl, Download mit zweitem Faktor; je Modul einstellbar (Quelle: Glossary; Auftrag 18.12.2026) | Glossary, Registry | DB B3, C2 |
 | nächste Minor | Baustein «Anmeldung» nach [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md): lokale Konten, TOTP, Passkeys, Notfallkonten, Modusschalter, OIDC für Ident/Entra/Google (Quelle: Glossary) | alle Module | Plattform S1 (geändert 22.11.2026) |
 

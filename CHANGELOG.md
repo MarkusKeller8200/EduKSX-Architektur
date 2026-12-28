@@ -6,6 +6,26 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- `poc/rls/`: Prototyp zu Row-Level Security mit PostgreSQL, PgBouncer und Laravel, mit Messwerten (#34).
+- `spec/v1/search-result`: einheitliche Antwort der Suche für Plugins (SP28, #52).
+- `spec/v1/connector-profile-escola-dossier` 1.1: drei freiwillige Operationen, Fehler `route_missing` und Prüfungen (SP27, #476).
+- KONZEPT-CONNECT §5a bis §5c: Herkunft der UUID, ID-Zuordnung, Abgrenzung zu `licence` und IDA, Übernahme aus `registry` (beschlossen, #43).
+- KONZEPT-ANMELDUNG §6a: Abweichungen in EduKSX-Time und wann sie wegfallen (beschlossen, #474).
+- KONZEPT-IDENT §5.1: kein eigener Testclient, keine DEV-Instanz (beschlossen, #279, #280).
+- KONZEPT-MODULVORLAGE §4.4a: Ergebnis des Probe-Moduls (#37).
+
+### Geändert
+
+- `spec/v2/access-assignment`: Beendete Zuweisungen haben nur noch die verkürzte Form mit Zustand und Enddatum (SP26, #470).
+- KONZEPT-DB-GUIDELINE B1, B5, DB-E5 (Row-Level Security, beschlossen per Kachel, #34) und E4a (Bedingungen von swisstopo, BFS und Unicode CLDR, #231).
+- KONZEPT-API-GUIDELINE C1 und KONZEPT-IDENT I9: DPoP, sobald Ident es anbietet (beschlossen, #35); I13: OpenID Connect mit Edulog (beschlossen, #207). Laufzeit der Tokens überall auf 5 Minuten berichtigt (#195).
+- KONZEPT-ANMELDUNG AN19: Gerätesitzung höchstens 12 Monate (Kachel vom 28.12.2026).
+- Modulregister: Schlüssel `licence` eigenständig (#43), `orgchart` statt `organization` (#471), beide beschlossen; KONZEPT-ROLLEN nachgeführt (#236).
+- Datenmodell `kontakt-kern`: Zuordnung zu Fremdsystemen nach K5, Tabelle für freie Notizen entfernt (#43).
+- Stand nachgeführt: PoC von Ident (KONZEPT-IDENT Kapitel 5, #36) und EduKSX-Suite (KONZEPT-SELBSTHOSTING §4.5, #51).
+
 ## [0.8.0] – 2026-12-28
 
 ### In Kürze
