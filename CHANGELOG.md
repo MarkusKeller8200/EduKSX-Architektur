@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.8.0] – 2026-12-28
+
+### In Kürze
+
+Diese Version beantwortet die offenen Fragen zu Konten und Rechten. Neu ist geregelt, wer ein Konto sperren oder zurücksetzen darf und wann es dafür zwei Personen braucht. Geschützte Angaben wie die AHV-Nummer lassen sich nur einzeln anzeigen, und jede Anzeige wird festgehalten. Klar ist auch, wie der Wechsel zur gemeinsamen Anmeldung «Ident» abläuft und welche Regeln beim Übertritt in eine andere Schule gelten. Es sind Regeln und Beschreibungen; gebaut wird in den einzelnen Modulen.
+
 ### Hinzugefügt
 
 - Offene Entscheide von 0.8.0, beschlossen am 28.12.2026 (Kacheln): KONZEPT-ANMELDUNG ZF8 bis ZF10 (Rang der Konten

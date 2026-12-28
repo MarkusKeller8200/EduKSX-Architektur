@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 28.12.2026 (Nachtrag 82): Release 0.8.0 «Offene Entscheide zu Ident und Rechten». Alle Issues des Meilensteins sind
+> geschlossen; weiter mit 0.9.0 «Entscheide nach Prototypen».
+>
 > Stand 27.12.2026 (Nachtrag 81, ergänzt 28.12.2026): alle 16 Issues von 0.8.0 entworfen und beschlossen. Frühere Entscheide sind nachgeführt; die übrigen Punkte
 > sind am 28.12.2026 per Kachel beschlossen. Offen: Schlüssel für `organization` (#421) und die Umsetzung in den Modulen
 > (Übergabe, Nachtrag 66). Neu dazu, ebenfalls beschlossen: KONZEPT-ROLLEN §8p, Ende der lokalen Plattformrollen beim Anschluss an Ident (#468).
