@@ -6,6 +6,27 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- Offene Entscheide von 0.8.0, beschlossen am 28.12.2026 (Kacheln): KONZEPT-ANMELDUNG ZF8 bis ZF10 (Rang der Konten
+  beim Sperren und Zurücksetzen, #459) und PP17 (Passkey-Pflicht im Übertritt, #440); KONZEPT-ROLLEN §5 GW1 bis GW6 mit
+  KONZEPT-PROTOKOLLIERUNG §3a (geschützte Werte, #461) und §8o SB1 bis SB7 (Befehle auf dem Server, Plattformrollen im
+  Manifest, #319); KONZEPT-IDENT IA14 und IA16 (Verweis im Token, beendete Zuweisungen, #318).
+- `spec/v2/oidc-claims`: freiwilliges Feld `scopes_by_reference` (SP24, #318). `spec/v1/module-manifest`: freiwillige Felder
+  `operator_role` und `grant_ability` (SP25, #319).
+- Modulregister und Modulübersicht: `ai` neu, eigene Repos für `staffing` und `sign`, `organization` vorgemerkt (#421).
+- KONZEPT-ANMELDUNG AN19 (Gerätesitzung in `time`) und KONZEPT-PLATTFORM 4.2 (Ausnahme für das KI-Gateway in `ai`), beide mit
+  Entscheid vom 24.12.2026 (#421); Standort, Web Push und Karte in `time` (#424).
+
+### Geändert
+
+- Nachträge: KONZEPT-ANMELDUNG PP1, PP10, PM4 (#320), PM7 (#317), VK4 (#449, #349); KONZEPT-ROLLEN MX6 (#349), MX15 und
+  DT8 (#337, #349), DT7 (#405), GR11 (#426); KONZEPT-IDENT SL1, SL3 (#452), UT12 (#440), IA4 (#318), EL1, EL6, ZK2 (#412) und
+  VS12 b: ausserhalb von test immer zwei Betreiberpersonen für die erste Admin-Person (#412).
+- KONZEPT-IDENT §3b: Entscheide vom 23.12.2026 aus dem Bau des Portals nachgeführt (#412); IA15 hält fest, dass der Core ein neues
+  Recht zurückhält (#318).
+- KONZEPT-ANMELDUNG §3c bis §3e: Stand der Umsetzung je Regel (#320).
+
 ## [0.7.0] – 2026-12-27
 
 ### In Kürze

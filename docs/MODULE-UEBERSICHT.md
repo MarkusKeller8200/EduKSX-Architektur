@@ -21,12 +21,13 @@ verweisen direkt dorthin; dieses Repo hält keine Kopien mehr (seit 22.11.2026).
 | | EduKSX-Healthcare | `healthcare` | Gesundheitsangaben, Schularzt, Schulzahnarzt (Icon fehlt noch) | viele, besonders schützenswert | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-licence-color.svg" width="32" alt=""> | EduKSX-Licence | `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | viele | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-timetable-color.svg" width="32" alt=""> | EduKSX-Timetable «Stundenplan» | `timetable` | Planen von Stundenplänen: SuS, LP, Räume und Lektionen | viele | geplant |
-| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-staffing-color.svg" width="32" alt=""> | EduKSX-Staffing «Einsatzplanung» | `staffing` | Planen von Mitarbeitenden und vor allem Lehrpersonen | viele | geplant |
-| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-planner-color.svg" width="32" alt=""> | EduKSX-Planner «Jahresplanung» | `planner` | Jahreskalender und Jahresplanung: Ferien, unterrichtsfreie Tage, Anlässe, Spezialwochen, Organisationsplanung (Icon EduKSX-UI #49) | offen | aktiv (Repo EduKSX-Planner, leer) |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-staffing-color.svg" width="32" alt=""> | EduKSX-Staffing «Einsatzplanung» | `staffing` | Planen von Mitarbeitenden und vor allem Lehrpersonen | viele | aktiv (Repo EduKSX-Staffing) |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-planner-color.svg" width="32" alt=""> | EduKSX-Planner «Jahresplanung» | `planner` | Jahreskalender und Jahresplanung: Ferien, unterrichtsfreie Tage, Anlässe, Spezialwochen, Organisationsplanung (Icon EduKSX-UI #49) | offen | aktiv (Repo EduKSX-Planner) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-flow-color.svg" width="32" alt=""> | EduKSX-Flow | `flow` | fachliche Abläufe: Schritte, Zuständigkeiten und Fristen, die Vorgänge in den anderen Modulen aufrufen | viele | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-time-color.svg" width="32" alt=""> | EduKSX-Time | `time` | Zeiterfassung für Mitarbeitende und Lehrpersonen bzw. Anbindung externer Systeme | viele | aktiv (Repo EduKSX-Time) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-shop-color.svg" width="32" alt=""> | EduKSX-Shop | `shop` | interner Shop für Hard- und Software, Schwerpunkt Klassenbestellungen | mittel | aktiv (Repo EduKSX-Shop) |
-| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-sign-color.svg" width="32" alt=""> | EduKSX-Sign | `sign` | Dokumente unterschreiben; Anbieter wie Deepsign über EduKSX-Connectors | mittel | geplant |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-sign-color.svg" width="32" alt=""> | EduKSX-Sign | `sign` | Dokumente unterschreiben; Anbieter wie Deepsign über EduKSX-Connectors | mittel | aktiv (Repo EduKSX-Sign) |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-ai-color.svg" width="32" alt=""> | EduKSX-AI «Interne KI» | `ai` | Chat, Assistenten und Wissenssammlungen mit Schutzstufen, auf eigenem Server oder bei einem geprüften Schweizer Anbieter | offen | aktiv (Repo EduKSX-AI) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-portal-color.svg" width="32" alt=""> | EduKSX-Portal | `portal` | Self-Service-Portal für Eltern, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und alle Externen | viele | geplant |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-intranet-color.svg" width="32" alt=""> | EduKSX-Intranet | `intranet` | interne Plattform, die Module, Schnittstellen, Wissen und Links zusammenbringt | viele | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-services-color.svg" width="32" alt=""> | EduKSX-Services | `services` | reserviert, noch nicht definiert | – | reserviert |
@@ -53,7 +54,7 @@ Arbeit; `glossary`, `ident` und alle übrigen Module mit Oberfläche offen; `cor
                                     ├─ licence
                                     ├─ timetable
                                     └─ staffing
- Dienste für Mitarbeitende time · shop · sign
+ Dienste für Mitarbeitende time · shop · sign · ai
  Planung und Abläufe       planner ── flow
  Zugänge                   intranet (intern) · portal (extern)
 ```
@@ -155,6 +156,7 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
   - Ferien und unterrichtsfreie Tage (Brückentage, schulfreie Halbtage, Weiterbildungstage der LP)
   - Anlässe und Spezialwochen (Projektwochen, Lager, Sporttage, Elternabende) mit Klassen bzw. Teilnehmenden
   - Organisationsplanung der Schulleitung: Fristen, Sitzungen, Konvente, Zuständigkeiten
+  - Der Jahreskalender aus dem Flow-Prototyp gehört vollständig hierher (Kachel vom 24.12.2026, #421)
   - Hängt die Termine an das Schuljahr aus `connect` und stellt sie über API und Ereignisse bereit – für `timetable`
     (Ausfall, Ersatz) und `flow` (Auslöser, Fristen).
 - **Nicht:** kein eigenes Schuljahr als Stammdaten (→ `connect`), keine Abläufe (→ `flow`), keine Lektionen und
@@ -170,11 +172,16 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
   - Termine: aus `planner` als Auslöser oder Frist (z. B. «4 Wochen vor Schuljahresbeginn»).
 - **Nicht:** keine Formulare für Externe (→ `portal`), keine Signatur (→ `sign`), kein eigener Kalender
   (→ `planner`), keine technische Synchronisation (→ `connect`/EduKSX-Connectors: Daten abgleichen, Zeitplan,
-  Wiederholen). `flow` darf einen Abgleich anstossen, steuert ihn aber nicht.
+  Wiederholen). `flow` darf einen Abgleich anstossen, steuert ihn aber nicht. Das Funktionendiagramm führt `flow` nur, bis
+  es dafür ein eigenes Modul gibt ([Modulregister](REGISTER-MODULE.md), «Vorgemerkt»).
 
 ### time – Zeiterfassung
 - **Macht:** geleistete Arbeitszeit erfassen oder aus externen Systemen übernehmen; Saldi und Auswertungen.
 - **Nicht:** keine Planung (→ `staffing`, `timetable`), keine Lohnabrechnung.
+
+- **Stufen:** zuerst Verwaltung, Betreuung und Assistenzen, später Lehrpersonen mit Jahresarbeitszeit nach
+  Berufsauftrag (Kachel vom 24.12.2026, EduKSX-Time TI3, #421).
+- **Standort:** wertet nur das eigene Gerät aus, freiwillig ([Plattform 4.2](KONZEPT-PLATTFORM.md), #424).
 
 ### shop – interner Shop
 - **Macht:** Mitarbeitende und Lehrpersonen bestellen Hard- und Software, besonders Klassenbestellungen; Freigaben
@@ -186,8 +193,18 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
 - **Macht:** Dokumente zur Unterschrift senden, Status verfolgen, signierte Dokumente zurückgeben. `sign` ist ein
   Oberflächenmodul: Den Anbieter (z. B. Deepsign) spricht es nie direkt an, sondern über EduKSX-Connectors
   (`apis/deepsign`, Entscheid 18.12.2026, #134). Dienst für andere Module (z. B. `codex`, `portal`, `intranet`) über API.
-- **Nicht:** keine eigene Dokumentablage, keine eigene Signatur-Infrastruktur, keine eigene Anbindung an Anbieter, keine Abläufe über die Unterschrift
+- **Persönliche Arbeitsablage** (Kachel vom 24.12.2026, EduKSX-Sign SG3, #421): Dokumente der Person bis zum Abschluss der
+  Unterschrift, mit Abgleich zu OneDrive nur über EduKSX-Connectors (#134). Sie ist kein Archiv und keine Ablage der
+  Organisation.
+- **Nicht:** keine Dokumentablage der Organisation und kein Archiv, keine eigene Signatur-Infrastruktur, keine eigene Anbindung an Anbieter, keine Abläufe über die Unterschrift
   hinaus (→ `flow` ruft `sign` als Schritt auf).
+
+### ai – Interne KI
+- **Macht:** Chat, Assistenten und Wissenssammlungen für Mitarbeitende. Jede Unterhaltung trägt eine von vier
+  Schutzstufen; Anfragen gehen nur an Betriebsorte, die dafür freigegeben sind (Zuordnung der Stufen:
+  [KONZEPT-DATENSCHUTZ-ZH §2](KONZEPT-DATENSCHUTZ-ZH.md)). Codex und Glossary bindet es als Werkzeuge ein.
+- **Nicht:** kein Training eigener Modelle, keine Nutzung durch Lernende ohne eigenes Konzept, keine Fachdaten anderer
+  Module auf Vorrat, keine Entscheide über Personen.
 
 ### portal – Self-Service für Externe
 - **Macht:** Zugang für Eltern, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und weitere Externe: Formulare,
@@ -227,3 +244,5 @@ Web-Komponenten des Moduls; Versionierung der Plugin-Schnittstelle; Freigabe von
   `registry` (#151).
 - 17.12.2026: `registry` als eigenständiges Modul eingeordnet; führt seine Stammdaten selbst (#183).
 - 18.12.2026: `connect` führt die Kontaktdaten, Verweis auf KONZEPT-CONNECT (#126).
+- 27.12.2026: Entscheide vom 24.12.2026 aus den Konzepten der Prototypen nachgeführt (#421): `ai` neu, eigene
+  Repos für `staffing` und `sign`, Arbeitsablage in `sign`, Stufen in `time`, Jahreskalender in `planner`.

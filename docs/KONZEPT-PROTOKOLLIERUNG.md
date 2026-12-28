@@ -1,6 +1,6 @@
 # Konzept: Protokollierung und Fehlersuche (0.4.0, #76)
 
-Stand: 25.11.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide PR1–PR4);
+Stand: 27.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide PR1–PR4);
 Abschnitte mit **EMPFOHLEN** gelten, bis das erste Modul sie umsetzt.
 
 Hebt [API-Standard C7](KONZEPT-API-GUIDELINE.md) auf BESCHLOSSEN und baut ihn aus. Ergänzt Plattform §6 «Betrieb»
@@ -41,7 +41,21 @@ den Protokollen und ohne Debug-Modus in prod.
 
 Fristen gelten im Protokollspeicher des Betriebs und bei Selbst-Hosting in der Instanz. Sie sind **Höchstfristen**
 (BESCHLOSSEN 25.11.2026): Ein Modul darf kürzer aufbewahren, wenn sein Löschkonzept es verlangt (z. B. Glossary:
-Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister.
+Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister. Ausgenommen
+ist der Eintrag nach KONZEPT-ANMELDUNG VK4 (h): Er bleibt mindestens bis zum Ende der Sperre und höchstens 5 Jahre ab dem Lösen (#449;
+**ZU PRÜFEN**, #22). Für die Einsicht in Anzeigen geschützter Werte geht §3a vor.
+
+### 3a. Anzeige geschützter Werte (PR5, BESCHLOSSEN 28.12.2026, Kachel, #461)
+
+Gilt für jede Anzeige eines geschützten Werts nach [KONZEPT-ROLLEN §5](KONZEPT-ROLLEN.md) (GW1 bis GW6).
+
+| Punkt | Regel | Status |
+| --- | --- | --- |
+| Inhalt | Konto, Zeitpunkt, Organisation, Verweis auf den Datensatz, Name des Felds, verwendetes Recht, Ergebnis; bei besonders schützenswerten Feldern der Zweck. Nie der Wert, auch nicht gekürzt oder als Hash, und nicht, ob das Feld leer ist | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung Offen |
+| Menge | ein Eintrag je Anzeige; auch der abgewiesene Versuch. Listen und Exporte folgen DB B11. Weil der Baustein jeden Wert einzeln lädt, ist jede Anzeige eine Anfrage und nennt ihr Feld; das ergänzt B11 | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung Offen |
+| Frist | erhöhter Schutz **12 Monate**; besonders schützenswert **5 Jahre** (DB B9, Core-Konzept E81). Die «1 Jahr» in §3 sind die Grundfrist; für diese Kategorie geht B9 vor. Beide Fristen **ZU PRÜFEN** (#22) | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung Offen |
+| Einsicht | wer an der Schule `access.audit.read` hat, dazu die betroffene Person über die Auskunft. Wer den Wert anzeigen darf, sieht das Protokoll nicht von selbst. Die Kopie im Protokollspeicher des Betriebs (§3) enthält für diese Einträge nur Zeitpunkt, Art und Anzahl, nie Datensatz, Feld oder Zweck. Auch das Zugriffsprotokoll enthält für diese Anfragen nur die Vorlage des Pfads, nie Kennung oder Feld; dasselbe gilt für Anwendungsprotokoll und Traces. Einträge zu besonders schützenswerten Feldern gelten selbst als besonders schützenswert, und ihre Einsicht wird protokolliert. Ob die Auskunft Mitarbeitende mit Namen nennt, ist **ZU PRÜFEN** (#22) | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung Offen |
+| Zweck | Nachweis und Aufklärung von Missbrauch; keine Auswertung von Verhalten oder Leistung der Mitarbeitenden | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung Offen |
 
 ## 4. Stufen (EMPFOHLEN)
 
@@ -111,9 +125,12 @@ Folgeprojekte) für das Repo EduKSX-Core.
 | PR2 | Debug in prod | je Organisation befristet / je Anfrage / gar nicht | je Organisation, höchstens 60 Minuten, nur Super-Admin, protokolliert | BESCHLOSSEN 25.11.2026 |
 | PR3 | Fristen | nach Art / einheitlich 90 Tage / einheitlich 1 Jahr | Anwendung und Jobs 30 Tage, Zugriff 90 Tage, Sicherheit 1 Jahr, Historie nach DB-E15 | BESCHLOSSEN 25.11.2026 |
 | PR4 | Support bei Selbst-Hosting | Protokollpaket / Fernzugriff / beides | Protokollpaket, kein Fernzugriff | BESCHLOSSEN 25.11.2026 |
+| PR5 | Anzeige geschützter Werte | Fristen nach Schutzstufe (B9, E81) / einheitlich 1 Jahr | nach Schutzstufe: 12 Monate bei erhöhtem Schutz, 5 Jahre bei besonders schützenswerten Daten; Inhalt und Einsicht nach §3a | BESCHLOSSEN 28.12.2026 (Kachel, #461) |
 
 ## 12. Verlauf
 
+- 27.12.2026: §3a und PR5 als Vorschlag (#461): Protokoll der Anzeige geschützter Werte.
+- 28.12.2026: §3a und PR5 beschlossen: 1 Jahr, bei besonders schützenswerten Daten 5 Jahre (Kachel, #461).
 - 18.12.2026: Alarm und Protokoll für Download und Wiederherstellen einer Sicherung (§8, #246).
 - 25.11.2026: Fristen als Höchstfristen festgelegt (Abgleich mit MarKusSX-Operation #19).
 - 25.11.2026: Konzept angelegt (#76), PR1–PR4 im Chat entschieden; API C7 auf BESCHLOSSEN.

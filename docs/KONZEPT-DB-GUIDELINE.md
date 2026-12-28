@@ -587,6 +587,10 @@ Tabelle ohne Zweck wird nicht gemergt.
 | Prüfpunkte der Hash-Kette (ausserhalb der Datenbank) | 10 Jahre (enthalten keine Personendaten) |
 | Einzelsnapshots des Bausteins «Datensicherung» (C2) | Datei für den Download bis zum Versand, sonst höchstens 24 Stunden (als Auftrag erstellt: 1 Stunde); Snapshots auf dem Server höchstens 30 Tage; Manifest einer gelöschten Sicherung 1 Jahr (ohne Personendaten). BESCHLOSSEN 18.12.2026 (#246, SI14); die Fachperson prüft die 30 Tage (#22) |
 
+**Einzelner Eintrag mit längerer Frist (BESCHLOSSEN 28.12.2026, Kachel, #449; Offen):** Der Eintrag zum Lösen einer Verknüpfung durch den
+Bestandsabgleich bleibt bis zum Ende der Sperre, höchstens 5 Jahre, auch wenn ein Modul sein Sicherheitsprotokoll kürzer führt
+([KONZEPT-ANMELDUNG §4a VK4](KONZEPT-ANMELDUNG.md)).
+
 Ein Modul darf begründet länger aufbewahren (z. B. Archivpflicht, #78) – mit Eintrag in B9 und im Verzeichnis der
 Bearbeitungen.
 
