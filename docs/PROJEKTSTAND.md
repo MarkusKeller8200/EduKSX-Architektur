@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 28.12.2026 (Nachtrag 83): alle 16 Issues von 0.9.0 entworfen (Übergabe, Nachtrag 68). Prototyp zu Row-Level Security
+> bestanden, Probe-Modul von Hand erzeugt, drei Schemas neu oder geändert. Die Vorschläge warten auf den Entscheid per Kachel.
+>
 > Stand 28.12.2026 (Nachtrag 82): Release 0.8.0 «Offene Entscheide zu Ident und Rechten». Alle Issues des Meilensteins sind
 > geschlossen; weiter mit 0.9.0 «Entscheide nach Prototypen».
 >
@@ -293,12 +296,12 @@
 | DB-Standard                                                          | 1.3 abgenommen (A8 deutsche Beschreibungen, #65)                                                                                                   | 0.1.0            | `docs/KONZEPT-DB-GUIDELINE.md`                     |
 | API-Standard                                                         | 1.2 abgenommen (A8 deutsche Beschreibungen, #65)                                                                                                   | 0.1.0            | `docs/KONZEPT-API-GUIDELINE.md`                    |
 | Modulregister (englische Schlüssel)                                  | abgenommen                                                                                                                                         | 0.1.0            | `docs/REGISTER-MODULE.md`                          |
-| Identity-Provider Zitadel                                            | entschieden, PoC läuft (#36): P2–P4, P6–P9 bestanden, P5 mit Edulog-Ersatz; offen Admin-MFA, echter Edulog-Anschluss, P10                          | 0.1.0            | `docs/KONZEPT-PLATTFORM.md` 4.1, §9.1              |
+| Identity-Provider Zitadel                                            | entschieden, PoC läuft (#36): P2–P4, P6–P9 bestanden, P5 mit Edulog-Ersatz; offen echter Edulog-Anschluss, P10                                     | 0.1.0            | `docs/KONZEPT-PLATTFORM.md` 4.1, §9.1              |
 | Konzept Core (`eduksx/core` 0.1)                                     | abgenommen                                                                                                                                         | 0.2.0            | `docs/KONZEPT-CORE.md`                             |
 | Konzept Ident, PoC-Drehbuch                                          | beschlossen bis auf PoC-Punkte (#36)                                                                                                               | 0.2.0            | `docs/KONZEPT-IDENT.md`                            |
 | Schemas S1, S4, S5, S6                                               | beschlossen, mit Tests                                                                                                                             | 0.2.0            | `spec/README.md`                                   |
-| Modulvorlage, Datenschutz-Vorlagen                                   | beschlossen, Probe-Modul offen (#37)                                                                                                               | 0.2.0            | `docs/KONZEPT-MODULVORLAGE.md`                     |
-| Prüfaufträge RLS, DPoP/mTLS                                          | Empfehlung, Entscheid nach Prototyp/PoC                                                                                                            | 0.2.0            | `docs/PRUEFAUFTRAG-*.md`                           |
+| Modulvorlage, Datenschutz-Vorlagen                                   | beschlossen, Probe-Modul bestanden (#37)                                                                                                           | 0.2.0            | `docs/KONZEPT-MODULVORLAGE.md`                     |
+| Prüfaufträge RLS, DPoP/mTLS                                          | Prototyp und PoC gemacht, Vorschlag liegt vor (#34, #35)                                                                                                            | 0.2.0            | `docs/PRUEFAUFTRAG-*.md`                           |
 | Konzepte Leitstand, Selbst-Hosting, Plugins, Modulübersicht          | beschlossen, eingefroren                                                                                                                           | 0.3.0            | `docs/KONZEPT-*.md`, `docs/MODULE-UEBERSICHT.md`   |
 | Qualitätsziele (#80)                                                 | beschlossen 25.11.2026, Prüfstufen QZ5 17.12.2026 (#193), Messung im Betrieb offen                                                                                                   | unveröffentlicht | `docs/KONZEPT-QUALITAET.md`                        |
 | Protokollierung und Fehlersuche, API C7 (#76)                        | beschlossen 25.11.2026, Core-Bausteine offen (#83)                                                                                                 | unveröffentlicht | `docs/KONZEPT-PROTOKOLLIERUNG.md`                  |
@@ -324,7 +327,7 @@ Was je Konzept umgesetzt ist, steht in [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZ
 - **Umsetzungsplan 17.12.2026** ([UMSETZUNGSPLAN-2026-12.md](UMSETZUNGSPLAN-2026-12.md)): Entscheide von Markus, Reihenfolge, Issues je Repo; Phase 1 umgesetzt, Rest `triage`.
 - **Architekturbewertung 17.12.2026** ([ARCHITEKTURBEWERTUNG-2026-12.md](ARCHITEKTURBEWERTUNG-2026-12.md)): Analyse, noch nicht beurteilt;
   die Vorschläge sind keine Aufträge und werden erst nach Freigabe als Issue je Repository angelegt.
-- Meilenstein «Anpassungen aus der Umsetzung»: #36 PoC, #35 DPoP/mTLS, #34 RLS, #43 connect, #37 Probe-Modul,
+- Meilenstein 0.9.0 (früher «Anpassungen aus der Umsetzung», Stand: Übergabe Nachtrag 68): #36 PoC, #35 DPoP/mTLS, #34 RLS, #43 connect, #37 Probe-Modul,
   #51 Suite (Projektstart 14.11.2026 erledigt, Umsetzung in EduKSX-Suite #2–#8), #52 Plugin-Probe, #22 Datenschutz
 
 ## Technik

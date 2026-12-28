@@ -1,9 +1,33 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **28.12.2026** – Release 0.8.0 «Offene Entscheide zu Ident und Rechten»; nächste Version «0.9.0 – Entscheide nach Prototypen» (Nachtrag 67).
+Stand: **28.12.2026** – 0.9.0 «Entscheide nach Prototypen» entworfen, Entscheide per Kachel offen (Nachtrag 68); letztes Release 0.8.0.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 28.12.2026 (68): 0.9.0, alle 16 Issues entworfen
+
+Auftrag von Projektverantwortliche:r im Chat vom 28.12.2026 («Version 0.9.0 vollständig umsetzen»). Neue Vorschläge tragen «EMPFOHLEN (Vorschlag 28.12.2026)»,
+bis Projektverantwortliche:r sie per Kachel entscheidet. Datenschutzprüfung P4: «unbedenklich mit Auflagen»; die Auflagen 37 bis 47 sind eingearbeitet und noch nicht
+nachgeprüft ([Auflagen](DATENSCHUTZ-AUFLAGEN.md)).
+
+| Issue | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #34 | Prototyp `poc/rls/` bestanden; DB-GUIDELINE B1, B5, DB-E5 | Entscheid; Baustein im Core | In Arbeit |
+| #35 | PRUEFAUFTRAG-DPOP-MTLS §3a, API C1, IDENT I9 | Entscheid | In Arbeit |
+| #36 | IDENT Kapitel 5, Stand des PoC | echter Edulog-Anschluss (Vertrag und Zugang) | In Arbeit |
+| #37 | Probe-Modul von Hand erzeugt (MODULVORLAGE §4.4a) | Lauf in der CI, Lücken des Befehls | In Arbeit |
+| #43 | CONNECT K4 bis K7 | Entscheid | In Arbeit |
+| #51 | Stand der EduKSX-Suite (SELBSTHOSTING §4.5) | VM-Import, Laienprobe, Update zwischen echten Versionen | In Arbeit |
+| #52 | PLUGINS P10, Schema `search-result` (SP28) | Entscheid; Bau und Probe in Glossary und Intranet | In Arbeit |
+| #207 | IDENT I13: OpenID Connect mit Edulog, belegt im Leitfaden | Entscheid; Probe am echten Zugang | In Arbeit |
+| #231 | DB-GUIDELINE E4a, `third-party.json` | Bestätigung | In Arbeit |
+| #236 | KONZEPT-ROLLEN nachgeführt | Bestätigung | In Arbeit |
+| #279, #280 | IDENT §5.1: kein Testclient, keine DEV-Instanz | Entscheid | In Arbeit |
+| #470 | `v2/access-assignment` mit verkürzter Form (SP26) | Entscheid; Umsetzung in Ident | In Arbeit |
+| #471 | Schlüssel `orgchart`, Überprüfung 31.12.2027 | Entscheid | In Arbeit |
+| #474 | ANMELDUNG §6a, AN19 | Entscheid zu PP1, PP3, PP6, PP7, ZF5 | In Arbeit |
+| #476 | Escola-Profil 1.1 (SP27) | Entscheid; Umsetzung in Connectors | In Arbeit |
 
 ## Nachtrag 28.12.2026 (67): Release 0.8.0
 

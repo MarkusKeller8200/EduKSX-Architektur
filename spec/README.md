@@ -17,7 +17,7 @@ für einzelne Module.
 | [v1/event.schema.json](v1/event.schema.json) | S4 | Ereignis als CloudEvents 1.0 (JSON) mit den Arten aus Ident und ihren Daten |
 | [v2/event.schema.json](v2/event.schema.json) | S4 | Wie `v1`, dazu die Art `ident.access.changed`: Meldung über Sperren und Entzüge mit fortlaufender Sicherheitsversion (Rollenkonzept im Core E52, #213), je Organisation oder mit `context: platform` für die Plattform (SP13, #218). Gilt parallel zu `v1` |
 | [v2/access-state.schema.json](v2/access-state.schema.json) | Ident → Core | Antwort von `GET /api/v1/access/state`: Sperr- und Sicherheitsversionsstand einer Organisation für ein Modul, als Änderungen seit einer Version oder vollständig (E52, #213); mit `?context=platform` der Stand der Plattform für ein Modul, ohne Organisation (SP13, #218) |
-| [v2/access-assignment.schema.json](v2/access-assignment.schema.json) | Ident → Core | Antwort von `GET /api/v1/access/assignments/{id}`: vollständige Herkunft einer Zuweisung und aufgelöste Geltungsbereiche, die nie im Token stehen (E53, #213) |
+| [v2/access-assignment.schema.json](v2/access-assignment.schema.json) | Ident → Core | Antwort von `GET /api/v1/access/assignments/{id}`: vollständige Herkunft einer Zuweisung und aufgelöste Geltungsbereiche, die nie im Token stehen (E53, #213); für beendete Zuweisungen nur Zustand und Ende (SP26, #470) |
 | [v2/account-status-request.schema.json](v2/account-status-request.schema.json) | Core → Ident | Inhalt von `POST /api/v1/accounts/status`: Aussteller und bis 500 Paare aus Subjekt und Organisation, mit denen ein Modul den Stand seiner eigenen Konten abfragt ([KONZEPT-BESTANDSABGLEICH.md](../docs/KONZEPT-BESTANDSABGLEICH.md), #258) |
 | [v2/account-status.schema.json](v2/account-status.schema.json) | Ident → Core | Antwort darauf: Aussteller, Stand-Kennung `state_id`, Zeitpunkt und je Paar der Status `active`, `unassigned`, `removed` oder `unknown`; keine Rollen, Namen oder Gründe (#258) |
 | [v2/transition-report.schema.json](v2/transition-report.schema.json) | Registry → Ident | Inhalt von `PUT /api/v1/transitions/{transition_id}`: ganzer Stand eines Übertritts mit fortlaufender Nummer, nur zufällige Kennungen (KONZEPT-IDENT §3d, IA11, #427) |
@@ -35,8 +35,9 @@ für einzelne Module.
 | [v1/me-modules.schema.json](v1/me-modules.schema.json) | S7 | Antwort von `GET /api/v1/me/modules` in Ident: Module der angemeldeten Person in der gewählten Organisation (Schlüssel, Name, Adresse, Symbol; keine Rollen, Auflage D5). Anfrage mit dem Access-Token der Person (Ident #64) |
 | [v1/connector.schema.json](v1/connector.schema.json) | Connectors | Beschreibung einer Fremd-API unter `/plugin.json` (Ist-Vertrag der EduKSX-Connectors, #188): Endpunkte, Anmeldung, Einstellungen; optional die Vertragsversion `x-eduksx.vertrag` |
 | [v1/connector-problem.schema.json](v1/connector-problem.schema.json) | Connectors | Fehlerantwort der Connectors als `application/problem+json` mit `request_id` (#188) |
-| [v1/connector-profile-escola-dossier.schema.json](v1/connector-profile-escola-dossier.schema.json) | Connectors | Profil «Dokument ins Escola-Dossier legen» (#211): sieben Operationen, Fehlercodes je Status, Feldnamen der Antworten |
+| [v1/connector-profile-escola-dossier.schema.json](v1/connector-profile-escola-dossier.schema.json) | Connectors | Profil «Dokument ins Escola-Dossier legen» (#211): sieben Operationen, dazu drei freiwillige seit Profil 1.1 (SP27, #476), Fehlercodes je Status, Feldnamen der Antworten |
 | [v1/connector-profile-deepsign-signature.schema.json](v1/connector-profile-deepsign-signature.schema.json) | Connectors | Profil «PDF zur Unterschrift geben» (#211): sechs Operationen, Auftrag, Stand, Prüfsumme des unterschriebenen PDF |
+| [v1/search-result.schema.json](v1/search-result.schema.json) | Plugins | Antwort der Such-API eines Moduls: Modulschlüssel, Treffer mit Titel, Kurztext und Permalink ([KONZEPT-PLUGINS.md](../docs/KONZEPT-PLUGINS.md) P10, #52) |
 | [v1/ops-instances.openapi.json](v1/ops-instances.openapi.json) | S6 | Heartbeat und Aufträge zwischen Instanz und Leitstand (OpenAPI 3.1); Anmeldung per Client Credentials oder Instanz-Token |
 
 Beispiele liegen unter `v<n>/examples/<name>/valid|invalid/`, hier am Beispiel `v1/examples/<name>/valid|invalid/` (bei OpenAPI `v1/examples/<datei>/<Schema>/…`). Alle Werte sind
@@ -82,6 +83,9 @@ ausliefern (Core C11). Angaben `license` in den OpenAPI-Dateien bleiben; die MIT
 | SP23 | Adressen und Prüfkennzeichen im Übertritt (KONZEPT-IDENT UT16, #443 Punkt 6) | `v2/transition-claims` nennt `redeem_url` (ohne Code, Abfrage und Fragment), `v2/transition-assignments` nennt `confirmation_url` (nur mit `transfer`). Prüfkennzeichen: SHA-256 über `eduksx-transition-check:v1:<transition_id>:<Wert>` (ASCII, Kennungen in Kleinbuchstaben), erste 5 Bytes in Base32 nach RFC 4648, Anzeige `XXXX-XXXX`. Prüfwerte für den Übertritt `b7a1d2c3-5e6f-4a7b-8c9d-0e1f2a3b4c5d`: Geltungsbereich `5a4b3c2d-1e0f-4a9b-8c7d-6e5f4a3b2c1d` ergibt `U5X2-5XGW`, Einlösecode `6e1d0c9b-8a7f-4e6d-9c5b-4a3f2e1d0c9b` ergibt `WCQC-E4D6` | BESCHLOSSEN 25.12.2026 (Kachel, #443) | Im Test |
 | SP24 | Verweis auf ein einzelnes Kind oder eine Beziehung im Token (KONZEPT-IDENT IA14; Rollenkonzept im Core, E45, E53; #318) | Neues freiwilliges Feld `scopes_by_reference` (nur `true`) am Eintrag in `v2/oidc-claims`; nur damit darf `scopes` fehlen. Nie bei einer Modulzuweisung. Module mit einem älteren Core erhalten solche Einträge nicht, weil deren Prüfung sie abweist | BESCHLOSSEN 28.12.2026 (Kachel); Umsetzung Offen |
 | SP25 | Betriebsrolle und Vergaberecht im Berechtigungsmanifest (KONZEPT-ROLLEN SB7; #319) | Zwei freiwillige Felder unter `access` in `v1/module-manifest`: `operator_role` und `grant_ability`. Abwärtsverträglich; zuerst übernimmt Ident das Schema, danach nennen Module die Felder | BESCHLOSSEN 28.12.2026 (Kachel); Umsetzung Offen |
+| SP26 | Beendete Zuweisungen (KONZEPT-IDENT IA16; #470) | Zweite Form in `v2/access-assignment` statt eines eigenen Schemas, damit die Adresse gleich bleibt: Bei `state` `expired` oder `revoked` nur Organisation, Modul, Verweis, Zustand und `ended_at`. Die volle Form ist für beendete Zuweisungen ungültig. Das ist enger als bisher und in `v2` vertretbar: Die Abnahme von SP11 steht aus, und eine beendete Zuweisung gibt nie ein Recht. Zuerst stellt Ident um, dann übernimmt der Core das Schema | EMPFOHLEN (Vorschlag 28.12.2026); Umsetzung Offen |
+| SP27 | Profil «escola-dossier» 1.1 (#476) | Drei Operationen zum zweiten Faktor und zur Liste ohne Klasse sind **freiwillig** (`required: false`), das Profil bleibt damit abwärtsverträglich (SP10). `missing_route` trennt einen fehlenden Pfad (`route_missing`) von einem fehlenden Eintrag (`not_found`), `checks` nennt die Prüfungen der Antworten | EMPFOHLEN (Vorschlag 28.12.2026); Umsetzung Offen |
+| SP28 | Antwort der Suche (KONZEPT-PLUGINS P10; #52) | `v1/search-result`: höchstens 20 Treffer in `data` (API-Standard, Hülle), reiner Text, Permalinks nur mit `https`, keine zusätzlichen Felder | EMPFOHLEN (Vorschlag 28.12.2026); Umsetzung Offen |
 | SP8 | Aufträge S6 | signiert als JWS mit abgetrenntem Inhalt; Images nur mit `@sha256:`-Digest | BESCHLOSSEN 13.11.2026 |
 
 ## Profile der Connectors (#211)
@@ -92,13 +96,14 @@ Beschreibung jedes Profil erfüllt.
 
 | Profil | Operationen (`x-eduksx-profile.operations[].key`) | Bausteine (`$defs`) |
 | --- | --- | --- |
-| `escola-dossier` | `login`, `two_factor`, `logout`, `student`, `folder`, `upload`, `delete` | `login_result`, `folder`, `upload_query`, `upload_result` |
+| `escola-dossier` 1.1 | `login`, `two_factor`, `logout`, `student`, `folder`, `upload`, `delete`; freiwillig `two_factor_method`, `two_factor_resend`, `students_without_class` | `login_result`, `two_factor_method_body`, `two_factor_method_result`, `two_factor_resend_result`, `student_without_class`, `folder`, `upload_query`, `upload_result`, `delete_result` |
 | `deepsign-signature` | `create`, `status`, `signed`, `withdraw`, `delete`, `webhook` | `order`, `create_result`, `dry_run_result`, `status_result`, `signed_headers` |
 
 Fehlercodes: Die Connectors liefern `type: about:blank` ohne eigenen Code (Ausnahme zu API A6). Das Profil ordnet
 deshalb je Operation dem HTTP-Status einen festen Code zu (`errors`), zum Beispiel `404` → `not_found`,
 `429` → `rate_limited`; alles Übrige ist `provider_error`. Ist der Connector nicht erreichbar, meldet der Client
-`unreachable`.
+`unreachable`. Fehlt beim Connector der Pfad selbst, lautet der Fehler `route_missing` (Profil `escola-dossier` ab 1.1): Ein Dokument gilt
+dann nie als gelöscht. Passt die Antwort nicht zum Auftrag, meldet der Client `invalid_response`.
 
 Probelauf: Schreibende Operationen kennen `?probelauf=true`; dann wird nichts angelegt, geändert oder versendet. Beim
 Ablegen im Dossier ist der Probelauf die Vorgabe, echtes Schreiben verlangt `probelauf=false`.

@@ -56,8 +56,24 @@
       "group": "vorlage",
       "name": "Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (swisstopo)",
       "use": "Quelle der Referenzliste Ortschaften mit PLZ (DB-Standard E4a, #128); noch nicht ausgeliefert",
-      "license": "Quellenangabe Pflicht; kommerzielle Nutzung ZU PRÜFEN (Stand 18.12.2026)",
-      "url": "https://opendata.swiss/de/dataset/amtliches-ortschaftenverzeichnis-mit-postleitzahl-und-perimeter"
+      "license": "Offene Daten: freie Nutzung, auch kommerziell, Quellenangabe Pflicht (geprüft 28.12.2026)",
+      "url": "https://www.swisstopo.admin.ch/ogd-conditions"
+    },
+    {
+      "id": "bfs-staatenverzeichnis",
+      "group": "vorlage",
+      "name": "Verzeichnis der Staaten und Gebiete (Bundesamt für Statistik)",
+      "use": "Quelle der Referenzliste Länder und Staatsangehörigkeit (DB-Standard E4a, #231); noch nicht ausgeliefert",
+      "license": "OPEN-BY: freie Nutzung, Quellenangabe Pflicht (geprüft 28.12.2026)",
+      "url": "https://statistik.admin.ch/en/asset/28066346"
+    },
+    {
+      "id": "unicode-cldr",
+      "group": "vorlage",
+      "name": "Unicode CLDR (Sprachcodes und Bezeichnungen)",
+      "use": "Quelle der Referenzliste Sprachen (DB-Standard E4a, #231); noch nicht ausgeliefert",
+      "license": "Unicode-3.0 (Lizenzhinweis beilegen, geprüft 28.12.2026)",
+      "url": "https://spdx.org/licenses/Unicode-3.0"
     }
   ]
 }

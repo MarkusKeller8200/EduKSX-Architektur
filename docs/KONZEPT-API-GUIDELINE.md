@@ -479,9 +479,11 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
   Anlegen, Ändern, Widerrufen schreibt ins Sicherheitsprotokoll (DB A7).
 - Nach RFC 9700 und der Security Guideline des Bundes: nur Authorization Code mit PKCE bzw. Client Credentials, keine
   Implicit- und Password-Grants; Tokens mit Zielgruppe (`aud`) und Prüfung von Signatur, Gültigkeit und Zweck.
-  An den Absender gebundene Tokens (DPoP, RFC 9449, oder mTLS, RFC 8705) für Dienst-zu-Dienst-Zugriffe mit
-  Personendaten: ZU PRÜFEN mit Ident (Entscheid beim Bau von Ident, #16; Variantenvergleich und Empfehlung:
-  [Prüfauftrag DPoP/mTLS](PRUEFAUFTRAG-DPOP-MTLS.md)).
+  Dienste, die ihre Tokens bei Ident beziehen, melden sich dort mit `private_key_jwt` an, nicht mit einem geteilten Geheimnis;
+  statische Tokens von Servicekonten und die Instanz-Tokens für S6 (LEITSTAND L4) bleiben nach der Tabelle oben. An den Absender gebundene Tokens (DPoP,
+  RFC 9449) werden für Dienst-zu-Dienst-Zugriffe mit Personendaten Pflicht, sobald Ident sie anbietet; bis dahin gelten
+  Bearer-Tokens von höchstens 5 Minuten mit `aud` und engen Scopes. mTLS (RFC 8705) bleibt eine Option nur für S6.
+  EMPFOHLEN (Vorschlag 28.12.2026), #35: [Prüfauftrag DPoP/mTLS](PRUEFAUFTRAG-DPOP-MTLS.md) §3a.
 - Ein statisches Token allein reicht nie für privilegierte Vorgänge (Konten, Rollen, Löschen nach Datenschutzrecht,
   Plattform-Administration). Dafür gilt (W4, API-E25):
   - **Menschen:** zweiter Faktor, der **höchstens 15 Minuten** alt ist (`auth_time`, sonst Neuanmeldung über Ident mit
@@ -804,8 +806,8 @@ Schlank gehalten – keine Gremien, sondern Prüfungen, die automatisch laufen:
 | --- | --- | --- | --- | --- |
 | `intranet` | D3 Vertrag zuerst | Beschreibung wird aus dem Code erzeugt (API-E11) | Umbau des Intranets | Projektverantwortliche:r |
 | `glossary` | B5 Kopfzeilen | `X-Glossary-Release` parallel zu `EduKSX-Release` (API-E7) | Release 1.0 | Projektverantwortliche:r |
-| `ai` | Plattform 4.2, Fremdsysteme nur über Connectors (#134) | Eigenes Gateway zu geprüften Schweizer KI-Anbietern: laufende Antworten und Prüfung der Schutzstufe je Anfrage (Entscheid 24.12.2026, EduKSX-AI AI5, #421) | Überprüfung 31.12.2027 (Datum vorgeschlagen) | Projektverantwortliche:r |
-| `time` | KONZEPT-ANMELDUNG AN5 | Lange, widerrufbare Gerätesitzung nur fürs Stempeln und den heutigen Tag (AN19; Entscheid 24.12.2026, EduKSX-Time TI4, #421) | Überprüfung 31.12.2027 (Datum vorgeschlagen) | Projektverantwortliche:r |
+| `ai` | Plattform 4.2, Fremdsysteme nur über Connectors (#134) | Eigenes Gateway zu geprüften Schweizer KI-Anbietern: laufende Antworten und Prüfung der Schutzstufe je Anfrage (Entscheid 24.12.2026, EduKSX-AI AI5, #421) | Überprüfung 31.12.2027 (Datum EMPFOHLEN (Vorschlag 28.12.2026), #471) | Projektverantwortliche:r |
+| `time` | KONZEPT-ANMELDUNG AN5 | Lange, widerrufbare Gerätesitzung nur fürs Stempeln und den heutigen Tag (AN19; Entscheid 24.12.2026, EduKSX-Time TI4, #421) | Überprüfung 31.12.2027 (Datum EMPFOHLEN (Vorschlag 28.12.2026), #471) | Projektverantwortliche:r |
 | `connectors` | Stack ST1 | Python und FastAPI statt PHP und Laravel: Anpassungsschicht zu Fremdsystemen im internen Netz, ohne Oberfläche und ohne eigene Datenhaltung (Entscheid 17.12.2026, Connectors #242) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 | `connectors` | Stack ST1, öffentlicher Service | wie oben, aber öffentlich und mit schlanker Oberfläche ohne Bauschritt; weiterhin ohne eigene Datenhaltung (Entscheid 23.12.2026, #419, Connectors #317) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
 | `connectors` | C1 Anmeldung, öffentlicher Service | Sitzungstoken nach der Anmeldung am Fremdsystem statt Token aus Ident; Rechte je Sitzung, Vorgabe nur lesen (Entscheid 23.12.2026, #419) | Überprüfung 31.12.2027 | Projektverantwortliche:r |
@@ -855,7 +857,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | --- | --- | --- | --- |
 | API-E1 | Pagination | Cursor Standard, Seiten für kleine Admin-Listen, `total` nur auf Anfrage | A5 |
 | API-E2 | Wiederholtes `DELETE` | `204` (idempotent, Bund AP10) | B4 |
-| API-E3 | Laufzeit von Tokens | kurz (10 Min. / 30 / 90 Tage); bis 12 Monate nur, wenn der Abnehmer nicht automatisch erneuern kann | C1 |
+| API-E3 | Laufzeit von Tokens | kurz (5 Min. seit #195 / 30 / 90 Tage); bis 12 Monate nur, wenn der Abnehmer nicht automatisch erneuern kann | C1 |
 | API-E4 | Umstellung Pagination | Intranet und Glossary `/terms` auf Cursor; Intranet sofort, Glossary in der Vorschau vor 1.0 | A5 |
 | API-E5 | Fehlerformat | `problem+json` überall, Intranet stellt um (ohne v2, Prototyp) | A6 |
 | API-E6 | Gleichzeitige Änderungen | `If-Match` Standard (412/428), `lock_version` im Body erlaubt (409) | B2 |
@@ -895,7 +897,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle, nicht mit einer Ausnahme im Linter für `x-eduksx-internal`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703). BESCHLOSSEN 20.12.2026, **Im Test**. Ältere Dokumente (STACK-GLOSSARY, Lückenanalyse 0.4.0) nennen noch `/api/sync` | G4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
 | – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
-| – | DPoP/mTLS für Dienst-zu-Dienst | mit Ident prüfen (#16); empfohlen: kurze JWT mit `private_key_jwt` ab Stufe 1, DPoP vor mTLS sobald Ident es kann ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md)); Entscheid #35 | C1 – ZU PRÜFEN |
+| – | DPoP/mTLS für Dienst-zu-Dienst | kurze JWT mit `private_key_jwt` ab Stufe 1; DPoP Pflicht, sobald Ident es anbietet; mTLS nur als Option für S6 ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md) §3a) | C1 – EMPFOHLEN (Vorschlag 28.12.2026), #35 |
 
 ## Abweichungen heute (Ist-Stand 13.11.2026)
 
@@ -970,3 +972,4 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
   Kennzeichen `meta.withheld` (API-E40, #247).
 - 20.12.2026: C10 Nr. 3 bestätigt für Registry, Ident und Core; Abweichung des Glossary als offen vermerkt (#285).
 - 20.12.2026: G4 – interne APIs liegen unter `/api/v<n>`, Beispiel angepasst (API-E41, BESCHLOSSEN, #230).
+- 28.12.2026: C1 – Vorschlag zu DPoP, mTLS und `private_key_jwt` (#35); Überprüfungsdatum der Ausnahmen `ai` und `time` (#471).

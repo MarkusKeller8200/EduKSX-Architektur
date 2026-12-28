@@ -299,8 +299,10 @@ Technische Absicherung in **zentralen** Diensten (eine Datenbank für viele Orga
 3. **Kinder einer Organisation** verweisen über zusammengesetzte Fremdschlüssel `(organization_id, parent_id)`, damit
    ein Datensatz nie an ein Objekt einer anderen Organisation gehängt werden kann.
 4. **PostgreSQL Row-Level Security** als zweite Schicht auf allen Tabellen «Organisation»: die Anwendung setzt je Anfrage
-   `SET LOCAL app.organization_id`, die Richtlinie lässt nur passende Zeilen zu. ZU PRÜFEN (Prototyp, #13): Aufwand mit Laravel und
-   Verbindungspool.
+   in derselben Transaktion `SET LOCAL app.organization_id` (bzw. `set_config(…, true)`), nie je Sitzung; die Richtlinie lässt
+   nur passende Zeilen zu und gilt mit `FORCE` auch für die Eigentümerin. **Pflicht** für zentrale Dienste mit Daten der Stufe
+   «vertraulich» oder höher, für die übrigen zentralen Dienste empfohlen. Prototyp bestanden am 28.12.2026
+   ([Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md) §3.1). EMPFOHLEN (Vorschlag 28.12.2026), DB-E5, #34.
 5. Ein Test je Modul legt zwei Organisationen an und prüft, dass keine Abfrage, kein Export und kein Job Daten der
    anderen liefert.
 
@@ -443,8 +445,8 @@ Tabelle (B9).
 | RS10 | **Formular als Dokument (DB-E37).** Begründete Ausnahme von RS7 für ein Formular, das als Ganzes ausgefüllt, unterschrieben und weitergegeben wird (in der Registry das Übertrittsformular mit Nationalität und Erstsprache). Sie ist an das Dokument gebunden, kein Recht nach RS1 und nicht delegierbar (RS4): Zweck, Felder, Kreis der Lesenden und Fristen stehen im Steckbrief (RS2); ausserhalb des Formulars gilt RS7 unverändert, auch in Listen, Suche, Sortierung, Filtern, Druck, Serienbriefen, Exporten, Ereignissen, Abgleich und Auswertungen. Befreit ist nur die Gruppe «Herkunft» mit den im Steckbrief genannten Feldern; alle anderen Felder des Formulars folgen ihren Rechten. Die Schule nennt im Steckbrief die Aufgabe, für die das Formular die Angabe braucht. Felder der Gruppe «Aufenthalt» und Felder, die wie «besonders schützenswert» geführt sind (SE1), gehören nie in ein solches Formular. (a) *Ausfüllen:* Die Klassenlehrperson sieht und erfasst die Felder nur im Formular der eigenen Klasse, je Kind und nie als Liste der Klasse, und nur bis zum Abschluss der Klasse, längstens bis zu einer Frist im Steckbrief; danach sieht sie sie nicht mehr. Gedruckt wird je Kind, nicht gesammelt. Ob das Formular den Wert aus dem Bestand vorbelegen und in den Bestand zurückschreiben darf oder ob ihn allein die Schulverwaltung für Lernende in den Bestand übernimmt, ist **ZU PRÜFEN** (#22); bis dahin steht der gewählte Weg im Steckbrief. (b) *Unterschriebene Originale, Scans und Kopien:* Sie öffnet nur, wer das Formular für die eigene Aufgabe braucht (in der Registry Schulleitung, sonderpädagogische Fachstelle für die Kinder, für die sie zuständig ist, und Schulverwaltung für Lernende), je Kind, mit Eintrag im Protokoll (wer, wann, welches Kind, ohne die Werte); daraus folgt kein allgemeines Recht auf die Gruppe «Herkunft». Aufbewahrung und Löschung der Originale und Scans, auch in der Datensicherung, und der Empfänger einer Weitergabe stehen im Steckbrief. Kopien ausserhalb des Moduls sind nicht Teil der Ausnahme. (c) *Unterschrift über einen externen Dienst:* Das Dokument geht nur an die Personen, die es unterschreiben; der Weg ist nur eingeschaltet, wenn Anbieter, Datenstandort, Unterauftragnehmer und der Vertrag über das Bearbeiten im Auftrag im Steckbrief stehen, und das Dokument wird dort nach Abschluss gelöscht, bei Abbruch oder Ablauf ebenso, auch in einem Prüfprotokoll des Dienstes, soweit es Inhalte trägt. (d) Eine Sperre nach SV1 geht der Ausnahme vor; an Unterschreibende, vor denen eine Sperre schützt, geht kein Versand. Ob die Nationalität im Formular für die Aufgabe nötig ist, bleibt **ZU PRÜFEN** (#22) | Im Test |
 | RS11 | **Nachtragen eines streng geführten Felds (DB-E37).** Fehlt bei einem Kind ein Feld, das wie «besonders schützenswert» geführt ist (SE1, in der Registry die AHV-Nummer), darf die Klassenlehrperson es für die eigene Klasse nachtragen, ohne ein Recht `*_sensitive` zu erhalten: Sie sieht nur, ob das Feld leer ist, erfasst den Wert und sieht ihn nach dem Speichern nicht mehr, wie die liefernde Stelle nach RS9. Einen vorhandenen Wert sieht, ändert und überschreibt sie nicht; eine Korrektur verlangt sie bei der Schulverwaltung für Lernende. Die Prüfung der Eingabe meldet nur «gültig» oder «ungültig» und nie, ob der Wert schon bei einem anderen Kind steht. Im Protokoll steht, wer das Feld für welches Kind wann geschrieben hat, ohne den Wert. Sie ist nicht delegierbar und gilt nur je Kind, nie über Import oder Sammelerfassung (RS8); der Wert läuft über einen eigenen Endpunkt (API C4), dessen Antwort ihn nicht enthält, und steht nie in Protokoll, Fehlermeldung, Ereignis oder Entwurf. Eine mögliche Dublette meldet das Modul nur der Schulverwaltung für Lernende. Die Ausnahme steht mit Zweck und Feld im Steckbrief (RS2) und endet mit dem Abschluss der Klasse | Im Test |
 
-Vorschlag für die Zweckgruppen in `connect` (Namen der Ressourcen legt #43 fest; die letzte Spalte ist ein Beispiel,
-keine Zuweisung ab Werk). Die Gruppen selbst bleiben ein Vorschlag bis #43:
+Vorschlag für die Zweckgruppen in `connect` (Namen der Ressourcen werden mit dem Bau von `connect` festgelegt; die letzte Spalte ist ein Beispiel,
+keine Zuweisung ab Werk). Die Gruppen selbst bleiben bis dahin ein Vorschlag:
 
 | Zweckgruppe | Felder (B2a) | Wer sie typischerweise braucht | Status |
 | --- | --- | --- | --- |
@@ -535,8 +537,9 @@ stillschweigend. Einzelheiten: [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-Z
 | Zugang | Rechte | Verwendet von |
 | --- | --- | --- |
 | `<modul>_runtime` | Lesen/Schreiben auf Tabellen, keine DDL, unterliegt RLS | Anwendung, Jobs |
-| `<modul>_migrate` | DDL und Daten, nicht Besitzer anderer Module | Migrationen beim Update |
+| `<modul>_migrate` | DDL und Daten, nicht Besitzer anderer Module; Daten in Tabellen mit RLS nur über `_platform` (sonst ändert `FORCE` still 0 Zeilen) | Migrationen beim Update |
 | `<modul>_readonly` | nur Lesen, unterliegt RLS | Auswertungen, Support |
+| `<modul>_platform` | mit `BYPASSRLS`, nur wo RLS gilt; **getrennte Zugänge je Zweck**: Sicherung nur lesend, Migration nur während des Updates, Plattform-Administration protokolliert (B1 Regel 2). EMPFOHLEN (Vorschlag 28.12.2026), #34 | Sicherung, Datenmigrationen, Plattform-Administration über mehrere Organisationen. Die Zugangsdaten stehen nie in der Umgebung der Anwendung im Alltag |
 
 Jedes Modul hat eine eigene Datenbank bzw. ein eigenes Schema; kein Modul liest Tabellen eines anderen (Austausch nur
 über APIs). Für SQLite entfällt dieser Abschnitt – die Datei ist nur für den Dienst lesbar.
@@ -806,7 +809,8 @@ Schlüssel sind englisch (A1) und unabhängig vom Marketingnamen des Moduls.
 - **Organisationen** tragen die ID aus EduKSX-Ident. Bis ein Modul an Ident angeschlossen ist, erzeugt es eine UUID v7
   und führt die Spalte `platform_id` (UUID, eindeutig, leer erlaubt), die später mit der ID aus Ident befüllt wird.
 - **Personen** werden über Modulgrenzen nur mit `issuer` + `subject` (B4) bzw. `platform_id` referenziert, nie mit der
-  lokalen `users.id`.
+  lokalen `users.id`. Die `platform_id` einer Person kommt nicht aus Ident, sondern aus dem Modul, das sie zuerst als Stammdaten
+  erfasst (KONZEPT-CONNECT K4, EMPFOHLEN (Vorschlag 28.12.2026), #43).
 - `organization_id` steht in jeder Tabelle «Organisation», auch in isolierten Instanzen (B1).
 - **Befristet selbst geführte Stammdaten (BESCHLOSSEN 18.12.2026, #135; Im Test):** Führt ein eigenständiges Modul
   Stammdaten selbst, bis `connect` produktiv ist, trägt jede dieser Tabellen `platform_id` (KONZEPT-PLATTFORM 4.2).
@@ -863,21 +867,21 @@ Der Stand je Liste (Quelle, Version, Datum der Quelle, Zeitpunkt der Übernahme)
   sie das Modul selbst (heute `registry`).
 - **Update-Weg:** [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md) §4.2a.
 
-**Quellen und Nutzungsbedingungen** (Stand 18.12.2026; eingetragen in [third-party.json](third-party.json))
+**Quellen und Nutzungsbedingungen** (Stand 28.12.2026; eingetragen in [third-party.json](third-party.json))
 
 | Liste | Quelle | Nutzungsbedingungen | Status |
 | --- | --- | --- | --- |
 | Gemeinden, Kantone | Bundesamt für Statistik: Amtliches Gemeindeverzeichnis der Schweiz (historisiert, mit Fusionen) | «Freie Nutzung. Quellenangabe ist Pflicht.» Kommerzielle Nutzung erlaubt ([Nutzungsbedingungen BFS](https://www.bfs.admin.ch/de/nutzungsbedingungen), gelesen 18.12.2026) | Erledigt 🟢 |
-| Ortschaften mit PLZ | swisstopo: Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (monatlich) | kostenlos; der Eintrag auf opendata.swiss verweist auf die Bedingung «Quellenangabe Pflicht, kommerzielle Nutzung mit Bewilligung». Ob EduKSX im Betrieb für Schulen als kommerzielle Nutzung gilt, ist bei swisstopo zu klären (ZU PRÜFEN) | Offen |
-| Länder, Staatsangehörigkeit | Bundesamt für Statistik: Staaten- und Gebietsverzeichnis (BFS-Ländercode, für die Bildungsstatistik nötig), mit ISO-3166-Code | wie Gemeindeverzeichnis; am Datensatz zu bestätigen (ZU PRÜFEN) | Offen |
-| Sprachen | ISO 639 (Codes); Bezeichnungen aus Unicode CLDR | Codes frei verwendbar, CLDR unter Unicode-Lizenz; vor der ersten Lieferung an den Lizenztexten zu bestätigen (ZU PRÜFEN) | Offen |
+| Ortschaften mit PLZ | swisstopo: Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter (monatlich) | Offene Daten nach den [Bedingungen von swisstopo](https://www.swisstopo.admin.ch/ogd-conditions) (gelesen 28.12.2026): nutzen, verbreiten und anreichern erlaubt, auch kommerziell; Quellenangabe Pflicht («Bundesamt für Landestopografie swisstopo» oder «©swisstopo»). Eine Bewilligung braucht es nicht. Auch der Datensatz auf opendata.swiss nennt heute nur die Quellenangabe (Berichtigung zum Stand 18.12.2026, #231) | Im Test |
+| Länder, Staatsangehörigkeit | Bundesamt für Statistik: Staaten- und Gebietsverzeichnis (BFS-Ländercode, für die Bildungsstatistik nötig), mit ISO-3166-Code | am Datensatz bestätigt: [«Verzeichnis der Staaten und Gebiete»](https://statistik.admin.ch/en/asset/28066346), OPEN-BY, freie Nutzung, Quellenangabe Pflicht (gelesen 28.12.2026, #231) | Im Test |
+| Sprachen | Codes **und** Bezeichnungen aus Unicode CLDR (Codes nach ISO 639) | [Unicode License v3](https://spdx.org/licenses/Unicode-3.0) (gelesen 28.12.2026, #231): freie Nutzung, auch kommerziell; Copyright- und Lizenzhinweis liegen bei, der Name Unicode dient nicht der Werbung. Für die Liste ISO 639 selbst liess sich keine ausdrückliche Lizenz belegen; darum liefern wir sie nicht aus, sondern die Codes aus CLDR | Im Test |
 
 Die Quellenangabe erscheint in der Anwendung (Seite «Über» bzw. Lizenzen) und in `reference_releases`.
 
 **Ausnahme `registry` (BESCHLOSSEN 06.12.2026, #127, #151):** Die Zuteilung der Lernenden zu Klassen und die Lehrperson der
 Klasse führt `registry` in eigenen Tabellen, mit Verweisen auf Personen und Klassen aus `connect`. Klassen und Schulhäuser
 selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist möglich. Seit 17.12.2026 (#183) führt
-`registry` auch Klassen und Schulhäuser vorerst selbst; wann `connect` sie übernimmt, klärt #43
+`registry` auch Klassen und Schulhäuser vorerst selbst; wann `connect` sie übernimmt, sagt KONZEPT-CONNECT K7 (Vorschlag, #43)
 ([KONZEPT-CONNECT.md](KONZEPT-CONNECT.md)).
 
 ### E5 Versionsbindung und Konformitätstests
@@ -935,7 +939,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E2 | Mehrsprachigkeit für persönliche Daten | nein | BESCHLOSSEN 12.11.2026 |
 | DB-E3 | UUID v7 trotz erkennbarem Erstellungszeitpunkt | ja | BESCHLOSSEN 12.11.2026 |
 | DB-E4 | RPO/RTO je Dienstart | Werte in C2 | BESCHLOSSEN 12.11.2026 |
-| DB-E5 | Row-Level Security in PostgreSQL | als zweite Schicht vorgesehen; Prototyp mit PostgreSQL, Laravel und Verbindungspool (Entscheid 12.11.2026, #13); Vorgehen und Empfehlung: [Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md); Entscheid #34 | ZU PRÜFEN |
+| DB-E5 | Row-Level Security in PostgreSQL | als zweite Schicht vorgesehen; Prototyp mit PostgreSQL, Laravel und Verbindungspool (Entscheid 12.11.2026, #13); Prototyp bestanden am 28.12.2026: [Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md). Pflicht für zentrale Dienste ab «vertraulich» (B1 Regel 4), Bausteine im Core | EMPFOHLEN (Vorschlag 28.12.2026), #34 |
 | DB-E6 | Super-Admin als Plattformrolle aus Ident | ja; bis zum Anschluss an Ident die höchste geschützte Rolle des Moduls | BESCHLOSSEN 12.11.2026 |
 | DB-E7 | Hash-Verkettung nur für das Sicherheitsprotokoll | ja, A7 | BESCHLOSSEN 12.11.2026 |
 | DB-E8 | Neue Regeln aus dem Architekturreview (Version 1.1) | alle übernommen, RLS zu prüfen | BESCHLOSSEN 12.11.2026 |
@@ -1022,3 +1026,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   Klassenlehrperson ohne Anzeige nach dem Speichern (DB-E37, Kachel, #368).
 - 24.12.2026: B13 EB6 – Löschfristen bei eingeschränkter Bearbeitung (DB-E38, Kachel, #417): Frist läuft weiter,
   Löschung wartet, Nachfrist, Datum der Überprüfung Pflicht.
+- 28.12.2026: DB-E5, B1 Regel 4 und B5 nach dem Prototyp zu Row-Level Security (Vorschlag, #34); E4a: Nutzungsbedingungen von
+  swisstopo, BFS und Unicode CLDR an der Quelle geprüft (#231).

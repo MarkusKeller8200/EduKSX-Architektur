@@ -20,11 +20,12 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P1 | 27.12.2026 | Entwurf der Konzepte zu 0.8.0 (#317 bis #320, #337, #349, #405, #412, #421, #424, #426, #440, #449, #452, #459, #461) | unbedenklich mit Auflagen; Einarbeitung geprüft mit P2 | 1 bis 19 |
 | P2 | 28.12.2026 | Einarbeitung der Auflagen und Entscheide zu 0.8.0 (PR #469) | unbedenklich mit Auflagen; 20 bis 24 danach eingearbeitet | 20 bis 25 |
 | P3 | 28.12.2026 | KONZEPT-ROLLEN §8p, Ende der lokalen Plattformrollen beim Anschluss an Ident (#468) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 26 bis 36 |
+| P4 | 28.12.2026 | Entwurf zu 0.9.0 (#34, #35, #43, #52, #207, #279, #280, #470, #474, #476) | unbedenklich mit Auflagen; danach eingearbeitet, noch nicht nachgeprüft | 37 bis 47 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 47.
 
 ## Auflagen
 
@@ -46,7 +47,7 @@ die Umsetzung.
 | 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; ZU PRÜFEN (#22) | Offen |
 | 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; Höchstdauer ZU PRÜFEN (#22) | Offen |
 | 16 | P1 | vor dem Echtbetrieb | Link und Code immer aus zwei Händen | IDENT VS12 (beschlossen 28.12.2026) | Im Test |
-| 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19, PLATTFORM 4.2 | Offen |
+| 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19 (Höchstdauer 12 Monate entschieden am 28.12.2026); PLATTFORM 4.2 (KI-Anbieter offen) | Offen |
 | 18 | P1 | vor dem Echtbetrieb | `time`: Ankunft, Push, Karte | PLATTFORM 4.2 | Im Test |
 | 19 | P1 | vor dem Echtbetrieb | Datenschutzdokumente nachführen | diese Liste; Folgenabschätzung je Modul offen | Offen |
 | 20 | P2 | blockierend | Erste Admin-Person ausserhalb von test immer zu zweit | ROLLEN SB3, IDENT VS12 | Im Test |
@@ -66,5 +67,16 @@ die Umsetzung.
 | 34 | P3 | vor dem Echtbetrieb | Kein Umschalten am Befehl vorbei | ROLLEN §8p PE2 | Im Test |
 | 35 | P3 | vor dem Echtbetrieb | Nachweis der Bestätigungen | ROLLEN §8p PE8 | Im Test |
 | 36 | P3 | vor dem Echtbetrieb | Dauer von Ruhen, Karenz und Aufbewahrung | ROLLEN §8p PE8; ZU PRÜFEN (#22) | Offen |
+| 37 | P4 | blockierend | Abweichungen in `time`: zweiter Weg, zwei Personen, Ausnahme ZF5 | ANMELDUNG §6a | Im Test |
+| 38 | P4 | vor dem Echtbetrieb | Zugänge mit `BYPASSRLS` je Zweck getrennt | DB B5, PRUEFAUFTRAG-RLS §3.1 | Im Test |
+| 39 | P4 | vor dem Echtbetrieb | Frist und Löschung der ID-Zuordnung | CONNECT §5b; Frist ZU PRÜFEN (#22) | Offen |
+| 40 | P4 | vor dem Echtbetrieb | Fremdsysteme nur mit Vertrag und Folgenabschätzung | CONNECT §5b, DATENSCHUTZ §3 | Im Test |
+| 41 | P4 | vor dem Echtbetrieb | Zusammenführen von Personen umkehrbar, Sperren bleiben | CONNECT §5a | Im Test |
+| 42 | P4 | vor dem Echtbetrieb | Altbestand in `registry` nach der Übernahme löschen | CONNECT §5c | Im Test |
+| 43 | P4 | vor dem Echtbetrieb | Fehlablage in Escola melden und prüfen | Profil «escola-dossier», `checks` | Im Test |
+| 44 | P4 | vor dem Echtbetrieb | Liste ohne Klasse begrenzen | Profil «escola-dossier», `checks` | Im Test |
+| 45 | P4 | vor dem Echtbetrieb | Suchtext nirgends protokollieren | PLUGINS P10 | Im Test |
+| 46 | P4 | Hinweis | Claims von Edulog begrenzen, I4 über OpenID Connect prüfen | IDENT I13 | Im Test |
+| 47 | P4 | Hinweis | Restrisiko gestohlener Tokens in die Folgenabschätzung | PRUEFAUFTRAG-DPOP-MTLS §3a | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

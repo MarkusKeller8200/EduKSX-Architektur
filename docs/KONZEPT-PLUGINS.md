@@ -44,10 +44,11 @@ Intranet (Gastgeber)                         Modul (z. B. Glossary)
 | P3 | Beschreibung | eigenes Format / Abschnitt im Steckbrief | Abschnitt `ui` im Steckbrief (`spec/v1/module-manifest.schema.json`, abwärtskompatibel ergänzt) | BESCHLOSSEN 13.11.2026 |
 | P4 | Einbettung | Web-Komponente / iframe | Web-Komponente mit Shadow DOM; iframe nur für ganze Seiten mit eigener Anmeldung | BESCHLOSSEN 13.11.2026 |
 | P5 | Gestaltung | frei / gemeinsame Gestaltung | Komponenten übernehmen Farben und Schrift des Gastgebers über CSS-Variablen (`--eduksx-*`), erzeugt aus `tokens.json` in `@eduksx/ui` ([Design](KONZEPT-DESIGN.md) 3); WCAG 2.1 AA | BESCHLOSSEN 13.11.2026 |
-| P6 | Sicherheit | – | Skripte nur vom Host des Moduls, mit Subresource Integrity bzw. fester Version im Pfad (`/ui/v1/`); CSP des Gastgebers listet erlaubte Module; Tokens nur mit `aud` des Moduls, höchstens 10 Min. | BESCHLOSSEN 13.11.2026 |
+| P6 | Sicherheit | – | Skripte nur vom Host des Moduls, mit Subresource Integrity bzw. fester Version im Pfad (`/ui/v1/`); CSP des Gastgebers listet erlaubte Module; Tokens nur mit `aud` des Moduls, höchstens 5 Min. (berichtigt nach API C1, #195) | BESCHLOSSEN 13.11.2026 |
 | P7 | Selbst-Hosting | – | lokale Gastgeber dürfen zentrale Module (Glossary, Codex) einbinden – nur öffentliche Daten, ohne Anmeldung (SH-E12) | BESCHLOSSEN 13.11.2026 |
 | P8 | Versionierung | – | `ui` gehört zur Steckbrief-Version v1; Komponenten-Pfade tragen die Hauptversion (`/ui/v1/`); Brüche nur mit `/ui/v2/` parallel | BESCHLOSSEN 13.11.2026 |
 | P9 | Einbettung bei Dritten (Homepages) | – | eigener Fall, kein Plugin: Codex-Einbettung auf Gemeinde-Homepages per JS-Baustein, iFrame (Rückfall) oder öffentlicher API, nur öffentliche Inhalte ([Codex](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) CX3) | BESCHLOSSEN 26.11.2026 |
+| P10 | Antwort der Suche | je Modul eigen / einheitlich | **einheitlich** nach [`spec/v1/search-result`](../spec/v1/search-result.schema.json): Modulschlüssel und höchstens 20 Treffer mit Titel, Kurztext und Permalink, reiner Text ohne HTML, keine Treffer zu Personen in Stufe 1. Der Gastgeber fragt von Server zu Server mit kurzer Wartezeit, zeigt nur Links auf die eingetragene Adresse des Moduls und lässt ein Modul ohne Antwort weg. Der Suchtext kann einen Namen enthalten: Weder Gastgeber noch Modul protokollieren ihn; das gilt auch für Webserver, Proxy und Fehlerberichte (`q` maskieren, API C4). Der Gastgeber sendet weder Kennung noch IP-Adresse der Person mit und weist darauf hin, dass die Suche keine Personensuche ist | EMPFOHLEN (Vorschlag 28.12.2026), #52 |
 
 ## 4. Umsetzung
 
@@ -73,8 +74,7 @@ Intranet (Gastgeber)                         Modul (z. B. Glossary)
 ### 4.2 Was ein Modul liefert
 
 - die Web-Komponenten unter `/ui/v1/` (gebaut mit dem Modul, CORS nur lesend, API C6)
-- Such-Endpunkt mit einheitlicher Antwort (Titel, Kurztext, Permalink, Modul) – Schema folgt in `spec/` mit dem
-  ersten Abnehmer
+- Such-Endpunkt mit einheitlicher Antwort nach P10 ([Schema](../spec/v1/search-result.schema.json))
 - Permalinks für alle Treffer (S8)
 
 ### 4.3 Was der Gastgeber (Intranet, Portal) liefert
@@ -93,12 +93,13 @@ Intranet (Gastgeber)                         Modul (z. B. Glossary)
 | Issue | Inhalt | Status |
 |---|---|---|
 | #44 | Dieses Konzept | abgenommen 13.11.2026 |
-| #52 | Probe Glossary-Plugin im Intranet | `triage` |
-| (folgt, Glossary) | Steckbrief mit `ui`, Web-Komponenten unter `/ui/v1/`, Such-API | nach Abnahme |
-| (folgt, Intranet) | Gastgeber: Module anbinden, Kacheln, Suche | nach Abnahme |
+| #52 | Schema der Such-Antwort (P10); Probe Glossary-Plugin im Intranet | Schema Im Test, Probe Offen |
+| Glossary | Steckbrief mit `ui` und Web-Komponenten unter `/ui/v1/` sind gebaut; die Suche antwortet noch im eigenen Format, nicht nach P10 | Folge-Issue Offen |
+| Intranet | liest heute Steckbrief und Menü eines Moduls; Kacheln und gemeinsame Suche fehlen | Folge-Issue Offen |
 
 ## 6. Verlauf
 
+- 28.12.2026: P10 einheitliche Antwort der Suche (Vorschlag, #52), Stand in Glossary und Intranet nachgeführt.
 - 26.11.2026: P9 Einbettung bei Dritten (Codex, #119).
 - 13.11.2026: Konzeptabschluss – alle Entscheide ausser den vom PoC abhängigen beschlossen; eingefroren mit 0.3.0.
 - 13.11.2026: Konzept angelegt; P1, P2 im Chat beschlossen.

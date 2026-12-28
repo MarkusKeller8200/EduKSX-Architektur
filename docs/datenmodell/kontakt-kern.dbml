@@ -129,7 +129,7 @@ Enum custom_field_type {
 
 Table contacts {
   id uuid [pk, note: 'Datenklasse: personenbezogen. UUID v7']
-  platform_id uuid [unique, note: 'Datenklasse: personenbezogen. ID aus Ident, leer erlaubt (E3)']
+  platform_id uuid [unique, note: 'Datenklasse: personenbezogen. Vergibt das Modul, das die Person zuerst erfasst, nie Ident (E3, KONZEPT-CONNECT K4); leer erlaubt']
   contact_type contact_type [not null, note: 'Datenklasse: personenbezogen']
   status contact_status [not null, note: 'Datenklasse: personenbezogen']
   delete_on date [note: 'Datenklasse: personenbezogen. Löschfrist']
