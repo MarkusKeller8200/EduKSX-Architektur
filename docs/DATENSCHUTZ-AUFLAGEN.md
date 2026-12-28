@@ -17,12 +17,13 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 
 | Prüfung | Datum | Gegenstand (Plan, Issue, PR) | Urteil | Auflagen |
 | ------- | ----- | ---------------------------- | ------ | -------- |
-| P1 | 27.12.2026 | Entwurf der Konzepte zu 0.8.0 (#317 bis #320, #337, #349, #405, #412, #421, #424, #426, #440, #449, #452, #459, #461) | unbedenklich mit Auflagen; die Einarbeitung ist nicht erneut geprüft | 1 bis 19 |
+| P1 | 27.12.2026 | Entwurf der Konzepte zu 0.8.0 (#317 bis #320, #337, #349, #405, #412, #421, #424, #426, #440, #449, #452, #459, #461) | unbedenklich mit Auflagen; Einarbeitung geprüft mit P2 | 1 bis 19 |
+| P2 | 28.12.2026 | Einarbeitung der Auflagen und Entscheide zu 0.8.0 (PR #469) | unbedenklich mit Auflagen; 20 bis 24 danach eingearbeitet | 20 bis 25 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen und die Einarbeitung der Auflagen.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 25.
 
 ## Auflagen
 
@@ -30,7 +31,7 @@ die Umsetzung.
 | --- | ------- | ------- | -------- | ------------------------- | ------ |
 | 1 | P1 | blockierend | Befehl für höhere Ränge nur zu zweit | ANMELDUNG ZF10, ROLLEN SB3 | Im Test |
 | 2 | P1 | blockierend | Mehrere Organisationen, veralteter Rang | ANMELDUNG ZF8, ZF10 | Im Test |
-| 3 | P1 | blockierend | Alte Konten ohne Passkey | ANMELDUNG PM4; T8 ZU PRÜFEN | Offen |
+| 3 | P1 | blockierend | Alte Konten ohne Passkey | ANMELDUNG PM4, PM7: Pflicht nicht einschaltbar, bis T8 belegt ist (Beleg: Auflage 25) | Im Test |
 | 4 | P1 | blockierend | Einsicht des Betriebs bei geschützten Werten | PROTOKOLLIERUNG §3a | Im Test |
 | 5 | P1 | blockierend | Rückweg und Löschung beim Ruheregister | ROLLEN MX6 | Im Test |
 | 6 | P1 | vor dem Echtbetrieb | Absprache zweier Personen | ANMELDUNG ZF10; Folgenabschätzung je Modul | Offen |
@@ -47,5 +48,11 @@ die Umsetzung.
 | 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19, PLATTFORM 4.2 | Offen |
 | 18 | P1 | vor dem Echtbetrieb | `time`: Ankunft, Push, Karte | PLATTFORM 4.2 | Im Test |
 | 19 | P1 | vor dem Echtbetrieb | Datenschutzdokumente nachführen | diese Liste; Folgenabschätzung je Modul offen | Offen |
+| 20 | P2 | blockierend | Erste Admin-Person ausserhalb von test immer zu zweit | ROLLEN SB3, IDENT VS12 | Im Test |
+| 21 | P2 | blockierend | Zurücksetzen im Übertritt | ANMELDUNG PP17, ZF10 | Im Test |
+| 22 | P2 | vor dem Echtbetrieb | Datensatz und Feld im Zugriffsprotokoll | PROTOKOLLIERUNG §3a | Im Test |
+| 23 | P2 | vor dem Echtbetrieb | Veralteter Stand beim Entsperren und bei PP7 | ANMELDUNG ZF8 | Im Test |
+| 24 | P2 | vor dem Echtbetrieb | Entsperren ohne zweite Person an der Schule | ANMELDUNG ZF9 | Im Test |
+| 25 | P2 | vor dem Echtbetrieb | Beleg, dass sich ein Passkey nicht mit dem Passwort allein einrichten lässt (T8) | ANMELDUNG PM4; ZU PRÜFEN | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

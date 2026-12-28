@@ -21,7 +21,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - Nachträge: KONZEPT-ANMELDUNG PP1, PP10, PM4 (#320), PM7 (#317), VK4 (#449, #349); KONZEPT-ROLLEN MX6 (#349), MX15 und
-  DT8 (#337, #349), DT7 (#405), GR11 (#426); KONZEPT-IDENT SL1, SL3 (#452), UT12 (#440), IA4 (#318), EL1, EL6, ZK2 (#412).
+  DT8 (#337, #349), DT7 (#405), GR11 (#426); KONZEPT-IDENT SL1, SL3 (#452), UT12 (#440), IA4 (#318), EL1, EL6, ZK2 (#412) und
+  VS12 b: ausserhalb von test immer zwei Betreiberpersonen für die erste Admin-Person (#412).
 - KONZEPT-IDENT §3b: Entscheide vom 23.12.2026 aus dem Bau des Portals nachgeführt (#412); IA15 hält fest, dass der Core ein neues
   Recht zurückhält (#318).
 - KONZEPT-ANMELDUNG §3c bis §3e: Stand der Umsetzung je Regel (#320).
