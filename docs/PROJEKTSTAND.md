@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 28.12.2026 (Nachtrag 84): Release 0.9.0 «Entscheide nach Prototypen». Alle Issues des Meilensteins sind
+> geschlossen; weiter mit 0.10.0 «Vor dem Einsatz mit echten Daten».
+>
 > Stand 28.12.2026 (Nachtrag 83): alle 16 Issues von 0.9.0 entworfen und beschlossen (Übergabe, Nachtrag 68). Prototyp zu Row-Level Security
 > bestanden, Probe-Modul von Hand erzeugt, drei Schemas neu oder geändert. Offen: Merge, Release und die Folge-Issues in den Modulen.
 >
