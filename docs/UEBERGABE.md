@@ -1,6 +1,6 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **27.12.2026** – Release 0.7.0 «Module und Plattform»; in Arbeit «0.8.0 – Offene Entscheide zu Ident und Rechten» (Nachtrag 66).
+Stand: **28.12.2026** – Release 0.7.0 «Module und Plattform»; in Arbeit «0.8.0 – Offene Entscheide zu Ident und Rechten» (Nachtrag 66).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
@@ -8,34 +8,35 @@ danach wird er geschlossen.
 ## Nachtrag 27.12.2026 (66): 0.8.0, alle 16 Issues entworfen und beschlossen
 
 Auftrag von Projektverantwortliche:r im Chat vom 27.12.2026 («Version 0.8.0 komplett umsetzen»). Was schon entschieden war, ist nachgeführt.
-Alles andere hat Projektverantwortliche:r am 28.12.2026 per Kachel beschlossen. Datenschutzprüfung aller 16
+Alles andere, auch das später dazugekommene #468, hat Projektverantwortliche:r am 28.12.2026 per Kachel beschlossen. Datenschutzprüfung aller 16
 Issues: «unbedenklich mit Auflagen», eingearbeitet und nachgeprüft ([Auflagen](DATENSCHUTZ-AUFLAGEN.md)).
 
 | Issue | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #459 | KONZEPT-ANMELDUNG ZF2, ZF8 bis ZF10, AN20 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #554, EduKSX-Registry #726 (zu #532) | Offen |
-| #440 | KONZEPT-ANMELDUNG PP17, AN21; KONZEPT-IDENT UT12 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #229 | Offen |
-| #320 | PP1, PP10, PM4; Status von PP und PL | Beschlossen am 28.12.2026 (Kachel); weiter mit Hinweis und Schalter in Ident: EduKSX-Ident #137, #138 | Offen |
-| #317 | PM7 | Beschlossen am 28.12.2026 (Kachel); umgesetzt im Core, Testliste offen | Offen |
-| #449 | VK4 (h), KONZEPT-DB-GUIDELINE B9 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #557, EduKSX-Glossary #946 | Offen |
-| #461 | KONZEPT-ROLLEN §5 GW1 bis GW6, KONZEPT-PROTOKOLLIERUNG §3a | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #556, EduKSX-UI #391; Prüfung durch die Datenschutzstelle der Schule | Offen |
-| #426 | KONZEPT-ROLLEN GR11 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Registry #727 | Offen |
-| #405 | KONZEPT-ROLLEN DT7 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #558 | Offen |
-| #349 | KONZEPT-ROLLEN MX6, MX15; VK4 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #559 | Offen |
-| #337 | KONZEPT-ROLLEN MX15, DT8 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #560, EduKSX-Ident #231 | Offen |
-| #319 | KONZEPT-ROLLEN §8o, Schema SP25 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #555, EduKSX-Ident #232 | Offen |
-| #318 | KONZEPT-IDENT IA4, IA14 bis IA16, Schema SP24 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #561, EduKSX-Ident #230, Schema #470 | Offen |
-| #452 | KONZEPT-IDENT SL1, SL3 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #192 | Offen |
-| #412 | KONZEPT-IDENT §3b und ZK2 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #228 | Offen |
-| #421 | Modulregister, Modulkarten, AN19, Plattform 4.2, Datenschutz §2 | Verweise und offene Punkte: Schlüssel und Überprüfungsdatum: #471; EduKSX-Time #32, EduKSX-Flow #45 | Offen |
-| #424 | KONZEPT-PLATTFORM 4.2 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #562, EduKSX-Time #32 | Offen |
+| #459 | KONZEPT-ANMELDUNG ZF2, ZF8 bis ZF10, AN20 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #554, EduKSX-Registry #726 (zu #532) | Erledigt 🟢 |
+| #440 | KONZEPT-ANMELDUNG PP17, AN21; KONZEPT-IDENT UT12 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #229 | Erledigt 🟢 |
+| #320 | PP1, PP10, PM4; Status von PP und PL | Beschlossen am 28.12.2026 (Kachel); weiter mit Hinweis und Schalter in Ident: EduKSX-Ident #137, #138 | Erledigt 🟢 |
+| #317 | PM7 | Beschlossen am 28.12.2026 (Kachel); umgesetzt im Core, Testliste offen | Erledigt 🟢 |
+| #449 | VK4 (h), KONZEPT-DB-GUIDELINE B9 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #557, EduKSX-Glossary #946 | Erledigt 🟢 |
+| #461 | KONZEPT-ROLLEN §5 GW1 bis GW6, KONZEPT-PROTOKOLLIERUNG §3a | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #556, EduKSX-UI #391; Prüfung durch die Datenschutzstelle der Schule (verschoben nach 0.10.0) | Offen |
+| #426 | KONZEPT-ROLLEN GR11 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Registry #727 | Erledigt 🟢 |
+| #405 | KONZEPT-ROLLEN DT7 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #558 | Erledigt 🟢 |
+| #349 | KONZEPT-ROLLEN MX6, MX15; VK4 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #559 | Erledigt 🟢 |
+| #337 | KONZEPT-ROLLEN MX15, DT8 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #560, EduKSX-Ident #231 | Erledigt 🟢 |
+| #319 | KONZEPT-ROLLEN §8o, Schema SP25 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #555, EduKSX-Ident #232 | Erledigt 🟢 |
+| #318 | KONZEPT-IDENT IA4, IA14 bis IA16, Schema SP24 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #561, EduKSX-Ident #230, Schema #470 | Erledigt 🟢 |
+| #452 | KONZEPT-IDENT SL1, SL3 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #192 | Erledigt 🟢 |
+| #412 | KONZEPT-IDENT §3b und ZK2 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #228 | Erledigt 🟢 |
+| #421 | Modulregister, Modulkarten, AN19, Plattform 4.2, Datenschutz §2 | Verweise und offene Punkte: Schlüssel und Überprüfungsdatum: #471; EduKSX-Time #32, EduKSX-Flow #45; Abgrenzung Flow und Planner in den Issues #1 nachgeführt | Erledigt 🟢 |
+| #424 | KONZEPT-PLATTFORM 4.2 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #562, EduKSX-Time #32 | Erledigt 🟢 |
+| #468 | KONZEPT-ROLLEN §8p PE1 bis PE8, RO34 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Core #563 (zu #365 Punkt 3) | Erledigt 🟢 |
 
 ## Nachtrag 27.12.2026 (65): Release 0.7.0
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | Release 0.7.0 «Module und Plattform» | Freigegeben per Kachel am 27.12.2026 («PR 463 mergen, 0.7.0 freigeben»); alle Issues des Meilensteins sind geschlossen | – | 🟢 Erledigt |
-| Nächste Version 0.8.0 | Meilenstein mit 16 Issues geplant (Nachtrag 63) | Entscheide per Kachel, zuerst #459 (EduKSX-Registry #532 wartet) | Offen |
+| Nächste Version 0.8.0 | Alle Issues des Meilensteins beschlossen (Nachtrag 66) | Release-Freigabe durch Projektverantwortliche:r | Offen |
 
 ## Nachtrag 27.12.2026 (64): Rest von 0.7.0 nachgeführt
 

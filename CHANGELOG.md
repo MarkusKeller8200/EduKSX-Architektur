@@ -17,6 +17,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - Modulregister und Modulübersicht: `ai` neu, eigene Repos für `staffing` und `sign`, `organization` vorgemerkt (#421).
 - KONZEPT-ANMELDUNG AN19 (Gerätesitzung in `time`) und KONZEPT-PLATTFORM 4.2 (Ausnahme für das KI-Gateway in `ai`), beide mit
   Entscheid vom 24.12.2026 (#421); Standort, Web Push und Karte in `time` (#424).
+- KONZEPT-ROLLEN §8p PE1 bis PE8 (#468, beschlossen am 28.12.2026): Ende der lokalen Plattformrollen beim Anschluss an Ident.
 
 ### Geändert
 
