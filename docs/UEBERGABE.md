@@ -25,7 +25,7 @@ nachgeprüft, offen sind die Fristen zu 39 und 41 (#22) ([Auflagen](DATENSCHUTZ-
 | #236 | KONZEPT-ROLLEN nachgeführt | Beschlossen am 28.12.2026 (Kachel) | Im Test |
 | #279, #280 | IDENT §5.1: kein Testclient, keine DEV-Instanz | Beschlossen am 28.12.2026 (Kachel) | Im Test |
 | #470 | `v2/access-assignment` mit verkürzter Form (SP26) | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Ident #230, EduKSX-Core #568 | Im Test |
-| #471 | Schlüssel `orgchart`, Überprüfung 31.12.2027 | Schlüssel beschlossen am 28.12.2026 (Kachel); Überprüfungsdatum noch zu bestätigen | Im Test |
+| #471 | Schlüssel `orgchart`, Überprüfung 31.12.2027 | Beschlossen am 28.12.2026 (Kacheln) | Im Test |
 | #474 | ANMELDUNG §6a, AN19 | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Time #38 (dazu #30, #32) | Im Test |
 | #476 | Escola-Profil 1.1 (SP27) | Beschlossen am 28.12.2026 (Kachel); weiter mit EduKSX-Connectors #378, EduKSX-Registry #729, EduKSX-Connectors-Client #10 | Im Test |
 

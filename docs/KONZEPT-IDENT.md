@@ -1,7 +1,7 @@
 # Konzept: EduKSX-Ident mit Zitadel und Proof of Concept (#25)
 
 Stand: 13.11.2026 (Meilenstein 0.2.0) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** (13.11.2026, eingefroren mit 0.3.0) –
-offen bleiben der Vorbehalt zu I1 bis zum echten Edulog-Anschluss und die Vorschläge zu I9 und I13 (Stand 28.12.2026); Änderungen
+offen bleibt der Vorbehalt zu I1 bis zum echten Edulog-Anschluss (Stand 28.12.2026); Änderungen
 nur über `konzept-anpassung`.
 
 Konkretisiert [Plattform 4.1, §5 S1–S4, S7 und §9.1](KONZEPT-PLATTFORM.md). Modulschlüssel `ident` laut
@@ -461,7 +461,7 @@ Glossary selbst (#185–#187) folgt.
 | P6 Ereignisse | Empfänger in Laravel und Versand als S4-Ereignis in der Brücke gebaut (EduKSX-Ident, `_3 Beta-Test` bzw. geschlossen) | Erledigt 🟢 |
 | P5 Edulog | mit Ersatz bestanden; echter Anschluss braucht Vertrag und Zugang zur Integrationsumgebung (Projektverantwortliche:r) | Offen |
 | Belege auf test mit angebundenen Modulen | EduKSX-Ident #218 und #63 | Offen |
-| I2 bis I8, I10 bis I12, I14 | durch PoC und Betrieb auf test bestätigt, keine Änderung | EMPFOHLEN (Vorschlag 28.12.2026) |
+| I2 bis I8, I10 bis I12, I14 | durch PoC und Betrieb auf test bestätigt, keine Änderung | BESCHLOSSEN 28.12.2026 (Kachel) |
 
 
 Weitere Befunde: Zwei-Faktor-Pflicht lässt sich je Organisation per Richtlinie setzen (API angenommen; Wirkung im

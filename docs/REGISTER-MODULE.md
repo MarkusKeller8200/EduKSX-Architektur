@@ -55,7 +55,7 @@ Lehrpersonen selbst; Einordnung in [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md) 
 wurde `healthcare`, weil jedes Modul unter `/health` seinen Zustand meldet (Plattform S5) und beides in Protokollen und
 Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.
 
-**Vorgemerkt, Schlüssel beschlossen, Modul noch nicht angelegt (#421, #471):**
+**Schlüssel vergeben, Modul noch nicht angelegt (#421, #471):**
 
 | Schlüssel | Modul | Grundlage | Status |
 | --- | --- | --- | --- |
