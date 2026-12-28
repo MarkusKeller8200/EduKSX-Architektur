@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.9.0] – 2026-12-28
+
 ### In Kürze
 
 Diese Version beantwortet Fragen, für die zuerst etwas ausprobiert werden musste. Ein Versuch zeigt: Die Daten verschiedener Schulen lassen sich zusätzlich direkt in der Datenbank trennen. Das wird für zentrale Dienste mit vertraulichen Daten zur Pflicht. Klar ist auch, wie sich Schulen mit Edulog anmelden, wer die Nummer einer Person vergibt und wie die Suche über mehrere Module funktioniert. Die Zeiterfassung hält sich künftig an dieselben Regeln für Konten wie alle anderen Module. Es sind Regeln und Beschreibungen; gebaut wird in den einzelnen Modulen.
