@@ -302,7 +302,7 @@ Technische Absicherung in **zentralen** Diensten (eine Datenbank für viele Orga
    in derselben Transaktion `SET LOCAL app.organization_id` (bzw. `set_config(…, true)`), nie je Sitzung; die Richtlinie lässt
    nur passende Zeilen zu und gilt mit `FORCE` auch für die Eigentümerin. **Pflicht** für zentrale Dienste mit Daten der Stufe
    «vertraulich» oder höher, für die übrigen zentralen Dienste empfohlen. Prototyp bestanden am 28.12.2026
-   ([Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md) §3.1). EMPFOHLEN (Vorschlag 28.12.2026), DB-E5, #34.
+   ([Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md) §3.1). BESCHLOSSEN 28.12.2026 (Kachel), DB-E5, #34.
 5. Ein Test je Modul legt zwei Organisationen an und prüft, dass keine Abfrage, kein Export und kein Job Daten der
    anderen liefert.
 
@@ -458,7 +458,7 @@ keine Zuweisung ab Werk). Die Gruppen selbst bleiben bis dahin ein Vorschlag:
 | Aufenthalt | Aufenthaltsbewilligung | Schulverwaltung; nur mit benannter Aufgabe (RS7) | Offen |
 | Gesperrte Angaben | von einer Sperre gedeckte Adressen und Kommunikationswege (Ziffer 1) | Schulverwaltung, Klassenlehrperson | Offen |
 | Sperrvermerke | Einzelheiten der Sperre: Art, Gegenpartei, Zeitraum (Ziffer 1) | Schulverwaltung, Schulleitung | Offen |
-| Notizen | Freitext zur Person | keine Rolle ab Werk, bis KONZEPT-CONNECT §7 entschieden ist | Offen |
+| Notizen | entfällt: keine freien Notizen in `connect` (KONZEPT-CONNECT §7, 28.12.2026) | – | Im Test |
 
 | Variante | Vorteil | Nachteil |
 | --- | --- | --- |
@@ -539,7 +539,7 @@ stillschweigend. Einzelheiten: [KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-Z
 | `<modul>_runtime` | Lesen/Schreiben auf Tabellen, keine DDL, unterliegt RLS | Anwendung, Jobs |
 | `<modul>_migrate` | DDL und Daten, nicht Besitzer anderer Module; Daten in Tabellen mit RLS nur über `_platform` (sonst ändert `FORCE` still 0 Zeilen) | Migrationen beim Update |
 | `<modul>_readonly` | nur Lesen, unterliegt RLS | Auswertungen, Support |
-| `<modul>_platform` | mit `BYPASSRLS`, nur wo RLS gilt; **getrennte Zugänge je Zweck**: Sicherung nur lesend, Migration nur während des Updates, Plattform-Administration protokolliert (B1 Regel 2). EMPFOHLEN (Vorschlag 28.12.2026), #34 | Sicherung, Datenmigrationen, Plattform-Administration über mehrere Organisationen. Die Zugangsdaten stehen nie in der Umgebung der Anwendung im Alltag |
+| `<modul>_platform` | mit `BYPASSRLS`, nur wo RLS gilt; **getrennte Zugänge je Zweck**: Sicherung nur lesend, Migration nur während des Updates, Plattform-Administration protokolliert (B1 Regel 2). BESCHLOSSEN 28.12.2026 (Kachel), #34 | Sicherung, Datenmigrationen, Plattform-Administration über mehrere Organisationen. Die Zugangsdaten stehen nie in der Umgebung der Anwendung im Alltag |
 
 Jedes Modul hat eine eigene Datenbank bzw. ein eigenes Schema; kein Modul liest Tabellen eines anderen (Austausch nur
 über APIs). Für SQLite entfällt dieser Abschnitt – die Datei ist nur für den Dienst lesbar.
@@ -810,7 +810,7 @@ Schlüssel sind englisch (A1) und unabhängig vom Marketingnamen des Moduls.
   und führt die Spalte `platform_id` (UUID, eindeutig, leer erlaubt), die später mit der ID aus Ident befüllt wird.
 - **Personen** werden über Modulgrenzen nur mit `issuer` + `subject` (B4) bzw. `platform_id` referenziert, nie mit der
   lokalen `users.id`. Die `platform_id` einer Person kommt nicht aus Ident, sondern aus dem Modul, das sie zuerst als Stammdaten
-  erfasst (KONZEPT-CONNECT K4, EMPFOHLEN (Vorschlag 28.12.2026), #43).
+  erfasst (KONZEPT-CONNECT K4, BESCHLOSSEN 28.12.2026 (Kachel), #43).
 - `organization_id` steht in jeder Tabelle «Organisation», auch in isolierten Instanzen (B1).
 - **Befristet selbst geführte Stammdaten (BESCHLOSSEN 18.12.2026, #135; Im Test):** Führt ein eigenständiges Modul
   Stammdaten selbst, bis `connect` produktiv ist, trägt jede dieser Tabellen `platform_id` (KONZEPT-PLATTFORM 4.2).
@@ -881,7 +881,7 @@ Die Quellenangabe erscheint in der Anwendung (Seite «Über» bzw. Lizenzen) und
 **Ausnahme `registry` (BESCHLOSSEN 06.12.2026, #127, #151):** Die Zuteilung der Lernenden zu Klassen und die Lehrperson der
 Klasse führt `registry` in eigenen Tabellen, mit Verweisen auf Personen und Klassen aus `connect`. Klassen und Schulhäuser
 selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist möglich. Seit 17.12.2026 (#183) führt
-`registry` auch Klassen und Schulhäuser vorerst selbst; wann `connect` sie übernimmt, sagt KONZEPT-CONNECT K7 (Vorschlag, #43)
+`registry` auch Klassen und Schulhäuser vorerst selbst; wann `connect` sie übernimmt, sagt KONZEPT-CONNECT K7 (#43)
 ([KONZEPT-CONNECT.md](KONZEPT-CONNECT.md)).
 
 ### E5 Versionsbindung und Konformitätstests
@@ -939,7 +939,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E2 | Mehrsprachigkeit für persönliche Daten | nein | BESCHLOSSEN 12.11.2026 |
 | DB-E3 | UUID v7 trotz erkennbarem Erstellungszeitpunkt | ja | BESCHLOSSEN 12.11.2026 |
 | DB-E4 | RPO/RTO je Dienstart | Werte in C2 | BESCHLOSSEN 12.11.2026 |
-| DB-E5 | Row-Level Security in PostgreSQL | als zweite Schicht vorgesehen; Prototyp mit PostgreSQL, Laravel und Verbindungspool (Entscheid 12.11.2026, #13); Prototyp bestanden am 28.12.2026: [Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md). Pflicht für zentrale Dienste ab «vertraulich» (B1 Regel 4), Bausteine im Core | EMPFOHLEN (Vorschlag 28.12.2026), #34 |
+| DB-E5 | Row-Level Security in PostgreSQL | als zweite Schicht vorgesehen; Prototyp mit PostgreSQL, Laravel und Verbindungspool (Entscheid 12.11.2026, #13); Prototyp bestanden am 28.12.2026: [Prüfauftrag RLS](PRUEFAUFTRAG-RLS.md). Pflicht für zentrale Dienste ab «vertraulich» (B1 Regel 4), Bausteine im Core | BESCHLOSSEN 28.12.2026 (Kachel), #34 |
 | DB-E6 | Super-Admin als Plattformrolle aus Ident | ja; bis zum Anschluss an Ident die höchste geschützte Rolle des Moduls | BESCHLOSSEN 12.11.2026 |
 | DB-E7 | Hash-Verkettung nur für das Sicherheitsprotokoll | ja, A7 | BESCHLOSSEN 12.11.2026 |
 | DB-E8 | Neue Regeln aus dem Architekturreview (Version 1.1) | alle übernommen, RLS zu prüfen | BESCHLOSSEN 12.11.2026 |
@@ -1026,5 +1026,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   Klassenlehrperson ohne Anzeige nach dem Speichern (DB-E37, Kachel, #368).
 - 24.12.2026: B13 EB6 – Löschfristen bei eingeschränkter Bearbeitung (DB-E38, Kachel, #417): Frist läuft weiter,
   Löschung wartet, Nachfrist, Datum der Überprüfung Pflicht.
-- 28.12.2026: DB-E5, B1 Regel 4 und B5 nach dem Prototyp zu Row-Level Security (Vorschlag, #34); E4a: Nutzungsbedingungen von
+- 28.12.2026: DB-E5, B1 Regel 4 und B5 nach dem Prototyp zu Row-Level Security (beschlossen per Kachel, #34); E4a: Nutzungsbedingungen von
   swisstopo, BFS und Unicode CLDR an der Quelle geprüft (#231).

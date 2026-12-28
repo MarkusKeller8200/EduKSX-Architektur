@@ -20,12 +20,12 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P1 | 27.12.2026 | Entwurf der Konzepte zu 0.8.0 (#317 bis #320, #337, #349, #405, #412, #421, #424, #426, #440, #449, #452, #459, #461) | unbedenklich mit Auflagen; Einarbeitung geprüft mit P2 | 1 bis 19 |
 | P2 | 28.12.2026 | Einarbeitung der Auflagen und Entscheide zu 0.8.0 (PR #469) | unbedenklich mit Auflagen; 20 bis 24 danach eingearbeitet | 20 bis 25 |
 | P3 | 28.12.2026 | KONZEPT-ROLLEN §8p, Ende der lokalen Plattformrollen beim Anschluss an Ident (#468) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 26 bis 36 |
-| P4 | 28.12.2026 | Entwurf zu 0.9.0 (#34, #35, #43, #52, #207, #279, #280, #470, #474, #476) | unbedenklich mit Auflagen; danach eingearbeitet, noch nicht nachgeprüft | 37 bis 47 |
+| P4 | 28.12.2026 | Entwurf zu 0.9.0 (#34, #35, #43, #52, #207, #279, #280, #470, #474, #476) | unbedenklich mit Auflagen; eingearbeitet und am 28.12.2026 nachgeprüft: 39 und 41 bleiben offen, weil die Fristen fehlen | 37 bis 47 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 47.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36.
 
 ## Auflagen
 
@@ -67,16 +67,16 @@ die Umsetzung.
 | 34 | P3 | vor dem Echtbetrieb | Kein Umschalten am Befehl vorbei | ROLLEN §8p PE2 | Im Test |
 | 35 | P3 | vor dem Echtbetrieb | Nachweis der Bestätigungen | ROLLEN §8p PE8 | Im Test |
 | 36 | P3 | vor dem Echtbetrieb | Dauer von Ruhen, Karenz und Aufbewahrung | ROLLEN §8p PE8; ZU PRÜFEN (#22) | Offen |
-| 37 | P4 | blockierend | Abweichungen in `time`: zweiter Weg, zwei Personen, Ausnahme ZF5 | ANMELDUNG §6a | Im Test |
-| 38 | P4 | vor dem Echtbetrieb | Zugänge mit `BYPASSRLS` je Zweck getrennt | DB B5, PRUEFAUFTRAG-RLS §3.1 | Im Test |
+| 37 | P4 | blockierend | Abweichungen in `time`: zweiter Weg, zwei Personen, Ausnahme ZF5 | ANMELDUNG §6a | 🟢 Erledigt |
+| 38 | P4 | vor dem Echtbetrieb | Zugänge mit `BYPASSRLS` je Zweck getrennt | DB B5, PRUEFAUFTRAG-RLS §3.1 | 🟢 Erledigt |
 | 39 | P4 | vor dem Echtbetrieb | Frist und Löschung der ID-Zuordnung | CONNECT §5b; Frist ZU PRÜFEN (#22) | Offen |
-| 40 | P4 | vor dem Echtbetrieb | Fremdsysteme nur mit Vertrag und Folgenabschätzung | CONNECT §5b, DATENSCHUTZ §3 | Im Test |
-| 41 | P4 | vor dem Echtbetrieb | Zusammenführen von Personen umkehrbar, Sperren bleiben | CONNECT §5a | Im Test |
-| 42 | P4 | vor dem Echtbetrieb | Altbestand in `registry` nach der Übernahme löschen | CONNECT §5c | Im Test |
-| 43 | P4 | vor dem Echtbetrieb | Fehlablage in Escola melden und prüfen | Profil «escola-dossier», `checks` | Im Test |
-| 44 | P4 | vor dem Echtbetrieb | Liste ohne Klasse begrenzen | Profil «escola-dossier», `checks` | Im Test |
-| 45 | P4 | vor dem Echtbetrieb | Suchtext nirgends protokollieren | PLUGINS P10 | Im Test |
-| 46 | P4 | Hinweis | Claims von Edulog begrenzen, I4 über OpenID Connect prüfen | IDENT I13 | Im Test |
-| 47 | P4 | Hinweis | Restrisiko gestohlener Tokens in die Folgenabschätzung | PRUEFAUFTRAG-DPOP-MTLS §3a | Im Test |
+| 40 | P4 | vor dem Echtbetrieb | Fremdsysteme nur mit Vertrag und Folgenabschätzung | CONNECT §5b, DATENSCHUTZ §3 | 🟢 Erledigt |
+| 41 | P4 | vor dem Echtbetrieb | Zusammenführen von Personen umkehrbar, Sperren bleiben | CONNECT §5a; Frist ZU PRÜFEN (#22) | Offen |
+| 42 | P4 | vor dem Echtbetrieb | Altbestand in `registry` nach der Übernahme löschen | CONNECT §5c | 🟢 Erledigt |
+| 43 | P4 | vor dem Echtbetrieb | Fehlablage in Escola melden und prüfen | Profil «escola-dossier», `checks` | 🟢 Erledigt |
+| 44 | P4 | vor dem Echtbetrieb | Liste ohne Klasse begrenzen | Profil «escola-dossier», `checks` | 🟢 Erledigt |
+| 45 | P4 | vor dem Echtbetrieb | Suchtext nirgends protokollieren | PLUGINS P10 | 🟢 Erledigt |
+| 46 | P4 | Hinweis | Claims von Edulog begrenzen, I4 über OpenID Connect prüfen | IDENT I13 | 🟢 Erledigt |
+| 47 | P4 | Hinweis | Restrisiko gestohlener Tokens in die Folgenabschätzung | PRUEFAUFTRAG-DPOP-MTLS §3a | 🟢 Erledigt |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

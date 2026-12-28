@@ -35,7 +35,7 @@ zuletzt veröffentlichte Version, Stand 17.12.2026 (#185); was davon umgesetzt i
 | `intranet` | Intranet einer Schule | EduKSX-Intranet | sek-intranet | isoliert | aktiv |
 | `timetable` | Stundenplan | EduKSX-Timetable | – | isoliert | geplant |
 | `connect` | Stammdaten und Sync mit Fremdsystemen (M365, ASM, Escola, CMI, LMVZ …) | EduKSX-Connect | EduKSX-Connect | offen | aktiv (Repo angelegt 16.11.2026; #43) |
-| `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | EduKSX-Licence | – | offen | geplant; eigenständig (EMPFOHLEN (Vorschlag 28.12.2026), #43, KONZEPT-CONNECT K6) |
+| `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | EduKSX-Licence | – | offen | geplant; eigenständig (BESCHLOSSEN 28.12.2026 (Kachel), #43, KONZEPT-CONNECT K6) |
 | `portal` | Self-Service-Portal für Eltern, Ärztinnen, Zahnärzte und alle Externen der Schule | EduKSX-Portal | – | offen | geplant |
 | `shop` | interner Shop für Mitarbeitende und Lehrpersonen (Hard- und Software, Klassenbestellungen) | EduKSX-Shop | EduKSX-Shop | offen | aktiv (Repo angelegt 16.11.2026) |
 | `sign` | Oberfläche für Unterschriften; Anbieter (z. B. Deepsign) nur über EduKSX-Connectors (#134) | EduKSX-Sign | EduKSX-Sign | offen | aktiv (Repo angelegt; #421) |
@@ -55,11 +55,11 @@ Lehrpersonen selbst; Einordnung in [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md) 
 wurde `healthcare`, weil jedes Modul unter `/health` seinen Zustand meldet (Plattform S5) und beides in Protokollen und
 Doku verwechselt würde. `health` wird nicht als Modulschlüssel verwendet.
 
-**Vorgemerkt, Schlüssel noch nicht vergeben (#421):**
+**Vorgemerkt, Schlüssel beschlossen, Modul noch nicht angelegt (#421, #471):**
 
-| Vorschlag für den Schlüssel | Modul | Grundlage | Status |
+| Schlüssel | Modul | Grundlage | Status |
 | --- | --- | --- | --- |
-| `orgchart` | EduKSX-Orgchart: Funktionendiagramm, Organigramm und Stellenbeschreibungen einer Schule. Bis dahin führt `flow` das Funktionendiagramm | EduKSX-Flow E15 vom 24.11.2026 | EMPFOHLEN (Vorschlag 28.12.2026), #471. Nicht `organization`: So heisst in Claims, Geltungsbereichen und Fremdschlüsseln schon die Schule, und die Kopfzeile `EduKSX-Organization` (API-Standard C1) trüge denselben Namen wie das Modul. Ein Schlüssel ändert sich nie mehr |
+| `orgchart` | EduKSX-Orgchart: Funktionendiagramm, Organigramm und Stellenbeschreibungen einer Schule. Bis dahin führt `flow` das Funktionendiagramm | EduKSX-Flow E15 vom 24.11.2026 | BESCHLOSSEN 28.12.2026 (Kachel), #471. Nicht `organization`: So heisst in Claims, Geltungsbereichen und Fremdschlüsseln schon die Schule, und die Kopfzeile `EduKSX-Organization` (API-Standard C1) trüge denselben Namen wie das Modul. Ein Schlüssel ändert sich nie mehr |
 
 **`staffing` mit eigenem Repo (Entscheid vom 24.12.2026, EduKSX-Planner PL3; #421):** Zuerst sollte `staffing` im Repo
 EduKSX-Planner liegen. Der spätere Entscheid vom gleichen Tag gibt ihm ein eigenes; #421 nennt noch den ersten Stand.

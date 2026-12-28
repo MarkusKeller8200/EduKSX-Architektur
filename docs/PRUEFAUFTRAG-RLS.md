@@ -1,6 +1,6 @@
 # Prüfauftrag: Row-Level Security in PostgreSQL (#13)
 
-Stand: 13.11.2026 · Verantwortlich: Markus Keller · Status: **EMPFOHLEN (Vorschlag 28.12.2026)**, #34 – der Prototyp
+Stand: 28.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN 28.12.2026 (Kachel)**, #34 – der Prototyp
 ist gelaufen (§3.1). Seine Werkzeuge liegen in [`poc/rls/`](../poc/rls/README.md), nur für die lokale Probe und ohne Code eines Moduls.
 
 Betrifft [DB-Standard B1 Regel 4, B5 und DB-E5](KONZEPT-DB-GUIDELINE.md).
@@ -94,7 +94,7 @@ RLS ersetzt weder den Scope im Code noch die Prüfung der Rechte.
 - **Pflicht für zentrale Dienste mit Daten der Klasse «vertraulich» oder höher**, wenn R1–R4 bestehen und R5 unter
   etwa 10 % Mehraufwand bleibt; für die übrigen zentralen Dienste empfohlen. Isolierte Instanzen brauchen RLS nicht
   (B1). R1 bis R4 bestehen. Die 10 % hält die Richtlinie auf der ersten Seite ein, weit hinten in der
-  Liste nicht (13 %, 0,1 ms). Der Vorschlag nimmt das in Kauf, weil der Aufschlag je Abfrage nicht spürbar ist. EMPFOHLEN (Vorschlag 28.12.2026), #34.
+  Liste nicht (13 %, 0,1 ms). Das ist in Kauf genommen, weil der Aufschlag je Abfrage nicht spürbar ist. BESCHLOSSEN 28.12.2026 (Kachel), #34.
 - Die Helfer (Richtlinie in der Migration, Kontext setzen) gehören nach `eduksx/core`, damit kein Modul sie selbst baut
   (Core-Grundsatz: erst nach dem Prototyp).
 - SQLite kennt kein RLS; für SQLite gilt allein Regel 1 – deshalb bleibt der Test mit zwei Organisationen (B1 Regel 5)

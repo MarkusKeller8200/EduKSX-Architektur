@@ -2,7 +2,7 @@
 
 Stand: 28.12.2026 · Verantwortlich: Markus Keller · Status: **ENTWURF** – das Kontaktmodell (§3 bis §6) ist die
 Nachführung des Richtungsentscheids W1 vom 28.11.2026 und **im Test**; für ID-Zuordnung, Abgleich
-mit Fremdsystemen, Abgrenzung zu `licence` und IDA und die Übernahme aus `registry` liegen Vorschläge vor (§5a bis §5c, #43).
+mit Fremdsystemen, Abgrenzung zu `licence` und IDA und die Übernahme aus `registry` gelten die Entscheide vom 28.12.2026 (§5a bis §5c, #43).
 
 Verbindlichkeit: Stufen nach [KONZEPT-VORLAGE.md](KONZEPT-VORLAGE.md). Grundlagen:
 [ENTWURF-DATENMODELL.md](ENTWURF-DATENMODELL.md) (§6, W1), [`datenmodell/kontakt-kern.dbml`](datenmodell/kontakt-kern.dbml),
@@ -28,7 +28,7 @@ Module halten nur die Personenreferenz aus Core (C7, DB E3) und holen, was sie f
 | Richtung W1 | `connect` führt die Kontaktdaten; andere Module halten nur die Personenreferenz (Entscheid 28.11.2026) | Erledigt 🟢 |
 | `registry` eigenständig | `registry` läuft ohne `connect` und führt Lernende, Bezugspersonen, Klassen und Lehrpersonen vorerst selbst (Entscheid 17.12.2026, #183) | Erledigt 🟢 |
 | Kontaktmodell | §3 bis §6 dieses Konzepts | Im Test |
-| Übernahme | wann und wie `connect` die Stammdaten aus `registry` übernimmt | §5c, EMPFOHLEN (#43) |
+| Übernahme | wann und wie `connect` die Stammdaten aus `registry` übernimmt | §5c, BESCHLOSSEN 28.12.2026 (Kachel, #43) |
 
 W1 und der Entscheid vom 17.12.2026 widersprechen sich nicht: Das Kontaktmodell gilt als **Zielbild**. Bis `connect`
 besteht, richtet sich `registry` beim Bau seiner Tabellen nach diesem Modell, damit die spätere Übernahme ohne Umbau
@@ -67,7 +67,7 @@ Massgebend für Tabellen und Felder ist die DBML-Datei; sie bleibt **Entwurf**, 
 
 - `connect` enthält kein Feld der Klasse «besonders schützenswert».
 - Felder mit dem Merkmal **«erhöhter Schutz»** (DB B2a): AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht mit
-  «wohnt bei» und «abholberechtigt», Nationalität und Heimatort, Sprachen und Dolmetschbedarf, Freitext-Notizen.
+  «wohnt bei» und «abholberechtigt», Nationalität und Heimatort, Sprachen und Dolmetschbedarf.
 - Zusatzfelder der Schule tragen ihre Datenklasse und das Merkmal an der Definition.
 - Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) folgen DB E4a.
 
@@ -98,7 +98,7 @@ Kopie der Felder, die es braucht).
    (Löschregister, DB B3); der Auszug ist Teil der Auskunft nach DB B8.
 5. Alles, was nicht im Auszug steht, holt das Modul bei Bedarf per Abruf.
 
-## 5a. Wer die UUID einer Person erzeugt (K4 – EMPFOHLEN (Vorschlag 28.12.2026), #43)
+## 5a. Wer die UUID einer Person erzeugt (K4 – BESCHLOSSEN 28.12.2026 (Kachel), #43)
 
 1. Die Kennung einer Person auf der Plattform ist `platform_id` (UUID v7, DB E3). Sie entsteht **einmal**, in dem Modul, das die
    Person zuerst als Stammdaten der Schule erfasst: in `connect`, und solange es `connect` nicht gibt, in `registry` oder einem
@@ -110,15 +110,16 @@ Kopie der Felder, die es braucht).
    Dieselbe Person an zwei Schulen hat zwei Kennungen, ein Abgleich über Schulen hinweg findet nicht statt.
 5. Führen zwei Module dieselbe Person mit verschiedenen Kennungen, schlägt `connect` das Zusammenführen vor; eine Person der
    Schulverwaltung bestätigt es. Die Kennung der führenden Quelle bleibt, die andere wird als Verweis geführt.
-   Sperren beider Einträge bleiben bestehen. Das Zusammenführen steht im Protokoll und lässt sich befristet rückgängig machen.
+   Sperren beider Einträge bleiben bestehen. Das Zusammenführen steht im Protokoll und lässt sich befristet rückgängig machen
+   (Frist **ZU PRÜFEN**, #22). Die abgelöste Kennung steht mit Datum in einer eigenen Tabelle und wird mit der Person gelöscht.
 
-## 5b. ID-Zuordnung und Anbindungen (K5 – EMPFOHLEN (Vorschlag 28.12.2026), #43)
+## 5b. ID-Zuordnung und Anbindungen (K5 – BESCHLOSSEN 28.12.2026 (Kachel), #43)
 
 Tabellen `source_systems` und `external_identifiers` nach dem [Entwurf](datenmodell/kontakt-kern.dbml), ergänzt um:
 
 | Feld | Zweck |
 | --- | --- |
-| `organization_id` | Mandant der Zuordnung (DB B1); eindeutig ist die Kennung je Organisation und Fremdsystem |
+| `organization_id` | Mandant der Zuordnung (DB B1); eindeutig ist die Kennung je Organisation, Fremdsystem und Art |
 | `object_type` | Person, Klasse oder Schulhaus; die Zuordnung gilt nicht nur für Kontakte |
 | `status` | `proposed`, `confirmed`, `ended`; nur `confirmed` wird abgeglichen |
 | `last_synced_at`, `ended_at` | letzter erfolgreicher Abgleich, Ende der Zuordnung |
@@ -133,6 +134,8 @@ Regeln:
   im Protokoll nennen Kennungen und Anzahl, keine Werte.
 - Beendete Zuordnungen werden nach einer festen Frist gelöscht (**ZU PRÜFEN**, #22). Wird die Person gelöscht, meldet `connect` dies
   jedem belieferten Fremdsystem und hält das Ergebnis ohne Werte fest.
+  Sobald diese Meldung abgeschlossen ist, löscht `connect` die Zuordnungen des Objekts; ein Test prüft auf verwaiste Einträge.
+  Abgelehnte Vorschläge werden sofort gelöscht, unbestätigte nach fester Frist (**ZU PRÜFEN**, #22).
 - Kein Abgleich mit echten Daten ohne Vertrag nach § 25 IDV, Angabe von Datenstandort, Unterauftragnehmern und Auslandzugriff sowie
   Folgenabschätzung. Sperren gelten auch hier (DB B2b SV1, SV7).
 - `connect` spricht Fremdsysteme nur über EduKSX-Connectors an (Plattform 4.2).
@@ -147,7 +150,7 @@ Regeln:
 | Apple School Manager, Google Workspace | schreiben | Konten und Klassen | keine Anbindung vorhanden | Offen |
 | IDA | siehe K6 | Personen für Lizenzen und Geräte | vorbereitet, IDA bietet noch keine Schnittstelle | Offen |
 
-## 5c. Abgrenzungen und Übernahme (K6, K7 – EMPFOHLEN (Vorschlag 28.12.2026), #43)
+## 5c. Abgrenzungen und Übernahme (K6, K7 – BESCHLOSSEN 28.12.2026 (Kachel), #43)
 
 - **`licence` ist ein eigenes Modul** und nicht Teil von `connect`. `connect` bleibt bei Stammdaten und Abgleich; wer welche
   Lizenz hat, ist ein eigener Zweck mit eigenen Rechten und eigener Löschfrist. Gebaut wird es erst bei Bedarf.
@@ -179,13 +182,13 @@ Regeln:
 | K3 Abruf oder Auszug | entschieden am 18.12.2026: Auszug nach Bedarf, Abruf für den Rest (#126) | Erledigt 🟢 |
 | UUID-Hoheit, ID-Zuordnung, Abgleich mit Fremdsystemen, Abgrenzung zu `licence` | K4 bis K6 (§5a bis §5c) | Im Test |
 | Übernahme der Stammdaten aus `registry` | K7 (§5c) | Im Test |
-| Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; EMPFOHLEN (#43) | Im Test |
-| Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; EMPFOHLEN (#43), Fachperson (#22) | Im Test |
-| Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; EMPFOHLEN (#43) | Im Test |
+| Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; BESCHLOSSEN 28.12.2026 (Kachel, #43) | Im Test |
+| Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), Fachperson (#22) | Im Test |
+| Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; BESCHLOSSEN 28.12.2026 (Kachel, #43) | Im Test |
 | Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | Offen |
 | Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | mit dem Bau von `connect`; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege (SV2) | Offen |
 | Wo die Zulassung der Personengruppen gepflegt wird (KONZEPT-ROLLEN §2) | mit dem Bau von `connect` | Offen |
-| Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nach dem Entscheid zu #43 | Offen |
+| Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nachgeführt am 28.12.2026: Zuordnung nach K5, Tabelle für Notizen entfernt | Im Test |
 | Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | mit dem Bau von `connect` (Schnitt verbindlich seit 18.12.2026, #247) | Offen |
 
 ## 8. Entscheide
@@ -195,14 +198,14 @@ Regeln:
 | K1 | Wer führt die Kontaktdaten | `connect`; Modell nach §3 (W1) | Richtung BESCHLOSSEN 28.11.2026; Beschreibung **Im Test** (#126) |
 | K2 | Datenklassen in `connect` | nichts «besonders schützenswert»; Grenzfälle mit Merkmal «erhöhter Schutz» | Richtung BESCHLOSSEN 28.11.2026 (W4); **Im Test** (#129) |
 | K3 | Wie andere Module Namen und Adressen erhalten | Auszug nach Bedarf, Abruf für den Rest | BESCHLOSSEN 18.12.2026; Beschreibung **Im Test** (#126) |
-| K4 | Wer die UUID einer Person erzeugt | das Modul, das sie zuerst als Stammdaten erfasst; später nur `connect`, nie Ident (§5a) | EMPFOHLEN (Vorschlag 28.12.2026), #43 |
-| K5 | ID-Zuordnung und Anbindungen | Tabellen und Regeln nach §5b, Fremdsysteme nur über EduKSX-Connectors | EMPFOHLEN (Vorschlag 28.12.2026), #43 |
-| K6 | `licence` und IDA | `licence` eigenes Modul, IDA eigenes Produkt (§5c) | EMPFOHLEN (Vorschlag 28.12.2026), #43 |
-| K7 | Übernahme aus `registry` | erst mit dem zweiten Abnehmer, Stichtag je Organisation (§5c) | EMPFOHLEN (Vorschlag 28.12.2026), #43 |
+| K4 | Wer die UUID einer Person erzeugt | das Modul, das sie zuerst als Stammdaten erfasst; später nur `connect`, nie Ident (§5a) | BESCHLOSSEN 28.12.2026 (Kachel), #43 |
+| K5 | ID-Zuordnung und Anbindungen | Tabellen und Regeln nach §5b, Fremdsysteme nur über EduKSX-Connectors | BESCHLOSSEN 28.12.2026 (Kachel), #43 |
+| K6 | `licence` und IDA | `licence` eigenes Modul, IDA eigenes Produkt (§5c) | BESCHLOSSEN 28.12.2026 (Kachel), #43 |
+| K7 | Übernahme aus `registry` | erst mit dem zweiten Abnehmer, Stichtag je Organisation (§5c) | BESCHLOSSEN 28.12.2026 (Kachel), #43 |
 
 ## 9. Verlauf
 
-- 28.12.2026: Vorschläge K4 bis K7 (UUID, ID-Zuordnung, `licence` und IDA, Übernahme) und zu Geburtsdatum, Notizen und Heimatort (#43).
+- 28.12.2026: K4 bis K7 beschlossen (UUID, ID-Zuordnung, `licence` und IDA, Übernahme) und zu Geburtsdatum, Notizen und Heimatort (#43).
 - 18.12.2026: Angelegt mit dem Kontaktmodell aus dem Entwurf vom 28.11.2026 (#126); übrige Teile offen (#43).
 - 18.12.2026: K3 entschieden – Auszug nach Bedarf, Abruf für den Rest.
 - 18.12.2026: Wirkung von Sperrvermerken ohne Recht und Zweckgruppen verweisen auf DB B2b (#247).

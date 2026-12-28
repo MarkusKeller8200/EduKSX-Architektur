@@ -531,18 +531,18 @@ bestätigen; bis dahin gilt für diesen Anbieter AB7.
 ### 6a. Abweichungen in EduKSX-Time (#474)
 
 Stand der Umsetzung aus EduKSX-Time, KONZEPT-TIME Kapitel 6. Keine Abweichung bleibt auf Dauer: Jede fällt mit EduKSX-Time 0.2.0 weg,
-in jedem Fall **vor dem Echtbetrieb**. Einzige Ausnahme ist ZF5 ohne Mailserver; sie braucht vor dem Echtbetrieb einen eigenen Entscheid.
+in jedem Fall **vor dem Echtbetrieb**. Ausnahmen ohne Mailserver sind ZF4, ZF5 und ZF7; sie brauchen vor dem Echtbetrieb einen eigenen Entscheid.
 Bis dahin arbeitet das Modul nur mit erfundenen Daten.
 
 | Regel | Heute in EduKSX-Time | Bleibt oder fällt weg | Verbindlichkeit | Status |
 | --- | --- | --- | --- | --- |
-| PP1, PP2, PP10 | Passkey freiwillig, Passwort mit zweitem Faktor bleibt | fällt weg in 0.2.0 (EduKSX-Time #30). Umfang und Fristen nach PP1 und PP10 wie in jedem Modul: 30 Tage, privilegierte Konten 7 Tage | EMPFOHLEN (Vorschlag 28.12.2026) | Offen |
-| PP7 | keine befristeten Ausnahmen | fällt weg in 0.2.0, zusammen mit der Pflicht; ohne PP7 wird die Pflicht nicht eingeschaltet | EMPFOHLEN (Vorschlag 28.12.2026) | Offen |
+| PP1, PP2, PP10 | Passkey freiwillig, Passwort mit zweitem Faktor bleibt | fällt weg in 0.2.0 (EduKSX-Time #30). Umfang und Fristen nach PP1 und PP10 wie in jedem Modul: 30 Tage, privilegierte Konten 7 Tage | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| PP7 | keine befristeten Ausnahmen | fällt weg in 0.2.0, zusammen mit der Pflicht; ohne PP7 wird die Pflicht nicht eingeschaltet | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
 | NK1 bis NK6 | keine Notfallkonten | fällt weg in 0.2.0 mit `eduksx/core` 0.13.0 | BESCHLOSSEN 28.12.2026 (Kachel, EduKSX-Time #30) | Offen |
 | ZF4, ZF7 | keine Mail, nur Protokoll und Hinweis | fällt weg in 0.2.0 über den Mailserver der Schule; ohne diese Einstellung bleibt der Hinweis in der Anwendung | BESCHLOSSEN 28.12.2026 (Kachel, EduKSX-Time #30) | Offen |
-| PP3 | Wiederherstellungscode meldet zusammen mit dem Passwort an | fällt weg in 0.2.0: Der Code führt nur noch zum Einrichten eines neuen Passkeys und gilt nur zusammen mit einem einmaligen Link an die bisherige Adresse | EMPFOHLEN (Vorschlag 28.12.2026) | Offen |
-| PP6 | Administration nur auf dem Server zurücksetzen, sonst Sperre von 24 Stunden | fällt weg in 0.2.0: zweite Person nach PP6 und ZF10; der Befehl auf dem Server bleibt als letzter Weg und braucht zwei Personen des Betriebs (ZF10) | EMPFOHLEN (Vorschlag 28.12.2026) | Offen |
-| ZF5 | Die Administration übergibt den Link persönlich; er wirkt nur mit dem Passwort | fällt weg, sobald der Mailserver eingerichtet ist: Link an die bisherige Adresse. Ohne Mailserver bleibt die persönliche Übergabe als Ausnahme für nicht privilegierte Konten, Überprüfung am 31.12.2027; privilegierte Konten werden dann nur mit dem Befehl auf dem Server nach PP6 zurückgesetzt | EMPFOHLEN (Vorschlag 28.12.2026) | Offen |
+| PP3 | Wiederherstellungscode meldet zusammen mit dem Passwort an | fällt weg in 0.2.0: Der Code führt nur noch zum Einrichten eines neuen Passkeys und gilt nur zusammen mit einem einmaligen Link an die bisherige Adresse | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| PP6 | Administration nur auf dem Server zurücksetzen, sonst Sperre von 24 Stunden | fällt weg in 0.2.0: zweite Person nach PP6 und ZF10; der Befehl auf dem Server bleibt als letzter Weg und braucht zwei Personen des Betriebs (ZF10) | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
+| ZF5 | Die Administration übergibt den Link persönlich; er wirkt nur mit dem Passwort | fällt weg, sobald der Mailserver eingerichtet ist: Link an die bisherige Adresse. Ohne Mailserver bleibt die persönliche Übergabe als Ausnahme für nicht privilegierte Konten, Überprüfung am 31.12.2027; privilegierte Konten werden dann nur mit dem Befehl auf dem Server nach PP6 zurückgesetzt | BESCHLOSSEN 28.12.2026 (Kachel) | Offen |
 
 Zur Kenntnis, ohne Folge für dieses Konzept (Kacheln vom 24.12.2026): TI5 Stempeln mit einfachem NFC-Tag ohne Kennung, der keine Anwesenheit
 beweist; TI6 nur Saldovortrag und Ferienguthaben aus der bisherigen Zeiterfassung; TI7 vorgesetzte Person mit Beginn und Ende,

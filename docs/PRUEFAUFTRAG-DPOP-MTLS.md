@@ -1,6 +1,6 @@
 # Prüfauftrag: An den Absender gebundene Tokens – DPoP oder mTLS (#16)
 
-Stand: 13.11.2026 · Verantwortlich: Markus Keller · Status: **EMPFOHLEN (Vorschlag 28.12.2026)**, #35 – P8 des
+Stand: 28.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN 28.12.2026 (Kachel)**, #35 – P8 des
 Ident-PoC ist festgehalten, Stand von Zitadel am 28.12.2026 erneut geprüft (§3a).
 
 Betrifft [API-Standard C1](KONZEPT-API-GUIDELINE.md) («DPoP/mTLS für Dienst-zu-Dienst: ZU PRÜFEN») und Plattform S2/S6.
@@ -36,15 +36,15 @@ Guideline des Bundes 3.1)? Wenn ja: DPoP (RFC 9449) oder mTLS (RFC 8705)?
 4. **Bietet Zitadel kein DPoP:** Variante A bleibt; DPoP wird als Anforderung an Ident festgehalten und mit jeder neuen
    Zitadel-Hauptversion geprüft. Kein Grund für Plan B allein deswegen (KONZEPT-IDENT §4.2).
 
-## 3a. Stand am 28.12.2026 und Vorschlag
+## 3a. Stand am 28.12.2026 und Entscheid
 
 | Punkt | Befund | Status |
 | --- | --- | --- |
 | `private_key_jwt` für Client Credentials | im PoC von Zitadel 4.20.3 angeboten (P8) | Erledigt 🟢 |
 | DPoP in Zitadel | nicht angeboten. Der Wunsch ist als [Issue 5402](https://github.com/zitadel/zitadel/issues/5402) offen, ohne Termin; die Roadmap nennt ihn nicht. Im Code der nächsten Generation gibt es Vorarbeiten; ob und wann sie erscheinen, ist nicht belegt | Erledigt 🟢 |
-| Entscheid für heute | Ziffern 1 und 4 aus §3: Bearer höchstens 5 Minuten, `aud`, enge Scopes, `private_key_jwt`; kein DPoP, kein eigener Ersatz | EMPFOHLEN (Vorschlag 28.12.2026) |
-| Pflicht später | DPoP wird Pflicht für Servicekonten mit Personendaten, sobald Ident es anbietet. Geprüft wird bei jeder neuen Hauptversion von Zitadel und spätestens am 31.12.2027 | EMPFOHLEN (Vorschlag 28.12.2026) |
-| Baustein für die Prüfung | jetzt keiner. Wird DPoP Pflicht, baut der Core die Prüfung auf `web-token/jwt-library` auf; Lizenz und Pflege werden dann geprüft. Heute wäre der Code ungenutzt und ohne Gegenstelle nicht testbar | EMPFOHLEN (Vorschlag 28.12.2026) |
+| Entscheid für heute | Ziffern 1 und 4 aus §3: Bearer höchstens 5 Minuten, `aud`, enge Scopes, `private_key_jwt`; kein DPoP, kein eigener Ersatz | BESCHLOSSEN 28.12.2026 (Kachel) |
+| Pflicht später | DPoP wird Pflicht für Servicekonten mit Personendaten, sobald Ident es anbietet. Geprüft wird bei jeder neuen Hauptversion von Zitadel und spätestens am 31.12.2027 | BESCHLOSSEN 28.12.2026 (Kachel) |
+| Baustein für die Prüfung | jetzt keiner. Wird DPoP Pflicht, baut der Core die Prüfung auf `web-token/jwt-library` auf; Lizenz und Pflege werden dann geprüft. Heute wäre der Code ungenutzt und ohne Gegenstelle nicht testbar | BESCHLOSSEN 28.12.2026 (Kachel) |
 
 Restrisiko: Ein abgefangenes Token bleibt bis zu 5 Minuten nutzbar, aber nur für ein Modul und wenige Scopes. In dieser Zeit
 lässt sich auch ein ganzer Bestand abrufen, und der Entzug des Servicekontos beendet ein ausgestelltes Token nicht sofort. Dagegen helfen
@@ -71,5 +71,5 @@ Weitergeführt in **#35** (Meilenstein 0.3.0); #16 ist mit dieser Empfehlung abg
 
 ## 6. Verlauf
 
-- 28.12.2026: Stand von Zitadel erneut geprüft, Vorschlag für den Entscheid (#35).
+- 28.12.2026: Stand von Zitadel erneut geprüft, Entscheid per Kachel (#35).
 - 13.11.2026: Recherche und Empfehlung; Entscheid nach PoC P8.

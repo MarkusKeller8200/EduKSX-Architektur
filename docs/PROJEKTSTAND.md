@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 28.12.2026 (Nachtrag 83): alle 16 Issues von 0.9.0 entworfen (Übergabe, Nachtrag 68). Prototyp zu Row-Level Security
-> bestanden, Probe-Modul von Hand erzeugt, drei Schemas neu oder geändert. Die Vorschläge warten auf den Entscheid per Kachel.
+> Stand 28.12.2026 (Nachtrag 83): alle 16 Issues von 0.9.0 entworfen und beschlossen (Übergabe, Nachtrag 68). Prototyp zu Row-Level Security
+> bestanden, Probe-Modul von Hand erzeugt, drei Schemas neu oder geändert. Offen: Merge, Release und die Folge-Issues in den Modulen.
 >
 > Stand 28.12.2026 (Nachtrag 82): Release 0.8.0 «Offene Entscheide zu Ident und Rechten». Alle Issues des Meilensteins sind
 > geschlossen; weiter mit 0.9.0 «Entscheide nach Prototypen».
@@ -301,7 +301,7 @@
 | Konzept Ident, PoC-Drehbuch                                          | beschlossen bis auf PoC-Punkte (#36)                                                                                                               | 0.2.0            | `docs/KONZEPT-IDENT.md`                            |
 | Schemas S1, S4, S5, S6                                               | beschlossen, mit Tests                                                                                                                             | 0.2.0            | `spec/README.md`                                   |
 | Modulvorlage, Datenschutz-Vorlagen                                   | beschlossen, Probe-Modul bestanden (#37)                                                                                                           | 0.2.0            | `docs/KONZEPT-MODULVORLAGE.md`                     |
-| Prüfaufträge RLS, DPoP/mTLS                                          | Prototyp und PoC gemacht, Vorschlag liegt vor (#34, #35)                                                                                                            | 0.2.0            | `docs/PRUEFAUFTRAG-*.md`                           |
+| Prüfaufträge RLS, DPoP/mTLS                                          | Prototyp und PoC gemacht, beschlossen am 28.12.2026 (#34, #35)                                                                                                            | 0.2.0            | `docs/PRUEFAUFTRAG-*.md`                           |
 | Konzepte Leitstand, Selbst-Hosting, Plugins, Modulübersicht          | beschlossen, eingefroren                                                                                                                           | 0.3.0            | `docs/KONZEPT-*.md`, `docs/MODULE-UEBERSICHT.md`   |
 | Qualitätsziele (#80)                                                 | beschlossen 25.11.2026, Prüfstufen QZ5 17.12.2026 (#193), Messung im Betrieb offen                                                                                                   | unveröffentlicht | `docs/KONZEPT-QUALITAET.md`                        |
 | Protokollierung und Fehlersuche, API C7 (#76)                        | beschlossen 25.11.2026, Core-Bausteine offen (#83)                                                                                                 | unveröffentlicht | `docs/KONZEPT-PROTOKOLLIERUNG.md`                  |

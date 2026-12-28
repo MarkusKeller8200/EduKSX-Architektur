@@ -483,7 +483,7 @@ Jedes Modul, dessen Daten andere Systeme regelmässig übernehmen, bietet:
   statische Tokens von Servicekonten und die Instanz-Tokens für S6 (LEITSTAND L4) bleiben nach der Tabelle oben. An den Absender gebundene Tokens (DPoP,
   RFC 9449) werden für Dienst-zu-Dienst-Zugriffe mit Personendaten Pflicht, sobald Ident sie anbietet; bis dahin gelten
   Bearer-Tokens von höchstens 5 Minuten mit `aud` und engen Scopes. mTLS (RFC 8705) bleibt eine Option nur für S6.
-  EMPFOHLEN (Vorschlag 28.12.2026), #35: [Prüfauftrag DPoP/mTLS](PRUEFAUFTRAG-DPOP-MTLS.md) §3a.
+  BESCHLOSSEN 28.12.2026 (Kachel), #35: [Prüfauftrag DPoP/mTLS](PRUEFAUFTRAG-DPOP-MTLS.md) §3a.
 - Ein statisches Token allein reicht nie für privilegierte Vorgänge (Konten, Rollen, Löschen nach Datenschutzrecht,
   Plattform-Administration). Dafür gilt (W4, API-E25):
   - **Menschen:** zweiter Faktor, der **höchstens 15 Minuten** alt ist (`auth_time`, sonst Neuanmeldung über Ident mit
@@ -897,7 +897,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle, nicht mit einer Ausnahme im Linter für `x-eduksx-internal`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703). BESCHLOSSEN 20.12.2026, **Im Test**. Ältere Dokumente (STACK-GLOSSARY, Lückenanalyse 0.4.0) nennen noch `/api/sync` | G4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
 | – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
-| – | DPoP/mTLS für Dienst-zu-Dienst | kurze JWT mit `private_key_jwt` ab Stufe 1; DPoP Pflicht, sobald Ident es anbietet; mTLS nur als Option für S6 ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md) §3a) | C1 – EMPFOHLEN (Vorschlag 28.12.2026), #35 |
+| – | DPoP/mTLS für Dienst-zu-Dienst | kurze JWT mit `private_key_jwt` ab Stufe 1; DPoP Pflicht, sobald Ident es anbietet; mTLS nur als Option für S6 ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md) §3a) | C1 – BESCHLOSSEN 28.12.2026 (Kachel), #35 |
 
 ## Abweichungen heute (Ist-Stand 13.11.2026)
 
@@ -972,4 +972,4 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
   Kennzeichen `meta.withheld` (API-E40, #247).
 - 20.12.2026: C10 Nr. 3 bestätigt für Registry, Ident und Core; Abweichung des Glossary als offen vermerkt (#285).
 - 20.12.2026: G4 – interne APIs liegen unter `/api/v<n>`, Beispiel angepasst (API-E41, BESCHLOSSEN, #230).
-- 28.12.2026: C1 – Vorschlag zu DPoP, mTLS und `private_key_jwt` (#35); Überprüfungsdatum der Ausnahmen `ai` und `time` (#471).
+- 28.12.2026: C1 – beschlossen: DPoP, mTLS und `private_key_jwt` (#35); Überprüfungsdatum der Ausnahmen `ai` und `time` (#471).

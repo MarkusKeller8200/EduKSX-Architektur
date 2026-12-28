@@ -48,7 +48,7 @@ Intranet (Gastgeber)                         Modul (z. B. Glossary)
 | P7 | Selbst-Hosting | – | lokale Gastgeber dürfen zentrale Module (Glossary, Codex) einbinden – nur öffentliche Daten, ohne Anmeldung (SH-E12) | BESCHLOSSEN 13.11.2026 |
 | P8 | Versionierung | – | `ui` gehört zur Steckbrief-Version v1; Komponenten-Pfade tragen die Hauptversion (`/ui/v1/`); Brüche nur mit `/ui/v2/` parallel | BESCHLOSSEN 13.11.2026 |
 | P9 | Einbettung bei Dritten (Homepages) | – | eigener Fall, kein Plugin: Codex-Einbettung auf Gemeinde-Homepages per JS-Baustein, iFrame (Rückfall) oder öffentlicher API, nur öffentliche Inhalte ([Codex](https://github.com/MarkusKeller8200/EduKSX-Codex/blob/main/docs/KONZEPT-CODEX.md) CX3) | BESCHLOSSEN 26.11.2026 |
-| P10 | Antwort der Suche | je Modul eigen / einheitlich | **einheitlich** nach [`spec/v1/search-result`](../spec/v1/search-result.schema.json): Modulschlüssel und höchstens 20 Treffer mit Titel, Kurztext und Permalink, reiner Text ohne HTML, keine Treffer zu Personen in Stufe 1. Der Gastgeber fragt von Server zu Server mit kurzer Wartezeit, zeigt nur Links auf die eingetragene Adresse des Moduls und lässt ein Modul ohne Antwort weg. Der Suchtext kann einen Namen enthalten: Weder Gastgeber noch Modul protokollieren ihn; das gilt auch für Webserver, Proxy und Fehlerberichte (`q` maskieren, API C4). Der Gastgeber sendet weder Kennung noch IP-Adresse der Person mit und weist darauf hin, dass die Suche keine Personensuche ist | EMPFOHLEN (Vorschlag 28.12.2026), #52 |
+| P10 | Antwort der Suche | je Modul eigen / einheitlich | **einheitlich** nach [`spec/v1/search-result`](../spec/v1/search-result.schema.json): Modulschlüssel und höchstens 20 Treffer mit Titel, Kurztext und Permalink, reiner Text ohne HTML, keine Treffer zu Personen in Stufe 1. Der Gastgeber fragt von Server zu Server mit kurzer Wartezeit, zeigt nur Links auf die eingetragene Adresse des Moduls und lässt ein Modul ohne Antwort weg. Der Suchtext kann einen Namen enthalten: Weder Gastgeber noch Modul protokollieren ihn; das gilt auch für Webserver, Proxy und Fehlerberichte (`q` maskieren, API C4). Der Gastgeber sendet weder Kennung noch IP-Adresse der Person mit und weist darauf hin, dass die Suche keine Personensuche ist | BESCHLOSSEN 28.12.2026 (Kachel), #52 |
 
 ## 4. Umsetzung
 
@@ -99,7 +99,7 @@ Intranet (Gastgeber)                         Modul (z. B. Glossary)
 
 ## 6. Verlauf
 
-- 28.12.2026: P10 einheitliche Antwort der Suche (Vorschlag, #52), Stand in Glossary und Intranet nachgeführt.
+- 28.12.2026: P10 einheitliche Antwort der Suche beschlossen (Kachel, #52), Stand in Glossary und Intranet nachgeführt.
 - 26.11.2026: P9 Einbettung bei Dritten (Codex, #119).
 - 13.11.2026: Konzeptabschluss – alle Entscheide ausser den vom PoC abhängigen beschlossen; eingefroren mit 0.3.0.
 - 13.11.2026: Konzept angelegt; P1, P2 im Chat beschlossen.

@@ -136,7 +136,7 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
 - **Macht:** welche Person bzw. Klasse welche Software-Lizenz oder welchen Plattformzugang erhält; Zuweisung und
   Entzug beim Anbieter; Übersicht über Bestand.
 - **Nicht:** keine Bestellung und kein Einkauf (→ `shop`), keine Personenstammdaten (→ `connect`). Eigenständig, nicht Teil
-  von `connect`; IDA bleibt ein eigenes Produkt (EMPFOHLEN (Vorschlag 28.12.2026), #43, [KONZEPT-CONNECT](KONZEPT-CONNECT.md) K6).
+  von `connect`; IDA bleibt ein eigenes Produkt (BESCHLOSSEN 28.12.2026 (Kachel), #43, [KONZEPT-CONNECT](KONZEPT-CONNECT.md) K6).
 
 ### timetable – Stundenplan
 - **Macht:** Lektionen, Klassen, SuS-Gruppen, LP und Räume zu einem Stundenplan; Änderungen und Ausfälle. Liest
