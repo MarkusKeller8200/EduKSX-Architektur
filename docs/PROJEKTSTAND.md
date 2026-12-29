@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 29.12.2026 (Nachtrag 85): KONZEPT-CORE C12 und 4.3a beschlossen (#490): Baustein «KI-Aufrufe» als Zusatz in
+> `eduksx/core`. Offen: Merge und Freigabe der Folge-Issues.
+>
 > Stand 28.12.2026 (Nachtrag 84): Release 0.9.0 «Entscheide nach Prototypen». Alle Issues des Meilensteins sind
 > geschlossen; weiter mit 0.10.0 «Vor dem Einsatz mit echten Daten».
 >

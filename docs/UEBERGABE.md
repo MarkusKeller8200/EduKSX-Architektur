@@ -1,9 +1,16 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **28.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachtrag 69).
+Stand: **29.12.2026** – Baustein «KI-Aufrufe» in Core beschlossen (Nachtrag 70), Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachtrag 69).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 29.12.2026 (70): Baustein «KI-Aufrufe» in Core
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #490 | KONZEPT-CORE C12 und 4.3a, Verweise in API G3 und KONZEPT-KI-WERKZEUGE §7; Empfehlungen am 29.12.2026 im Chat angenommen | Merge | Im Test |
+| Umsetzung | Folge-Issues mit `triage`: EduKSX-Core #576, EduKSX-Glossary #957 bis #959, EduKSX-Codex #117, EduKSX-AI #50 | Freigabe je Issue; vor dem Einschalten im Glossary dort #791 | Offen |
 
 ## Nachtrag 28.12.2026 (69): Release 0.9.0
 

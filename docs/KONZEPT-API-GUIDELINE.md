@@ -107,6 +107,9 @@ wenn das erste Modul sie braucht** – nichts auf Vorrat:
 4. **Integration** (Stufe 3, mit Ident bzw. dem ersten Webhook): Prüfung von Tokens und Scopes (Servicekonten, später
    JWT), Signatur von Webhooks, HTTP-Client mit SSRF-Schutz.
 
+Der HTTP-Client mit SSRF-Schutz kommt mit dem Zusatz «KI-Aufrufe» ([KONZEPT-CORE.md](KONZEPT-CORE.md) 4.3a,
+BESCHLOSSEN 29.12.2026, #490), weil Module mit KI-Funktion ihn zuerst brauchen.
+
 Ein Modul darf einen Baustein nur ersetzen, wenn es dafür einen Eintrag im Ausnahmeregister (D8) hat.
 
 ### G4 API-First (BESCHLOSSEN 22.11.2026, API-E38)
@@ -973,3 +976,4 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 - 20.12.2026: C10 Nr. 3 bestätigt für Registry, Ident und Core; Abweichung des Glossary als offen vermerkt (#285).
 - 20.12.2026: G4 – interne APIs liegen unter `/api/v<n>`, Beispiel angepasst (API-E41, BESCHLOSSEN, #230).
 - 28.12.2026: C1 – beschlossen: DPoP, mTLS und `private_key_jwt` (#35); Überprüfungsdatum der Ausnahmen `ai` und `time` (#471).
+- 29.12.2026: G3 – Verweis auf den Zusatz «KI-Aufrufe» in Core (#490).

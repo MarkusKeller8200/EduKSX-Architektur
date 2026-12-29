@@ -6,6 +6,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- KONZEPT-CORE C12 und 4.3a: Baustein «KI-Aufrufe» als Zusatz in `eduksx/core`, mit Verweisen in API G3 und KONZEPT-KI-WERKZEUGE §7 (beschlossen, #490).
+
 ## [0.9.0] – 2026-12-28
 
 ### In Kürze
