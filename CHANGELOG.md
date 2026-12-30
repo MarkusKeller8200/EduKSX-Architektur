@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- KONZEPT-BESTANDSABGLEICH BA19: Module kennzeichnen Konten, für die ein Austritt nicht zählt (beschlossen, #492).
+- KONZEPT-BESTANDSABGLEICH BA20: Absichtlich nicht gesperrte Konten halten den Pflichtlauf nach dem Zurückspielen nicht offen (beschlossen, #493).
+
 ## [0.9.0] – 2026-12-28
 
 ### In Kürze

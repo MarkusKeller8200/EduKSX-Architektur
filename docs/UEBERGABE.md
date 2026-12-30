@@ -1,9 +1,16 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **28.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachtrag 69).
+Stand: **30.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 und 70).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 30.12.2026 (70): Bestandsabgleich, zwei Nachträge
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #492 | BA19, beschlossen per Kachel vom 30.12.2026 | Umsetzung mit EduKSX-Core #484 (0.15.0), Datenschutzprüfung vor dem Bau | In Arbeit |
+| #493 | BA20, beschlossen per Kachel vom 30.12.2026 | Umsetzung mit EduKSX-Core #496 (0.15.0), Datenschutzprüfung vor dem Bau; Höchstdauer ZU PRÜFEN (#22) | In Arbeit |
 
 ## Nachtrag 28.12.2026 (69): Release 0.9.0
 
