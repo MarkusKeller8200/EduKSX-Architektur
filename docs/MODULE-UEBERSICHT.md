@@ -28,7 +28,8 @@ verweisen direkt dorthin; dieses Repo hält keine Kopien mehr (seit 22.11.2026).
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-shop-color.svg" width="32" alt=""> | EduKSX-Shop | `shop` | interner Shop für Hard- und Software, Schwerpunkt Klassenbestellungen | mittel | aktiv (Repo EduKSX-Shop) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-sign-color.svg" width="32" alt=""> | EduKSX-Sign | `sign` | Dokumente unterschreiben; Anbieter wie Deepsign über EduKSX-Connectors | mittel | aktiv (Repo EduKSX-Sign) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-ai-color.svg" width="32" alt=""> | EduKSX-AI «Interne KI» | `ai` | Chat, Assistenten und Wissenssammlungen mit Schutzstufen, auf eigenem Server oder bei einem geprüften Schweizer Anbieter | offen | aktiv (Repo EduKSX-AI) |
-| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-portal-color.svg" width="32" alt=""> | EduKSX-Portal | `portal` | Self-Service-Portal für Eltern, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und alle Externen | viele | geplant |
+| <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-portal-color.svg" width="32" alt=""> | EduKSX-Portal | `portal` | Self-Service-Portal für Eltern, Lernende, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und alle Externen, schmaler Bereich für Lehrpersonen und Schulleitung | viele | aktiv (Repo EduKSX-Portal) |
+| – (Icon offen) | EduKSX-Finance | `finance` | Budgetierung und Kostenkontrolle nach HRM2 mit Excel-Austausch | wenig (vertraulich wegen gespeicherter Zugangsdaten) | aktiv (Repo EduKSX-Finance) |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-intranet-color.svg" width="32" alt=""> | EduKSX-Intranet | `intranet` | interne Plattform, die Module, Schnittstellen, Wissen und Links zusammenbringt | viele | aktiv |
 | <img src="https://raw.githubusercontent.com/MarkusKeller8200/EduKSX-UI/main/icons/svg/eduksx-services-color.svg" width="32" alt=""> | EduKSX-Services | `services` | reserviert, noch nicht definiert | – | reserviert |
 
@@ -206,10 +207,23 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
 - **Nicht:** kein Training eigener Modelle, keine Nutzung durch Lernende ohne eigenes Konzept, keine Fachdaten anderer
   Module auf Vorrat, keine Entscheide über Personen.
 
-### portal – Self-Service für Externe
-- **Macht:** Zugang für Eltern, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und weitere Externe: Formulare,
-  Anmeldungen, Unterschriften, Mitteilungen.
-- **Nicht:** nichts für Mitarbeitende (→ `intranet`); keine eigenen Stammdaten (Personen aus `connect`); keine
+### finance – Budget und Kostenkontrolle
+- **Macht:** Budgetierung und Kostenkontrolle nach HRM2, originalgetreuer Excel-Austausch mit der Schulverwaltung, Budget und
+  Jahresrechnung der Schulgemeinde aus dem PDF (#478).
+- **Nicht:** keine Buchhaltung und keine Zahlungen (bleiben in der Finanzsoftware der Gemeinde). Stammdaten der Schulhäuser kommen
+  später aus `connect`; Bestellungen aus `shop` können künftig als geplante Kosten erscheinen.
+- **Klassifizierung:** vertraulich, weil das Modul Zugangsdaten speichert; die Fachdaten sind intern.
+
+### portal – Self-Service für Externe und Lernende
+- **Macht:** Zugang für Eltern, Lernende, Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und weitere Externe: Formulare,
+  Anmeldungen, Unterschriften, Mitteilungen. Lehrpersonen und Schulleitung haben einen schmalen Bereich für Nachrichten,
+  Absenzen, Erfassung und Gesuche.
+- **Vorerst auch:** Noten, Prüfungsresultate, Journal und Absenzen, bis ein Fachmodul sie übernimmt. Lehrpersonen erfassen dort
+  (abschaltbar), andere Module liefern über die Schnittstelle (Entscheide vom 28.12.2026, #480). Nach der Übernahme löscht das
+  Portal den Altbestand (wie Auflage 42); bis dahin gilt eine Frist je Datenart (**ZU PRÜFEN**, #22).
+- **Klassifizierung:** vertraulich; Absenzgründe und Journal besonders schützenswert. Echte Daten erst mit benannter Rechtsgrundlage,
+  Folgenabschätzung, geklärter Vorabkontrolle und Rechten je Klasse und Kind.
+- **Nicht:** übrige Arbeit der Mitarbeitenden (→ `intranet` und Fachmodule); keine eigenen Stammdaten (Personen aus `connect`); keine
   Bearbeitung eingegangener Formulare (→ Ablauf in `flow`, `portal` zeigt den Status).
 
 ### intranet – interne Plattform

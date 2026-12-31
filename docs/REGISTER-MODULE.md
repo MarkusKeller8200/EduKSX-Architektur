@@ -1,6 +1,6 @@
 # Modulregister der EduKSX-Plattform
 
-Stand: 28.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
+Stand: 31.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 13.11.2026
 
 Einzige Quelle für die **Modulschlüssel**. DB-Standard (E1) und API-Standard (G2) verweisen hierher. Änderungen nur per
 Pull Request.
@@ -36,7 +36,8 @@ zuletzt veröffentlichte Version, Stand 17.12.2026 (#185); was davon umgesetzt i
 | `timetable` | Stundenplan | EduKSX-Timetable | – | isoliert | geplant |
 | `connect` | Stammdaten und Sync mit Fremdsystemen (M365, ASM, Escola, CMI, LMVZ …) | EduKSX-Connect | EduKSX-Connect | offen | aktiv (Repo angelegt 16.11.2026; #43) |
 | `licence` | Zuweisung von Softwarelizenzen und Plattformzugängen | EduKSX-Licence | – | offen | geplant; eigenständig (BESCHLOSSEN 28.12.2026 (Kachel), #43, KONZEPT-CONNECT K6) |
-| `portal` | Self-Service-Portal für Eltern, Ärztinnen, Zahnärzte und alle Externen der Schule | EduKSX-Portal | – | offen | geplant |
+| `portal` | Self-Service-Portal für Eltern, Lernende, Ärztinnen, Zahnärzte und alle Externen der Schule; dazu ein schmaler Bereich für Lehrpersonen und Schulleitung (Nachrichten, Absenzen, Erfassung, Gesuche). Führt vorerst Noten, Prüfungsresultate, Journal und Absenzen, bis ein Fachmodul sie übernimmt | EduKSX-Portal | EduKSX-Portal | offen | aktiv (0.2.0, zum Ausprobieren mit erfundenen Daten; Entscheide vom 28.12.2026, #480) |
+| `finance` | Budgetierung und Kostenkontrolle nach HRM2, originalgetreuer Excel-Austausch mit der Schulverwaltung, Budget und Jahresrechnung der Schulgemeinde aus dem PDF | EduKSX-Finance | EduKSX-Finance | isoliert | aktiv (0.2.0; #478) |
 | `shop` | interner Shop für Mitarbeitende und Lehrpersonen (Hard- und Software, Klassenbestellungen) | EduKSX-Shop | EduKSX-Shop | offen | aktiv (Repo angelegt 16.11.2026) |
 | `sign` | Oberfläche für Unterschriften; Anbieter (z. B. Deepsign) nur über EduKSX-Connectors (#134) | EduKSX-Sign | EduKSX-Sign | offen | aktiv (Repo angelegt; #421) |
 | `time` | Zeiterfassung für Mitarbeitende und Lehrpersonen bzw. Anbindung externer Systeme | EduKSX-Time | EduKSX-Time | offen | aktiv (Repo angelegt 16.11.2026) |

@@ -27,6 +27,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P8 | 31.12.2026 | Umsetzung von BA19 und BA20 in `eduksx/core` 0.15.0 (gelesen, keine Testläufe) | unbedenklich mit Auflagen; Befunde in EduKSX-Core #623 | – |
 | P9 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 1 (#484, #485, #486, #495) | mit Auflagen; eingearbeitet und mit P10 nachgeprüft | 73 bis 88 |
 | P10 | 31.12.2026 | ROLLEN RO21 c mit voller Sicht (#484), Einarbeitung von 73 bis 86 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 89 bis 96 |
+| P11 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 2 und 3 (#506, #507, #284, #480, #503, #278) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 97 bis 117 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -98,7 +99,7 @@ die Umsetzung.
 | 59 | P6 | vor dem Echtbetrieb | «Zugriff je Seite» ohne Personen | ADMINSEITEN ADS16 | Im Test |
 | 60 | P6 | vor dem Echtbetrieb | Restrisiko sichtbarer Werte in der Produktion festhalten | ADMINSEITEN §4.3; Folgenabschätzung bzw. Betriebskonzept je Modul | Offen |
 | 61 | P6 | Hinweis | Abfrage neuer Versionen bei GitHub ab Werk aus | ADMINSEITEN §4.3 | Im Test |
-| 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall OFFEN | Im Test |
+| 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall in AU4 beschlossen (#507) | Im Test |
 | 63 | P7 | blockierend | Ident aus einer Sicherung: BA15 | ANMELDUNG §2a AU5 | Im Test |
 | 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20. Prüfung erledigt (P8), Befunde in EduKSX-Core #623. Ablehnung bei `unknown` nur für das letzte Konto der Verwaltung (Kachel vom 31.12.2026) | Im Test |
 | 65 | P7 | blockierend | Sitzung einer Person ab Werk aus | PLATTFORM §4.2 CP7 | Im Test |
@@ -107,7 +108,7 @@ die Umsetzung.
 | 68 | P7 | vor dem Echtbetrieb | Eingabe des fremden Passworts | PLATTFORM §4.2 CP2; Merkblatt | Im Test |
 | 69 | P7 | vor dem Echtbetrieb | Herkunft der Rückrufnummer | ANMELDUNG ZF11 | Im Test |
 | 70 | P7 | vor dem Echtbetrieb | Treffer im Filter verhindert den Aufruf | CORE 4.3a | Im Test |
-| 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Weg ohne diese Angabe ZU PRÜFEN | Offen |
+| 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Übergabe ohne Schule ausgeschlossen (BESCHLOSSEN, #506) | Im Test |
 | 72 | P7 | Hinweis | Folgenabschätzung je Modul | DATENSCHUTZ, Bestätigung zu #299 | Im Test |
 | 73 | P9 | blockierend | Einmalcode für besonders schützenswerte Angaben über zweiten Kanal | IDENT UT9 d | Im Test |
 | 74 | P9 | blockierend | Einschalten nur mit zweiter Person | IDENT UT9 g | Im Test |
@@ -123,7 +124,7 @@ die Umsetzung.
 | 84 | P9 | vor dem Echtbetrieb | Protokoll lässt betroffene Kinder bestimmen | DB RS12 f | Im Test |
 | 85 | P9 | vor dem Echtbetrieb | Ende der Liste bei der übernehmenden Schule | DB RS12 a | Im Test |
 | 86 | P9 | Hinweis | Organisationsliste begrenzt, Zustimmung widerrufbar | IDENT UT17 | Im Test |
-| 87 | P9 | Hinweis | Core-Konzept R13, E43, E44, E71, E103 nachführen | Folge-Issue in EduKSX-Core | Offen |
+| 87 | P9 | Hinweis | Core-Konzept R13, E43, E44, E71, E103 nachführen | EduKSX-Core #630 | Offen |
 | 88 | P9 | Hinweis | DATENSCHUTZ nachführen | DATENSCHUTZ | Im Test |
 | 89 | P10 | blockierend | Wunsch und Adresse nie über dasselbe Postfach | ROLLEN RO21 c | Im Test |
 | 90 | P10 | blockierend | Keine besonders schützenswerten Angaben im Elternzugang | ROLLEN RO21 c | Im Test |
@@ -131,7 +132,28 @@ die Umsetzung.
 | 92 | P10 | vor dem Echtbetrieb | Gesuche gelten erst nach Bestätigung durch die Schule | ROLLEN RO21 c | Im Test |
 | 93 | P10 | vor dem Echtbetrieb | Zuteilung nur im Zeitfenster, E-Mails ohne Angaben | ROLLEN RO21 c | Im Test |
 | 94 | P10 | vor dem Echtbetrieb | Information vor dem Umstellen | ROLLEN RO21 c | Im Test |
-| 95 | P10 | vor dem Echtbetrieb | Volle Sicht erst nach Anpassung der Registry | ROLLEN RO21 c | Offen |
+| 95 | P10 | vor dem Echtbetrieb | Volle Sicht erst nach Anpassung der Registry | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
 | 96 | P10 | Hinweis | SMS als freiwilliger zweiter Kanal | ROLLEN RO21 c | Im Test |
+| 97 | P11 | blockierend | Rückweg ohne Zweitkonto | ANMELDUNG §2a AU4 | Im Test |
+| 98 | P11 | blockierend | Rückweg auf `local` bei Organisationen von Ident nur nach AU4 | ANMELDUNG §2 Schritt 5 | Im Test |
+| 99 | P11 | vor dem Echtbetrieb | Übrige Organisationen derselben Installation unberührt | ANMELDUNG §2a AU4 | Im Test |
+| 100 | P11 | vor dem Echtbetrieb | Abgleich mit der Personalliste, bis dahin gesperrt | ANMELDUNG §2a AU4 | Im Test |
+| 101 | P11 | blockierend | Prüfberichte nicht öffentlich, keine automatischen Issues | API-GUIDELINE C10 Nr. 5 | Im Test |
+| 102 | P11 | vor dem Echtbetrieb | Grenzen für den KI-gestützten Testlauf | API-GUIDELINE C10 Nr. 5 | Im Test |
+| 103 | P11 | blockierend | Datenklasse des Portals benannt | MODULE-UEBERSICHT §3 | Im Test |
+| 104 | P11 | vor dem Echtbetrieb | Portal: echte Daten erst nach Rechtsgrundlage und Folgenabschätzung | MODULE-UEBERSICHT §3 | Offen |
+| 105 | P11 | vor dem Echtbetrieb | Portal: Frist je Datenart, Löschen nach der Übernahme | MODULE-UEBERSICHT §3; #22 | Offen |
+| 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5; EduKSX-Core #633, EduKSX-Ident | Im Test |
+| 107 | P11 | Hinweis | Erneute Bestätigung mit frischem Faktor | DESIGN DS43 | Im Test |
+| 108 | P11 | vor dem Echtbetrieb | Bedingungen für das Lesen in die Zwischenablage | entfällt nach dem Entscheid zu #278, ersetzt durch 110 bis 117 | 🟢 Erledigt |
+| 109 | P11 | Hinweis | Auflagen und Zugriffskonzept nachführen | DATENSCHUTZ §3 | Im Test |
+| 110 | P11 | blockierend | 1Password-Abgleich, Nur eine Richtung, Quelle bleibt das Geheimnis-Repo | MarKusSX-Operation #449 | Offen |
+| 111 | P11 | blockierend | 1Password-Abgleich, Ausnahmen vom Abgleich | MarKusSX-Operation #449 | Offen |
+| 112 | P11 | blockierend | 1Password-Abgleich, Positivliste | MarKusSX-Operation #449 | Offen |
+| 113 | P11 | blockierend | 1Password-Abgleich, Nur von Hand am Arbeitsplatz | MarKusSX-Operation #449 | Offen |
+| 114 | P11 | blockierend | 1Password-Abgleich, Kein Zugang für KI-Agenten | MarKusSX-Operation #449 | Offen |
+| 115 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Eigene Tresore, namentlich Berechtigte | MarKusSX-Operation #449 | Offen |
+| 116 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Erneuern und Löschen | MarKusSX-Operation #449 | Offen |
+| 117 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Bewertung des Anbieters vor prod | MarKusSX-Operation #449 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
