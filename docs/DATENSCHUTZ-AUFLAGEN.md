@@ -98,7 +98,7 @@ die Umsetzung.
 | 61 | P6 | Hinweis | Abfrage neuer Versionen bei GitHub ab Werk aus | ADMINSEITEN §4.3 | Im Test |
 | 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall OFFEN | Im Test |
 | 63 | P7 | blockierend | Ident aus einer Sicherung: BA15 | ANMELDUNG §2a AU5 | Im Test |
-| 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20. Prüfung erledigt (P8), Befunde in EduKSX-Core #623. Ablehnung bei `unknown` als OFFEN festgehalten statt eingeschränkt, weil der Entscheid vom 30.12.2026 dem Modul die Wahl lässt | Offen |
+| 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20. Prüfung erledigt (P8), Befunde in EduKSX-Core #623. Ablehnung bei `unknown` nur für das letzte Konto der Verwaltung (Kachel vom 31.12.2026) | Im Test |
 | 65 | P7 | blockierend | Sitzung einer Person ab Werk aus | PLATTFORM §4.2 CP7 | Im Test |
 | 66 | P7 | vor dem Echtbetrieb | Obergrenze der Sitzung | PLATTFORM §4.2 CP3 | Im Test |
 | 67 | P7 | vor dem Echtbetrieb | Zweck und Frist des Protokolls | PLATTFORM §4.2 CP5 | Im Test |

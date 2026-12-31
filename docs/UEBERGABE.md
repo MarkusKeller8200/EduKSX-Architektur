@@ -13,7 +13,7 @@ Datenschutzprüfung P7: «unbedenklich mit Auflagen», 62 bis 72 eingearbeitet, 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | #22, #36, #234, #278, #284, #285, #353, #461 | Verschoben nach «0.11.0 – Prüfungen vor echten Daten»: warten auf Fachperson, Angebot, Zugang, test oder ein anderes Repository | je Issue | Offen |
-| #502 | MODULVORLAGE §4.4a und BA20 nach `eduksx/core` 0.15.0; BA19 und BA20 auf «Im Test» | Entscheid zur Ablehnung bei `unknown` (Auflage 64); EduKSX-Core #623 (`triage`) | Im Test |
+| #502 | MODULVORLAGE §4.4a und BA20 nach `eduksx/core` 0.15.0; BA19 und BA20 auf «Im Test» | Ablehnung bei `unknown` beschlossen (Auflage 64), Umsetzung EduKSX-Core #623 (`triage`) | Im Test |
 | #490 | KONZEPT-CORE C12 und 4.3a, aus PR #491 übernommen | PR #491 schliessen; weiter mit EduKSX-Core #576 (`triage`) | Im Test |
 | #483 | PLATTFORM §4.2 CP1 bis CP7 | Umsetzung EduKSX-Connectors #385; Nutzungsbedingungen ZU PRÜFEN | Im Test |
 | #299 | Bestätigt: weder DSFA noch Vorabkontrolle für dieses Repository | – | Im Test |
