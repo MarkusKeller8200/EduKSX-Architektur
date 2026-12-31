@@ -85,7 +85,7 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | ADE2 | Namen der drei Menüs | «Administrator», «System», «Developer» / «Administration», «System», «Entwickler» | «Administration», «System», «Entwickler»: So heissen die Einträge heute in den Modulen | BESCHLOSSEN 31.12.2026 (Kachel) |
 | ADE3 | Umgebungsvariablen in der Produktion | nur Name und «gesetzt / nicht gesetzt», unter System / wie auf TEST / gar nicht | wie auf TEST: nicht geheime Werte sind sichtbar, Geheimnisse und Angaben zu Personen bleiben verborgen (ADS3); mit eigenem Recht und frischem zweitem Faktor (ADS7) | BESCHLOSSEN 31.12.2026 (Kachel) |
 | ADE4 | Wer sieht das Datenbankschema? | nur mit dem Entwicklerrecht; ein Modul kann es zusätzlich veröffentlichen / immer öffentlich / nur mit dem Entwicklerrecht, ohne Ausnahme | nur mit dem Entwicklerrecht, Veröffentlichen als Schalter des Moduls. Das Glossary behält so seine öffentliche Seite | BESCHLOSSEN 31.12.2026 (Kachel) |
-| ADE5 | Darstellung der API | Scalar, Swagger als Schalter / nur Scalar / beide immer | Scalar aus dem Core (Pflicht nach API D4), Swagger als Schalter | OFFEN |
+| ADE5 | Darstellung der API | Scalar, Swagger als Schalter / nur Scalar / beide immer | beide immer: Scalar unter `/api/docs`, Swagger unter `/api/swagger` (API D4 angepasst) | BESCHLOSSEN 31.12.2026 (Kachel) |
 | ADE6 | Woher kommt die Oberfläche? | Core liefert Route, Recht und Daten, `@eduksx/ui` den Baustein / fertige Blade-Seiten im Core / nur Logik, Seite im Modul | Core und `@eduksx/ui` (§4.1). Blade-Seiten fielen aus dem Aussehen der Module | EMPFOHLEN |
 
 ## 4. Umsetzung
@@ -107,7 +107,7 @@ beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**
 
 | Etappe | Inhalt | Voraussetzung | Status |
 | --- | --- | --- | --- |
-| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Entscheide ADE5 und ADE6 | Offen |
+| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Entscheid ADE6 | Offen |
 | 2 | A3 bis A6 | Etappe 1 | Offen |
 | 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
 | 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
@@ -146,3 +146,4 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
 - 31.12.2026: Namen der Menüs beschlossen (ADE2).
 - 31.12.2026: Umgebungsvariablen in der Produktion wie auf TEST beschlossen (ADE3), entgegen dem Vorschlag.
 - 31.12.2026: Sichtbarkeit des Datenbankschemas beschlossen (ADE4).
+- 31.12.2026: Scalar und Swagger in jedem Modul beschlossen (ADE5), entgegen dem Vorschlag; API D4 und API-E16 angepasst.

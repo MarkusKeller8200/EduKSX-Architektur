@@ -328,7 +328,7 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 
 ### API
 
-- [ ] S8: versioniert, OpenAPI, ETag, Abruflimits, Scalar, Postman (Swagger freiwillig)
+- [ ] S8: versioniert, OpenAPI, ETag, Abruflimits, Scalar, Swagger, Postman
 - [ ] Schnittstellen nach dem [API-Standard](KONZEPT-API-GUIDELINE.md): Fehler als `problem+json`, Cursor, `If-Match`, Idempotenz, Scopes und Mandanten, OWASP-Abgleich, Linter
 
 ### Ablauf
