@@ -15,7 +15,7 @@ Nachträgen 74 und 75 vor. Datenschutzprüfung P9: «unbedenklich mit Auflagen»
 | 0.12.0 «Prüfungen vor echten Daten» | #22, #36, #285, #353, #461 verschoben, weil sie auf Dritte oder test warten | Fachperson, Angebot, Zugang zu Edulog, Erprobung | Offen |
 | #234 | In der Sammlung «Anpassungen aus der Umsetzung» | Wartet auf das Inkrafttreten des revidierten IDG | Offen |
 | #486 | KONZEPT-IDENT UT9, Nachtrag | Beschlossen am 31.12.2026 (Kachel); Merge, danach Folge-Issue in EduKSX-Core (R13, E43, E44) und EduKSX-Registry #440 | In Arbeit |
-| #495 | KONZEPT-DB-GUIDELINE RS12 | Entscheid per Kachel; EduKSX-Registry #1031 wartet | In Arbeit |
+| #495 | KONZEPT-DB-GUIDELINE RS12 | Beschlossen am 31.12.2026 (Kachel); Merge, danach EduKSX-Registry #1031 | In Arbeit |
 | #485 | KONZEPT-IDENT UT12 (Nachtrag), UT17 | Entscheid per Kachel | In Arbeit |
 | #484 | KONZEPT-ROLLEN RO21 c | Entscheid per Kachel; in der Registry gebaut (U113), Schalter aus | In Arbeit |
 | Etappe 2: #506, #507, #284, #278 | Freigegeben | Entwurf | Offen |
