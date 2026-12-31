@@ -1,6 +1,6 @@
 # Konzept: Seiten für Administration, System und Entwickler aus dem Core (#499)
 
-Stand: 31.12.2026 · Status: **BESCHLOSSEN** am 31.12.2026 (Kacheln); Datenschutzprüfung vor dem Bau: Offen
+Stand: 31.12.2026 · Status: **BESCHLOSSEN** am 31.12.2026 (Kacheln); ADS8 bis ADS16 aus der Datenschutzprüfung P6: EMPFOHLEN
 
 Ergänzt [KONZEPT-CORE](KONZEPT-CORE.md) und [KONZEPT-MODULVORLAGE](KONZEPT-MODULVORLAGE.md) §4.5 bis §4.7. Stufen der
 Verbindlichkeit nach [KONZEPT-VORLAGE](KONZEPT-VORLAGE.md). Umgesetzt wird erst, was als Issue mit `_1 bereit`
@@ -76,6 +76,15 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | ADS5 | **Keine Daten im Schema:** D2 zeigt Tabellen, Spalten, Schlüssel und Beschreibungen, nie Inhalte und keine Anzahl Zeilen. | BESCHLOSSEN 31.12.2026 |
 | ADS6 | **Bestehende Regeln gelten weiter:** keine Rohprotokolle (MV3), Sicherungen als Liste (MV4), Pfad `/admin` mit zweitem Faktor (MV1). S5 zeigt Art, Zeitpunkt und Fehlerklasse eines Auftrags, nie dessen Inhalt. | BESCHLOSSEN 31.12.2026 |
 | ADS7 | **Frische Bestätigung:** D1 verlangt einen frischen zweiten Faktor, wie heute in der Registry. Antworten werden nicht zwischengespeichert (`no-store`). | BESCHLOSSEN 31.12.2026 |
+| ADS8 | **Werte der Umgebung nur auf D1 (Auflage 51):** S1 und alle anderen Seiten zeigen höchstens «gesetzt» oder «nicht gesetzt». | EMPFOHLEN (P6) |
+| ADS9 | **Positivliste (Auflage 53):** D1 zeigt den Wert nur bei Variablen, die der Core oder das Modul ausdrücklich als sichtbar führt. Unbekannte Namen gelten als geheim. Benutzernamen, Zugangsdaten in Adressen, Werte der Abfrage und nicht sauber lesbare Adressen bleiben verborgen, ebenso Mailadressen ausser bestätigten Funktionsadressen. Vorgaben und Beispiele folgen denselben Regeln. | EMPFOHLEN (P6) |
+| ADS10 | **Aufruf im Protokoll (Auflage 52):** Jeder Aufruf von D1 steht im Sicherheitsprotokoll, ohne Werte. Der Verlauf im Browser ist verschlüsselt. | EMPFOHLEN (P6) |
+| ADS11 | **Eigenes Recht für D1 (Auflage 54):** D1 hat ein neues Recht, das keine Rolle von selbst erhält. So schaltet kein Update die Seite in einer Produktion still frei. Andere Entwicklerrechte bleiben in der Produktion gesperrt, wo sie es heute sind. | EMPFOHLEN (P6) |
+| ADS12 | **Öffentliches Schema (Auflage 55):** Öffentlich sind nur Tabellen des Fachs, die das Modul einzeln freigibt, nie jene für Konten, Anmeldung, Rechte, Protokolle und Token. Neue Tabellen bleiben ohne Freigabe verborgen. D2 liest nur das eigene Schema; Vorgabewerte erscheinen nur, wenn sie keine Inhalte verraten. | EMPFOHLEN (P6) |
+| ADS13 | **Sichtbarkeit der API (Auflage 56):** Ohne Anmeldung sichtbar ist nur die Beschreibung öffentlicher Operationen. Interne entfernt der Server aus allen Ausgaben gleich. Die vollständige Fassung verlangt das Entwicklerrecht. | EMPFOHLEN (P6) |
+| ADS14 | **Ausprobieren (Auflage 57):** Scalar und Swagger UI senden nie die laufende Sitzung mit, nur ein bewusst eingegebenes Token, das die Seite nicht speichert. Schreibende Aufrufe sind in der Produktion ab Werk aus. Telemetrie, Proxy, KI-Funktionen, fremde Schriften und Prüfdienst sind aus, gesichert durch CSP und Test. | EMPFOHLEN (P6) |
+| ADS15 | **Mehrere Organisationen (Auflage 58):** D1, S1 und die nicht öffentliche D2 gelten für die ganze Instanz. Auf Instanzen mit mehreren Organisationen sieht sie nur der Betrieb. | EMPFOHLEN (P6) |
+| ADS16 | **«Zugriff je Seite» (Auflage 59):** Die Seite nennt Rollen, keine Personen. Anzahlen je Rolle verlangen das Recht der Benutzerverwaltung. Weitere Wege zu denselben Daten (PDF, Export) stehen dabei. | EMPFOHLEN (P6) |
 
 ## 3. Entscheide
 
@@ -107,7 +116,7 @@ beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**
 
 | Etappe | Inhalt | Voraussetzung | Status |
 | --- | --- | --- | --- |
-| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Datenschutzprüfung | Offen |
+| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Bestätigung von ADS8 bis ADS16, Freigabe je Issue | Offen |
 | 2 | A3 bis A6 | Etappe 1 | Offen |
 | 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
 | 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
@@ -120,25 +129,42 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
 - Etappe 1 zeigt mit Ausnahme von A1 keine Personendaten. Werte der Umgebung können Angaben zu Personen enthalten, etwa
   eine Mailadresse; solche Werte bleiben verborgen (ADS3).
 - Umgebung, Schema und Versionen helfen auch Angreifenden. Darum gelten eigene Rechte
-  und ADS7. Weil die Werte auch in der Produktion sichtbar sind (ADE3), beurteilt die Datenschutzprüfung diesen Punkt
-  ausdrücklich.
-- Die Registry sperrt ihr Entwicklerrecht in der Produktion. Vor der Übernahme von D1 passt sie ihr eigenes Konzept an.
+  und ADS7. Die Werte sind auch in der Produktion sichtbar (ADE3): vertretbar mit ADS8 bis ADS11. Das Restrisiko
+  (Hostnamen, Pfade, Versionen; wer das Recht hat und wie oft es überprüft wird) gehört in die Folgenabschätzung bzw. das
+  Betriebskonzept des Moduls (Auflage 60).
+- Die Registry sperrt ihr Entwicklerrecht in der Produktion. Vor der Übernahme von D1 passt sie AD12 und ihre
+  Auflagen 89, 1165 und 1169 mit eigenem Entscheid an.
+- S1 fragt GitHub nach neuen Versionen nur, wenn der Betrieb es einschaltet; ab Werk aus (Auflage 61).
 - Das Menü «Entwickler» gibt es damit auch in der Produktion. Für D2 und D4 gilt dort dasselbe wie auf TEST (EMPFOHLEN).
 - A3, A7 und S4 zeigen Personendaten; A7 kann besonders schützenswerte enthalten. Vor dem Bau der Etappen 2 bis 4 prüft
-  der Datenschutz den Plan. Die Prüfung dieses Konzepts steht noch aus.
+  der Datenschutz den Plan. Etappe 1 ist geprüft (P6, 31.12.2026): «unbedenklich mit Auflagen» ([Register](DATENSCHUTZ-AUFLAGEN.md)). Das
+  Urteil gilt für den Plan, nicht für die Umsetzung.
+
+Die Prüfung der Etappen 2 bis 4 klärt mindestens:
+
+| Etappe | Zu klären | Status |
+| --- | --- | --- |
+| 2 | Sicht je Organisation, Felder je Recht, Frist für Rollenanträge, Freigabe zu zweit, Token nur einmal sichtbar, Protokoll geänderter Einstellungen | Offen |
+| 3 | S3: Recht für Empfängeradressen, Frist, Ziel der Testmail; S4: Zweck, Leserecht getrennt von der Technik, Protokoll des Lesens; S5: keine Fehlermeldung im Wortlaut, Wirkung von «erneut versuchen»; S2: Dateinamen ohne Organisation; D4: Umfang in der Produktion | Offen |
+| 4 | A7: geprüfte Identität, besondere Personendaten, Rechte Dritter, zweite Person, Ablage, Folgenabschätzung bzw. Vorabkontrolle; A8 und A9: Fristen, Archiv, Löschung in Sicherungen, Leserechte wie am Original; S6: nur Zahlen, kleine Zahlen schützen | Offen |
 
 ### 4.4 Tests
 
 - Konformitätstest: Jede eingeschaltete Seite hat ein Recht, steht im Menü und in der Sitemap (S7 der Modulvorlage).
 - Je Seite: ohne Recht 403, ausgeschaltet 404, in der Produktion derselbe Umfang wie auf TEST (ADE3).
-- D1: Kein geheimer Wert steht in der Antwort, geprüft mit erfundenen Werten für jedes Muster.
+- D1: Kein geheimer Wert steht in der Antwort, geprüft mit erfundenen Werten für jedes Muster und mit
+  unbekannten Namen. S1 enthält gar keine Werte der Umgebung.
+- D2: Eine neue Tabelle erscheint ohne Freigabe nicht öffentlich. D3: keine Anfrage an fremde Server, kein Aufruf mit der
+  laufenden Sitzung.
 
 ## 5. Issues
 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #499 | dieses Konzept | Im Test |
-| folgt | je Etappe eigene Issues in EduKSX-Core, EduKSX-UI und den Modulen, nach den Entscheiden | Offen |
+| EduKSX-Core #600 bis #606 | Etappe 1: Gerüst, Zugriff je Seite, Sitemap, Systemzustand, Umgebungsvariablen, Datenbankschema, API | `triage` |
+| EduKSX-UI #479 bis #482 | Etappe 1: Bausteine dazu | `triage` |
+| folgt | Übernahme in den Modulen und Etappen 2 bis 4 | Offen |
 
 ## 6. Verlauf
 
@@ -148,3 +174,4 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
 - 31.12.2026: Sichtbarkeit des Datenbankschemas beschlossen (ADE4).
 - 31.12.2026: Scalar und Swagger in jedem Modul beschlossen (ADE5), entgegen dem Vorschlag; API D4 und API-E16 angepasst.
 - 31.12.2026: Aufteilung auf Core und `@eduksx/ui` (ADE6) und Regeln ADS1 bis ADS7 mit der Freigabe des Pull Requests beschlossen.
+- 31.12.2026: Datenschutzprüfung P6 eingearbeitet: ADS8 bis ADS16, §4.3, §4.4.

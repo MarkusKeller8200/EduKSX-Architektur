@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-ADMINSEITEN: gemeinsame Seiten für Administration, System und Entwickler aus `eduksx/core`, in vier Etappen (beschlossen, #499).
+- KONZEPT-ADMINSEITEN: gemeinsame Seiten für Administration, System und Entwickler aus `eduksx/core`, in vier Etappen (beschlossen, #499), mit den Auflagen 51 bis 61 aus der Datenschutzprüfung P6.
 
 ### Geändert
 

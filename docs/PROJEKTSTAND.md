@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 31.12.2026 (Nachtrag 86): KONZEPT-ADMINSEITEN beschlossen (#499): Seiten für Administration, System und Entwickler aus dem
-> Core, in vier Etappen. Offen: Datenschutzprüfung, Freigabe der Issues für Etappe 1.
+> Core, in vier Etappen. Datenschutzprüfung P6 für Etappe 1 eingearbeitet (Auflagen 51 bis 61). Offen: Freigabe der Issues für Etappe 1.
 >
 > Stand 31.12.2026 (Nachtrag 85): KONZEPT-ROLLEN §8m nachgeführt (#481, #482): VM22 und VM23 bestätigt, Sichtung geklärt,
 > Module ohne Schule beim Konto bleiben von der Vergabe im Modul ausgeschlossen. Erledigt; offen ist #496 (`triage`).

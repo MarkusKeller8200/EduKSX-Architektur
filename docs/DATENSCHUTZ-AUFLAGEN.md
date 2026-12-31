@@ -22,11 +22,12 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P3 | 28.12.2026 | KONZEPT-ROLLEN §8p, Ende der lokalen Plattformrollen beim Anschluss an Ident (#468) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 26 bis 36 |
 | P4 | 28.12.2026 | Entwurf zu 0.9.0 (#34, #35, #43, #52, #207, #279, #280, #470, #474, #476) | unbedenklich mit Auflagen; eingearbeitet und am 28.12.2026 nachgeprüft: 39 und 41 bleiben offen, weil die Fristen fehlen | 37 bis 47 |
 | P5 | 31.12.2026 | KONZEPT-ROLLEN §8m, Bestätigungen und Ausschluss (#481, #482) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 48 bis 50 |
+| P6 | 31.12.2026 | KONZEPT-ADMINSEITEN, Etappe 1, und API D4 (#499) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 51 bis 61 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36 und 48 bis 50.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36 und 48 bis 61.
 
 ## Auflagen
 
@@ -82,5 +83,16 @@ die Umsetzung.
 | 48 | P5 | vor dem Echtbetrieb | Begünstigte oder betroffene Person sichtet nie selbst | ROLLEN §8m VM13 | Im Test |
 | 49 | P5 | vor dem Echtbetrieb | Bestätigendes und sichtendes Konto im Protokoll | ROLLEN §8m VM14 | Im Test |
 | 50 | P5 | vor dem Echtbetrieb | Aussetzen erst nach den Belegen auf test und den Voraussetzungen nach VM16 | ROLLEN §8m VM22 l | Im Test |
+| 51 | P6 | blockierend | Werte der Umgebung nur auf der Seite «Umgebungsvariablen» | ADMINSEITEN ADS8 | Im Test |
+| 52 | P6 | blockierend | Aufruf der Umgebungsvariablen im Sicherheitsprotokoll, Verlauf verschlüsselt | ADMINSEITEN ADS10 | Im Test |
+| 53 | P6 | blockierend | Positivliste, unbekannte Namen gelten als geheim | ADMINSEITEN ADS9 | Im Test |
+| 54 | P6 | blockierend | Eigenes Recht, kein stilles Freischalten in der Produktion | ADMINSEITEN ADS11 | Im Test |
+| 55 | P6 | blockierend | Öffentliches Schema nur mit freigegebenen Tabellen des Fachs | ADMINSEITEN ADS12 | Im Test |
+| 56 | P6 | blockierend | Sichtbarkeit der API-Beschreibung | ADMINSEITEN ADS13, API D4 | Im Test |
+| 57 | P6 | blockierend | «Ausprobieren» ohne laufende Sitzung | ADMINSEITEN ADS14, API D4 | Im Test |
+| 58 | P6 | vor dem Echtbetrieb | Angaben zur Instanz bei mehreren Organisationen nur für den Betrieb | ADMINSEITEN ADS15 | Im Test |
+| 59 | P6 | vor dem Echtbetrieb | «Zugriff je Seite» ohne Personen | ADMINSEITEN ADS16 | Im Test |
+| 60 | P6 | vor dem Echtbetrieb | Restrisiko sichtbarer Werte in der Produktion festhalten | ADMINSEITEN §4.3; Folgenabschätzung bzw. Betriebskonzept je Modul | Offen |
+| 61 | P6 | Hinweis | Abfrage neuer Versionen bei GitHub ab Werk aus | ADMINSEITEN §4.3 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

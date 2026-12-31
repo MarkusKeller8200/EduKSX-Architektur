@@ -746,6 +746,9 @@ Stabilität».
   Schriften, mit Ausprobieren) sowie `/api/postman.json` (Postman v2.1, aus der Beschreibung erzeugt, Prüfung in der CI). BESCHLOSSEN
   12.11.2026 (API-E16), Swagger als Pflicht seit 31.12.2026 (#499); beide kommen aus dem Core
   ([KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) ADE5). Bis der Baustein da ist, bleibt Swagger freiwillig.
+- **Schutz (EMPFOHLEN, P6, #499):** Ohne Anmeldung sichtbar sind nur öffentliche Operationen, in Scalar, Swagger, JSON und
+  Postman gleich. Ausprobieren sendet nie die laufende Sitzung mit, nur ein bewusst eingegebenes Token; schreibende
+  Aufrufe sind in der Produktion ab Werk aus (KONZEPT-ADMINSEITEN ADS13, ADS14).
 - Die Doku enthält: Anmeldung und Token-Anlage, Abruflimits, Nutzung und Stabilität, Lizenz der Daten,
   Synchronisationsablauf mit Beispiel, Fehlerschlüssel.
 - Änderungen an der API stehen im CHANGELOG des Moduls unter «Unveröffentlicht» (Abschnitt «API»).
