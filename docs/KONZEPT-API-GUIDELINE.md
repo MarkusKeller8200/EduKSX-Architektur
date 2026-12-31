@@ -742,9 +742,10 @@ Stabilität».
 
 ### D4 Doku und Werkzeuge (BESCHLOSSEN, Plattform S8)
 
-- **Pflicht:** `/api/docs` mit **Scalar** (ohne Telemetrie, ohne fremde Schriften, mit Ausprobieren) und
-  `/api/postman.json` (Postman v2.1, aus der Beschreibung erzeugt, Prüfung in der CI). **Freiwillig:** `/api/swagger`
-  (BESCHLOSSEN 12.11.2026, API-E16; ändert Plattform S8).
+- **Pflicht:** `/api/docs` mit **Scalar** und `/api/swagger` mit **Swagger UI** (beide ohne Telemetrie, ohne fremde
+  Schriften, mit Ausprobieren) sowie `/api/postman.json` (Postman v2.1, aus der Beschreibung erzeugt, Prüfung in der CI). BESCHLOSSEN
+  12.11.2026 (API-E16), Swagger als Pflicht seit 31.12.2026 (#499); beide kommen aus dem Core
+  ([KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) ADE5). Bis der Baustein da ist, bleibt Swagger freiwillig.
 - Die Doku enthält: Anmeldung und Token-Anlage, Abruflimits, Nutzung und Stabilität, Lizenz der Daten,
   Synchronisationsablauf mit Beispiel, Fehlerschlüssel.
 - Änderungen an der API stehen im CHANGELOG des Moduls unter «Unveröffentlicht» (Abschnitt «API»).
@@ -870,7 +871,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E13 | Brüche erkennen | `oasdiff` in der CI nach Lizenzprüfung; während der Vorschau Warnung | D3 |
 | API-E14 | Content-Type bei `PATCH` | `application/merge-patch+json` und `application/json` gleich | B1 |
 | API-E15 | Personensuche | `GET ?q=` erlaubt, Protokoll maskiert; Browser nutzen `POST …/search` | C4 |
-| API-E16 | Doku-Seiten | Scalar und Postman Pflicht, Swagger freiwillig (Plattform S8 angepasst) | D4 |
+| API-E16 | Doku-Seiten | Scalar, Swagger (seit 31.12.2026, #499) und Postman Pflicht (Plattform S8 angepasst) | D4 |
 | API-E17 | Tests | abgestuft: Mindestumfang für Prototypen, volle Liste vor produktivem Betrieb | D7 |
 | API-E18 | Schlanke Umsetzung | Stufen (Kern, Betrieb, bei Bedarf) und gemeinsame Bausteine | Grundsatz 7, G1 |
 | API-E19 | Suite und Namen | registrierter Modulschlüssel als Namensraum; Scopes `<modul>:<ressource>.<aktion>` (ersetzt `read-org`) | G2, C2 |
@@ -973,3 +974,4 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 - 20.12.2026: C10 Nr. 3 bestätigt für Registry, Ident und Core; Abweichung des Glossary als offen vermerkt (#285).
 - 20.12.2026: G4 – interne APIs liegen unter `/api/v<n>`, Beispiel angepasst (API-E41, BESCHLOSSEN, #230).
 - 28.12.2026: C1 – beschlossen: DPoP, mTLS und `private_key_jwt` (#35); Überprüfungsdatum der Ausnahmen `ai` und `time` (#471).
+- 31.12.2026: D4, API-E16 – Swagger UI neben Scalar Pflicht, aus dem Core (BESCHLOSSEN, #499).

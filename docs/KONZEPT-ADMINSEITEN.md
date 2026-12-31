@@ -1,0 +1,150 @@
+# Konzept: Seiten für Administration, System und Entwickler aus dem Core (#499)
+
+Stand: 31.12.2026 · Status: **BESCHLOSSEN** am 31.12.2026 (Kacheln); Datenschutzprüfung vor dem Bau: Offen
+
+Ergänzt [KONZEPT-CORE](KONZEPT-CORE.md) und [KONZEPT-MODULVORLAGE](KONZEPT-MODULVORLAGE.md) §4.5 bis §4.7. Stufen der
+Verbindlichkeit nach [KONZEPT-VORLAGE](KONZEPT-VORLAGE.md). Umgesetzt wird erst, was als Issue mit `_1 bereit`
+freigegeben ist.
+
+## 1. Ziel
+
+Jedes Modul mit Oberfläche zeigt dieselben Seiten für Administration, System und Entwicklung am selben Ort. Heute bauen
+Glossary, Registry und Intranet sie je selbst, obwohl die Logik meist schon in `eduksx/core` liegt.
+
+**Auftrag:** Projektverantwortliche:r, 31.12.2026. Gewünscht waren Sitemap, Berechtigungen und Rollen, Datenbankschema,
+API und Umgebungsvariablen, verteilt auf drei Menüs. Nach der Durchsicht der drei
+Module ist per Kachel der Umfang «Alle, in Etappen» gewählt.
+
+**Nichtziele:**
+
+- Fachliche Seiten (Begriffe, Ferien, Übersetzungen, Fachanwendungen) bleiben im Modul.
+- Die Übersicht der Administration bleibt im Modul; sie zeigt Zahlen des Fachs (MV2).
+- Updates aus der Administration anstossen: eigener Entscheid in EduKSX-Core #98.
+- Öffentliche Pflichtseiten (MV8, W1 bis W13) bleiben, wie sie sind.
+- Der Core liefert keine eigene Anwendung und keine Navigation (KONZEPT-CORE §1); er liefert Menüeinträge als Daten.
+
+## 2. Ablauf
+
+Das Modul führt in der Administration drei Gruppen. Eine Person sieht nur Einträge, für die sie das Recht hat; eine
+Gruppe ohne sichtbaren Eintrag erscheint nicht. Das Modul fügt eigene Einträge in dieselben Gruppen ein und schaltet
+Seiten aus, die es nicht braucht.
+
+Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Klassen vorhanden, aber keine fertige Seite.
+
+### 2.1 Administration
+
+| Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
+| --- | --- | --- | --- | --- | --- |
+| A1 | Berechtigungen und Rollen, mit «Zugriff je Seite» | Glossary, Registry | Seiten vorhanden, ohne «Zugriff je Seite» | 1 | Offen |
+| A2 | Sitemap | alle drei | `sitemap.xml`; Darstellung in `@eduksx/ui` | 1 | Offen |
+| A3 | Benutzer und Konten | alle drei | Logik | 2 | Offen |
+| A4 | Rollenanträge | Glossary, Registry | Logik | 2 | Offen |
+| A5 | Servicekonten | Glossary, Intranet; Registry geplant | Logik | 2 | Offen |
+| A6 | Einstellungen | alle drei | Logik | 2 | Offen |
+| A7 | Auskunft an Personen | Registry, Intranet | nur Rechte und Protokoll | 4 | Offen |
+| A8 | Archiv | Intranet | Logik | 4 | Offen |
+| A9 | Papierkorb | Glossary, Intranet | fehlt | 4 | Offen |
+
+### 2.2 System
+
+| Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
+| --- | --- | --- | --- | --- | --- |
+| S1 | Systemzustand und Prüfungen | alle drei | Logik | 1 | Offen |
+| S2 | Sicherungen | alle drei | Seite vorhanden | 3 | Offen |
+| S3 | Mail: Verbindungen, Testmail, Protokoll | Glossary, Registry | Logik und Routen | 3 | Offen |
+| S4 | Sicherheitsprotokoll | Intranet | Logik | 3 | Offen |
+| S5 | Warteschlange, fehlgeschlagene Aufträge | Registry; Glossary nur Mails | nur Prüfung | 3 | Offen |
+| S6 | Löschfristen, Vorschau | Registry | fehlt (EduKSX-Core #595) | 4 | Offen |
+
+### 2.3 Entwickler
+
+| Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
+| --- | --- | --- | --- | --- | --- |
+| D1 | Umgebungsvariablen | Registry (eigene Seite), Glossary (Einstellungen), Intranet (System) | Logik | 1 | Offen |
+| D2 | Datenbankschema: Diagramm, Tabellen, SQL nur mit Struktur | Glossary (öffentlich) | fehlt | 1 | Offen |
+| D3 | API-Beschreibung | Glossary (Scalar, Swagger), Registry und Intranet (eigene Seite) | fehlt | 1 | Offen |
+| D4 | Laufzeit: Versionen, Treiber, Schalter, Migrationen | Registry | fehlt | 3 | Offen |
+
+### 2.4 Regeln
+
+| Nr. | Regel | Verbindlichkeit |
+| --- | --- | --- |
+| ADS1 | **Recht statt Rolle:** Jede Seite hat ein Recht aus dem Manifest. Menü, Route und Sitemap prüfen dasselbe Recht (S3 der Modulvorlage). `administration.access` allein öffnet keine Seite mit Werten der Umgebung, Protokollen oder Personendaten. | BESCHLOSSEN 31.12.2026 |
+| ADS2 | **Ab Werk aus:** Das Modul schaltet jede Seite einzeln ein. Ohne Schalter gibt es weder Route noch Menüeintrag. Eine eingeschaltete Seite ohne Recht hält den Start an. | BESCHLOSSEN 31.12.2026 |
+| ADS3 | **Geheimnisse bleiben auf dem Server:** Geheime Werte erscheinen nur als «gesetzt» oder «nicht gesetzt», ohne Länge und ohne Anfang. Im Zweifel gilt ein Wert als geheim. Massgebend ist die strengere Fassung von Core und Registry; sie werden zusammengeführt. | BESCHLOSSEN 31.12.2026 |
+| ADS4 | **Nur lesen:** Umgebung, Schema und Laufzeit lassen sich ansehen, nie ändern. | BESCHLOSSEN 31.12.2026 |
+| ADS5 | **Keine Daten im Schema:** D2 zeigt Tabellen, Spalten, Schlüssel und Beschreibungen, nie Inhalte und keine Anzahl Zeilen. | BESCHLOSSEN 31.12.2026 |
+| ADS6 | **Bestehende Regeln gelten weiter:** keine Rohprotokolle (MV3), Sicherungen als Liste (MV4), Pfad `/admin` mit zweitem Faktor (MV1). S5 zeigt Art, Zeitpunkt und Fehlerklasse eines Auftrags, nie dessen Inhalt. | BESCHLOSSEN 31.12.2026 |
+| ADS7 | **Frische Bestätigung:** D1 verlangt einen frischen zweiten Faktor, wie heute in der Registry. Antworten werden nicht zwischengespeichert (`no-store`). | BESCHLOSSEN 31.12.2026 |
+
+## 3. Entscheide
+
+| Nr. | Frage | Optionen | Vorschlag | Status |
+| --- | --- | --- | --- | --- |
+| ADE1 | Umfang | alle 19 Punkte in Etappen / nur die fünf gewünschten / nur System und Entwickler | alle, in Etappen | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE2 | Namen der drei Menüs | «Administrator», «System», «Developer» / «Administration», «System», «Entwickler» | «Administration», «System», «Entwickler»: So heissen die Einträge heute in den Modulen | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE3 | Umgebungsvariablen in der Produktion | nur Name und «gesetzt / nicht gesetzt», unter System / wie auf TEST / gar nicht | wie auf TEST: nicht geheime Werte sind sichtbar, Geheimnisse und Angaben zu Personen bleiben verborgen (ADS3); mit eigenem Recht und frischem zweitem Faktor (ADS7) | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE4 | Wer sieht das Datenbankschema? | nur mit dem Entwicklerrecht; ein Modul kann es zusätzlich veröffentlichen / immer öffentlich / nur mit dem Entwicklerrecht, ohne Ausnahme | nur mit dem Entwicklerrecht, Veröffentlichen als Schalter des Moduls. Das Glossary behält so seine öffentliche Seite | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE5 | Darstellung der API | Scalar, Swagger als Schalter / nur Scalar / beide immer | beide immer: Scalar unter `/api/docs`, Swagger unter `/api/swagger` (API D4 angepasst) | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE6 | Woher kommt die Oberfläche? | Core liefert Route, Recht und Daten, `@eduksx/ui` den Baustein / fertige Blade-Seiten im Core / nur Logik, Seite im Modul | Core und `@eduksx/ui` (§4.1). Blade-Seiten fielen aus dem Aussehen der Module | BESCHLOSSEN 31.12.2026 (Kachel) |
+
+## 4. Umsetzung
+
+### 4.1 Aufteilung
+
+| Ort | Aufgabe |
+| --- | --- |
+| `eduksx/core` | Route, Prüfung des Rechts, Daten als feste Feldliste, Aktionen, Menüeinträge als Daten |
+| `@eduksx/ui` | ein Baustein je Seite, ohne Kenntnis von Inertia; Barrierefreiheit nach WCAG 2.1 AA |
+| Modul | schaltet Seiten ein, ordnet Rechte zu, bindet den Baustein in seinen Rahmen ein, ergänzt eigene Einträge |
+
+Der Core bleibt frei von React. Er übergibt die Daten an eine Ansicht, die das Modul nennt. Bestehende Blade-Seiten
+(Rechteverwaltung, Sicherungen) bleiben, bis der Baustein in `@eduksx/ui` sie ablöst; Adressen und Rechte ändern dabei
+nicht. Ob die Darstellung von D2 (Mermaid) und D3 (Scalar, Swagger UI) als Abhängigkeit in `@eduksx/ui` gehört oder erst
+beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**. Alle Dateien kommen vom eigenen Server.
+
+### 4.2 Etappen
+
+| Etappe | Inhalt | Voraussetzung | Status |
+| --- | --- | --- | --- |
+| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Datenschutzprüfung | Offen |
+| 2 | A3 bis A6 | Etappe 1 | Offen |
+| 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
+| 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
+
+Je Etappe: zuerst Core und `@eduksx/ui`, danach ein Modul auf test (Vorschlag: Registry, weil sie die meisten Seiten
+hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gemeinsame dort im Test bestanden hat.
+
+### 4.3 Sicherheit und Datenschutz
+
+- Etappe 1 zeigt mit Ausnahme von A1 keine Personendaten. Werte der Umgebung können Angaben zu Personen enthalten, etwa
+  eine Mailadresse; solche Werte bleiben verborgen (ADS3).
+- Umgebung, Schema und Versionen helfen auch Angreifenden. Darum gelten eigene Rechte
+  und ADS7. Weil die Werte auch in der Produktion sichtbar sind (ADE3), beurteilt die Datenschutzprüfung diesen Punkt
+  ausdrücklich.
+- Die Registry sperrt ihr Entwicklerrecht in der Produktion. Vor der Übernahme von D1 passt sie ihr eigenes Konzept an.
+- Das Menü «Entwickler» gibt es damit auch in der Produktion. Für D2 und D4 gilt dort dasselbe wie auf TEST (EMPFOHLEN).
+- A3, A7 und S4 zeigen Personendaten; A7 kann besonders schützenswerte enthalten. Vor dem Bau der Etappen 2 bis 4 prüft
+  der Datenschutz den Plan. Die Prüfung dieses Konzepts steht noch aus.
+
+### 4.4 Tests
+
+- Konformitätstest: Jede eingeschaltete Seite hat ein Recht, steht im Menü und in der Sitemap (S7 der Modulvorlage).
+- Je Seite: ohne Recht 403, ausgeschaltet 404, in der Produktion derselbe Umfang wie auf TEST (ADE3).
+- D1: Kein geheimer Wert steht in der Antwort, geprüft mit erfundenen Werten für jedes Muster.
+
+## 5. Issues
+
+| Issue | Inhalt | Status |
+| --- | --- | --- |
+| #499 | dieses Konzept | Im Test |
+| folgt | je Etappe eigene Issues in EduKSX-Core, EduKSX-UI und den Modulen, nach den Entscheiden | Offen |
+
+## 6. Verlauf
+
+- 31.12.2026: Konzept angelegt (#499).
+- 31.12.2026: Namen der Menüs beschlossen (ADE2).
+- 31.12.2026: Umgebungsvariablen in der Produktion wie auf TEST beschlossen (ADE3), entgegen dem Vorschlag.
+- 31.12.2026: Sichtbarkeit des Datenbankschemas beschlossen (ADE4).
+- 31.12.2026: Scalar und Swagger in jedem Modul beschlossen (ADE5), entgegen dem Vorschlag; API D4 und API-E16 angepasst.
+- 31.12.2026: Aufteilung auf Core und `@eduksx/ui` (ADE6) und Regeln ADS1 bis ADS7 mit der Freigabe des Pull Requests beschlossen.
