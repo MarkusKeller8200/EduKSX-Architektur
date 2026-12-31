@@ -147,13 +147,13 @@ die Umsetzung.
 | 107 | P11 | Hinweis | Erneute Bestätigung mit frischem Faktor | DESIGN DS43 | Im Test |
 | 108 | P11 | vor dem Echtbetrieb | Bedingungen für das Lesen in die Zwischenablage | entfällt nach dem Entscheid zu #278, ersetzt durch 110 bis 117 | 🟢 Erledigt |
 | 109 | P11 | Hinweis | Auflagen und Zugriffskonzept nachführen | DATENSCHUTZ §3 | Im Test |
-| 110 | P11 | blockierend | Abgleich nach 1Password: Nur eine Richtung, Quelle bleibt das Geheimnis-Repo | MarKusSX-Operation #449 | Offen |
-| 111 | P11 | blockierend | Abgleich nach 1Password: Ausnahmen vom Abgleich | MarKusSX-Operation #449 | Offen |
-| 112 | P11 | blockierend | Abgleich nach 1Password: Positivliste | MarKusSX-Operation #449 | Offen |
-| 113 | P11 | blockierend | Abgleich nach 1Password: Nur von Hand am Arbeitsplatz | MarKusSX-Operation #449 | Offen |
-| 114 | P11 | blockierend | Abgleich nach 1Password: Kein Zugang für KI-Agenten | MarKusSX-Operation #449 | Offen |
-| 115 | P11 | vor dem Echtbetrieb | Abgleich nach 1Password: Eigene Tresore, namentlich Berechtigte | MarKusSX-Operation #449 | Offen |
-| 116 | P11 | vor dem Echtbetrieb | Abgleich nach 1Password: Erneuern und Löschen | MarKusSX-Operation #449 | Offen |
-| 117 | P11 | vor dem Echtbetrieb | Abgleich nach 1Password: Bewertung des Anbieters vor prod | MarKusSX-Operation #449 | Offen |
+| 110 | P11 | blockierend | 1Password-Abgleich, Nur eine Richtung, Quelle bleibt das Geheimnis-Repo | MarKusSX-Operation #449 | Offen |
+| 111 | P11 | blockierend | 1Password-Abgleich, Ausnahmen vom Abgleich | MarKusSX-Operation #449 | Offen |
+| 112 | P11 | blockierend | 1Password-Abgleich, Positivliste | MarKusSX-Operation #449 | Offen |
+| 113 | P11 | blockierend | 1Password-Abgleich, Nur von Hand am Arbeitsplatz | MarKusSX-Operation #449 | Offen |
+| 114 | P11 | blockierend | 1Password-Abgleich, Kein Zugang für KI-Agenten | MarKusSX-Operation #449 | Offen |
+| 115 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Eigene Tresore, namentlich Berechtigte | MarKusSX-Operation #449 | Offen |
+| 116 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Erneuern und Löschen | MarKusSX-Operation #449 | Offen |
+| 117 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Bewertung des Anbieters vor prod | MarKusSX-Operation #449 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
