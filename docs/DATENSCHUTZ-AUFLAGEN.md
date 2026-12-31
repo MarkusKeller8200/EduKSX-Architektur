@@ -21,11 +21,12 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P2 | 28.12.2026 | Einarbeitung der Auflagen und Entscheide zu 0.8.0 (PR #469) | unbedenklich mit Auflagen; 20 bis 24 danach eingearbeitet | 20 bis 25 |
 | P3 | 28.12.2026 | KONZEPT-ROLLEN §8p, Ende der lokalen Plattformrollen beim Anschluss an Ident (#468) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 26 bis 36 |
 | P4 | 28.12.2026 | Entwurf zu 0.9.0 (#34, #35, #43, #52, #207, #279, #280, #470, #474, #476) | unbedenklich mit Auflagen; eingearbeitet und am 28.12.2026 nachgeprüft: 39 und 41 bleiben offen, weil die Fristen fehlen | 37 bis 47 |
+| P5 | 31.12.2026 | KONZEPT-ROLLEN §8m, Bestätigungen und Ausschluss (#481, #482) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 48 bis 50 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36 und 48 bis 50.
 
 ## Auflagen
 
@@ -78,5 +79,8 @@ die Umsetzung.
 | 45 | P4 | vor dem Echtbetrieb | Suchtext nirgends protokollieren | PLUGINS P10 | 🟢 Erledigt |
 | 46 | P4 | Hinweis | Claims von Edulog begrenzen, I4 über OpenID Connect prüfen | IDENT I13 | 🟢 Erledigt |
 | 47 | P4 | Hinweis | Restrisiko gestohlener Tokens in die Folgenabschätzung | PRUEFAUFTRAG-DPOP-MTLS §3a | 🟢 Erledigt |
+| 48 | P5 | vor dem Echtbetrieb | Begünstigte oder betroffene Person sichtet nie selbst | ROLLEN §8m VM13 | Im Test |
+| 49 | P5 | vor dem Echtbetrieb | Bestätigendes und sichtendes Konto im Protokoll | ROLLEN §8m VM14 | Im Test |
+| 50 | P5 | vor dem Echtbetrieb | Aussetzen erst nach den Belegen auf test und den Voraussetzungen nach VM16 | ROLLEN §8m VM22 l | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

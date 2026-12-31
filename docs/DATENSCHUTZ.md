@@ -115,8 +115,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   der Beleg nach PP16 (#392). Status: OFFEN.
 - Im Modul ausgesetzte Rollen im Token (KONZEPT-ROLLEN VM21, #391): Das Feld `eduksx_roles.suspended` zeigt dem Modul,
   dass und bis wann eine Rolle einer Person ruht; Zweck ist allein die Anzeige für die betroffene Person. Zu klären:
-  Aufnahme in die Folgenabschätzung von Ident und der Module, Signal für die Ausstellung, Geltungsbereich einer
-  Modulzuweisung. Status: OFFEN.
+  Aufnahme in die Folgenabschätzung von Ident und der Module. Signal und Geltungsbereich sind seit dem 28.12.2026
+  bestätigt (VM22 a, d), rechtlich nicht beurteilt (#22). Status: OFFEN.
 - Herkunftsabfrage für Modulzuweisungen (KONZEPT-ROLLEN VM23, #414): Zweck, Protokollierung und Verhalten bei
   einer Aussetzung in die Folgenabschätzung (VM16) aufnehmen. Status: OFFEN.
 - Zugang nach dem Lösen (KONZEPT-ANMELDUNG VK4 e bis h, #407): Zu klären sind das Entfernen eines Anmeldemittels
@@ -124,9 +124,14 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Auftragsbearbeitung) und die Aufbewahrung der Angabe zur Bestätigung des Bestandsabgleichs (#22). Status: OFFEN.
 - Festlegungen aus dem Bau der Vergabe im Modul (KONZEPT-ROLLEN VM22, #406): Spur für die Fristen (f), Zeitpunkt der
   letzten Lieferung (k), Userinfo (l) und Aufträge an den Betrieb (j) in Verzeichnis und Folgenabschätzung von Ident
-  aufnehmen; alle Festlegungen sind vorläufig. Restrisiko Userinfo (#410): Wer das Zugriffstoken eines Moduls
-  erlangt, liest Rolle, Beginn und Ende ausgesetzter Rollen; das Aussetzen bleibt aus, bis das bestätigt ist.
+  aufnehmen; die Festlegungen sind seit dem 28.12.2026 bestätigt, rechtlich aber nicht beurteilt (#22). Restrisiko Userinfo (#410): Wer das Zugriffstoken eines Moduls
+  erlangt, liest Rolle, Beginn und Ende ausgesetzter Rollen. Projektverantwortliche:r hat das am 28.12.2026 angenommen; das
+  Aussetzen bleibt aus, bis es auf test belegt ist; für echte Daten gilt zusätzlich VM16. Sichtung (VM13, #482): Die zweite Person, die bestätigt hat, darf
+  auch sichten; dass dann unter Umständen nur zwei Personen einen Schritt sehen, gehört in die Folgenabschätzung.
   Status: OFFEN.
+- Vergabe im Modul ohne Schule beim Konto (KONZEPT-ROLLEN VM8, VM19, VM22 e, #481): seit dem 31.12.2026
+  ausgeschlossen, damit kein Modul die Schule je Konto ableiten kann. Zu klären: Verhältnis zur Übergabe lokaler Rollen
+  (UE5, #496). Status: OFFEN.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
