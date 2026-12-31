@@ -19,7 +19,7 @@ Datenschutzprüfung P7: «unbedenklich mit Auflagen», 62 bis 72 eingearbeitet, 
 | #299 | Bestätigt: weder DSFA noch Vorabkontrolle für dieses Repository | – | Im Test |
 | #496 | UE5, VM19: keine Modulzuweisung bei der Übergabe | Beschlossen per Kachel vom 31.12.2026; Übergabe ohne Angabe der Schule (Auflage 71) | Im Test |
 | #287 | ZF11, AN22, Merkblatt für Schulen | Beschlossen per Kachel vom 31.12.2026 (nur geschützte Konten); Umsetzung im Core | Im Test |
-| #281 | ANMELDUNG §2a, AN23 | Entscheid per Kachel; Übung auf test | In Arbeit |
+| #281 | ANMELDUNG §2a, AN23 | Beschlossen per Kachel vom 31.12.2026; Schwelle für dauerhaften Ausfall (AU4), Übung auf test (AU6) | Im Test |
 | #499 | War schon umgesetzt (Nachtrag 72) | Schliessen | Im Test |
 
 ## Nachtrag 31.12.2026 (72): Seiten für Administration, System und Entwickler

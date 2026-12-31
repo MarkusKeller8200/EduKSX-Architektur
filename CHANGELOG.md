@@ -12,7 +12,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-CORE C12 und 4.3a: Baustein «KI-Aufrufe» als Zusatz in `eduksx/core`, mit Verweisen in API G3 und KONZEPT-KI-WERKZEUGE §7 (beschlossen, #490).
 - KONZEPT-PLATTFORM §4.2: Der interne Connector-Server kennt zusätzlich die Sitzung einer Person, mit Regeln CP1 bis CP7 (beschlossen, Ausgestaltung als Vorschlag, #483).
 - KONZEPT-ANMELDUNG ZF11 und Merkblatt für Schulen: Anfragen zum Zurücksetzen geschützter Konten über einen zweiten Kanal prüfen (beschlossen, #287).
-- KONZEPT-ANMELDUNG §2a: Verhalten bei Ausfall von Ident (Vorschlag, #281).
+- KONZEPT-ANMELDUNG §2a: Verhalten bei Ausfall von Ident, nur Notfallkonten und kein zweiter Anmeldeweg (beschlossen, #281).
 
 ### Geändert
 

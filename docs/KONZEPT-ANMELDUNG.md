@@ -66,17 +66,19 @@ Schärfungen (AN8, beschlossen 18.12.2026):
 | NK5 | Die Meldung geht an **zwei Funktionsadressen**, von denen mindestens eine nicht zum Notfallkonto gehört. Sie nennt nur Ereignis, Zeitpunkt, Instanz und «Notfallkonto 1» bzw. «2»; keine Adresse des Geräts, keinen Namen, keinen Link. Ein Versandfehler ist für die Admin sichtbar. | Offen |
 | NK6 | Aufbewahrung der Einträge zu Notfallkonten, je nach Art des Eintrags (präzisiert am 23.12.2026, Kachel, #361): Anlegen, Zurücksetzen des Geheimnisses und Anmeldungen eines Notfallkontos sind Anmeldeereignisse und bleiben 1 Jahr. Setzen und Entziehen seiner festen Rolle (KONZEPT-ROLLEN MX10) sind Einträge der Rechteverwaltung und bleiben wie jede Vergabe 5 Jahre (Core-Konzept E40); sie nennen nur Ereignis, Zeitpunkt, Installation, das betroffene Notfallkonto und die handelnde Person des Befehls, festgestellt wie bei den übrigen Befehlen der Rechteverwaltung, keine Adresse des Geräts; das Notfallkonto selbst ist an keine Person gebunden (NK2). Fällt das Anlegen mit dem Setzen der Rolle zusammen, entstehen zwei Einträge mit je eigener Frist. | Offen |
 
-### 2a. Ausfall von Ident (VORSCHLAG 31.12.2026, #281, AN23)
+### 2a. Ausfall von Ident (BESCHLOSSEN 31.12.2026, Kachel, #281, AN23)
+
+Beschlossen sind die Varianten (a) und (d). AU1 bis AU6 sind die Ausgestaltung dazu (VORSCHLAG, mit dem Merge bestätigt).
 
 Fällt eine Instanz der Brücke aus, läuft die Anmeldung über die zweite weiter
 ([Vergleich](VERGLEICH-BRUECKE-AUSFALL-2026-12.md), V1). Hier geht es um den Fall, dass Ident ganz weg ist.
 
 | Variante | Vorteil | Nachteil | Einschätzung |
 | --- | --- | --- | --- |
-| (a) Nur Notfallkonten | kein neuer Weg, keine neuen Daten; im Core gebaut (EduKSX-Core #352) | niemand arbeitet mit Fachdaten, bis Ident wieder läuft; Dringendes geht auf Papier | **Empfohlen, zusammen mit (d)** |
-| (b) Direkte Anmeldung über Entra ID oder Google für verknüpfte Konten | viele Personen arbeiten weiter | Sperren, Löschungen und Entzüge aus Ident kommen nicht an; das Modul müsste die Kennung des Anbieters und einen Auszug der Rollen speichern (gegen RO15, MX12) | nicht empfohlen |
-| (c) Befristeter Lesemodus | angemeldete Personen lesen weiter | verlängert Rechte über die 5 Minuten des Tokens hinaus, auch für eben gesperrte Konten; hilft niemandem, der sich neu anmeldet | nicht empfohlen |
-| (d) Ziel für den Wiederanlauf | wirkt für alle, ohne neue Rechte | Aufwand im Betrieb | **Empfohlen:** RTO 1 Stunde, RPO 1 Minute (DB C2, bereits beschlossen) |
+| (a) Nur Notfallkonten | kein neuer Weg, keine neuen Daten; im Core gebaut (EduKSX-Core #352) | niemand arbeitet mit Fachdaten, bis Ident wieder läuft; Dringendes geht auf Papier | **Gewählt, zusammen mit (d)** |
+| (b) Direkte Anmeldung über Entra ID oder Google für verknüpfte Konten | viele Personen arbeiten weiter | Sperren, Löschungen und Entzüge aus Ident kommen nicht an; das Modul müsste die Kennung des Anbieters und einen Auszug der Rollen speichern (gegen RO15, MX12) | nicht gewählt |
+| (c) Befristeter Lesemodus | angemeldete Personen lesen weiter | verlängert Rechte über die 5 Minuten des Tokens hinaus, auch für eben gesperrte Konten; hilft niemandem, der sich neu anmeldet | nicht gewählt |
+| (d) Ziel für den Wiederanlauf | wirkt für alle, ohne neue Rechte | Aufwand im Betrieb | **Gewählt:** RTO 1 Stunde, RPO 1 Minute (DB C2, bereits beschlossen) |
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
@@ -553,7 +555,7 @@ bestätigen; bis dahin gilt für diesen Anbieter AB7.
 | AN20 | Rang der Konten beim Sperren und Zurücksetzen | Rang statt Vergleich aller Rechte, geschützte Konten nur zu zweit und mit Code, zweite Person aus der Kontoverwaltung (§3c ZF8 bis ZF10) | BESCHLOSSEN 28.12.2026 (Kachel, #459) |
 | AN21 | Passkey-Pflicht im Übertritt ohne Zugehörigkeit | Die Pflicht der aufnehmenden Schule gilt (§3d PP17) | BESCHLOSSEN 28.12.2026 (Kachel, #440) |
 | AN22 | Anfragen zum Zurücksetzen | Bei geschützten Konten (ab Rang 2) persönlich oder mit Rückruf auf eine bekannte Nummer prüfen; bei Rang 1 genügt der Link an die bisherige Adresse (§3c ZF11). Merkblatt für Schulen in [docs/vorlagen/](vorlagen/MERKBLATT-PHISHING-SCHULEN.md) | BESCHLOSSEN 31.12.2026 (Kachel, #287) |
-| AN23 | Ausfall von Ident | Nur Notfallkonten, kein zweiter Anmeldeweg und kein Lesemodus; Ident ist nach höchstens 1 Stunde wieder da (§2a) | VORSCHLAG 31.12.2026 (#281) |
+| AN23 | Ausfall von Ident | Nur Notfallkonten, kein zweiter Anmeldeweg und kein Lesemodus; Ident ist nach höchstens 1 Stunde wieder da (§2a) | BESCHLOSSEN 31.12.2026 (Kachel, #281) |
 
 ### 6a. Abweichungen in EduKSX-Time (#474)
 
@@ -583,7 +585,7 @@ gepflegt von der Schulverwaltung.
 
 ## 8. Verlauf
 
-- 31.12.2026: ZF11 und AN22 (Anfragen zu geschützten Konten über einen zweiten Kanal prüfen, #287) beschlossen per Kachel; Vorschlag §2a und AN23 (Ausfall von Ident, #281).
+- 31.12.2026: ZF11 und AN22 (Anfragen zu geschützten Konten über einen zweiten Kanal prüfen, #287) sowie §2a und AN23 (Ausfall von Ident, #281) beschlossen per Kachel.
 - 28.12.2026: AN19 mit Höchstdauer von 12 Monaten (Kachel, EduKSX-Time #32); §6a Abweichungen in EduKSX-Time (#474).
 - 27.12.2026: Vorschläge zu Version 0.8.0: ZF8 bis ZF10 und AN20 (#459), PP17 und AN21 (#440), Nachträge zu PP1, PP10 und PM4 (#320), PM7 (#317) und VK4 (#449, #349). Status von ZF1 bis ZF7, PP1 bis PP15 und PL1 bis PL13 nachgeführt (#320). AN19 aus dem Entscheid vom 24.12.2026 eingetragen (#421).
 - 28.12.2026: ZF2 (Präzisierung), ZF8 bis ZF10, der Nachtrag zu PP6 und AN20 beschlossen (Kachel, #459).
