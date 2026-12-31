@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 31.12.2026 (Nachtrag 91): Etappe 1 von 0.11.0 ist gemergt (PR 510). Etappe 2 und 3 sind entworfen und auf Datenschutz geprüft (P11,
-> Auflagen 97 bis 109); die Entscheide stehen aus.
+> Stand 31.12.2026 (Nachtrag 91): Etappe 1 von 0.11.0 ist gemergt (PR 510). Etappe 2 und 3 sind beschlossen und auf Datenschutz geprüft (P11,
+> Auflagen 97 bis 109); offen ist der Entscheid zu #278.
 >
 > Stand 31.12.2026 (Nachtrag 90): 0.11.0 heisst neu «Übertritt und Nachführungen», 14 Issues freigegeben; die Prüfungen vor echten Daten liegen in
 > 0.12.0. Etappe 1 (#484, #485, #486, #495) ist beschlossen und auf Datenschutz geprüft (P9, P10, Auflagen 73 bis 96).

@@ -60,7 +60,7 @@ Policy» (Stand 25.11.2026). Die Tabelle wird bei jedem Wechsel nachgeführt.
 - **Übergang (BESCHLOSSEN, ST2):** Alle bestehenden Module wechseln bis **31.12.2026** auf PHP 8.5, Node 26 und
   PostgreSQL 18 (bestehende PostgreSQL-Datenbanken und die CI). Danach gilt die Regel ohne Übergang.
 - **PHP 8.6 früher (Entscheid vom 28.12.2026 für EduKSX-Staffing und EduKSX-Planner; #473):** Ein Modul darf früher wechseln, wenn seine
-  Abhängigkeiten es tragen. Für die übrigen bleibt der Termin 31.12.2027 (VORSCHLAG 31.12.2026). Dem offiziellen Docker-Image fehlt
+  Abhängigkeiten es tragen. Für die übrigen bleibt der Termin 31.12.2027 (BESCHLOSSEN 31.12.2026). Dem offiziellen Docker-Image fehlt
   ab PHP 8.6 die Erweiterung `mbstring`, ohne sie startet Laravel nicht; im `Dockerfile` genügt
   `docker-php-ext-configure mbstring --disable-mbregex && docker-php-ext-install mbstring`.
 - **Überwachung:** Workflow «Fremdkomponenten prüfen» (Blueprint, monatlich) und Dependabot melden neue Versionen;

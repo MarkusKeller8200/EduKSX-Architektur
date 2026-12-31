@@ -99,7 +99,7 @@ die Umsetzung.
 | 59 | P6 | vor dem Echtbetrieb | «Zugriff je Seite» ohne Personen | ADMINSEITEN ADS16 | Im Test |
 | 60 | P6 | vor dem Echtbetrieb | Restrisiko sichtbarer Werte in der Produktion festhalten | ADMINSEITEN §4.3; Folgenabschätzung bzw. Betriebskonzept je Modul | Offen |
 | 61 | P6 | Hinweis | Abfrage neuer Versionen bei GitHub ab Werk aus | ADMINSEITEN §4.3 | Im Test |
-| 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall in AU4 vorgeschlagen (#507) | Im Test |
+| 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall in AU4 beschlossen (#507) | Im Test |
 | 63 | P7 | blockierend | Ident aus einer Sicherung: BA15 | ANMELDUNG §2a AU5 | Im Test |
 | 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20. Prüfung erledigt (P8), Befunde in EduKSX-Core #623. Ablehnung bei `unknown` nur für das letzte Konto der Verwaltung (Kachel vom 31.12.2026) | Im Test |
 | 65 | P7 | blockierend | Sitzung einer Person ab Werk aus | PLATTFORM §4.2 CP7 | Im Test |
@@ -108,7 +108,7 @@ die Umsetzung.
 | 68 | P7 | vor dem Echtbetrieb | Eingabe des fremden Passworts | PLATTFORM §4.2 CP2; Merkblatt | Im Test |
 | 69 | P7 | vor dem Echtbetrieb | Herkunft der Rückrufnummer | ANMELDUNG ZF11 | Im Test |
 | 70 | P7 | vor dem Echtbetrieb | Treffer im Filter verhindert den Aufruf | CORE 4.3a | Im Test |
-| 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Übergabe ohne Schule ausgeschlossen (VORSCHLAG, #506) | Im Test |
+| 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Übergabe ohne Schule ausgeschlossen (BESCHLOSSEN, #506) | Im Test |
 | 72 | P7 | Hinweis | Folgenabschätzung je Modul | DATENSCHUTZ, Bestätigung zu #299 | Im Test |
 | 73 | P9 | blockierend | Einmalcode für besonders schützenswerte Angaben über zweiten Kanal | IDENT UT9 d | Im Test |
 | 74 | P9 | blockierend | Einschalten nur mit zweiter Person | IDENT UT9 g | Im Test |
@@ -143,7 +143,7 @@ die Umsetzung.
 | 103 | P11 | blockierend | Datenklasse des Portals benannt | MODULE-UEBERSICHT §3 | Im Test |
 | 104 | P11 | vor dem Echtbetrieb | Portal: echte Daten erst nach Rechtsgrundlage und Folgenabschätzung | MODULE-UEBERSICHT §3 | Offen |
 | 105 | P11 | vor dem Echtbetrieb | Portal: Frist je Datenart, Löschen nach der Übernahme | MODULE-UEBERSICHT §3; #22 | Offen |
-| 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5 | Im Test |
+| 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5; EduKSX-Core #633, EduKSX-Ident | Im Test |
 | 107 | P11 | Hinweis | Erneute Bestätigung mit frischem Faktor | DESIGN DS43 | Im Test |
 | 108 | P11 | vor dem Echtbetrieb | Bedingungen für das Lesen in die Zwischenablage | Issue in MarKusSX-Operation, offen bis zum Entscheid zu #278 | Offen |
 | 109 | P11 | Hinweis | Auflagen und Zugriffskonzept nachführen | DATENSCHUTZ §3 | Im Test |
