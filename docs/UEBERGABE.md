@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #499 | [KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) als Entwurf; Umfang «Alle, in Etappen» per Kachel vom 31.12.2026 | Entscheide ADE4 bis ADE6, Datenschutzprüfung, danach Issues je Etappe | Offen |
+| #499 | [KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) als Entwurf; Umfang «Alle, in Etappen» per Kachel vom 31.12.2026 | Entscheide ADE5 und ADE6, Datenschutzprüfung, danach Issues je Etappe | Offen |
 
 ## Nachtrag 31.12.2026 (71): Rollenvergabe im Modul, Bestätigungen aus Ident
 
