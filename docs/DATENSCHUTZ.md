@@ -131,7 +131,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Status: OFFEN.
 - Vergabe im Modul ohne Schule beim Konto (KONZEPT-ROLLEN VM8, VM19, VM22 e, #481): seit dem 31.12.2026
   ausgeschlossen, damit kein Modul die Schule je Konto ableiten kann. Zu klären: Verhältnis zur Übergabe lokaler Rollen
-  (UE5, #496): Vorschlag vom 31.12.2026, dass dabei keine Modulzuweisung entsteht. Status: OFFEN.
+  (UE5, #496): Seit dem 31.12.2026 entschieden, dass dabei keine Modulzuweisung entsteht; offen ist die Übergabe ohne Angabe der Schule (Auflage 71). Status: OFFEN.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum

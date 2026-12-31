@@ -17,7 +17,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - KONZEPT-MODULVORLAGE §4.4a und KONZEPT-BESTANDSABGLEICH BA20 nach `eduksx/core` 0.15.0 nachgeführt (#502).
-- KONZEPT-ROLLEN UE5, VM19: keine Modulzuweisung bei der Übergabe in Modulen ohne Schule beim Konto (Vorschlag, #496).
+- KONZEPT-ROLLEN UE5, VM19: keine Modulzuweisung bei der Übergabe in Modulen ohne Schule beim Konto (beschlossen, #496).
 - DATENSCHUTZ: Für dieses Repository weiterhin keine DSFA und keine Vorabkontrolle nötig (#299).
 - KONZEPT-API-GUIDELINE D4, API-E16: Swagger UI neben Scalar Pflicht, sobald der Core beide liefert (beschlossen, #499).
 - KONZEPT-BESTANDSABGLEICH BA19: Module kennzeichnen Konten, für die ein Austritt nicht zählt (beschlossen, #492).
