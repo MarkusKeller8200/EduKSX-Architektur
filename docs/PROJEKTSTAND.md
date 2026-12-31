@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 31.12.2026 (Nachtrag 89): Release 0.10.0 «Ausfall, Phishing und Administration». Alle Issues des Meilensteins sind geschlossen; weiter mit
+> 0.11.0 «Prüfungen vor echten Daten».
+>
 > Stand 31.12.2026 (Nachtrag 88): 0.10.0 aufgeteilt: acht Issues nach 0.11.0 verschoben, sieben umgesetzt (#281, #287, #299, #483,
 > #490, #496, #502; Übergabe, Nachtrag 74). Datenschutzprüfung P7 eingearbeitet (Auflagen 62 bis 72). Alles beschlossen, im Test.
 >
