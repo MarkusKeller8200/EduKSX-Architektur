@@ -131,7 +131,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Status: OFFEN.
 - Vergabe im Modul ohne Schule beim Konto (KONZEPT-ROLLEN VM8, VM19, VM22 e, #481): seit dem 31.12.2026
   ausgeschlossen, damit kein Modul die Schule je Konto ableiten kann. Zu klären: Verhältnis zur Übergabe lokaler Rollen
-  (UE5, #496). Status: OFFEN.
+  (UE5, #496): Vorschlag vom 31.12.2026, dass dabei keine Modulzuweisung entsteht. Status: OFFEN.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
@@ -234,6 +234,12 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Instanzen ohne Durchsetzung (PD10); ungeprüfte Selbstauskunft (PD8); Lieferung im Zweifel (PD7); bis zur Klärung in
   EduKSX-Ident #118 erhalten weiter alle Module das Merkmal (PD6). Ob ein Nachtrag zur Vorabkontrolle nötig ist:
   ZU PRÜFEN. Status: OFFEN.
+- Interner Connector-Server mit Sitzung einer Person (KONZEPT-PLATTFORM §4.2 CP1 bis CP7, #483): Passwort des Fremdsystems im Durchlauf,
+  Sitzung im Arbeitsspeicher, Kopien im Modul ohne die Rechte des Fremdsystems. Zu klären: Rechtsgrundlage der Übernahme,
+  Nutzungsbedingungen der Fremdsysteme, Nachtrag der Folgenabschätzung von Connectors und Registry (#22). Status: OFFEN.
+- Prüfweg beim Zurücksetzen (KONZEPT-ANMELDUNG ZF11, #287): im Protokoll nur «persönlich» oder «Rückruf», keine Nummer; Rückruf
+  nur auf eine schon bekannte Nummer. Status: OFFEN.
+- Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben. Status: OFFEN.
 - Anmeldungen über Ident im Protokoll der Schule (KONZEPT-ROLLEN §8g, RO24, #322): Verhaltenskontrolle, Information
   der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#22).
   Status: OFFEN.
@@ -252,6 +258,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 - KI-Werkzeuge in der Entwicklung (KONZEPT-KI-WERKZEUGE KW17, #286): Anbieter, Vertrag, Datenstandort, Ausschluss des
   Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
+- Baustein «KI-Aufrufe» (KONZEPT-CORE C12, #490): Restrisiko unerkannter Personenangaben, Anbieter je Modul. Status: OFFEN.
 - Mailversand aus Ident (KONZEPT-IDENT EL12) sowie Entra ID und Google als Anmeldewege (ZK5, ZK11): Vertrag, Standort,
   gelieferte Angaben. Status: OFFEN.
 
@@ -279,6 +286,13 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 | Datum | Punkt | Entscheid | Quelle | Status |
 | ----- | ----- | --------- | ------ | ------ |
 | 2026-12-18 | DSFA bzw. Vorabkontrolle (#169) | Für EduKSX-Architektur **nicht nötig**: Das Repository enthält Konzepte, Schemas und erfundene Beispiele, keine Personendaten. Die DSFA entsteht **je Modul** (DB-Standard B10, API C9); einreichen muss das öffentliche Organ, das ein Modul einsetzt. | IDG ZH § 10, IDV § 24; Merkblatt «Vorabkontrolle» der Datenschutzbeauftragten des Kantons Zürich; DB-Standard B10; Entscheid Projektverantwortliche:r 18.12.2026 (Kachel) | Im Test |
+
+### Bestätigung zu #299 (31.12.2026)
+
+#299 fragt dasselbe wie #169. Der Entscheid vom 18.12.2026 gilt weiter: Für dieses Repository braucht es weder eine DSFA noch eine
+Vorabkontrolle, darum ist nichts einzureichen und kein Termin zu vereinbaren. Seither kamen Prototypen (`poc/`) dazu; auch sie
+arbeiten nur mit erfundenen Daten. Neu zu prüfen, sobald hier Personendaten bearbeitet würden oder das revidierte IDG in Kraft
+tritt (#234). Die Pflicht je Modul bleibt: Kein Modul geht ohne eigene Folgenabschätzung in den Echtbetrieb. Status: Im Test.
 
 ### DSFA bzw. Vorabkontrolle (#169)
 

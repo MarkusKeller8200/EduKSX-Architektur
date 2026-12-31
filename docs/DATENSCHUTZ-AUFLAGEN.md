@@ -23,11 +23,12 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P4 | 28.12.2026 | Entwurf zu 0.9.0 (#34, #35, #43, #52, #207, #279, #280, #470, #474, #476) | unbedenklich mit Auflagen; eingearbeitet und am 28.12.2026 nachgeprüft: 39 und 41 bleiben offen, weil die Fristen fehlen | 37 bis 47 |
 | P5 | 31.12.2026 | KONZEPT-ROLLEN §8m, Bestätigungen und Ausschluss (#481, #482) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 48 bis 50 |
 | P6 | 31.12.2026 | KONZEPT-ADMINSEITEN, Etappe 1, und API D4 (#499) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 51 bis 61 |
+| P7 | 31.12.2026 | Entwurf zu 0.10.0 (#281, #287, #299, #483, #490, #496, #502) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 62 bis 72 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36 und 48 bis 61.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36 und 48 bis 72.
 
 ## Auflagen
 
@@ -94,5 +95,16 @@ die Umsetzung.
 | 59 | P6 | vor dem Echtbetrieb | «Zugriff je Seite» ohne Personen | ADMINSEITEN ADS16 | Im Test |
 | 60 | P6 | vor dem Echtbetrieb | Restrisiko sichtbarer Werte in der Produktion festhalten | ADMINSEITEN §4.3; Folgenabschätzung bzw. Betriebskonzept je Modul | Offen |
 | 61 | P6 | Hinweis | Abfrage neuer Versionen bei GitHub ab Werk aus | ADMINSEITEN §4.3 | Im Test |
+| 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall OFFEN | Im Test |
+| 63 | P7 | blockierend | Ident aus einer Sicherung: BA15 | ANMELDUNG §2a AU5 | Im Test |
+| 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20; Ablehnung bei `unknown` als OFFEN festgehalten statt eingeschränkt, weil der Entscheid vom 30.12.2026 dem Modul die Wahl lässt | Offen |
+| 65 | P7 | blockierend | Sitzung einer Person ab Werk aus | PLATTFORM §4.2 CP7 | Im Test |
+| 66 | P7 | vor dem Echtbetrieb | Obergrenze der Sitzung | PLATTFORM §4.2 CP3 | Im Test |
+| 67 | P7 | vor dem Echtbetrieb | Zweck und Frist des Protokolls | PLATTFORM §4.2 CP5 | Im Test |
+| 68 | P7 | vor dem Echtbetrieb | Eingabe des fremden Passworts | PLATTFORM §4.2 CP2; Merkblatt | Im Test |
+| 69 | P7 | vor dem Echtbetrieb | Herkunft der Rückrufnummer | ANMELDUNG ZF11 | Im Test |
+| 70 | P7 | vor dem Echtbetrieb | Treffer im Filter verhindert den Aufruf | CORE 4.3a | Im Test |
+| 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Weg ohne diese Angabe ZU PRÜFEN | Offen |
+| 72 | P7 | Hinweis | Folgenabschätzung je Modul | DATENSCHUTZ, Bestätigung zu #299 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

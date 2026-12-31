@@ -103,11 +103,17 @@ Dateien aus dem Blueprint, Oberfläche, PostgreSQL und ein Lauf in GitHub Action
 | Konformitätstest direkt danach | **6 von 10 Prüfungen scheitern**: Laravel und Vorlage passen noch nicht ohne Handarbeit zusammen (Liste unten) | Erledigt 🟢 |
 | Konformitätstest nach den Ergänzungen | grün, 2 Prüfungen übersprungen, weil der Core ohne Angabe vom DB-Standard 1.2.1 ausgeht; PHPStan Stufe 8 und Pint ohne Befund | Erledigt 🟢 |
 | Steckbrief gegen `spec/v1/module-manifest.schema.json` | gültig | Erledigt 🟢 |
+| Nachtrag 31.12.2026 (#502): derselbe Test an einem frischen Laravel-13-Projekt mit `eduksx/core` 0.15.0 | direkt nach dem Befehl grün (EduKSX-Core #567, PR #599) | Erledigt 🟢 |
 | Dauerhafter Lauf in der CI (M5) | fehlt; Folge-Issue im my-github-blueprint | Offen |
 
-Was von Hand nötig war und der Befehl künftig anlegen oder nennen soll (Folge-Issue in EduKSX-Core): `Problem::register()` in
-`bootstrap/app.php`, `UseEduksxFormat` am Kanal `stack`, `StrictSchema::harden('users')`, Datenklassen der Tabelle `users`,
-`classification` samt Standards im Steckbrief, erste Rechte und Rollen mit `eduksx:rollen-rechte`.
+Beim Probe-Modul von Hand nötig, **seit `eduksx/core` 0.15.0 vom Befehl erledigt** (EduKSX-Core #567, nachgeführt mit #502):
+`Problem::register()` in `bootstrap/app.php`, `UseEduksxFormat` am Kanal `stack`, `StrictSchema::harden('users')`, Datenklassen der
+Tabelle `users`, `classification` samt Standards im Steckbrief und eine erste Rollen-Rechte-Matrix.
+
+- **Neues Laravel-Projekt:** Der Konformitätstest ist direkt nach `eduksx:module-init` grün.
+- **Bestehendes Modul:** Die Tabelle `users` bleibt unberührt; was offen ist, nennt der Befehl.
+- **Weiterhin von Hand:** eigene Rechte und Rollen in `config/eduksx.php` festlegen, danach `eduksx:rollen-rechte` und
+  `composer ci:check` ausführen. Der Befehl nennt diese Schritte.
 
 ### 4.5 Sitemap
 
@@ -228,6 +234,7 @@ mit Lizenz (W9) und Fehler melden (W13). Die gemeinsamen Regeln gelten auch hier
 
 ## 6. Verlauf
 
+- 31.12.2026: §4.4a nach `eduksx/core` 0.15.0 nachgeführt: Konformitätstest ohne Handarbeit grün (#502).
 - 28.12.2026: Probe-Modul von Hand erzeugt, Lücken des Befehls festgehalten (§4.4a, #37).
 - 20.12.2026: MV8-O1 entschieden: Testoberflächen verkürzt mit fünf Links (#294).
 - 20.12.2026: §4.7 mit MV8 «Pflichtseiten eines Moduls» (W1–W13), Ort der Links (Fusszeile, vorerst) und Regel zur Datenlizenz (#294).
