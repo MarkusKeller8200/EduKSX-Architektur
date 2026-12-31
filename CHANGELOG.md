@@ -6,6 +6,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- KONZEPT-ADMINSEITEN: gemeinsame Seiten für Administrator, System und Developer aus `eduksx/core`, in vier Etappen (Entwurf, #499).
+
 ### Geändert
 
 - KONZEPT-BESTANDSABGLEICH BA19: Module kennzeichnen Konten, für die ein Austritt nicht zählt (beschlossen, #492).
