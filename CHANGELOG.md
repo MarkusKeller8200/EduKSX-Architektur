@@ -16,6 +16,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-API-GUIDELINE C10 Nr. 5: Angriffstests je Modul mit Personendaten (beschlossen, #284).
 - KONZEPT-DESIGN DS42 und DS43: Ort der Eingabe, Stil Glas, Rückfrage bei «Zurück», erneute Bestätigung (beschlossen, #488, #503).
 - Modulregister und Modulübersicht: Finance neu (#478), Portal für Lernende und Lehrpersonen, mit Datenklasse (#480).
+- Entscheid: Maschinen-Geheimnisse zusätzlich nach 1Password abgleichen, Umsetzung in MarKusSX-Operation #449 (beschlossen, #278).
 
 ### Geändert
 

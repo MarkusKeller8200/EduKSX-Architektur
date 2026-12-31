@@ -27,7 +27,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P8 | 31.12.2026 | Umsetzung von BA19 und BA20 in `eduksx/core` 0.15.0 (gelesen, keine Testläufe) | unbedenklich mit Auflagen; Befunde in EduKSX-Core #623 | – |
 | P9 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 1 (#484, #485, #486, #495) | mit Auflagen; eingearbeitet und mit P10 nachgeprüft | 73 bis 88 |
 | P10 | 31.12.2026 | ROLLEN RO21 c mit voller Sicht (#484), Einarbeitung von 73 bis 86 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 89 bis 96 |
-| P11 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 2 und 3 (#506, #507, #284, #480, #503, #278) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 97 bis 109 |
+| P11 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 2 und 3 (#506, #507, #284, #480, #503, #278) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 97 bis 117 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -145,7 +145,15 @@ die Umsetzung.
 | 105 | P11 | vor dem Echtbetrieb | Portal: Frist je Datenart, Löschen nach der Übernahme | MODULE-UEBERSICHT §3; #22 | Offen |
 | 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5; EduKSX-Core #633, EduKSX-Ident | Im Test |
 | 107 | P11 | Hinweis | Erneute Bestätigung mit frischem Faktor | DESIGN DS43 | Im Test |
-| 108 | P11 | vor dem Echtbetrieb | Bedingungen für das Lesen in die Zwischenablage | Issue in MarKusSX-Operation, offen bis zum Entscheid zu #278 | Offen |
+| 108 | P11 | vor dem Echtbetrieb | Bedingungen für das Lesen in die Zwischenablage | entfällt nach dem Entscheid zu #278, ersetzt durch 110 bis 117 | 🟢 Erledigt |
 | 109 | P11 | Hinweis | Auflagen und Zugriffskonzept nachführen | DATENSCHUTZ §3 | Im Test |
+| 110 | P11 | blockierend | Abgleich nach 1Password: Nur eine Richtung, Quelle bleibt das Geheimnis-Repo | MarKusSX-Operation #449 | Offen |
+| 111 | P11 | blockierend | Abgleich nach 1Password: Ausnahmen vom Abgleich | MarKusSX-Operation #449 | Offen |
+| 112 | P11 | blockierend | Abgleich nach 1Password: Positivliste | MarKusSX-Operation #449 | Offen |
+| 113 | P11 | blockierend | Abgleich nach 1Password: Nur von Hand am Arbeitsplatz | MarKusSX-Operation #449 | Offen |
+| 114 | P11 | blockierend | Abgleich nach 1Password: Kein Zugang für KI-Agenten | MarKusSX-Operation #449 | Offen |
+| 115 | P11 | vor dem Echtbetrieb | Abgleich nach 1Password: Eigene Tresore, namentlich Berechtigte | MarKusSX-Operation #449 | Offen |
+| 116 | P11 | vor dem Echtbetrieb | Abgleich nach 1Password: Erneuern und Löschen | MarKusSX-Operation #449 | Offen |
+| 117 | P11 | vor dem Echtbetrieb | Abgleich nach 1Password: Bewertung des Anbieters vor prod | MarKusSX-Operation #449 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

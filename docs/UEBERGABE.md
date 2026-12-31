@@ -1,19 +1,19 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **31.12.2026** – 0.11.0 «Übertritt und Nachführungen» in Arbeit, Etappe 1 gemergt, Etappe 2 und 3 beschlossen ausser #278 (Nachtrag 77).
+Stand: **31.12.2026** – 0.11.0 «Übertritt und Nachführungen» in Arbeit, Etappe 1 gemergt, Etappe 2 und 3 beschlossen (Nachtrag 77).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
 ## Nachtrag 31.12.2026 (77): Etappe 1 gemergt, Etappe 2 und 3 beschlossen
 
-Datenschutzprüfung P11: «mit Auflagen», 97 bis 109. Alles ausser #278 ist am 31.12.2026 per Kachel beschlossen.
+Datenschutzprüfung P11: «mit Auflagen», 97 bis 117. Alles ist am 31.12.2026 per Kachel beschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | Etappe 1 | PR 510 gemergt, #485 und #495 geschlossen; Folge-Issues EduKSX-Core #630, EduKSX-Registry #1044 bis #1046 | #484 und #486 bis das Core-Konzept nachgeführt ist; Issue in EduKSX-Ident ist angefragt | Im Test |
 | #506, #507, #284 | Beschlossen in ROLLEN UE5, ANMELDUNG AU4, API-GUIDELINE C10 Nr. 5 | Umsetzung: EduKSX-Core #631 bis #633, EduKSX-Registry #1047; EduKSX-Ident über den Koordinator | Im Test |
-| #278 Geheimnisse | Empfehlung: nicht nach 1Password spiegeln, nur das Lesen erleichtern (Auflage 108) | Entscheid, danach Issue in MarKusSX-Operation | In Arbeit |
+| #278 Geheimnisse | Beschlossen, abweichend von der Empfehlung: Abgleich vom Geheimnis-Repo nach 1Password, mit Auflagen 110 bis 117 | Konzept und Umsetzung: MarKusSX-Operation #449 | Im Test |
 | #487, #488, #503, #473, #478, #480 | Nachgeführt in API-GUIDELINE D4, MODULVORLAGE W2, DESIGN DS42 und DS43, STACK, Modulregister | Icon für Finance: EduKSX-UI #488 | Im Test |
 
 ## Nachtrag 31.12.2026 (76): 0.11.0 aufgeteilt, Etappe 1 entworfen
