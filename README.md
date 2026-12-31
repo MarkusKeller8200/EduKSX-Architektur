@@ -15,7 +15,7 @@ Architektur, Schnittstellen und Betriebskonzept der EduKSX-Plattform (Ident, Mod
 | Rollen und Rechte: Standardrollen, Namensschema, Datenebene, Minderjährige | [docs/KONZEPT-ROLLEN.md](docs/KONZEPT-ROLLEN.md) |
 | Datenschutz Kanton Zürich: Klassifizierung, Auftragsbearbeitung, Anbieter, Archiv | [docs/KONZEPT-DATENSCHUTZ-ZH.md](docs/KONZEPT-DATENSCHUTZ-ZH.md), [Vorlage](docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) |
 | DB- und API-Standard | [docs/KONZEPT-DB-GUIDELINE.md](docs/KONZEPT-DB-GUIDELINE.md), [docs/KONZEPT-API-GUIDELINE.md](docs/KONZEPT-API-GUIDELINE.md) |
-| Seiten für Administration, System und Entwickler aus dem Core (Entwurf) | [docs/KONZEPT-ADMINSEITEN.md](docs/KONZEPT-ADMINSEITEN.md) |
+| Seiten für Administration, System und Entwickler aus dem Core | [docs/KONZEPT-ADMINSEITEN.md](docs/KONZEPT-ADMINSEITEN.md) |
 | Datensicherung als Baustein des Core: Dump, Schlüssel, Wiederherstellen | [docs/KONZEPT-DATENSICHERUNG.md](docs/KONZEPT-DATENSICHERUNG.md) |
 | Bestandsabgleich: verpasste Löschung und Entzug zwischen Ident und Modulen | [docs/KONZEPT-BESTANDSABGLEICH.md](docs/KONZEPT-BESTANDSABGLEICH.md) |
 | `connect`: Kontaktmodell (Entwurf) | [docs/KONZEPT-CONNECT.md](docs/KONZEPT-CONNECT.md) |

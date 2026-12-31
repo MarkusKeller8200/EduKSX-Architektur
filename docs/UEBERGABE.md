@@ -9,7 +9,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #499 | [KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) als Entwurf; Umfang «Alle, in Etappen» per Kachel vom 31.12.2026 | ADE2 bis ADE5 per Kacheln vom 31.12.2026 beschlossen; Entscheid ADE6, Datenschutzprüfung, danach Issues je Etappe | Offen |
+| #499 | [KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) beschlossen (ADE1 bis ADE6), per Kacheln vom 31.12.2026 | Datenschutzprüfung vor dem Bau; Issues für Etappe 1 mit `triage` in EduKSX-Core und EduKSX-UI, Freigabe je Issue | Im Test |
 
 ## Nachtrag 31.12.2026 (71): Rollenvergabe im Modul, Bestätigungen aus Ident
 

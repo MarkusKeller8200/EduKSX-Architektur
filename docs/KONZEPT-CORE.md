@@ -22,8 +22,7 @@ braucht und er im Glossary oder Intranet schon erprobt ist. Core 0.1 wird **hera
 - kein Dienst, keine eigene Datenbank, keine eigene Oberfläche (Plattform 4.3, DB-E12). Präzisiert 18.12.2026
   (BESCHLOSSEN, #246): Core liefert Standardtabellen im Schema des Moduls (C1) und einzelne Seiten der Verwaltung, die
   das Modul einschaltet und in seine Oberfläche einbindet (z. B. Mail, Rechteverwaltung, Sicherungen); eine eigene
-  Anwendung oder Navigation liefert Core nicht. Welche Seiten das sind: [KONZEPT-ADMINSEITEN.md](KONZEPT-ADMINSEITEN.md)
-  (Entwurf, #499)
+  Anwendung oder Navigation liefert Core nicht. Welche Seiten das sind: [KONZEPT-ADMINSEITEN.md](KONZEPT-ADMINSEITEN.md) (#499)
 - keine Stammdaten von Personen oder Organisationen (gehören Ident)
 - kein Fachcode eines Moduls; keine Konfiguration einzelner Kunden
 
