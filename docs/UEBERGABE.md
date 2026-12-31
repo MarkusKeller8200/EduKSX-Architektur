@@ -1,9 +1,25 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **31.12.2026** – Release 0.10.0 «Ausfall, Phishing und Administration»; nächste Version «0.11.0 – Prüfungen vor echten Daten» (Nachtrag 75).
+Stand: **31.12.2026** – 0.11.0 «Übertritt und Nachführungen» in Arbeit, Etappe 1 beschlossen (Nachtrag 76).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 31.12.2026 (76): 0.11.0 aufgeteilt, Etappe 1 entworfen
+
+Projektverantwortliche:r hat am 31.12.2026 per Kachel entschieden: «Aufteilen und 14 Issues freigeben». Dieser Nachtrag geht den Angaben zum Meilenstein in den
+Nachträgen 74 und 75 vor. Datenschutzprüfungen P9 und P10: «mit Auflagen», 73 bis 96 eingearbeitet.
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| 0.12.0 «Prüfungen vor echten Daten» | #22, #36, #285, #353, #461 verschoben, weil sie auf Dritte oder test warten | Fachperson, Angebot, Zugang zu Edulog, Erprobung | Offen |
+| #234 | In der Sammlung «Anpassungen aus der Umsetzung» | Wartet auf das Inkrafttreten des revidierten IDG | Offen |
+| #486 | KONZEPT-IDENT UT9, Nachtrag | Beschlossen am 31.12.2026 (Kachel); Merge, danach Folge-Issue in EduKSX-Core (R13, E43, E44) und EduKSX-Registry #440 | In Arbeit |
+| #495 | KONZEPT-DB-GUIDELINE RS12 | Beschlossen am 31.12.2026 (Kachel); Merge, danach EduKSX-Registry #1031 | In Arbeit |
+| #485 | KONZEPT-IDENT UT12 (Nachtrag), UT17 | Beschlossen am 31.12.2026 (Kachel); Merge, danach Folge-Issues in EduKSX-Ident und EduKSX-Registry | In Arbeit |
+| #484 | KONZEPT-ROLLEN RO21 c | Beschlossen am 31.12.2026 (Kachel, volle Sicht); Merge, danach Registry (U113) anpassen, Schalter bleibt aus | In Arbeit |
+| Etappe 2: #506, #507, #284, #278 | Freigegeben | Entwurf | Offen |
+| Etappe 3: #487, #488, #503, #478, #480, #473 | Freigegeben | Nachführen; #503 wartet auf EduKSX-UI PR 486 | Offen |
 
 ## Nachtrag 31.12.2026 (75): Release 0.10.0
 

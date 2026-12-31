@@ -25,11 +25,13 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P6 | 31.12.2026 | KONZEPT-ADMINSEITEN, Etappe 1, und API D4 (#499) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 51 bis 61 |
 | P7 | 31.12.2026 | Entwurf zu 0.10.0 (#281, #287, #299, #483, #490, #496, #502) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 62 bis 72 |
 | P8 | 31.12.2026 | Umsetzung von BA19 und BA20 in `eduksx/core` 0.15.0 (gelesen, keine Testläufe) | unbedenklich mit Auflagen; Befunde in EduKSX-Core #623 | – |
+| P9 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 1 (#484, #485, #486, #495) | mit Auflagen; eingearbeitet und mit P10 nachgeprüft | 73 bis 88 |
+| P10 | 31.12.2026 | ROLLEN RO21 c mit voller Sicht (#484), Einarbeitung von 73 bis 86 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 89 bis 96 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36 und 48 bis 72.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36, 48 bis 72 und 87 bis 96.
 
 ## Auflagen
 
@@ -107,5 +109,29 @@ die Umsetzung.
 | 70 | P7 | vor dem Echtbetrieb | Treffer im Filter verhindert den Aufruf | CORE 4.3a | Im Test |
 | 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Weg ohne diese Angabe ZU PRÜFEN | Offen |
 | 72 | P7 | Hinweis | Folgenabschätzung je Modul | DATENSCHUTZ, Bestätigung zu #299 | Im Test |
+| 73 | P9 | blockierend | Einmalcode für besonders schützenswerte Angaben über zweiten Kanal | IDENT UT9 d | Im Test |
+| 74 | P9 | blockierend | Einschalten nur mit zweiter Person | IDENT UT9 g | Im Test |
+| 75 | P9 | blockierend | Liefernde Stelle: Recht nur in der Registry, nicht über Ident | DB RS12 d | Im Test |
+| 76 | P9 | blockierend | Liste zeigt den gelieferten Stand und verrät keine Änderung oder Sperre | DB RS12 b | Im Test |
+| 77 | P9 | blockierend | Meldung des Austritts verrät keinen Zugang | IDENT UT12, UT17 | Im Test |
+| 78 | P9 | vor dem Echtbetrieb | Zweite Stelle für den Austritt der Leitung | IDENT UT12 | Im Test |
+| 79 | P9 | vor dem Echtbetrieb | Neuer Zugang nie als verdeckte Verlängerung | IDENT UT9 h | Im Test |
+| 80 | P9 | vor dem Echtbetrieb | Voraussetzungen vor echten Daten | IDENT UT9, DB RS12 g | Im Test |
+| 81 | P9 | vor dem Echtbetrieb | Elternzugang ohne Brief: alter Code, Protokoll, Frist | ROLLEN RO21 c | Im Test |
+| 82 | P9 | vor dem Echtbetrieb | Bestätigte Adresse bestimmt; Liste der sichtbaren Angaben durch den Entscheid vom 31.12.2026 überholt, ersetzt durch 90 bis 93 | ROLLEN RO21 c | Im Test |
+| 83 | P9 | vor dem Echtbetrieb | Export: eigenes Recht, heikle Felder nur nach Wahl | DB RS12 e | Im Test |
+| 84 | P9 | vor dem Echtbetrieb | Protokoll lässt betroffene Kinder bestimmen | DB RS12 f | Im Test |
+| 85 | P9 | vor dem Echtbetrieb | Ende der Liste bei der übernehmenden Schule | DB RS12 a | Im Test |
+| 86 | P9 | Hinweis | Organisationsliste begrenzt, Zustimmung widerrufbar | IDENT UT17 | Im Test |
+| 87 | P9 | Hinweis | Core-Konzept R13, E43, E44, E71, E103 nachführen | Folge-Issue in EduKSX-Core | Offen |
+| 88 | P9 | Hinweis | DATENSCHUTZ nachführen | DATENSCHUTZ | Im Test |
+| 89 | P10 | blockierend | Wunsch und Adresse nie über dasselbe Postfach | ROLLEN RO21 c | Im Test |
+| 90 | P10 | blockierend | Keine besonders schützenswerten Angaben im Elternzugang | ROLLEN RO21 c | Im Test |
+| 91 | P10 | blockierend | Geteiltes Postfach und Schutzvermerke schliessen den Weg aus | ROLLEN RO21 c | Im Test |
+| 92 | P10 | vor dem Echtbetrieb | Gesuche gelten erst nach Bestätigung durch die Schule | ROLLEN RO21 c | Im Test |
+| 93 | P10 | vor dem Echtbetrieb | Zuteilung nur im Zeitfenster, E-Mails ohne Angaben | ROLLEN RO21 c | Im Test |
+| 94 | P10 | vor dem Echtbetrieb | Information vor dem Umstellen | ROLLEN RO21 c | Im Test |
+| 95 | P10 | vor dem Echtbetrieb | Volle Sicht erst nach Anpassung der Registry | ROLLEN RO21 c | Offen |
+| 96 | P10 | Hinweis | SMS als freiwilliger zweiter Kanal | ROLLEN RO21 c | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 31.12.2026 (Nachtrag 90): 0.11.0 heisst neu «Übertritt und Nachführungen», 14 Issues freigegeben; die Prüfungen vor echten Daten liegen in
+> 0.12.0. Etappe 1 (#484, #485, #486, #495) ist beschlossen und auf Datenschutz geprüft (P9, P10, Auflagen 73 bis 96).
+>
 > Stand 31.12.2026 (Nachtrag 89): Release 0.10.0 «Ausfall, Phishing und Administration». Alle Issues des Meilensteins sind geschlossen; weiter mit
 > 0.11.0 «Prüfungen vor echten Daten».
 >

@@ -6,6 +6,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- KONZEPT-IDENT UT9 (Nachtrag): Ausnahme für besonders schützenswerte Angaben im Zugang ohne Konto (beschlossen, #486).
+- KONZEPT-IDENT UT17, Nachtrag zu UT12: Auswahl der abgebenden Organisation, Meldung des Austritts, 90 Tage ohne Bindung (beschlossen, #485).
+- KONZEPT-ROLLEN RO21 c: Elternzugang ohne Brief, nur auf Wunsch, mit voller Sicht (beschlossen, #484).
+- KONZEPT-DB-GUIDELINE RS12: Listen je Schulgemeinde bis zum Abschluss der Lieferung (beschlossen, #495).
+
 ## [0.10.0] – 2026-12-31
 
 ### In Kürze
