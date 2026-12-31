@@ -1,4 +1,4 @@
-# Konzept: Seiten für Administrator, System und Developer aus dem Core (#499)
+# Konzept: Seiten für Administration, System und Entwickler aus dem Core (#499)
 
 Stand: 31.12.2026 · Status: **ENTWURF**
 
@@ -12,7 +12,7 @@ Jedes Modul mit Oberfläche zeigt dieselben Seiten für Administration, System u
 Glossary, Registry und Intranet sie je selbst, obwohl die Logik meist schon in `eduksx/core` liegt.
 
 **Auftrag:** Projektverantwortliche:r, 31.12.2026. Gewünscht waren Sitemap, Berechtigungen und Rollen, Datenbankschema,
-API und Umgebungsvariablen, verteilt auf die Menüs Administrator, System und Developer. Nach der Durchsicht der drei
+API und Umgebungsvariablen, verteilt auf drei Menüs. Nach der Durchsicht der drei
 Module ist per Kachel der Umfang «Alle, in Etappen» gewählt.
 
 **Nichtziele:**
@@ -31,7 +31,7 @@ Seiten aus, die es nicht braucht.
 
 Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Klassen vorhanden, aber keine fertige Seite.
 
-### 2.1 Administrator
+### 2.1 Administration
 
 | Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | S5 | Warteschlange, fehlgeschlagene Aufträge | Registry; Glossary nur Mails | nur Prüfung | 3 | Offen |
 | S6 | Löschfristen, Vorschau | Registry | fehlt (EduKSX-Core #595) | 4 | Offen |
 
-### 2.3 Developer
+### 2.3 Entwickler
 
 | Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -81,10 +81,10 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 
 | Nr. | Frage | Optionen | Vorschlag | Status |
 | --- | --- | --- | --- | --- |
-| ADE1 | Umfang | alle 19 Punkte in Etappen / nur die fünf gewünschten / nur System und Developer | alle, in Etappen | BESCHLOSSEN 31.12.2026 (Kachel) |
-| ADE2 | Namen der drei Menüs | «Administrator», «System», «Developer» / «Administration», «System», «Entwickler» | «Administration», «System», «Entwickler»: So heissen die Einträge heute in den Modulen | OFFEN |
-| ADE3 | Umgebungsvariablen in der Produktion | nur Name und «gesetzt / nicht gesetzt», unter System / wie auf TEST / gar nicht | nur Name und «gesetzt / nicht gesetzt», unter System. Das Menü Developer gibt es in der Produktion nicht | OFFEN |
-| ADE4 | Wer sieht das Datenbankschema? | nur Developer; ein Modul kann es zusätzlich veröffentlichen / immer öffentlich / nur Developer ohne Ausnahme | nur Developer, Veröffentlichen als Schalter des Moduls. Das Glossary behält so seine öffentliche Seite | OFFEN |
+| ADE1 | Umfang | alle 19 Punkte in Etappen / nur die fünf gewünschten / nur System und Entwickler | alle, in Etappen | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE2 | Namen der drei Menüs | «Administrator», «System», «Developer» / «Administration», «System», «Entwickler» | «Administration», «System», «Entwickler»: So heissen die Einträge heute in den Modulen | BESCHLOSSEN 31.12.2026 (Kachel) |
+| ADE3 | Umgebungsvariablen in der Produktion | nur Name und «gesetzt / nicht gesetzt», unter System / wie auf TEST / gar nicht | nur Name und «gesetzt / nicht gesetzt», unter System. Das Menü «Entwickler» gibt es in der Produktion nicht | OFFEN |
+| ADE4 | Wer sieht das Datenbankschema? | nur mit dem Entwicklerrecht; ein Modul kann es zusätzlich veröffentlichen / immer öffentlich / nur mit dem Entwicklerrecht, ohne Ausnahme | nur mit dem Entwicklerrecht, Veröffentlichen als Schalter des Moduls. Das Glossary behält so seine öffentliche Seite | OFFEN |
 | ADE5 | Darstellung der API | Scalar, Swagger als Schalter / nur Scalar / beide immer | Scalar aus dem Core (Pflicht nach API D4), Swagger als Schalter | OFFEN |
 | ADE6 | Woher kommt die Oberfläche? | Core liefert Route, Recht und Daten, `@eduksx/ui` den Baustein / fertige Blade-Seiten im Core / nur Logik, Seite im Modul | Core und `@eduksx/ui` (§4.1). Blade-Seiten fielen aus dem Aussehen der Module | EMPFOHLEN |
 
@@ -107,7 +107,7 @@ beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**
 
 | Etappe | Inhalt | Voraussetzung | Status |
 | --- | --- | --- | --- |
-| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Entscheide ADE2 bis ADE6 | Offen |
+| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Entscheide ADE3 bis ADE6 | Offen |
 | 2 | A3 bis A6 | Etappe 1 | Offen |
 | 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
 | 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
@@ -140,3 +140,4 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
 ## 6. Verlauf
 
 - 31.12.2026: Konzept angelegt (#499).
+- 31.12.2026: Namen der Menüs beschlossen (ADE2).

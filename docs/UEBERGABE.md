@@ -5,11 +5,11 @@ Stand: **31.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Nachtrag 31.12.2026 (72): Seiten für Administrator, System und Developer
+## Nachtrag 31.12.2026 (72): Seiten für Administration, System und Entwickler
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #499 | [KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) als Entwurf; Umfang «Alle, in Etappen» per Kachel vom 31.12.2026 | Entscheide ADE2 bis ADE6, Datenschutzprüfung, danach Issues je Etappe | Offen |
+| #499 | [KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) als Entwurf; Umfang «Alle, in Etappen» per Kachel vom 31.12.2026 | Entscheide ADE3 bis ADE6, Datenschutzprüfung, danach Issues je Etappe | Offen |
 
 ## Nachtrag 31.12.2026 (71): Rollenvergabe im Modul, Bestätigungen aus Ident
 
