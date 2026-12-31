@@ -246,6 +246,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 - Passkey-Pflicht für Lernende (KONZEPT-ANMELDUNG §3e, #300, Vorschlag): Zurücksetzen durch die Lehrperson,
   Anbieter der Geräte, Stellung der Eltern. Folgenabschätzung je Modul; Vorabkontrolle ZU PRÜFEN. Status: Offen.
+- Übertritt, Nachträge vom 31.12.2026 (KONZEPT-IDENT UT9, UT12, UT17; KONZEPT-ROLLEN RO21 c; DB-Standard RS12; #484 bis #486, #495):
+  besonders schützenswerte Angaben ohne Konto, Elternzugang mit einem Faktor, Listen und Excel-Dateien der liefernden Stelle. Rechtsgrundlage,
+  Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#22). Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 
