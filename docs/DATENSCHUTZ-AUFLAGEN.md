@@ -79,7 +79,7 @@ die Umsetzung.
 | 45 | P4 | vor dem Echtbetrieb | Suchtext nirgends protokollieren | PLUGINS P10 | 🟢 Erledigt |
 | 46 | P4 | Hinweis | Claims von Edulog begrenzen, I4 über OpenID Connect prüfen | IDENT I13 | 🟢 Erledigt |
 | 47 | P4 | Hinweis | Restrisiko gestohlener Tokens in die Folgenabschätzung | PRUEFAUFTRAG-DPOP-MTLS §3a | 🟢 Erledigt |
-| 48 | P5 | vor dem Echtbetrieb | Begünstigte oder betroffene Person sichtet nie selbst | ROLLEN §8m VM13; ZU PRÜFEN | Offen |
+| 48 | P5 | vor dem Echtbetrieb | Begünstigte oder betroffene Person sichtet nie selbst | ROLLEN §8m VM13 | Im Test |
 | 49 | P5 | vor dem Echtbetrieb | Bestätigendes und sichtendes Konto im Protokoll | ROLLEN §8m VM14 | Im Test |
 | 50 | P5 | vor dem Echtbetrieb | Aussetzen erst nach den Belegen auf test und den Voraussetzungen nach VM16 | ROLLEN §8m VM22 l | Im Test |
 

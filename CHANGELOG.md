@@ -10,7 +10,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - KONZEPT-BESTANDSABGLEICH BA19: Module kennzeichnen Konten, für die ein Austritt nicht zählt (beschlossen, #492).
 - KONZEPT-BESTANDSABGLEICH BA20: Absichtlich nicht gesperrte Konten halten den Pflichtlauf nach dem Zurückspielen nicht offen (beschlossen, #493).
-- KONZEPT-ROLLEN §8m: Festlegungen zur Rollenvergabe im Modul bestätigt; wer einen Schritt als zweite Person bestätigt hat, darf ihn auch sichten (#482). Module, die beim Konto keine Schule führen, bleiben von der Vergabe im Modul ausgeschlossen (beschlossen, #481).
+- KONZEPT-ROLLEN §8m: Festlegungen zur Rollenvergabe im Modul bestätigt; wer einen Schritt als zweite Person bestätigt hat, darf ihn auch sichten, wer davon begünstigt oder betroffen ist, nie (#482). Module, die beim Konto keine Schule führen, bleiben von der Vergabe im Modul ausgeschlossen (beschlossen, #481).
 
 ## [0.9.0] – 2026-12-28
 
