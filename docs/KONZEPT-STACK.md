@@ -39,7 +39,7 @@ Mindestversionen für alle Module ab **31.12.2026**:
 
 | Komponente | Mindestversion | Fehlerkorrekturen bis | Nächster Wechsel spätestens |
 | --- | --- | --- | --- |
-| PHP | **8.5** | 31.12.2027 | PHP 8.6 bis 31.12.2027 (erschienen 19.11.2026; Laravel 13 unterstützt PHP 8.3–8.6) |
+| PHP | **8.5** | 31.12.2027 | PHP 8.6 bis 31.12.2027 (erschienen 19.11.2026; Laravel 13 unterstützt PHP 8.3–8.6); EduKSX-Staffing und EduKSX-Planner schon seit 28.12.2026 (#473) |
 | Laravel | **13** | Q3 2027 | Laravel 14 bis Q3 2027 (verlangt PHP 8.4, erfüllt) |
 | Node.js (Build, Tests) | **26 LTS** | 27.10.2027 (Ende aktive LTS-Phase) | Node 28 bis 27.10.2027 |
 | PostgreSQL | **18** | 14.11.2030 | – (neue Major erst nach eigenem Entscheid) |
@@ -59,6 +59,10 @@ Policy» (Stand 25.11.2026). Die Tabelle wird bei jedem Wechsel nachgeführt.
 - **Spätestens am letzten Tag** der Fehlerkorrekturen ist das Modul umgestellt und als Release auf prod.
 - **Übergang (BESCHLOSSEN, ST2):** Alle bestehenden Module wechseln bis **31.12.2026** auf PHP 8.5, Node 26 und
   PostgreSQL 18 (bestehende PostgreSQL-Datenbanken und die CI). Danach gilt die Regel ohne Übergang.
+- **PHP 8.6 früher (Entscheid vom 28.12.2026 für EduKSX-Staffing und EduKSX-Planner; #473):** Ein Modul darf früher wechseln, wenn seine
+  Abhängigkeiten es tragen. Für die übrigen bleibt der Termin 31.12.2027 (VORSCHLAG 31.12.2026). Dem offiziellen Docker-Image fehlt
+  ab PHP 8.6 die Erweiterung `mbstring`, ohne sie startet Laravel nicht; im `Dockerfile` genügt
+  `docker-php-ext-configure mbstring --disable-mbregex && docker-php-ext-install mbstring`.
 - **Überwachung:** Workflow «Fremdkomponenten prüfen» (Blueprint, monatlich) und Dependabot melden neue Versionen;
   der Leitstand zeigt je Instanz die Versionen (S5). ZU PRÜFEN: eine Prüfung in `ci:check`, die bei einer Version
   ohne Fehlerkorrekturen scheitert.
@@ -128,4 +132,5 @@ Die Umstellung ist ein Folgeauftrag je Modul-Repo (#83). Bis dahin ist keine Aus
 - 25.11.2026: Konzept angelegt (#79), ST1–ST5 im Chat entschieden.
 - 17.12.2026: ST6 PostgreSQL für Module mit Personendaten (#184).
 - 17.12.2026: ST7 je Modul genau eine Datenbank in allen Umgebungen (#192).
+- 31.12.2026: §3 und §4 PHP 8.6 in Staffing und Planner früher, Hinweis zu `mbstring` (#473).
 - 11.12.2026: §3 Hinweis PHP 8.6, §6 Settings in Core umgesetzt, §7 Stand der Module nachgeführt (#175).

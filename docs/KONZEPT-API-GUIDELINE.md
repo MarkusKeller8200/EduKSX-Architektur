@@ -684,6 +684,18 @@ automatisch auffallen:
 4. **Grundhärtung** (Stufe 1): nur TLS 1.2 oder höher, keine Versionsangaben in Kopfzeilen (`Server`, `X-Powered-By`),
    keine Debug-Ausgaben, gleiche Antwort für «gibt es nicht» und «darfst du nicht sehen» (A7), Abhängigkeiten mit
    Sicherheitsprüfung in der CI (CodeQL, Abhängigkeitswarnungen).
+5. **Angriffstests je Modul mit Personendaten** (VORSCHLAG 31.12.2026, #284; Vorbild EduKSX-Glossary):
+   - **Matrix:** Automatische Tests in der CI prüfen jede Route ohne Anmeldung, mit fremder Kennung (anderes Konto, andere
+     Organisation) und mit zu tiefer Rolle. Die Liste der Routen kommt aus der Anwendung selbst; eine neue Route ohne Eintrag in der
+     Matrix lässt den Test scheitern. Öffentliche Routen sind einzeln begründet.
+   - **ZAP:** passiver Lauf jede Woche gegen test, aktiver Lauf nur von Hand und nur gegen test, nie gegen prod. Befunde ab «mittel»
+     lassen den Lauf scheitern, Ausnahmen sind begründet.
+   - **KI-gestützter Lauf** vor jeder Version, von Hand gestartet, nur gegen test, nur mit erfundenen Daten und eigenen Testkonten,
+     nach [KONZEPT-KI-WERKZEUGE](KONZEPT-KI-WERKZEUGE.md). Er erreicht nur freigegebene Adressen von test, hat keine Geheimnisse und
+     keinen Zugang zu prod oder Fremdsystemen, ist in Zeit und Kosten begrenzt (KW3, KW4, KW6) und nutzt nur Anbieter nach KW17. Er ersetzt den externen Test nach Nr. 3 nicht.
+   - **Befunde** stehen nie in öffentlichen Issues, sondern als private Sicherheitsmeldung im Repository (`SECURITY.md`); öffentlich
+     steht nur, dass der Lauf stattfand und bestanden ist. Berichte stehen weder in öffentlichen Protokollen noch in Artefakten der CI;
+     das automatische Anlegen von Issues ist aus.
 
 ---
 
@@ -749,6 +761,8 @@ Stabilität».
   Schriften, mit Ausprobieren) sowie `/api/postman.json` (Postman v2.1, aus der Beschreibung erzeugt, Prüfung in der CI). BESCHLOSSEN
   12.11.2026 (API-E16), Swagger als Pflicht seit 31.12.2026 (#499); beide kommen aus dem Core
   ([KONZEPT-ADMINSEITEN](KONZEPT-ADMINSEITEN.md) ADE5). Bis der Baustein da ist, bleibt Swagger freiwillig.
+- **Übergang (VORSCHLAG 31.12.2026, #487):** Solange ein Modul keine Operation freigeschaltet hat, genügt unter `/api/docs` eine eigene
+  Übersicht aus der OpenAPI-Datei. Mit der ersten freigeschalteten Operation gelten Scalar, Swagger und Postman in derselben Version.
 - **Schutz (BESCHLOSSEN 31.12.2026, P6, #499):** Ohne Anmeldung sichtbar sind nur öffentliche Operationen, in Scalar, Swagger, JSON und
   Postman gleich. Ausprobieren sendet nie die laufende Sitzung mit, nur ein bewusst eingegebenes Token; schreibende
   Aufrufe sind in der Produktion ab Werk aus (KONZEPT-ADMINSEITEN ADS13, ADS14).

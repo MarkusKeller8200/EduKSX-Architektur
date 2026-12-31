@@ -250,6 +250,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   besonders schützenswerte Angaben ohne Konto, Elternzugang mit einem Faktor, Listen und Excel-Dateien der liefernden Stelle. Rechtsgrundlage,
   Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#22). Status: OFFEN.
 
+- **Portal (#480, 31.12.2026):** führt vorerst Noten, Prüfungsresultate, Journal und Absenzen. Rechtsgrundlage, Fristen, Folgenabschätzung
+  und Vorabkontrolle vor echten Daten. Status: OFFEN.
+
 ## 4. Drittanbieter und KI-Dienste
 
 **Status: OFFEN**

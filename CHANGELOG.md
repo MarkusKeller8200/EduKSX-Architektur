@@ -12,6 +12,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-IDENT UT17, Nachtrag zu UT12: Auswahl der abgebenden Organisation, Meldung des Austritts, 90 Tage ohne Bindung (beschlossen, #485).
 - KONZEPT-ROLLEN RO21 c: Elternzugang ohne Brief, nur auf Wunsch, mit voller Sicht (beschlossen, #484).
 - KONZEPT-DB-GUIDELINE RS12: Listen je Schulgemeinde bis zum Abschluss der Lieferung (beschlossen, #495).
+- KONZEPT-ANMELDUNG AU4: ab wann ein Ausfall von Ident dauerhaft ist und wer den Rückweg entscheidet (Vorschlag, #507).
+- KONZEPT-API-GUIDELINE C10 Nr. 5: Angriffstests je Modul mit Personendaten (Vorschlag, #284).
+- KONZEPT-DESIGN DS42 und DS43: Ort der Eingabe, Stil Glas, Rückfrage bei «Zurück», erneute Bestätigung (Vorschlag, #488, #503).
+- Modulregister und Modulübersicht: Finance neu (#478), Portal für Lernende und Lehrpersonen, mit Datenklasse (#480).
+
+### Geändert
+
+- KONZEPT-ROLLEN UE5: keine Übergabe in Modulen ohne Schule beim Konto (Vorschlag, #506).
+- KONZEPT-API-GUIDELINE D4, KONZEPT-MODULVORLAGE W2: Übergang ohne freigeschaltete Operation (Vorschlag, #487).
+- KONZEPT-STACK §3 und §4: PHP 8.6 in Staffing und Planner früher (#473).
 
 ## [0.10.0] – 2026-12-31
 
