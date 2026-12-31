@@ -9,8 +9,8 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #481 | KONZEPT-ROLLEN VM8, VM19, VM22 e: Module ohne Schule beim Konto (heute das Glossary) bleiben ausgeschlossen, beschlossen per Kachel vom 31.12.2026 | Neu prüfen, sobald ein solches Modul eine nach VM3 vergebbare Rolle führt | Im Test |
-| #482 | VM22 und VM23 bestätigt, VM13 ergänzt (Sichtung durch die bestätigende Person), Vermerke in VM4, VM7 und VM20 erledigt; Kacheln vom 28.12.2026 in EduKSX-Ident #183 | Belege auf test nach VM22 h und l (EduKSX-Ident); rechtliche Fragen (#22) | Im Test |
+| #481 | KONZEPT-ROLLEN VM8, VM19, VM22 e: Module ohne Schule beim Konto (heute das Glossary) bleiben ausgeschlossen, beschlossen per Kachel vom 31.12.2026 | Neu prüfen, sobald ein solches Modul eine nach VM3 vergebbare Rolle führt | Erledigt 🟢 |
+| #482 | VM22 und VM23 bestätigt, VM13 ergänzt (Sichtung durch die bestätigende Person), Vermerke in VM4, VM7 und VM20 erledigt; Kacheln vom 28.12.2026 in EduKSX-Ident #183 | Belege auf test nach VM22 h und l (EduKSX-Ident); rechtliche Fragen (#22) | Erledigt 🟢 |
 | Datenschutzprüfung P5 | «unbedenklich mit Auflagen», 48 bis 50 eingearbeitet und per Kachel vom 31.12.2026 bestätigt; ersetzt die Vermerke «zu bestätigen» in den Nachträgen 42, 43 und 45 | Übergabe lokaler Rollen in Module ohne Schule beim Konto (UE5): #496 (`triage`) | Offen |
 
 ## Nachtrag 30.12.2026 (70): Bestandsabgleich, zwei Nachträge

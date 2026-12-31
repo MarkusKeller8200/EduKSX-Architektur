@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 31.12.2026 (Nachtrag 85): KONZEPT-ROLLEN §8m nachgeführt (#481, #482): VM22 und VM23 bestätigt, Sichtung geklärt,
-> Module ohne Schule beim Konto bleiben von der Vergabe im Modul ausgeschlossen. Im Test.
+> Module ohne Schule beim Konto bleiben von der Vergabe im Modul ausgeschlossen. Erledigt; offen ist #496 (`triage`).
 >
 > Stand 28.12.2026 (Nachtrag 84): Release 0.9.0 «Entscheide nach Prototypen». Alle Issues des Meilensteins sind
 > geschlossen; weiter mit 0.10.0 «Vor dem Einsatz mit echten Daten».
