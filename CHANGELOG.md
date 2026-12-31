@@ -12,6 +12,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-MODULVORLAGE MV3 nennt das Recht für Empfängeradressen: `mail_recipients.read`. Status der Umsetzung in EduKSX-Core 0.16.0 nachgeführt (KONZEPT-ADMINSEITEN, KONZEPT-ROLLEN GW1 bis GW6, AI3, DT7, DB-E38).
 - KONZEPT-API-GUIDELINE D4, API-E16: Swagger UI neben Scalar Pflicht, sobald der Core beide liefert (beschlossen, #499).
 - KONZEPT-BESTANDSABGLEICH BA19: Module kennzeichnen Konten, für die ein Austritt nicht zählt (beschlossen, #492).
 - KONZEPT-BESTANDSABGLEICH BA20: Absichtlich nicht gesperrte Konten halten den Pflichtlauf nach dem Zurückspielen nicht offen (beschlossen, #493).
