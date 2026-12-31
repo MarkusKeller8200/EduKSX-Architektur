@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.10.0] – 2026-12-31
+
+### In Kürze
+
+Diese Version regelt, was gilt, wenn etwas schiefgeht. Fällt die zentrale Anmeldung aus, gibt es keinen zweiten Weg: Gesperrte Personen sollen nicht wieder hineinkommen. Dafür soll sie nach höchstens einer Stunde wieder laufen. Gegen täuschend echte Mails und Anrufe gibt es ein Merkblatt für Schulen. Wer ein besonders geschütztes Konto zurücksetzt, prüft die Bitte zuerst persönlich oder mit einem Rückruf. Neu beschrieben sind auch einheitliche Seiten für die Verwaltung und den Betrieb der Module und ein gemeinsamer Baustein für künstliche Intelligenz, der Angaben zu Personen erkennen und zurückhalten soll. Es sind Regeln und Beschreibungen; gebaut wird in den einzelnen Modulen.
+
 ### Hinzugefügt
 
 - KONZEPT-ADMINSEITEN: gemeinsame Seiten für Administration, System und Entwickler aus `eduksx/core`, in vier Etappen (beschlossen, #499), mit den Auflagen 51 bis 61 aus der Datenschutzprüfung P6.
