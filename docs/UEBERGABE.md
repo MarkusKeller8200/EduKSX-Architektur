@@ -18,7 +18,7 @@ Datenschutzprüfung P7: «unbedenklich mit Auflagen», 62 bis 72 eingearbeitet, 
 | #483 | PLATTFORM §4.2 CP1 bis CP7 | Umsetzung EduKSX-Connectors #385; Nutzungsbedingungen ZU PRÜFEN | Im Test |
 | #299 | Bestätigt: weder DSFA noch Vorabkontrolle für dieses Repository | – | Im Test |
 | #496 | UE5, VM19: keine Modulzuweisung bei der Übergabe | Entscheid per Kachel; Übergabe ohne Angabe der Schule (Auflage 71) | In Arbeit |
-| #287 | ZF11, AN22, Merkblatt für Schulen | Entscheid per Kachel; Umsetzung im Core | In Arbeit |
+| #287 | ZF11, AN22, Merkblatt für Schulen | Beschlossen per Kachel vom 31.12.2026 (nur geschützte Konten); Umsetzung im Core | Im Test |
 | #281 | ANMELDUNG §2a, AN23 | Entscheid per Kachel; Übung auf test | In Arbeit |
 | #499 | War schon umgesetzt (Nachtrag 72) | Schliessen | Im Test |
 

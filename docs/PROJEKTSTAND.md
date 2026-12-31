@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
 > Stand 31.12.2026 (Nachtrag 87): 0.10.0 aufgeteilt: acht Issues nach 0.11.0 verschoben, sieben umgesetzt (#281, #287, #299, #483,
-> #490, #496, #502; Übergabe, Nachtrag 73). Datenschutzprüfung P7 eingearbeitet (Auflagen 62 bis 72). Offen: Entscheide zu #281, #287, #496 und Merge.
+> #490, #496, #502; Übergabe, Nachtrag 73). Datenschutzprüfung P7 eingearbeitet (Auflagen 62 bis 72). Offen: Entscheide zu #281, #496 und Merge.
 >
 > Stand 31.12.2026 (Nachtrag 86): KONZEPT-ADMINSEITEN beschlossen (#499): Seiten für Administration, System und Entwickler aus dem
 > Core, in vier Etappen. Datenschutzprüfung P6 für Etappe 1 eingearbeitet (Auflagen 51 bis 61). Offen: Freigabe der Issues für Etappe 1.

@@ -22,10 +22,15 @@ künstlicher Intelligenz nachmachen. Eine vertraute Stimme am Telefon ist darum 
 
 ## Für Personen, die Konten zurücksetzen
 
+**Geschützte Konten**, zum Beispiel Schulleitung, Sekretariat, Sonderpädagogik und alle Konten der Verwaltung:
+
 - Setzen Sie nie nur wegen einer Mail, eines Anrufs oder eines Videoanrufs zurück.
 - Prüfen Sie die Bitte persönlich vor Ort oder mit einem Rückruf auf die bekannte Nummer.
 - Wurde die Nummer in den letzten 7 Tagen geändert, zählt nur das persönliche Gespräch.
 - Geht beides nicht, warten Sie. Setzen Sie nicht zurück.
+
+**Alle anderen Konten:** Der Link geht immer an die bisherige Adresse. Einen Code übergeben Sie nur persönlich oder über einen
+bekannten Kanal. Kommt Ihnen eine Bitte seltsam vor, rufen Sie auch hier zurück.
 
 ## Beispiele
 

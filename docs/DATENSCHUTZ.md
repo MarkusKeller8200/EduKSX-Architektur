@@ -237,8 +237,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Interner Connector-Server mit Sitzung einer Person (KONZEPT-PLATTFORM §4.2 CP1 bis CP7, #483): Passwort des Fremdsystems im Durchlauf,
   Sitzung im Arbeitsspeicher, Kopien im Modul ohne die Rechte des Fremdsystems. Zu klären: Rechtsgrundlage der Übernahme,
   Nutzungsbedingungen der Fremdsysteme, Nachtrag der Folgenabschätzung von Connectors und Registry (#22). Status: OFFEN.
-- Prüfweg beim Zurücksetzen (KONZEPT-ANMELDUNG ZF11, #287): im Protokoll nur «persönlich» oder «Rückruf», keine Nummer; Rückruf
-  nur auf eine schon bekannte Nummer. Status: OFFEN.
+- Prüfweg beim Zurücksetzen geschützter Konten (KONZEPT-ANMELDUNG ZF11, #287, beschlossen 31.12.2026): im Protokoll nur «persönlich» oder «Rückruf», keine Nummer; Rückruf
+  nur auf eine schon bekannte Nummer. Restrisiko: Bei gewöhnlichen Konten (Rang 1) genügt der Link an die bisherige Adresse. Status: OFFEN.
 - Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben. Status: OFFEN.
 - Anmeldungen über Ident im Protokoll der Schule (KONZEPT-ROLLEN §8g, RO24, #322): Verhaltenskontrolle, Information
   der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#22).
