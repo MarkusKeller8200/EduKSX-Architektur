@@ -83,7 +83,7 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | --- | --- | --- | --- | --- |
 | ADE1 | Umfang | alle 19 Punkte in Etappen / nur die fünf gewünschten / nur System und Entwickler | alle, in Etappen | BESCHLOSSEN 31.12.2026 (Kachel) |
 | ADE2 | Namen der drei Menüs | «Administrator», «System», «Developer» / «Administration», «System», «Entwickler» | «Administration», «System», «Entwickler»: So heissen die Einträge heute in den Modulen | BESCHLOSSEN 31.12.2026 (Kachel) |
-| ADE3 | Umgebungsvariablen in der Produktion | nur Name und «gesetzt / nicht gesetzt», unter System / wie auf TEST / gar nicht | nur Name und «gesetzt / nicht gesetzt», unter System. Das Menü «Entwickler» gibt es in der Produktion nicht | OFFEN |
+| ADE3 | Umgebungsvariablen in der Produktion | nur Name und «gesetzt / nicht gesetzt», unter System / wie auf TEST / gar nicht | wie auf TEST: nicht geheime Werte sind sichtbar, Geheimnisse und Angaben zu Personen bleiben verborgen (ADS3); mit eigenem Recht und frischem zweitem Faktor (ADS7) | BESCHLOSSEN 31.12.2026 (Kachel) |
 | ADE4 | Wer sieht das Datenbankschema? | nur mit dem Entwicklerrecht; ein Modul kann es zusätzlich veröffentlichen / immer öffentlich / nur mit dem Entwicklerrecht, ohne Ausnahme | nur mit dem Entwicklerrecht, Veröffentlichen als Schalter des Moduls. Das Glossary behält so seine öffentliche Seite | OFFEN |
 | ADE5 | Darstellung der API | Scalar, Swagger als Schalter / nur Scalar / beide immer | Scalar aus dem Core (Pflicht nach API D4), Swagger als Schalter | OFFEN |
 | ADE6 | Woher kommt die Oberfläche? | Core liefert Route, Recht und Daten, `@eduksx/ui` den Baustein / fertige Blade-Seiten im Core / nur Logik, Seite im Modul | Core und `@eduksx/ui` (§4.1). Blade-Seiten fielen aus dem Aussehen der Module | EMPFOHLEN |
@@ -107,7 +107,7 @@ beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**
 
 | Etappe | Inhalt | Voraussetzung | Status |
 | --- | --- | --- | --- |
-| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Entscheide ADE3 bis ADE6 | Offen |
+| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Entscheide ADE4 bis ADE6 | Offen |
 | 2 | A3 bis A6 | Etappe 1 | Offen |
 | 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
 | 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
@@ -119,15 +119,18 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
 
 - Etappe 1 zeigt mit Ausnahme von A1 keine Personendaten. Werte der Umgebung können Angaben zu Personen enthalten, etwa
   eine Mailadresse; solche Werte bleiben verborgen (ADS3).
-- Umgebung, Schema und Versionen helfen auch Angreifenden. Darum gelten eigene Rechte, ADS7 und die Grenze in der
-  Produktion (ADE3).
+- Umgebung, Schema und Versionen helfen auch Angreifenden. Darum gelten eigene Rechte
+  und ADS7. Weil die Werte auch in der Produktion sichtbar sind (ADE3), beurteilt die Datenschutzprüfung diesen Punkt
+  ausdrücklich.
+- Die Registry sperrt ihr Entwicklerrecht in der Produktion. Vor der Übernahme von D1 passt sie ihr eigenes Konzept an.
+- Das Menü «Entwickler» gibt es damit auch in der Produktion. Für D2 und D4 gilt dort dasselbe wie auf TEST (EMPFOHLEN).
 - A3, A7 und S4 zeigen Personendaten; A7 kann besonders schützenswerte enthalten. Vor dem Bau der Etappen 2 bis 4 prüft
   der Datenschutz den Plan. Die Prüfung dieses Konzepts steht noch aus.
 
 ### 4.4 Tests
 
 - Konformitätstest: Jede eingeschaltete Seite hat ein Recht, steht im Menü und in der Sitemap (S7 der Modulvorlage).
-- Je Seite: ohne Recht 403, ausgeschaltet 404, in der Produktion nur der Umfang nach ADE3.
+- Je Seite: ohne Recht 403, ausgeschaltet 404, in der Produktion derselbe Umfang wie auf TEST (ADE3).
 - D1: Kein geheimer Wert steht in der Antwort, geprüft mit erfundenen Werten für jedes Muster.
 
 ## 5. Issues
@@ -141,3 +144,4 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
 
 - 31.12.2026: Konzept angelegt (#499).
 - 31.12.2026: Namen der Menüs beschlossen (ADE2).
+- 31.12.2026: Umgebungsvariablen in der Produktion wie auf TEST beschlossen (ADE3), entgegen dem Vorschlag.
