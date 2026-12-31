@@ -1,9 +1,17 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **30.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 und 70).
+Stand: **31.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 bis 71).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 31.12.2026 (71): Rollenvergabe im Modul, Bestätigungen aus Ident
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #481 | KONZEPT-ROLLEN VM8, VM19, VM22 e: Module ohne Schule beim Konto (heute das Glossary) bleiben ausgeschlossen, beschlossen per Kachel vom 31.12.2026 | Neu prüfen, sobald ein solches Modul eine nach VM3 vergebbare Rolle führt | Im Test |
+| #482 | VM22 und VM23 bestätigt, VM13 ergänzt (Sichtung durch die bestätigende Person), Vermerke in VM4, VM7 und VM20 erledigt; Kacheln vom 28.12.2026 in EduKSX-Ident #183 | Belege auf test nach VM22 h und l (EduKSX-Ident); rechtliche Fragen (#22); Auflage 48 bestätigen (wer nie sichtet) | Im Test |
+| Datenschutzprüfung P5 | «unbedenklich mit Auflagen», 48 bis 50 eingearbeitet; ersetzt die Vermerke «zu bestätigen» in den Nachträgen 42, 43 und 45 | Übergabe lokaler Rollen in Module ohne Schule beim Konto (UE5): #496 (`triage`) | Offen |
 
 ## Nachtrag 30.12.2026 (70): Bestandsabgleich, zwei Nachträge
 
