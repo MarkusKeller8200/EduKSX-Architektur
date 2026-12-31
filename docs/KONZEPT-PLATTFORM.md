@@ -125,6 +125,42 @@ Konto am Fremdsystem an und erhält ein Sitzungstoken. Einzelheiten: EduKSX-Conn
 - Module nutzen weiterhin den internen Connector-Server, nie den öffentlichen Service. Er ersetzt weder Ident noch
   `connect` (bestätigt 23.12.2026). Status: Erledigt.
 
+**Interner Connector-Server: Anmeldung pro Person (BESCHLOSSEN 28.12.2026, #483; Umsetzung EduKSX-Connectors #385):** Der
+interne Connector-Server kennt zwei Zugänge. Anlass ist EduKSX-Registry, die Daten aus CMI mit den Rechten der angemeldeten
+Person liest (EduKSX-Connectors #383).
+
+| Zugang | Rechte im Fremdsystem | Wofür | Status |
+| --- | --- | --- | --- |
+| Technisches Konto (wie bisher) | jene des technischen Kontos | Abläufe ohne Person, z. B. geplante Importe | Erledigt 🟢 |
+| Sitzung einer Person (neu) | jene der angemeldeten Person | Lesen auf Veranlassung dieser Person | Offen |
+
+- **CP1 Nur intern:** Die Sitzung wird nur im internen Netz angeboten und nur angemeldeten Modulen. Die Regel «nie den
+  öffentlichen Service» bleibt; Code darf geteilt werden, Instanz und Zugangsdaten nicht. Status: Offen.
+- **CP2 Passwort:** Es dient nur der Anmeldung am Fremdsystem, geht verschlüsselt durch und wird weder gespeichert noch
+  protokolliert, auch nicht im Modul. Die Eingabe steht nur auf einer festen Seite nach der Anmeldung im Modul, nennt das
+  Fremdsystem und wird nie per Mail verlinkt. Bietet das Fremdsystem eine delegierte Anmeldung, geht diese vor. Ein
+  zweiter Faktor wird nie umgangen. Status: Offen.
+- **CP3 Sitzung:** Sie liegt nur im Arbeitsspeicher, gehört zu genau einer Person in genau einem Modul und einer
+  Organisation, läuft ab und endet mit dem Abmelden. Ein Neustart, das Ende der Sitzung im
+  Modul und die Sperre des Kontos beenden sie. Leerlauf höchstens 30 Minuten, absolut nie länger als die Sitzung im Modul. Status: Offen.
+- **CP4 Kein Wechsel des Zugangs:** Fehlt der Person ein Recht oder ist die Sitzung abgelaufen, bricht der Abruf ab. Er
+  weicht nie auf das technische Konto aus. Status: Offen.
+- **CP5 Protokoll:** Festgehalten werden Zeitpunkt, Modul, Fremdsystem, Art des Abrufs und die pseudonyme Kennung der
+  Person, nie Passwort, Sitzungsschlüssel oder gelesene Inhalte. Zweck sind nur Sicherheit und Nachweis, keine
+  Leistungskontrolle; Frist und Einsicht nach [KONZEPT-PROTOKOLLIERUNG](KONZEPT-PROTOKOLLIERUNG.md). Status: Offen.
+- **CP6 Pflichten des Moduls beim Speichern:** Sobald ein Modul gelesene Daten speichert, gelten die Rechte des Fremdsystems
+  dafür nicht mehr. Das Modul braucht darum eigene Rechte je Feldgruppe (KONZEPT-ROLLEN §5), Zweck und Löschfrist je
+  Tabelle (DB B9) und übernimmt nur die nötigen Felder. Besonders schützenswerte Angaben sind ab Werk nicht dabei; sie
+  brauchen eine ausdrückliche Wahl, ein eigenes Recht und die Folgenabschätzung des Moduls (DB B10). Status: Offen.
+
+- **CP7 Ab Werk aus:** Mit echten Personendaten wird die Sitzung einer Person je Schule und Fremdsystem erst eingeschaltet,
+  wenn Rechtsgrundlage, Nutzungsbedingungen bzw. Vertrag und die Folgenabschätzungen von Connectors und Modul vorliegen.
+  Vorabkontrolle **ZU PRÜFEN** (#22). Status: Offen.
+
+Entschieden am 28.12.2026 sind die zwei Zugänge, der Umgang mit dem Passwort, die Sitzung im Arbeitsspeicher mit Ablauf und die
+Pflichten beim Speichern. Alles Weitere in CP1 bis CP7 ist Ausgestaltung (VORSCHLAG, mit dem Merge bestätigt). Ob die
+Nutzungsbedingungen der Fremdsysteme die Anmeldung über einen Dienst zulassen, ist **ZU PRÜFEN**.
+
 ### 4.3 Gemeinsamer Unterbau «eduksx/core»
 
 Composer- und npm-Paket, von jedem Modul eingebunden (Herkunft: heutiges Glossary). **Entscheid 13.11.2026:** Core ist

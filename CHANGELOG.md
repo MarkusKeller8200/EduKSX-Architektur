@@ -9,9 +9,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Hinzugefügt
 
 - KONZEPT-ADMINSEITEN: gemeinsame Seiten für Administration, System und Entwickler aus `eduksx/core`, in vier Etappen (beschlossen, #499), mit den Auflagen 51 bis 61 aus der Datenschutzprüfung P6.
+- KONZEPT-CORE C12 und 4.3a: Baustein «KI-Aufrufe» als Zusatz in `eduksx/core`, mit Verweisen in API G3 und KONZEPT-KI-WERKZEUGE §7 (beschlossen, #490).
+- KONZEPT-PLATTFORM §4.2: Der interne Connector-Server kennt zusätzlich die Sitzung einer Person, mit Regeln CP1 bis CP7 (beschlossen, Ausgestaltung als Vorschlag, #483).
+- KONZEPT-ANMELDUNG ZF11 und Merkblatt für Schulen: Anfragen zum Zurücksetzen geschützter Konten über einen zweiten Kanal prüfen (beschlossen, #287).
+- KONZEPT-ANMELDUNG §2a: Verhalten bei Ausfall von Ident, nur Notfallkonten und kein zweiter Anmeldeweg (beschlossen, #281).
 
 ### Geändert
 
+- KONZEPT-MODULVORLAGE §4.4a und KONZEPT-BESTANDSABGLEICH BA20 nach `eduksx/core` 0.15.0 nachgeführt (#502).
+- KONZEPT-ROLLEN UE5, VM19: keine Modulzuweisung bei der Übergabe in Modulen ohne Schule beim Konto (beschlossen, #496).
+- DATENSCHUTZ: Für dieses Repository weiterhin keine DSFA und keine Vorabkontrolle nötig (#299).
 - KONZEPT-MODULVORLAGE MV3 nennt das Recht für Empfängeradressen: `mail_recipients.read`. Status der Umsetzung in EduKSX-Core 0.16.0 nachgeführt (KONZEPT-ADMINSEITEN, KONZEPT-ROLLEN GW1 bis GW6, AI3, DT7, DB-E38).
 - KONZEPT-API-GUIDELINE D4, API-E16: Swagger UI neben Scalar Pflicht, sobald der Core beide liefert (beschlossen, #499).
 - KONZEPT-BESTANDSABGLEICH BA19: Module kennzeichnen Konten, für die ein Austritt nicht zählt (beschlossen, #492).

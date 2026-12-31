@@ -1,9 +1,26 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **31.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 bis 73).
+Stand: **31.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 bis 74).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
+
+## Nachtrag 31.12.2026 (74): 0.10.0 aufgeteilt und umgesetzt
+
+Auftrag von Projektverantwortliche:r im Chat vom 31.12.2026: Umfang kürzen, übrige Issues freigeben und in einem PR umsetzen.
+Datenschutzprüfung P7: «unbedenklich mit Auflagen», 62 bis 72 eingearbeitet, nicht erneut geprüft.
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #22, #36, #234, #278, #284, #285, #353, #461 | Verschoben nach «0.11.0 – Prüfungen vor echten Daten»: warten auf Fachperson, Angebot, Zugang, test oder ein anderes Repository | je Issue | Offen |
+| #502 | MODULVORLAGE §4.4a und BA20 nach `eduksx/core` 0.15.0; BA19 und BA20 auf «Im Test» | Ablehnung bei `unknown` beschlossen (Auflage 64), Umsetzung EduKSX-Core #623 (`triage`) | Im Test |
+| #490 | KONZEPT-CORE C12 und 4.3a, aus PR #491 übernommen | PR #491 schliessen; weiter mit EduKSX-Core #576 (`triage`) | Im Test |
+| #483 | PLATTFORM §4.2 CP1 bis CP7 | Umsetzung EduKSX-Connectors #385; Nutzungsbedingungen ZU PRÜFEN | Im Test |
+| #299 | Bestätigt: weder DSFA noch Vorabkontrolle für dieses Repository | – | Im Test |
+| #496 | UE5, VM19: keine Modulzuweisung bei der Übergabe | Beschlossen per Kachel vom 31.12.2026; Übergabe ohne Angabe der Schule (Auflage 71) | Im Test |
+| #287 | ZF11, AN22, Merkblatt für Schulen | Beschlossen per Kachel vom 31.12.2026 (nur geschützte Konten); Umsetzung im Core | Im Test |
+| #281 | ANMELDUNG §2a, AN23 | Beschlossen per Kachel vom 31.12.2026; Schwelle für dauerhaften Ausfall (AU4), Übung auf test (AU6) | Im Test |
+| #499 | War schon umgesetzt (Nachtrag 72) | Schliessen | Im Test |
 
 ## Nachtrag 31.12.2026 (73): EduKSX-Core 0.16.0 gebaut
 

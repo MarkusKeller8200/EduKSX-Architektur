@@ -53,6 +53,7 @@ So arbeitet ein Modul mit Core:
 | C9 | Bindung an die Standards | lose / fest | Core erklärt in `composer.json` (`extra.eduksx.standards`) die Versionen, die es umsetzt (0.1: DB 1.2.1, API 1.1.1); neue Standard-Version → neue Core-Minor | BESCHLOSSEN 13.11.2026 |
 | C10 | Gemeinsame Oberfläche (npm-Paket mit React-Komponenten) | jetzt / später | eigenes Paket `@eduksx/ui` im **eigenen Repo EduKSX-UI**; Bedingung «zweites Modul mit React» ist erfüllt (Glossary, Intranet) → Start mit 0.4.0 nach [KONZEPT-DESIGN.md](KONZEPT-DESIGN.md) | BESCHLOSSEN 13.11.2026, präzisiert 22.11.2026 (#75) |
 | C11 | Schemas der Plattform-Schnittstellen (S1, S4–S6) | in Core / im Architektur-Repo | Quelle ist `spec/` in EduKSX-Architektur ([spec/README.md](../spec/README.md)); Core übernimmt die Dateien je Release unverändert und prüft Module dagegen | BESCHLOSSEN 13.11.2026 (#3) |
+| C12 | Baustein für KI-Aufrufe (4.3a) | alle vier Teile / nur Abruf und Filter / je Modul eigener Code | **alle vier Teile als Zusatz**, nicht als Teil des Kerns; EduKSX-AI übernimmt nur den sicheren Abruf | BESCHLOSSEN 29.12.2026 (Chat, #490) |
 
 ## 4. Umsetzung
 
@@ -91,6 +92,7 @@ Core 0.1.0 ist veröffentlicht (Repo EduKSX-Core). Weiter ohne auf Ident zu wart
 | später | RLS-Baustein (beschlossen am 28.12.2026, #34, Muster in `poc/rls/`), DPoP-Prüfung (sobald Ident DPoP anbietet, #35) | zentrale Module | DB-E5, API C1 |
 | nach Freigabe der Issues | Baustein «Datensicherung» nach [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md): Liste, verschlüsselter Dump, Wiederherstellen per Befehl, Download mit zweitem Faktor; je Modul einstellbar (Quelle: Glossary; Auftrag 18.12.2026) | Glossary, Registry | DB B3, C2 |
 | nächste Minor | Baustein «Anmeldung» nach [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md): lokale Konten, TOTP, Passkeys, Notfallkonten, Modusschalter, OIDC für Ident/Entra/Google (Quelle: Glossary) | alle Module | Plattform S1 (geändert 22.11.2026) |
+| nach Freigabe von EduKSX-Core #576 | Baustein «KI-Aufrufe» nach 4.3a: sicherer Abruf, Filter für Personenangaben, Modellaufruf, Umgang mit fremdem Text (Quelle: Glossary, Codex, EduKSX-AI) | Glossary, danach Codex; EduKSX-AI nur den Abruf | API G3, KW11 |
 
 ### 4.2 Herauslöse-Plan
 
@@ -119,6 +121,29 @@ Erst wenn beide Module Core 0.1 nutzen, gilt ein Baustein als bewährt; Ausnahme
   eigenes Kontomodell), `laragear/webauthn` (archiviert). Vor dem Bau zu belegen: Lauf unter PHP 8.5. Status: Offen.
 - Sicherheitslücken in Core betreffen alle Module: eigenes `SECURITY.md`, Patch-Releases ohne Wartezeit.
 
+### 4.3a Baustein «KI-Aufrufe» (BESCHLOSSEN 29.12.2026, C12, #490)
+
+Glossary und Codex rufen KI-Modelle heute mit je eigenem Code auf; der Filter für Personenangaben ist in beiden gleich.
+Core übernimmt die gemeinsame Technik, herausgelöst aus dem bestehenden Code:
+
+| Teil | Aufgabe | Quelle | Regel |
+|---|---|---|---|
+| Sicherer Abruf | nur öffentliche Adressen, geprüft auch nach jeder Weiterleitung; Grenzen für Grösse und Zeit; interne Hosts nur über eine ausdrückliche Liste | EduKSX-AI `UrlGuard`, Core `SmtpHost` | API G3 |
+| Filter für Personenangaben | E-Mail, Telefon, AHV-Nummer, Anrede oder Funktion mit Name; ein Hinweis, keine Garantie | Glossary `PersonalHints`, Codex `Personenangaben` | KW11 g |
+| Modellaufruf | Claude und OpenAI-kompatible Anbieter, festes Antwortformat, einheitliche Fehler, Grenze je Aufruf | Codex `Anbieter`, Glossary `AiResearcher` | KW11 b, c, f |
+| Fremder Text | Abgrenzung im Prompt, Prüfung wörtlicher Zitate gegen die Quelle | Glossary `AiResearcher`, `AiAnswer` | KW11 a, c, d |
+
+- **Zusatz:** Ohne Einrichtung im Modul geschieht nichts; keine Routen, Tabellen oder Zeitpläne.
+- **Abhängigkeit:** `anthropic-ai/sdk` ist optional wie das Paket für Passkeys. Lizenz und Pflege: ZU PRÜFEN vor dem Bau.
+- **Schlüssel und Protokoll:** Core speichert keine Schlüssel, das Modul übergibt sie je Aufruf. Prompts, Antworten und
+  Schlüssel stehen nie im Protokoll (KW11 h).
+- **Treffer im Filter** (VORSCHLAG 31.12.2026, mit dem Merge bestätigt): Der Aufruf unterbleibt; das Modul kann das nicht
+  abschalten. Ohne Treffer bleibt das Modul verantwortlich. Fehlertexte des Anbieters werden nicht protokolliert, weil sie
+  den Prompt enthalten können. Ohne die Angaben nach KW17 lässt sich kein Anbieter einschalten.
+- **Im Modul bleiben:** Prompts, Antwortschema, Auswahl der Daten, Moderation und Kennzeichnung (KW11 e), Grenzen je Lauf.
+- **EduKSX-AI** behält Gateway, Schutzstufen und Auswahl der Anbieter (Ausnahme `ai`, API D8).
+- **Nicht entschieden:** welche Anbieter ein Modul zulassen darf. Das regeln KW17 und die Entscheide je Modul.
+
 ### 4.4 Tests
 
 - Einheitstests je Baustein; Konformitätstest an einem Beispielmodul in Core selbst.
@@ -132,10 +157,14 @@ Erst wenn beide Module Core 0.1 nutzen, gilt ein Baustein als bewährt; Ausnahme
 | #27 | Dieses Konzept | abgenommen 13.11.2026 |
 | EduKSX-Core #2–#6, #11 | Grundgerüst und Bausteine 0.1 nach 4.1/4.2 | veröffentlicht als 0.1.0 und 0.1.1 |
 | EduKSX-Core #13–#16 | Fahrplan 0.2 (4.1a) | umgesetzt in EduKSX-Core PR #18, veröffentlicht als 0.2.0 |
+| #490 | Entscheid C12, Baustein «KI-Aufrufe» | beschlossen 29.12.2026 |
+| EduKSX-Core #576 | Baustein «KI-Aufrufe» umsetzen | `triage` |
+| Glossary #957, Codex #117, EduKSX-AI #50 | Baustein übernehmen | `triage` |
 | Glossary #193 | Bausteine abgrenzen – wird zur Umstellung auf Core 0.1 | `triage` |
 
 ## 6. Verlauf
 
+- 29.12.2026: C12 und 4.3a, Baustein «KI-Aufrufe» als Zusatz (#490, beschlossen im Chat).
 - 18.12.2026: Baustein «Datensicherung» im Fahrplan (4.1a), Nichtziel «keine eigene Oberfläche» präzisiert (#246,
   beschlossen).
 - 13.11.2026: Abgenommen; C5–C10 im Chat beschlossen, C11 (Schemas in `spec/`) aus #3 beschlossen.

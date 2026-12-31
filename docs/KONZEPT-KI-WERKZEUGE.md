@@ -132,6 +132,9 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 - **Blueprint:** KW1 bis KW9 und KW15 bis KW17 als Abschnitt in der Vorlage für `AGENTS.md`, Schutz der Pfade nach KW-E2,
   Prüfung in der Konformität. Die Repositorys erhalten es mit dem nächsten Update.
 - **Module mit KI-Funktion** (heute Glossary): Abgleich mit KW6 und KW10 bis KW13 als Issue im Modul.
+- **Gemeinsame Technik für KW11:** Abgrenzung, Zitatprüfung, Filter für Personenangaben und Modellaufruf kommen als Zusatz
+  aus `eduksx/core` ([KONZEPT-CORE.md](KONZEPT-CORE.md) 4.3a, BESCHLOSSEN 29.12.2026, #490). Das Modul bleibt für die
+  Einhaltung von KW11 verantwortlich.
 - **Betrieb:** KW14 im Vorfallplan nennen (MarKusSX-Operation).
 - **Datenschutz:** Die Regeln ändern nichts daran, welche Daten an einen Anbieter gehen dürfen (API C4). KW16 soll
   Personendaten in Sitzungen verhindern, wirkt aber nur organisatorisch; Angaben zu Entwickelnden und Beitragenden
@@ -143,6 +146,7 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #286 | dieses Konzept | Im Test |
+| #490 | Baustein für KW11 in `eduksx/core` (weiter mit EduKSX-Core #576) | beschlossen 29.12.2026 |
 | #306 | KW-E2 als entschieden eintragen (Weg B), dazu KW-E3 | Im Test |
 | my-github-blueprint #219 (`_1 bereit`) | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
 | EduKSX-Glossary #776 (`_1 bereit`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
@@ -163,3 +167,4 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
   nachgeführt.
 - 22.12.2026: Die Prüfung nach KW-E2 bleibt vorerst ab Werk ausgeschaltet (Wunsch der projektverantwortlichen
   Person, Mehraufwand); bis dahin nennt der Agent geschützte Dateien vor dem Merge, KW9 gilt unverändert.
+- 29.12.2026: §7 verweist auf den Baustein «KI-Aufrufe» in Core (#490).
