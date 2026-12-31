@@ -1,11 +1,11 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **31.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 bis 73).
+Stand: **31.12.2026** – Release 0.9.0 «Entscheide nach Prototypen»; nächste Version «0.10.0 – Vor dem Einsatz mit echten Daten» (Nachträge 69 bis 74).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
-## Nachtrag 31.12.2026 (73): 0.10.0 aufgeteilt und umgesetzt
+## Nachtrag 31.12.2026 (74): 0.10.0 aufgeteilt und umgesetzt
 
 Auftrag von Projektverantwortliche:r im Chat vom 31.12.2026: Umfang kürzen, übrige Issues freigeben und in einem PR umsetzen.
 Datenschutzprüfung P7: «unbedenklich mit Auflagen», 62 bis 72 eingearbeitet, nicht erneut geprüft.
@@ -21,6 +21,15 @@ Datenschutzprüfung P7: «unbedenklich mit Auflagen», 62 bis 72 eingearbeitet, 
 | #287 | ZF11, AN22, Merkblatt für Schulen | Beschlossen per Kachel vom 31.12.2026 (nur geschützte Konten); Umsetzung im Core | Im Test |
 | #281 | ANMELDUNG §2a, AN23 | Beschlossen per Kachel vom 31.12.2026; Schwelle für dauerhaften Ausfall (AU4), Übung auf test (AU6) | Im Test |
 | #499 | War schon umgesetzt (Nachtrag 72) | Schliessen | Im Test |
+
+## Nachtrag 31.12.2026 (73): EduKSX-Core 0.16.0 gebaut
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| EduKSX-Core #600 bis #606 | Etappe 1 der Administrationsseiten im Core gebaut (PR 622), Umsetzung auf Datenschutz geprüft | Bausteine in EduKSX-UI #479 bis #482, Übernahme in den Modulen | Im Test |
+| KONZEPT-ROLLEN GW1 bis GW6, AI3, DT7 | im Core gebaut (EduKSX-Core #556, #436, #558, #301) | Übernahme in den Modulen; Fristen und Vorlage der Rollen ZU PRÜFEN (#22) | Im Test |
+| KONZEPT-DB-GUIDELINE B13 EB6, DB-E38 | im Core gebaut (EduKSX-Core #523) | Der Löschlauf jedes Moduls fragt den Core täglich und vor jedem Löschen | Im Test |
+| KONZEPT-MODULVORLAGE MV3 | Name des Rechts: `mail_recipients.read` (EduKSX-Core #390) | Recht in den Modulen aufnehmen und vergeben | Im Test |
 
 ## Nachtrag 31.12.2026 (72): Seiten für Administration, System und Entwickler
 

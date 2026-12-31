@@ -1,7 +1,11 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 31.12.2026 (Nachtrag 87): 0.10.0 aufgeteilt: acht Issues nach 0.11.0 verschoben, sieben umgesetzt (#281, #287, #299, #483,
-> #490, #496, #502; Übergabe, Nachtrag 73). Datenschutzprüfung P7 eingearbeitet (Auflagen 62 bis 72). Offen: Merge.
+> Stand 31.12.2026 (Nachtrag 88): 0.10.0 aufgeteilt: acht Issues nach 0.11.0 verschoben, sieben umgesetzt (#281, #287, #299, #483,
+> #490, #496, #502; Übergabe, Nachtrag 74). Datenschutzprüfung P7 eingearbeitet (Auflagen 62 bis 72). Alles beschlossen, im Test.
+>
+> Stand 31.12.2026 (Nachtrag 87): EduKSX-Core 0.16.0 ist gebaut (PR 622): Etappe 1 der Administrationsseiten, geschützte Werte (GW1 bis GW6),
+> Zweck im Protokoll der Schule (AI3), Protokoll der Servicekonten (DT7), Löschung bei eingeschränkter Bearbeitung (EB6). Alle Im Test;
+> offen sind die Bausteine in EduKSX-UI und die Übernahme in den Modulen.
 >
 > Stand 31.12.2026 (Nachtrag 86): KONZEPT-ADMINSEITEN beschlossen (#499): Seiten für Administration, System und Entwickler aus dem
 > Core, in vier Etappen. Datenschutzprüfung P6 für Etappe 1 eingearbeitet (Auflagen 51 bis 61). Offen: Freigabe der Issues für Etappe 1.

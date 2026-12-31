@@ -35,8 +35,8 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 
 | Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
 | --- | --- | --- | --- | --- | --- |
-| A1 | Berechtigungen und Rollen, mit «Zugriff je Seite» | Glossary, Registry | Seiten vorhanden, ohne «Zugriff je Seite» | 1 | Offen |
-| A2 | Sitemap | alle drei | `sitemap.xml`; Darstellung in `@eduksx/ui` | 1 | Offen |
+| A1 | Berechtigungen und Rollen, mit «Zugriff je Seite» | Glossary, Registry | Seiten mit «Zugriff je Seite» (0.16.0) | 1 | Im Test (Core) |
+| A2 | Sitemap | alle drei | Route und Daten; Darstellung in `@eduksx/ui` (0.16.0) | 1 | Im Test (Core) |
 | A3 | Benutzer und Konten | alle drei | Logik | 2 | Offen |
 | A4 | Rollenanträge | Glossary, Registry | Logik | 2 | Offen |
 | A5 | Servicekonten | Glossary, Intranet; Registry geplant | Logik | 2 | Offen |
@@ -49,7 +49,7 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 
 | Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
 | --- | --- | --- | --- | --- | --- |
-| S1 | Systemzustand und Prüfungen | alle drei | Logik | 1 | Offen |
+| S1 | Systemzustand und Prüfungen | alle drei | Route und Daten (0.16.0) | 1 | Im Test (Core) |
 | S2 | Sicherungen | alle drei | Seite vorhanden | 3 | Offen |
 | S3 | Mail: Verbindungen, Testmail, Protokoll | Glossary, Registry | Logik und Routen | 3 | Offen |
 | S4 | Sicherheitsprotokoll | Intranet | Logik | 3 | Offen |
@@ -60,9 +60,9 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 
 | Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
 | --- | --- | --- | --- | --- | --- |
-| D1 | Umgebungsvariablen | Registry (eigene Seite), Glossary (Einstellungen), Intranet (System) | Logik | 1 | Offen |
-| D2 | Datenbankschema: Diagramm, Tabellen, SQL nur mit Struktur | Glossary (öffentlich) | fehlt | 1 | Offen |
-| D3 | API-Beschreibung | Glossary (Scalar, Swagger), Registry und Intranet (eigene Seite) | fehlt | 1 | Offen |
+| D1 | Umgebungsvariablen | Registry (eigene Seite), Glossary (Einstellungen), Intranet (System) | Route und Daten, eigenes Recht (0.16.0) | 1 | Im Test (Core) |
+| D2 | Datenbankschema: Diagramm, Tabellen, SQL nur mit Struktur | Glossary (öffentlich) | Route und Daten, öffentliche Fassung je Modul (0.16.0) | 1 | Im Test (Core) |
+| D3 | API-Beschreibung | Glossary (Scalar, Swagger), Registry und Intranet (eigene Seite) | Route und Daten für Scalar und Swagger UI (0.16.0) | 1 | Im Test (Core) |
 | D4 | Laufzeit: Versionen, Treiber, Schalter, Migrationen | Registry | fehlt | 3 | Offen |
 
 ### 2.4 Regeln
@@ -116,7 +116,7 @@ beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**
 
 | Etappe | Inhalt | Voraussetzung | Status |
 | --- | --- | --- | --- |
-| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Freigabe je Issue | Offen |
+| 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Freigabe je Issue | In Arbeit: Core gebaut (Im Test), `@eduksx/ui` und Module offen |
 | 2 | A3 bis A6 | Etappe 1 | Offen |
 | 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
 | 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
@@ -162,8 +162,8 @@ Die Prüfung der Etappen 2 bis 4 klärt mindestens:
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #499 | dieses Konzept | Im Test |
-| EduKSX-Core #600 bis #606 | Etappe 1: Gerüst, Zugriff je Seite, Sitemap, Systemzustand, Umgebungsvariablen, Datenbankschema, API | `triage` |
-| EduKSX-UI #479 bis #482 | Etappe 1: Bausteine dazu | `triage` |
+| EduKSX-Core #600 bis #606 | Etappe 1: Gerüst, Zugriff je Seite, Sitemap, Systemzustand, Umgebungsvariablen, Datenbankschema, API | Im Test (Core 0.16.0, PR 622) |
+| EduKSX-UI #479 bis #482 | Etappe 1: Bausteine dazu | Offen (freigegeben) |
 | folgt | Übernahme in den Modulen und Etappen 2 bis 4 | Offen |
 
 ## 6. Verlauf
@@ -176,3 +176,4 @@ Die Prüfung der Etappen 2 bis 4 klärt mindestens:
 - 31.12.2026: Aufteilung auf Core und `@eduksx/ui` (ADE6) und Regeln ADS1 bis ADS7 mit der Freigabe des Pull Requests beschlossen.
 - 31.12.2026: Datenschutzprüfung P6 eingearbeitet: ADS8 bis ADS16, §4.3, §4.4.
 - 31.12.2026: ADS8 bis ADS16 per Kachel beschlossen.
+- 31.12.2026: Etappe 1 im Core gebaut (EduKSX-Core PR 622), unabhängig auf Datenschutz geprüft; Befunde behoben.
