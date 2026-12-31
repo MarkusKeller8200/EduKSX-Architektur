@@ -24,6 +24,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P5 | 31.12.2026 | KONZEPT-ROLLEN §8m, Bestätigungen und Ausschluss (#481, #482) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 48 bis 50 |
 | P6 | 31.12.2026 | KONZEPT-ADMINSEITEN, Etappe 1, und API D4 (#499) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 51 bis 61 |
 | P7 | 31.12.2026 | Entwurf zu 0.10.0 (#281, #287, #299, #483, #490, #496, #502) | unbedenklich mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 62 bis 72 |
+| P8 | 31.12.2026 | Umsetzung von BA19 und BA20 in `eduksx/core` 0.15.0 (gelesen, keine Testläufe) | unbedenklich mit Auflagen; Befunde in EduKSX-Core #623 | – |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -97,7 +98,7 @@ die Umsetzung.
 | 61 | P6 | Hinweis | Abfrage neuer Versionen bei GitHub ab Werk aus | ADMINSEITEN §4.3 | Im Test |
 | 62 | P7 | blockierend | Notfallkonto ohne Facharbeit | ANMELDUNG §2a AU2, AU4; Schwelle für dauerhaften Ausfall OFFEN | Im Test |
 | 63 | P7 | blockierend | Ident aus einer Sicherung: BA15 | ANMELDUNG §2a AU5 | Im Test |
-| 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20; Ablehnung bei `unknown` als OFFEN festgehalten statt eingeschränkt, weil der Entscheid vom 30.12.2026 dem Modul die Wahl lässt | Offen |
+| 64 | P7 | blockierend | Prüfung der Umsetzung, Ablehnung bei `unknown` | BESTANDSABGLEICH BA19, BA20. Prüfung erledigt (P8), Befunde in EduKSX-Core #623. Ablehnung bei `unknown` als OFFEN festgehalten statt eingeschränkt, weil der Entscheid vom 30.12.2026 dem Modul die Wahl lässt | Offen |
 | 65 | P7 | blockierend | Sitzung einer Person ab Werk aus | PLATTFORM §4.2 CP7 | Im Test |
 | 66 | P7 | vor dem Echtbetrieb | Obergrenze der Sitzung | PLATTFORM §4.2 CP3 | Im Test |
 | 67 | P7 | vor dem Echtbetrieb | Zweck und Frist des Protokolls | PLATTFORM §4.2 CP5 | Im Test |
