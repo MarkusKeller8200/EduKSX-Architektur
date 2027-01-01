@@ -17,6 +17,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - KONZEPT-ANMELDUNG AU4: Notausgang für Module ohne Rückweg (beschlossen, #513).
 - KONZEPT-API-GUIDELINE C10 Nr. 3: Glossary im externen Test (beschlossen, #285).
+- KONZEPT-PLATTFORM 7.4 und KONZEPT-IDENT I2: Dependabot statt Renovate für die Images im Betrieb (beschlossen, #515).
 
 ## [0.11.0] – 2027-01-01
 

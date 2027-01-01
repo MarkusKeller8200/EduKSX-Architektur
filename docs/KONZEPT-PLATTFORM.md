@@ -439,7 +439,7 @@ Werkzeugnamen stehen nur in MarKusSX-Operation, auf das 7.3a verweist (Entscheid
 | --- | --- |
 | Module | Release → signiertes Image mit Digest → Zielversion je Ring (wir → Pilot ~5 % → alle); Sicherung, Prüfung `/health`, Rücksprung; Stopp bei Fehlern; blau/grün, wo möglich |
 | Abhängigkeiten der Module | automatische PR (Dependabot aus dem Blueprint), CI, nächstes Release |
-| Image-Digests im Betrieb | automatisch nachgeführt als PR im Betriebs-Repo (Empfehlung an Operation: Renovate, weil es Digests in Compose-Dateien pflegt) |
+| Image-Digests im Betrieb | automatisch nachgeführt als PR im Betriebs-Repo (Empfehlung an Operation: Dependabot mit `docker-compose`, gleich wie in den Modulen; beschlossen 01.01.2027 nach Erprobung, #515). Das Image steht dafür mit Tag und Digest direkt in der Compose-Datei; eine reine Variable wie `${DIENST_IMAGE}` führt Dependabot nicht nach |
 | Betriebssystem | automatische Sicherheitsupdates |
 | PostgreSQL | kleine Updates automatisch; Sicherung mit Wiederherstellung auf einen Zeitpunkt (DB C2) |
 | Zertifikate | automatisch |
