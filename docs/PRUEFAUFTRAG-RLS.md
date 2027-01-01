@@ -80,11 +80,11 @@ Befunde, die der Baustein im Core berücksichtigen muss:
 
 | Teil | Inhalt | Status |
 |---|---|---|
-| Kontext | `run($organizationId, …)`: Transaktion mit `set_config('app.organization_id', …, true)`; wirft ohne gültige UUID | Offen |
-| HTTP | Middleware nach der Anmeldung, je Anfrage ein Kontext; Kontext nur aus der geprüften Mitgliedschaft, nie aus einer Eingabe | Offen |
-| Jobs | Middleware, die `organization_id` aus der Nutzlast liest und ohne sie abbricht | Offen |
-| Migrationen | Helfer für Richtlinie, `ENABLE` und `FORCE` sowie Rollen nach B5 mit Suchpfad | Offen |
-| Konformitätstest | jede Tabelle «Organisation» hat Richtlinie und `FORCE`; Test mit zwei Organisationen ohne Scope | Offen |
+| Kontext | `run($organizationId, …)`: Transaktion mit `set_config('app.organization_id', …, true)`; wirft ohne gültige UUID | 🟢 Erledigt (EduKSX-Core #566, 0.15.0) |
+| HTTP | Middleware nach der Anmeldung, je Anfrage ein Kontext; Kontext nur aus der geprüften Mitgliedschaft, nie aus einer Eingabe | 🟢 Erledigt (EduKSX-Core #566, 0.15.0) |
+| Jobs | Middleware, die `organization_id` aus der Nutzlast liest und ohne sie abbricht | 🟢 Erledigt (EduKSX-Core #566, 0.15.0) |
+| Migrationen | Helfer für Richtlinie, `ENABLE` und `FORCE` sowie Rollen nach B5 mit Suchpfad | 🟢 Erledigt (EduKSX-Core #566, 0.15.0) |
+| Konformitätstest | jede Tabelle «Organisation» hat Richtlinie und `FORCE`; Test mit zwei Organisationen ohne Scope | 🟢 Erledigt (EduKSX-Core #566, 0.15.0) |
 
 Grenzen: Aufrufe an fremde Dienste gehören nicht in die Transaktion einer Anfrage, sonst hält sie eine Verbindung besetzt.
 RLS ersetzt weder den Scope im Code noch die Prüfung der Rechte.
@@ -109,5 +109,6 @@ Weitergeführt in **#34** (Meilenstein 0.3.0); #13 ist mit dieser Empfehlung abg
 
 ## 6. Verlauf
 
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
 - 28.12.2026: Prototyp gebaut und mehrmals durchgespielt; Ergebnisse, Befunde und Baustein beschrieben (#34).
 - 13.11.2026: Vorgehen und Empfehlung beschrieben; Entscheid nach dem Prototyp.

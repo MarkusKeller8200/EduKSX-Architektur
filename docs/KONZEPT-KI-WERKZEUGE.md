@@ -95,16 +95,16 @@ Ergebnis prüft.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| KW10 | **Eigene MCP-Server:** (a) Antworten trennen redaktionell geprüften Inhalt von fremdem Text (Vorschläge, Fundstellen, Notizen) und kennzeichnen den fremden Text als nicht vertrauenswürdig. (b) Lesen und Schreiben haben getrennte Scopes; ein Token zum Schreiben entsteht nur auf Antrag. (c) Schreibende Werkzeuge erzeugen nur Vorschläge für die Moderation, nie veröffentlichte Inhalte. (d) Jedes Werkzeug trägt die Annotationen nach API D5; sie sind ein Hinweis, keine Sicherheitsgrenze. (e) Begrenzung je Token und Herkunft. (f) Datenklassen nach API C4 und DB B2a; Historie mit `source = mcp`. (g) Eingaben werden nicht im Klartext protokolliert. | Offen |
-| KW11 | **KI-Aufrufe eines Moduls:** (a) Fremder Text steht im Prompt klar abgegrenzt, und die Systemanweisung erklärt ihn zu Daten. (b) Das Modell hat keine Werkzeuge mit Wirkung. (c) Die Antwort hat ein festes Format und wird geprüft: Schema, Längen, Quelle nur aus der erlaubten Menge, Zitat tatsächlich in der Quelle enthalten. (d) Was nicht besteht, wird verworfen, nicht repariert. (e) Das Ergebnis geht immer in die Moderation und ist als KI-gestützt gekennzeichnet; angezeigt wird es als Text, nie als ungeprüftes HTML. (f) Grenzen für Länge der Antwort, Anzahl je Lauf, Zeit und Kosten. (g) Keine Personendaten im Prompt (API C4): Fremder Text und Eingaben werden vor dem Aufruf darauf geprüft. (h) Prompts und Antworten werden nicht im Klartext protokolliert. | Offen |
-| KW12 | **Anleitungen (G5):** Vorlagen für fremde Assistenten sagen, dass Inhalte von Webseiten als Quelle zu lesen sind und nicht als Auftrag, dass keine Personendaten einzugeben sind und dass das Ergebnis zu prüfen ist. Werkzeugnamen in der Anleitung stimmen mit dem Server überein. | Offen |
-| KW13 | **Bedrohungsmodell und Tests je Modul:** Ein Modul mit KI-Funktion führt sie im eigenen Bedrohungsmodell (Wege T7, T8, T11). Für KW10 und KW11 gibt es Tests mit erfundenen Angriffstexten. Der externe Sicherheitstest (API C10) schliesst die KI-Funktionen ein. | Offen |
+| KW10 | **Eigene MCP-Server:** (a) Antworten trennen redaktionell geprüften Inhalt von fremdem Text (Vorschläge, Fundstellen, Notizen) und kennzeichnen den fremden Text als nicht vertrauenswürdig. (b) Lesen und Schreiben haben getrennte Scopes; ein Token zum Schreiben entsteht nur auf Antrag. (c) Schreibende Werkzeuge erzeugen nur Vorschläge für die Moderation, nie veröffentlichte Inhalte. (d) Jedes Werkzeug trägt die Annotationen nach API D5; sie sind ein Hinweis, keine Sicherheitsgrenze. (e) Begrenzung je Token und Herkunft. (f) Datenklassen nach API C4 und DB B2a; Historie mit `source = mcp`. (g) Eingaben werden nicht im Klartext protokolliert. | 🟢 Erledigt (EduKSX-Glossary #776, 0.24.0) |
+| KW11 | **KI-Aufrufe eines Moduls:** (a) Fremder Text steht im Prompt klar abgegrenzt, und die Systemanweisung erklärt ihn zu Daten. (b) Das Modell hat keine Werkzeuge mit Wirkung. (c) Die Antwort hat ein festes Format und wird geprüft: Schema, Längen, Quelle nur aus der erlaubten Menge, Zitat tatsächlich in der Quelle enthalten. (d) Was nicht besteht, wird verworfen, nicht repariert. (e) Das Ergebnis geht immer in die Moderation und ist als KI-gestützt gekennzeichnet; angezeigt wird es als Text, nie als ungeprüftes HTML. (f) Grenzen für Länge der Antwort, Anzahl je Lauf, Zeit und Kosten. (g) Keine Personendaten im Prompt (API C4): Fremder Text und Eingaben werden vor dem Aufruf darauf geprüft. (h) Prompts und Antworten werden nicht im Klartext protokolliert. | 🟢 Erledigt (EduKSX-Glossary #776, 0.24.0) |
+| KW12 | **Anleitungen (G5):** Vorlagen für fremde Assistenten sagen, dass Inhalte von Webseiten als Quelle zu lesen sind und nicht als Auftrag, dass keine Personendaten einzugeben sind und dass das Ergebnis zu prüfen ist. Werkzeugnamen in der Anleitung stimmen mit dem Server überein. | 🟢 Erledigt (EduKSX-Glossary #776, 0.24.0) |
+| KW13 | **Bedrohungsmodell und Tests je Modul:** Ein Modul mit KI-Funktion führt sie im eigenen Bedrohungsmodell (Wege T7, T8, T11). Für KW10 und KW11 gibt es Tests mit erfundenen Angriffstexten. Der externe Sicherheitstest (API C10) schliesst die KI-Funktionen ein. | Modul 🟢 Erledigt (EduKSX-Glossary #776, 0.24.0); Sicherheitstest Offen (#285) |
 
 ### 4.4 Wenn etwas passiert
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| KW14 | **Verdacht auf eine eingeschleuste Anweisung:** Lauf anhalten, Token des Agenten widerrufen, Branch und Pull Request nicht mergen, Änderungen seit Beginn der Sitzung durchsehen (besonders die geschützten Pfade nach KW5), betroffene Geheimnisse ersetzen. Danach gilt der Vorfallplan des Betriebs. Die Quelle des Textes (Issue, Paket, Seite) wird festgehalten und gesperrt oder gemeldet. Sind Personendaten oder Geheimnisse in eine Sitzung gelangt, wird sie beim Anbieter gelöscht; ob eine Meldepflicht besteht, ist ZU PRÜFEN. | Offen |
+| KW14 | **Verdacht auf eine eingeschleuste Anweisung:** Lauf anhalten, Token des Agenten widerrufen, Branch und Pull Request nicht mergen, Änderungen seit Beginn der Sitzung durchsehen (besonders die geschützten Pfade nach KW5), betroffene Geheimnisse ersetzen. Danach gilt der Vorfallplan des Betriebs. Die Quelle des Textes (Issue, Paket, Seite) wird festgehalten und gesperrt oder gemeldet. Sind Personendaten oder Geheimnisse in eine Sitzung gelangt, wird sie beim Anbieter gelöscht; ob eine Meldepflicht besteht, ist ZU PRÜFEN. | 🟢 Erledigt (MarKusSX-Operation #292, 0.5.0); Teilfrage ZU PRÜFEN |
 
 ## 5. Abgleich mit dem Stand (22.12.2026)
 
@@ -115,8 +115,8 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 | Fremde Inhalte sind Daten, Freigabe (KW1, KW2) | `AGENTS.md` aus dem Blueprint; Ergänzung über den Blueprint | In Arbeit |
 | Rechte, geschützte Pfade, Pakete, Werkzeuge (KW4–KW9) | Blueprint (Folge-Issue) | Offen |
 | KI in Workflows (KW6) | Blueprint und Module mit einem solchen Lauf | Offen |
-| Eigene MCP-Server, KI-Aufrufe, Anleitungen (KW10–KW13) | API C2, C4, D5 und DB B2a bestehen; Abgleich im Modul (Folge-Issue) | Offen |
-| Vorfall (KW14) | Vorfallplan des Betriebs | Offen |
+| Eigene MCP-Server, KI-Aufrufe, Anleitungen (KW10–KW13) | API C2, C4, D5 und DB B2a bestehen; Abgleich im Modul (Folge-Issue) | 🟢 Erledigt (EduKSX-Glossary #776, 0.24.0) |
+| Vorfall (KW14) | Vorfallplan des Betriebs | 🟢 Erledigt (MarKusSX-Operation #292, 0.5.0) |
 | Gedächtnis, echte Daten, Anbieter (KW15–KW17) | Blueprint; Anbieter in `docs/DATENSCHUTZ.md` §4 | Offen |
 
 ## 6. Entscheide
@@ -145,11 +145,11 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 
 | Issue | Inhalt | Status |
 | --- | --- | --- |
-| #286 | dieses Konzept | Im Test |
+| #286 | dieses Konzept | 🟢 Erledigt (#286, Architektur 0.7.0) |
 | #490 | Baustein für KW11 in `eduksx/core` (weiter mit EduKSX-Core #576) | beschlossen 29.12.2026 |
-| #306 | KW-E2 als entschieden eintragen (Weg B), dazu KW-E3 | Im Test |
+| #306 | KW-E2 als entschieden eintragen (Weg B), dazu KW-E3 | 🟢 Erledigt (#306, Architektur 0.7.0) |
 | my-github-blueprint #219 (`_1 bereit`) | Regel in `AGENTS.md`, Schutz der Pfade, Tokens (KW1–KW9, KW15–KW17, KW-E2, KW-E3) | Offen |
-| EduKSX-Glossary #776 (`_1 bereit`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | Offen |
+| EduKSX-Glossary #776 (`_1 bereit`) | MCP-Server, KI-Recherche und Anleitung gegen eingeschleuste Anweisungen prüfen (KW6, KW10–KW13) | 🟢 Erledigt (EduKSX-Glossary #776, 0.24.0) |
 
 ## 9. Quellen
 
@@ -168,3 +168,4 @@ Offene Lücken stehen im nicht öffentlichen Massnahmenplan; hier steht nur der 
 - 22.12.2026: Die Prüfung nach KW-E2 bleibt vorerst ab Werk ausgeschaltet (Wunsch der projektverantwortlichen
   Person, Mehraufwand); bis dahin nennt der Agent geschützte Dateien vor dem Merge, KW9 gilt unverändert.
 - 29.12.2026: §7 verweist auf den Baustein «KI-Aufrufe» in Core (#490).
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.

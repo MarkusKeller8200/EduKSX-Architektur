@@ -114,10 +114,10 @@ Modul (Core)                                   Ident (Brücke)
 | BA14 | Schema | im Konzept / in `spec/` | Anfrage und Antwort als `spec/v2/account-status-request.schema.json` und `spec/v2/account-status.schema.json` mit Beispielen (#258, SP16) | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 | BA15 | Zurückgespielter oder falscher Stand in Ident | nur Bestätigung nach 24 Stunden / zusätzlich Stand-Kennung | Die Antwort trägt eine **Stand-Kennung** ohne Personenbezug (`state_id`). Ident erzeugt sie bei der Einrichtung und nach jedem Zurückspielen seiner Daten neu. Ändert sie sich, wendet das Modul in diesem Lauf nichts an, hebt auch keine Sperre auf, meldet es dem Betrieb und beginnt die Bestätigungen neu. Ident schaltet den Endpunkt nach einem Zurückspielen erst wieder ein, wenn sein Löschregister angewendet ist (EduKSX-Ident #84) | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
 | BA16 | Angehaltener Lauf: wer entscheidet, bis wann | Betrieb allein / Betrieb nach Rücksprache mit der Organisation / die Organisation | Der **Betrieb** gibt frei oder verwirft, nach Rücksprache mit der verantwortlichen Stelle der betroffenen Organisation; er sieht dabei nur Zahlen je Organisation, keine Personen. Frist **7 Tage** ab dem Anhalten, danach Meldung an die projektverantwortliche Person. Freigabe, Verwerfen und jede Änderung der Schwellen stehen mit handelnder Person und Grund im Sicherheitsprotokoll. Ein verworfener Lauf hält dieselben Paare nicht still zurück: Sie zählen beim nächsten Lauf wieder | BESCHLOSSEN 18.12.2026 | 🟢 Erledigt |
-| BA17 | Module, die die Schule beim Konto nicht speichern (KONZEPT-ROLLEN GR6, #363) | A: Ident antwortet je Konto für die ganze Instanz / B: Schule nur für den Abgleich speichern / C: jedes Konto mit jeder geführten Organisation abfragen / D: bei einer einzigen Organisation diese annehmen | **A.** `organization_id` darf in einem Eintrag der Anfrage fehlen. Ident antwortet dann für alle Organisationen zusammen, die dieser Instanz zugeordnet sind (BA9), und nennt nie, welche zutrifft. `active`: mindestens eine bestätigte Zugehörigkeit mit einer Zuweisung für das Modul oder eine gültige Plattformrolle für das Modul. `unassigned`: Zugehörigkeit in der Instanz, aber keine Zuweisung zum Modul. `removed`: keine bestätigte Zugehörigkeit in dieser Instanz. `unknown`: kein Konto. B widerspricht GR6; C fragt nach Paaren, die das Modul nicht führt, und liesse die Schule ableiten; D hielte Personen mit einer Plattformrolle zu Unrecht für ausgetreten. Einzelheiten in §4.1 und §4.2. **Präzisiert am 23.12.2026 (Kachel, #375):** Im Lauf ohne Organisation beendet Schritt 1 bei `removed` und bei `unassigned` ohne lokale Zuweisung sofort alle Sitzungen und Token des Kontos, die aus der Verknüpfung mit Ident stammen (KONZEPT-ANMELDUNG VK5). Eine ruhende lokale Zuweisung (MX6) zählt dabei nicht als lokale Zuweisung. **Konto von vor Ident:** Es gilt KONZEPT-ROLLEN GR8: Das Konto ruht nicht und bleibt bestehen; in Schritt 1 ist nur die Anmeldung über Ident gesperrt, und nach den 30 Tagen aus GR8 wird die Verknüpfung gelöst (Folgen wie KONZEPT-ANMELDUNG VK14 d). Das Konto behält die Grundrechte, ruhende lokale Zuweisungen bleiben ruhend (MX6), und die Person wird benachrichtigt. Bleibt dem Konto im geltenden Modus kein eigener zulässiger Anmeldeweg (KONZEPT-ROLLEN MX7), kann sich danach niemand anmelden; ob es dann wie ein Konto aus Ident ruht und gelöscht wird, ist **ZU PRÜFEN** und bis dahin Sache der Kontoverwaltung. Bei `unknown` bleibt es bei §4.2: Konto gesperrt, alle Sitzungen beendet, auch lokale | BESCHLOSSEN 23.12.2026 (Kachel) | Offen |
+| BA17 | Module, die die Schule beim Konto nicht speichern (KONZEPT-ROLLEN GR6, #363) | A: Ident antwortet je Konto für die ganze Instanz / B: Schule nur für den Abgleich speichern / C: jedes Konto mit jeder geführten Organisation abfragen / D: bei einer einzigen Organisation diese annehmen | **A.** `organization_id` darf in einem Eintrag der Anfrage fehlen. Ident antwortet dann für alle Organisationen zusammen, die dieser Instanz zugeordnet sind (BA9), und nennt nie, welche zutrifft. `active`: mindestens eine bestätigte Zugehörigkeit mit einer Zuweisung für das Modul oder eine gültige Plattformrolle für das Modul. `unassigned`: Zugehörigkeit in der Instanz, aber keine Zuweisung zum Modul. `removed`: keine bestätigte Zugehörigkeit in dieser Instanz. `unknown`: kein Konto. B widerspricht GR6; C fragt nach Paaren, die das Modul nicht führt, und liesse die Schule ableiten; D hielte Personen mit einer Plattformrolle zu Unrecht für ausgetreten. Einzelheiten in §4.1 und §4.2. **Präzisiert am 23.12.2026 (Kachel, #375):** Im Lauf ohne Organisation beendet Schritt 1 bei `removed` und bei `unassigned` ohne lokale Zuweisung sofort alle Sitzungen und Token des Kontos, die aus der Verknüpfung mit Ident stammen (KONZEPT-ANMELDUNG VK5). Eine ruhende lokale Zuweisung (MX6) zählt dabei nicht als lokale Zuweisung. **Konto von vor Ident:** Es gilt KONZEPT-ROLLEN GR8: Das Konto ruht nicht und bleibt bestehen; in Schritt 1 ist nur die Anmeldung über Ident gesperrt, und nach den 30 Tagen aus GR8 wird die Verknüpfung gelöst (Folgen wie KONZEPT-ANMELDUNG VK14 d). Das Konto behält die Grundrechte, ruhende lokale Zuweisungen bleiben ruhend (MX6), und die Person wird benachrichtigt. Bleibt dem Konto im geltenden Modus kein eigener zulässiger Anmeldeweg (KONZEPT-ROLLEN MX7), kann sich danach niemand anmelden; ob es dann wie ein Konto aus Ident ruht und gelöscht wird, ist **ZU PRÜFEN** und bis dahin Sache der Kontoverwaltung. Bei `unknown` bleibt es bei §4.2: Konto gesperrt, alle Sitzungen beendet, auch lokale | BESCHLOSSEN 23.12.2026 (Kachel) | Core 🟢 Erledigt (EduKSX-Core #488, 0.12.0); EduKSX-Ident Offen; Teilfrage ZU PRÜFEN |
 | BA18 | Zuweisung im Übertritt ohne Zugehörigkeit (KONZEPT-IDENT §3d UT12, #436, Anlass #427) | A: zählt als `active` / B: eigener Status / C: solche Konten vom Abgleich ausnehmen | **A (beschlossen am 24.12.2026, Kachel «Ja, so beschliessen und mergen»).** Fragt die Registry der aufnehmenden Organisation mit `organization_id` an, gilt ein Konto auch ohne bestätigte Zugehörigkeit als `active`, solange es dort eine gültige Zuweisung im Übertritt hat (bestätigt, nicht abgelaufen, nicht entzogen, Übertritt in Ident offen, Konto nicht gesperrt). Endet sie, lautet der Status `removed` mit den zwei Schritten nach BA6; ohne weitere Zugehörigkeit wird das Konto in der Registry 30 Tage nach Schritt 2 gelöscht (BA8). Die Frist von 12 Monaten in KONZEPT-IDENT UT11 betrifft nur Ident. Die Antwort unterscheidet nicht, ob `active` auf einer Zugehörigkeit oder auf dem Übertritt beruht; ein eigener Status (B) gäbe dem Modul eine Angabe, die es nicht braucht, und C liesse verpasste Entzüge unbemerkt. `unassigned` gibt es für solche Konten nicht. `active` gibt nie ein Recht: Rechte kommen allein aus dem Token (UT12), lokale Zuweisungen bleiben, was sie nach KONZEPT-ROLLEN MX6 und MX9 sind. Gilt nur für Anfragen mit Organisation; bei Anfragen ohne Organisation (BA17) zählt eine Zuweisung im Übertritt nie. Zugänge ohne Konto (UT9) kennt der Abgleich nicht. Notbremse (BA7): Schliesst die Registry einen Übertritt ab, beendet sie den Zugriff der betroffenen Konten selbst und sofort (UT8); meldet der Abgleich diese Konten danach als `removed`, bestätigt er das nur. Nicht als neue Abweichung zählt aber nur ein Konto, dessen Zugriff die Registry vor dem Lauf selbst beendet hat und das lokal weder eine Zugehörigkeit noch eine andere Zuweisung führt; BA6 und BA15 gelten unverändert. Alle anderen Fälle zählen wie jede Abweichung, auch Zuweisungen, die enden, ohne dass die Registry den Übertritt abgeschlossen hat. Hat die Registry selbst abgeschlossen, hebt `active` nichts auf: Die 30 Tage laufen ab dem Abschluss in der Registry, auch wenn Ident den Abschluss noch nicht bestätigt hat (UT8, UT10). Ein Zugang, den die Schule nach dem Wiederöffnen in der Registry neu freigibt (UT8), gilt als lokale Zuweisung: `removed` lässt ihn bis zu seinem Enddatum bestehen, die 30 Tage beginnen danach. Die Registry erfährt mit BA18 nur, ob die ihr bekannte Zuweisung noch gilt; das Restrisiko der Abfrage (§4.4) erfasst damit auch Personen anderer Gemeinden | BESCHLOSSEN 24.12.2026 | Im Test |
-| BA19 | Austritt, der für ein Konto des Moduls nicht zählt (#492, Anlass EduKSX-Core #484) | A: das Modul kennzeichnet solche Konten / B: das Modul auch bei `removed` nach einer lokalen Zuweisung fragen / C: solche Konten vom Abgleich ausnehmen | **A.** Das Modul kann ein Paar aus Konto und Organisation kennzeichnen, für das nur `unknown` zählt, zum Beispiel Konten einer Partner-Organisation oder solange Ident die Organisation nicht führt (BA9). `removed` und `unassigned` haben dort keine Wirkung: kein Vermerk, kein Eintrag im Sicherheitsprotokoll, keine Zählung in der Notbremse (BA7). `unknown` wirkt unverändert nach BA6. Ohne Kennzeichnung gilt alles wie bisher, BA10 bleibt unverändert. B hielte den Zugang nach einem echten Austritt offen, C liesse Löschungen unbemerkt. Ein echter Austritt bleibt bei gekennzeichneten Konten im Abgleich ohne Folge; das Modul beendet solche Zugehörigkeiten selbst. Die Systemprüfung nennt darum die Anzahl gekennzeichneter Konten, ohne Kennungen. Datenschutzprüfung der Umsetzung am 31.12.2026 (P8): erfüllt | BESCHLOSSEN 30.12.2026 (Kachel); Anzeige der Anzahl: Vorschlag, mit dem Merge bestätigt | Im Test (EduKSX-Core #484, veröffentlicht mit 0.15.0) |
-| BA20 | Konto, das ein Modul absichtlich nicht sperrt (#493, Anlass EduKSX-Core #496) | A: nur das letzte Konto der Verwaltung / B: das Modul bestimmt die Konten / C: keine Ausnahme | **B.** Lehnt das Modul Schritt 1 für ein Konto ausdrücklich ab, etwa beim letzten Konto der Verwaltung, ist das kein Fehler: Der Lauf und der Pflichtlauf nach dem Zurückspielen (§4.2) gelten als erledigt. Welche Konten das sind, legt jedes Modul selbst fest und hält es in seiner Dokumentation fest. Jede Ablehnung steht im Sicherheitsprotokoll (pseudonyme Kennung, Status, ohne Freitext). Der tägliche Lauf und die Systemprüfung melden die Anzahl, bis das Konto geklärt ist. Solange das Modul ablehnt, folgt für dieses Konto auch kein Schritt 2. **Nachgeführt am 31.12.2026 nach `eduksx/core` 0.15.0 (#502):** Eine Ablehnung zählt nicht für die Notbremse (BA7), weil sie nichts bewirkt. Nach einer Ablehnung oder einem Fehler in Schritt 1 entfällt Schritt 2 für das ganze Konto, auch gegenüber anderen Organisationen. Der Core 0.15.0 erfüllt das bei einer Ablehnung, bei einem Fehler noch nicht (EduKSX-Core #623). Jeder andere Fehler hält den Pflichtlauf weiterhin offen. Restrisiko: Das Konto bleibt trotz Meldung von Ident offen. Ob es dafür eine Höchstdauer braucht, ist **ZU PRÜFEN** (#22). **Bei `unknown`** (Konto in Ident gelöscht) darf ein Modul nur das letzte Konto der Verwaltung ablehnen, und nur bis ein Ersatz eingesetzt ist, weil sonst eine verlangte Löschung unterbleibt (BESCHLOSSEN 31.12.2026, Kachel, #502). Der Core erzwingt das noch nicht. Datenschutzprüfung der Umsetzung am 31.12.2026 (P8): «unbedenklich mit Auflagen»; bis EduKSX-Core #623 erledigt ist, nutzt kein Modul die Ausnahme im Echtbetrieb | BESCHLOSSEN 30.12.2026 (Kachel); kein Schritt 2 während der Ablehnung: Vorschlag, mit dem Merge bestätigt; Nachtrag vom 31.12.2026: VORSCHLAG, mit dem Merge bestätigt | Im Test (EduKSX-Core #496, veröffentlicht mit 0.15.0) |
+| BA19 | Austritt, der für ein Konto des Moduls nicht zählt (#492, Anlass EduKSX-Core #484) | A: das Modul kennzeichnet solche Konten / B: das Modul auch bei `removed` nach einer lokalen Zuweisung fragen / C: solche Konten vom Abgleich ausnehmen | **A.** Das Modul kann ein Paar aus Konto und Organisation kennzeichnen, für das nur `unknown` zählt, zum Beispiel Konten einer Partner-Organisation oder solange Ident die Organisation nicht führt (BA9). `removed` und `unassigned` haben dort keine Wirkung: kein Vermerk, kein Eintrag im Sicherheitsprotokoll, keine Zählung in der Notbremse (BA7). `unknown` wirkt unverändert nach BA6. Ohne Kennzeichnung gilt alles wie bisher, BA10 bleibt unverändert. B hielte den Zugang nach einem echten Austritt offen, C liesse Löschungen unbemerkt. Ein echter Austritt bleibt bei gekennzeichneten Konten im Abgleich ohne Folge; das Modul beendet solche Zugehörigkeiten selbst. Die Systemprüfung nennt darum die Anzahl gekennzeichneter Konten, ohne Kennungen. Datenschutzprüfung der Umsetzung am 31.12.2026 (P8): erfüllt | BESCHLOSSEN 30.12.2026 (Kachel); Anzeige der Anzahl: Vorschlag, mit dem Merge bestätigt | 🟢 Erledigt (EduKSX-Core #484, 0.15.0) |
+| BA20 | Konto, das ein Modul absichtlich nicht sperrt (#493, Anlass EduKSX-Core #496) | A: nur das letzte Konto der Verwaltung / B: das Modul bestimmt die Konten / C: keine Ausnahme | **B.** Lehnt das Modul Schritt 1 für ein Konto ausdrücklich ab, etwa beim letzten Konto der Verwaltung, ist das kein Fehler: Der Lauf und der Pflichtlauf nach dem Zurückspielen (§4.2) gelten als erledigt. Welche Konten das sind, legt jedes Modul selbst fest und hält es in seiner Dokumentation fest. Jede Ablehnung steht im Sicherheitsprotokoll (pseudonyme Kennung, Status, ohne Freitext). Der tägliche Lauf und die Systemprüfung melden die Anzahl, bis das Konto geklärt ist. Solange das Modul ablehnt, folgt für dieses Konto auch kein Schritt 2. **Nachgeführt am 31.12.2026 nach `eduksx/core` 0.15.0 (#502):** Eine Ablehnung zählt nicht für die Notbremse (BA7), weil sie nichts bewirkt. Nach einer Ablehnung oder einem Fehler in Schritt 1 entfällt Schritt 2 für das ganze Konto, auch gegenüber anderen Organisationen. Der Core 0.15.0 erfüllt das bei einer Ablehnung, bei einem Fehler noch nicht (EduKSX-Core #623). Jeder andere Fehler hält den Pflichtlauf weiterhin offen. Restrisiko: Das Konto bleibt trotz Meldung von Ident offen. Ob es dafür eine Höchstdauer braucht, ist **ZU PRÜFEN** (#22). **Bei `unknown`** (Konto in Ident gelöscht) darf ein Modul nur das letzte Konto der Verwaltung ablehnen, und nur bis ein Ersatz eingesetzt ist, weil sonst eine verlangte Löschung unterbleibt (BESCHLOSSEN 31.12.2026, Kachel, #502). Der Core erzwingt das noch nicht. Datenschutzprüfung der Umsetzung am 31.12.2026 (P8): «unbedenklich mit Auflagen»; bis EduKSX-Core #623 erledigt ist, nutzt kein Modul die Ausnahme im Echtbetrieb | BESCHLOSSEN 30.12.2026 (Kachel); kein Schritt 2 während der Ablehnung: Vorschlag, mit dem Merge bestätigt; Nachtrag vom 31.12.2026: VORSCHLAG, mit dem Merge bestätigt | 🟢 Erledigt (EduKSX-Core #496, 0.15.0); Teilfrage ZU PRÜFEN |
 
 ## 4. Umsetzung
 
@@ -173,7 +173,7 @@ Regeln:
 ### 4.2 Lauf im Modul (`eduksx/core`)
 
 - Quelle sind die Verknüpfungen `identity_links` mit dem Aussteller von Ident und die Zugehörigkeiten dieser Konten.
-  Konten anderer Aussteller und lokale Konten bleiben unberührt. Status: Offen.
+  Konten anderer Aussteller und lokale Konten bleiben unberührt. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Module, die die Schule beim Konto nicht speichern (KONZEPT-ROLLEN GR6), fragen je Konto ohne Organisation (BA17).
   Quelle sind dann allein die Verknüpfungen; die Organisation aus einer Sitzung oder aus dem Protokoll der Schule
   (§8g) wird dafür nie herangezogen. `removed` und `unassigned` wirken wie in GR8, und nur für Konten, die aus Ident entstanden sind (GR5): Schritt 1
@@ -182,26 +182,26 @@ Regeln:
   `unknown` folgt BA6. Solange die Installation als «nur Anmeldung» geführt ist (KONZEPT-ANMELDUNG OA4 c), wirkt nur
   `unknown`, weil dort niemand eine Zuweisung hat. Wie die 30 Tage aus GR8 und die 24 Stunden aus BA6 für eine
   verlangte Löschung zusammengehen, bleibt **ZU PRÜFEN** (#22). Zwei Schritte, Notbremse und Stand-Kennung gelten unverändert. Der Vermerk steht am Konto und nennt keine
-  Organisation. Status: Offen.
+  Organisation. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Der Lauf arbeitet in Blöcken von höchstens 500 Paaren, sammelt alle Antworten, prüft Aussteller und Stand-Kennung
-  und wendet erst danach an. Status: Offen.
+  und wendet erst danach an. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Schritt 1 setzt einen eigenen Vermerk am Konto bzw. an der Zugehörigkeit, mit Status und Zeitpunkt des Laufs. Meldet
   ein späterer Lauf `active` mit unveränderter Stand-Kennung, hebt das Modul nur diesen Vermerk auf, nie eine andere
-  Sperre. Status: Offen.
+  Sperre. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Schritt 2 nutzt dieselben Wege wie die Ereignisse (Entzug nach K2, Löschung nach dem Löschkonzept des Moduls mit
   Löschregister, samt Zwischenspeichern, Exporten und der Regel für Sicherungen, D3), damit es nur einen Code für
-  Löschung und Entzug gibt. Status: Offen.
+  Löschung und Entzug gibt. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Sicherheitsprotokoll: dieselben Ereignisnamen wie beim Ereignis aus Ident, dazu die Herkunft «Bestandsabgleich»;
-  feste Feldliste, nie das Subjekt. Status: Offen.
+  feste Feldliste, nie das Subjekt. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Kennzahlen ohne Personendaten für `/metrics`: Zeitpunkt des letzten erfolgreichen Laufs, Anzahl je Status, «Lauf
-  angehalten seit», Anzahl offener Bestätigungen. Status: Offen.
+  angehalten seit», Anzahl offener Bestätigungen. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - **Pflichtlauf nach dem Zurückspielen** einer Datensicherung des Moduls: Zuerst gilt das Löschregister des Moduls
   (DB-Standard B3), dann der Lauf. Bis er einmal erfolgreich war, bleibt die Anmeldung über Ident gesperrt;
   Notfallkonten bleiben. Schritt 1 genügt für die Wiederaufnahme, auch wenn die Notbremse Schritt 2 hält. Konten, die das
-  Modul absichtlich nicht sperrt, halten den Pflichtlauf nicht offen (BA20). Status: Offen.
+  Modul absichtlich nicht sperrt, halten den Pflichtlauf nicht offen (BA20). Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Schalter je Modul: Der Lauf ist nur aktiv, wenn die Anmeldung über Ident eingeschaltet und das Dienst-Token
   hinterlegt ist. Ist die Anmeldung über Ident eingeschaltet, der Lauf aber nicht eingerichtet, meldet es die
-  Systemprüfung. Status: Offen.
+  Systemprüfung. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 
 ### 4.3 Fristen im Überblick
 
@@ -211,11 +211,11 @@ BA12 und BA16; die Sperre aus Schritt 1 wirkt auch dann.
 | Fall | Wirkt im ungestörten Ablauf nach höchstens | Status |
 | --- | --- | --- |
 | Sperre (Ereignis verpasst) | 1 Minute über den Sperrstand (E52), nicht Teil dieses Konzepts | Im Test |
-| Entzug (Ereignis verpasst) | rund 28 Stunden bis zum Ruhen der Zugehörigkeit, rund 52 Stunden bis zum Entzug; Löschung des Kontos ohne Zugehörigkeit 30 Tage danach | Offen |
-| Löschung (Ereignis verpasst) | rund 28 Stunden bis zur Sperre, rund 52 Stunden bis zur Löschung | Offen |
-| Instanz ohne eingehende Verbindungen | 1 Stunde bis zur Sperre, rund 25 Stunden bis zu Entzug oder Löschung | Offen |
-| Zurückgespielte Datensicherung des Moduls | Sperre mit dem Pflichtlauf vor der Wiederaufnahme, Löschung nach der Bestätigung 24 Stunden später | Offen |
-| Angehaltener Lauf | Entscheid innert 7 Tagen, danach Eskalation (BA16) | Offen |
+| Entzug (Ereignis verpasst) | rund 28 Stunden bis zum Ruhen der Zugehörigkeit, rund 52 Stunden bis zum Entzug; Löschung des Kontos ohne Zugehörigkeit 30 Tage danach | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| Löschung (Ereignis verpasst) | rund 28 Stunden bis zur Sperre, rund 52 Stunden bis zur Löschung | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| Instanz ohne eingehende Verbindungen | 1 Stunde bis zur Sperre, rund 25 Stunden bis zu Entzug oder Löschung | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| Zurückgespielte Datensicherung des Moduls | Sperre mit dem Pflichtlauf vor der Wiederaufnahme, Löschung nach der Bestätigung 24 Stunden später | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| Angehaltener Lauf | Entscheid innert 7 Tagen, danach Eskalation (BA16) | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 
 Die Stundenwerte ergeben sich aus dem Tagestakt und dem Fenster von vier Stunden für den Start (BA4).
 
@@ -225,12 +225,12 @@ Rechtsgrundlagen, Fristen und die Frage der Vorabkontrolle entscheidet die proje
 hier nicht geprüft (§4.5).
 
 - **Datenminimierung (D1):** Übertragen werden nur Kennungen, die beide Seiten schon führen. Subjekte sind pseudonym,
-  bleiben aber Personendaten. Status: Offen.
+  bleiben aber Personendaten. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - **Was Ident neu erfährt:** dass eine Instanz ein Konto zu einem Subjekt führt, die Person sich dort also mindestens
   einmal angemeldet hat. Ident erfährt das nur für die Dauer des Aufrufs und darf es weder speichern noch
   protokollieren noch auswerten (BA11). Status: Offen.
 - **Was das Modul neu erfährt:** über eigene Konten, ob sie noch bestehen, zur Organisation gehören und dem Modul
-  zugewiesen sind. BA9 verhindert Rückschlüsse auf fremde Organisationen. Status: Offen.
+  zugewiesen sind. BA9 verhindert Rückschlüsse auf fremde Organisationen. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - **Restrisiko Abfrage:** Ident kann nicht prüfen, ob eine Instanz ein angefragtes Paar wirklich führt (K1). Wer das
   Dienst-Token besitzt, kann für Subjekte, die er kennt oder errät, Bestand und Zugehörigkeit in den Organisationen
   der eigenen Instanz abfragen, auch für Personen, die sich dort nie angemeldet haben. Dagegen stehen: zufällige,
@@ -239,7 +239,7 @@ hier nicht geprüft (§4.5).
   18.12.2026). Status: 🟢 Erledigt.
 - **Falsche Löschung gegen verspätete Löschung:** zwei Schritte (BA6), Notbremse (BA7) und Stand-Kennung (BA15)
   schützen vor der falschen Löschung; die Sperre in Schritt 1, die Fristen aus BA12 und BA16 und die Kennzahl «Lauf
-  angehalten seit» verhindern, dass eine Löschung unbemerkt liegen bleibt. Status: Offen.
+  angehalten seit» verhindern, dass eine Löschung unbemerkt liegen bleibt. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - **Wechsel der Kennung einer Person** (D7) ist nicht geregelt: Erhält eine Person in Ident ein neues Subjekt, meldet
   der Abgleich das alte als `unknown`, und das Modul löscht das Konto. Vor der Umsetzung ist zu klären, ob Zitadel das
   Subjekt in allen vorgesehenen Abläufen stabil hält. Status: Offen.
@@ -248,14 +248,14 @@ hier nicht geprüft (§4.5).
   (EduKSX-Ident #84); darum ist es Voraussetzung. Status: Offen.
 - **Instanz ohne eingehende Verbindungen (F11):** Der Abgleich schliesst die Lücke aus Auflage D3 für Konten und
   Sitzungen (BA13). Das Dienst-Token liegt dort ausserhalb unseres Betriebs; darum Token je Instanz (BA5, BA9). Heute
-  gibt es beim Selbst-Hosting kein Ident (Plattform S1). Status: Offen.
+  gibt es beim Selbst-Hosting kein Ident (Plattform S1). Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - **Lokale Löschungen im Modul** kennt Ident nicht. Der Abgleich ersetzt das Löschregister des Moduls nicht
-  (DB-Standard B3). Status: Offen.
+  (DB-Standard B3). Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - **Betrieb:** Der vorgeschaltete Proxy, eine allfällige Filterstufe und die Fehlererfassung halten den Inhalt der
   Anfrage nicht fest (Vorgabe für MarKusSX-Operation, mit Test). Status: Offen.
 - **Tests:** nur erfundene Kennungen; Fälle je Status, beide Schritte, Notbremse mit Freigabe und Verwerfen, Wechsel
   der Stand-Kennung, ungültige Antwort, Ident nicht erreichbar, Pflichtlauf, Aufhebung nur der eigenen Sperre, kein
-  Subjekt in Protokollen, Fehlerantworten und Kennzahlen. Status: Offen.
+  Subjekt in Protokollen, Fehlerantworten und Kennzahlen. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 
 ### 4.5 Auflagen aus der Datenschutzprüfung (18.12.2026)
 
@@ -264,17 +264,17 @@ Rechtsauskunft und keine Freigabe der Umsetzung; die Umsetzungspläne in Ident u
 
 | Nr. | Auflage | Eingearbeitet in | Status |
 | --- | --- | --- | --- |
-| A1 | Notbremse greift bei kleinen und grossen Beständen nicht: `unknown` getrennt und strenger zählen, nur neue Abweichungen | BA7 | 🟢 Erledigt (Konzept); Umsetzung Offen |
-| A2 | Notbremse und Ausfall dürfen Löschungen nicht unbefristet blockieren: Sperre immer sofort, Frist, Eskalation, Kennzahl, Protokoll, Grenzen der Schwellen, Zuständigkeit | BA7, BA12, BA16, §4.3 | 🟢 Erledigt (Konzept); Umsetzung Offen |
+| A1 | Notbremse greift bei kleinen und grossen Beständen nicht: `unknown` getrennt und strenger zählen, nur neue Abweichungen | BA7 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| A2 | Notbremse und Ausfall dürfen Löschungen nicht unbefristet blockieren: Sperre immer sofort, Frist, Eskalation, Kennzahl, Protokoll, Grenzen der Schwellen, Zuständigkeit | BA7, BA12, BA16, §4.3 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 | A3 | 24 Stunden schützen nicht vor längeren Störungen in Ident: Stand-Kennung, Aussteller in der Antwort | BA15, §4.1 | 🟢 Erledigt (Konzept); Umsetzung Offen |
 | A4 | Zuordnung je Instanz statt je Modul | BA5, BA9 | 🟢 Erledigt (Konzept); Umsetzung Offen |
 | A5 | Abfrage bleibt ein Restrisiko: benennen und entscheiden lassen, Mengenbegrenzung, Warnung, Token als Geheimnis | §2, §4.1, §4.4 | 🟢 Erledigt (Konzept); Umsetzung Offen |
-| A6 | Konto ohne Zuweisung zum Modul darf nicht unbefristet liegen bleiben (D2, S3) | BA10 | 🟢 Erledigt (Konzept); Umsetzung Offen |
-| A7 | Entzug aus dem Abgleich nicht sofort unumkehrbar | BA6 (zwei Schritte auch für `removed`) | 🟢 Erledigt (Konzept); Umsetzung Offen |
+| A6 | Konto ohne Zuweisung zum Modul darf nicht unbefristet liegen bleiben (D2, S3) | BA10 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| A7 | Entzug aus dem Abgleich nicht sofort unumkehrbar | BA6 (zwei Schritte auch für `removed`) | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 | A8 | Abhängigkeit vom Löschregister in Ident (EduKSX-Ident #84) | BA15, §4.1 | 🟢 Erledigt (Konzept); Umsetzung Offen |
-| A9 | Inhalt der Anfrage ausserhalb der Anwendung (Proxy, Fehlererfassung, `422`) | BA11, §4.1, §4.4 | 🟢 Erledigt (Konzept); Umsetzung Offen |
-| A10 | Pflichtlauf nach dem Zurückspielen: Verhalten bei Ausfall und Notbremse | §4.2 | 🟢 Erledigt (Konzept); Umsetzung Offen |
-| A11 | F11: Sitzungsende auch bei `removed`, kürzerer Takt; D3 umfasst auch Sicherungen, Exporte, Zwischenspeicher | BA13, §2, §4.2 | 🟢 Erledigt (Konzept); Umsetzung Offen |
+| A9 | Inhalt der Anfrage ausserhalb der Anwendung (Proxy, Fehlererfassung, `422`) | BA11, §4.1, §4.4 | 🟢 Erledigt (Konzept); Umsetzung: Core 🟢 Erledigt (EduKSX-Core #310, 0.9.0); MarKusSX-Operation Im Test (#212, Probe #246) |
+| A10 | Pflichtlauf nach dem Zurückspielen: Verhalten bei Ausfall und Notbremse | §4.2 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| A11 | F11: Sitzungsende auch bei `removed`, kürzerer Takt; D3 umfasst auch Sicherungen, Exporte, Zwischenspeicher | BA13, §2, §4.2 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 | A12 | Widersprüche im Text (Zeitpunkt in der Antwort, «keine Rückmeldung») | BA3, §1, §4.1 | 🟢 Erledigt |
 | A13 | Subjekte bleiben Personendaten | §4.4 | 🟢 Erledigt |
 | A14 | Meldung nicht zugestellter Ereignisse bleibt nötig (K7, EduKSX-Ident #88) | §2 | 🟢 Erledigt |
@@ -294,11 +294,11 @@ Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel. Status: Offen
 | EduKSX-Ident #92 | Endpunkt `POST /api/v1/accounts/status` | Offen (`_1 bereit` seit 18.12.2026) |
 | EduKSX-Ident #84 | Löschregister nach Wiederherstellung anwenden (Voraussetzung, BA15) | Offen (`triage`) |
 | EduKSX-Ident #88 | Nicht zugestellte Ereignisse dem Betrieb melden (K7, bleibt nötig) | Offen |
-| EduKSX-Core #310 | Lauf im Modul: zwei Schritte, Notbremse, Pflichtlauf | Offen (`_1 bereit` seit 18.12.2026) |
-| MarKusSX-Operation #212 | Inhalt der Anfragen nirgends festhalten (A9) | Offen (`_1 bereit` seit 18.12.2026) |
+| EduKSX-Core #310 | Lauf im Modul: zwei Schritte, Notbremse, Pflichtlauf | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
+| MarKusSX-Operation #212 | Inhalt der Anfragen nirgends festhalten (A9) | Im Test (Probe MarKusSX-Operation #246) |
 | #436 | BA18: Zuweisung im Übertritt ohne Zugehörigkeit; Umsetzung mit EduKSX-Ident #37 und EduKSX-Registry #510 | Im Test |
-| #492 | BA19: Austritt, der für ein Konto nicht zählt; Umsetzung mit EduKSX-Core #484 (0.15.0) | Im Test |
-| #493 | BA20: Konto, das ein Modul absichtlich nicht sperrt; Umsetzung mit EduKSX-Core #496 (0.15.0), nachgeführt mit #502 | Im Test |
+| #492 | BA19: Austritt, der für ein Konto nicht zählt; Umsetzung mit EduKSX-Core #484 (0.15.0) | 🟢 Erledigt (EduKSX-Core #484, 0.15.0) |
+| #493 | BA20: Konto, das ein Modul absichtlich nicht sperrt; Umsetzung mit EduKSX-Core #496 (0.15.0), nachgeführt mit #502 | 🟢 Erledigt (EduKSX-Core #496, 0.15.0; #623, 0.17.0) |
 
 ## 6. Verlauf
 
@@ -316,3 +316,4 @@ Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel. Status: Offen
   und bestimmt, welche Konten es absichtlich nicht sperrt.
 - 31.12.2026: BA20 nach `eduksx/core` 0.15.0 nachgeführt: Ablehnung und Notbremse, kein Schritt 2 für das ganze Konto (#502).
 - 31.12.2026: BA20, Ablehnung bei `unknown` nur für das letzte Konto der Verwaltung (beschlossen per Kachel, #502).
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.

@@ -27,7 +27,7 @@ Module halten nur die Personenreferenz aus Core (C7, DB E3) und holen, was sie f
 | --- | --- | --- |
 | Richtung W1 | `connect` führt die Kontaktdaten; andere Module halten nur die Personenreferenz (Entscheid 28.11.2026) | Erledigt 🟢 |
 | `registry` eigenständig | `registry` läuft ohne `connect` und führt Lernende, Bezugspersonen, Klassen und Lehrpersonen vorerst selbst (Entscheid 17.12.2026, #183) | Erledigt 🟢 |
-| Kontaktmodell | §3 bis §6 dieses Konzepts | Im Test |
+| Kontaktmodell | §3 bis §6 dieses Konzepts | 🟢 Erledigt (#126, #43, Architektur 0.9.0) |
 | Übernahme | wann und wie `connect` die Stammdaten aus `registry` übernimmt | §5c, BESCHLOSSEN 28.12.2026 (Kachel, #43) |
 
 W1 und der Entscheid vom 17.12.2026 widersprechen sich nicht: Das Kontaktmodell gilt als **Zielbild**. Bis `connect`
@@ -171,24 +171,24 @@ Regeln:
 | DB-Standard E4 / DB-E17 | nachgeführt: `connect` führt die Stammdaten der Organisation; Ausnahme `registry` und Stand vom 17.12.2026 vermerkt | Erledigt 🟢 |
 | MODULE-UEBERSICHT | Abschnitt `connect` verweist auf dieses Konzept; kein Widerspruch | Erledigt 🟢 |
 | KONZEPT-ROLLEN §2 (Personengruppen ohne Rechte) | kein Widerspruch (W6 übernommen) | Erledigt 🟢 |
-| KONZEPT-CORE | kein Widerspruch: C7 (Personenreferenz) passt zu K4; der Core führt keine Stammdaten | Im Test |
-| KONZEPT-IDENT | kein Widerspruch: Ident führt Konten und Zugehörigkeiten, keine Stammdaten (I14); der Abgleich mit der Personalgruppe (§3c) legt Konten an, keine Personen in `connect` | Im Test |
-| KONZEPT-PROTOKOLLIERUNG | kein Widerspruch: Abgleiche protokollieren Kennungen und Anzahl; die Einsicht in Felder mit «erhöhtem Schutz» folgt GW1 bis GW6 (KONZEPT-ROLLEN §5) | Im Test |
+| KONZEPT-CORE | kein Widerspruch: C7 (Personenreferenz) passt zu K4; der Core führt keine Stammdaten | 🟢 Erledigt (#43, Architektur 0.9.0) |
+| KONZEPT-IDENT | kein Widerspruch: Ident führt Konten und Zugehörigkeiten, keine Stammdaten (I14); der Abgleich mit der Personalgruppe (§3c) legt Konten an, keine Personen in `connect` | 🟢 Erledigt (#43, Architektur 0.9.0) |
+| KONZEPT-PROTOKOLLIERUNG | kein Widerspruch: Abgleiche protokollieren Kennungen und Anzahl; die Einsicht in Felder mit «erhöhtem Schutz» folgt GW1 bis GW6 (KONZEPT-ROLLEN §5) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 
 ## 7. Offene Punkte
 
 | Punkt | Wo geklärt | Status |
 | --- | --- | --- |
 | K3 Abruf oder Auszug | entschieden am 18.12.2026: Auszug nach Bedarf, Abruf für den Rest (#126) | Erledigt 🟢 |
-| UUID-Hoheit, ID-Zuordnung, Abgleich mit Fremdsystemen, Abgrenzung zu `licence` | K4 bis K6 (§5a bis §5c) | Im Test |
-| Übernahme der Stammdaten aus `registry` | K7 (§5c) | Im Test |
-| Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; BESCHLOSSEN 28.12.2026 (Kachel, #43) | Im Test |
+| UUID-Hoheit, ID-Zuordnung, Abgleich mit Fremdsystemen, Abgrenzung zu `licence` | K4 bis K6 (§5a bis §5c) | 🟢 Erledigt (#43, Architektur 0.9.0) |
+| Übernahme der Stammdaten aus `registry` | K7 (§5c) | 🟢 Erledigt (#43, Architektur 0.9.0) |
+| Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), Fachperson (#22) | Im Test |
-| Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; BESCHLOSSEN 28.12.2026 (Kachel, #43) | Im Test |
+| Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | Offen |
 | Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | mit dem Bau von `connect`; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege (SV2) | Offen |
 | Wo die Zulassung der Personengruppen gepflegt wird (KONZEPT-ROLLEN §2) | mit dem Bau von `connect` | Offen |
-| Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nachgeführt am 28.12.2026: Zuordnung nach K5, Tabelle für Notizen entfernt | Im Test |
+| Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nachgeführt am 28.12.2026: Zuordnung nach K5, Tabelle für Notizen entfernt | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | mit dem Bau von `connect` (Schnitt verbindlich seit 18.12.2026, #247) | Offen |
 
 ## 8. Entscheide
@@ -205,6 +205,7 @@ Regeln:
 
 ## 9. Verlauf
 
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
 - 28.12.2026: K4 bis K7 beschlossen (UUID, ID-Zuordnung, `licence` und IDA, Übernahme) und zu Geburtsdatum, Notizen und Heimatort (#43).
 - 18.12.2026: Angelegt mit dem Kontaktmodell aus dem Entwurf vom 28.11.2026 (#126); übrige Teile offen (#43).
 - 18.12.2026: K3 entschieden – Auszug nach Bedarf, Abruf für den Rest.

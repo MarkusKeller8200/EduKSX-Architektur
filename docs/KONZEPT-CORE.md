@@ -92,7 +92,7 @@ Core 0.1.0 ist veröffentlicht (Repo EduKSX-Core). Weiter ohne auf Ident zu wart
 | später | RLS-Baustein (beschlossen am 28.12.2026, #34, Muster in `poc/rls/`), DPoP-Prüfung (sobald Ident DPoP anbietet, #35) | zentrale Module | DB-E5, API C1 |
 | nach Freigabe der Issues | Baustein «Datensicherung» nach [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md): Liste, verschlüsselter Dump, Wiederherstellen per Befehl, Download mit zweitem Faktor; je Modul einstellbar (Quelle: Glossary; Auftrag 18.12.2026) | Glossary, Registry | DB B3, C2 |
 | nächste Minor | Baustein «Anmeldung» nach [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDUNG.md): lokale Konten, TOTP, Passkeys, Notfallkonten, Modusschalter, OIDC für Ident/Entra/Google (Quelle: Glossary) | alle Module | Plattform S1 (geändert 22.11.2026) |
-| nach Freigabe von EduKSX-Core #576 | Baustein «KI-Aufrufe» nach 4.3a: sicherer Abruf, Filter für Personenangaben, Modellaufruf, Umgang mit fremdem Text (Quelle: Glossary, Codex, EduKSX-AI) | Glossary, danach Codex; EduKSX-AI nur den Abruf | API G3, KW11 |
+| **0.20** | Baustein «KI-Aufrufe» nach 4.3a: sicherer Abruf (eigener Bereich `Fetch`), Filter für Personenangaben, Modellaufruf, Umgang mit fremdem Text (Quelle: Glossary, Codex, EduKSX-AI) | Glossary, danach Codex; EduKSX-AI nur den Abruf | API G3, KW11 |
 
 ### 4.2 Herauslöse-Plan
 
@@ -118,7 +118,7 @@ Erst wenn beide Module Core 0.1 nutzen, gilt ein Baustein als bewährt; Ausnahme
   als **optionale** Abhängigkeit: nur Module, die Passkeys einschalten, installieren sie. Sie zieht rund 30 Pakete nach;
   darum bleibt sie hinter einer eigenen Schnittstelle des Core, ohne Attestation und ohne Netzwerkzugriff. Verworfen:
   `lbuchs/webauthn` (seit Juli 2024 kein Release), `laravel/passkeys` und `spatie/laravel-passkeys` (binden an ein
-  eigenes Kontomodell), `laragear/webauthn` (archiviert). Vor dem Bau zu belegen: Lauf unter PHP 8.5. Status: Offen.
+  eigenes Kontomodell), `laragear/webauthn` (archiviert). Vor dem Bau zu belegen: Lauf unter PHP 8.5. Status: 🟢 Erledigt (EduKSX-Core #351, 0.9.0).
 - Sicherheitslücken in Core betreffen alle Module: eigenes `SECURITY.md`, Patch-Releases ohne Wartezeit.
 
 ### 4.3a Baustein «KI-Aufrufe» (BESCHLOSSEN 29.12.2026, C12, #490)
@@ -133,8 +133,11 @@ Core übernimmt die gemeinsame Technik, herausgelöst aus dem bestehenden Code:
 | Modellaufruf | Claude und OpenAI-kompatible Anbieter, festes Antwortformat, einheitliche Fehler, Grenze je Aufruf | Codex `Anbieter`, Glossary `AiResearcher` | KW11 b, c, f |
 | Fremder Text | Abgrenzung im Prompt, Prüfung wörtlicher Zitate gegen die Quelle | Glossary `AiResearcher`, `AiAnswer` | KW11 a, c, d |
 
+- **Stand im Core (01.01.2027, #519):** gebaut in 0.20.0, Status Im Test. Der sichere Abruf ist ein eigener Bereich `Fetch`
+  (`Fetch\SafeFetch`, EduKSX-Core #652), den auch Module ohne KI nutzen, z. B. Ident. Filter, Modellaufruf und fremder Text
+  liegen im Bereich `Ai` (EduKSX-Core #576).
 - **Zusatz:** Ohne Einrichtung im Modul geschieht nichts; keine Routen, Tabellen oder Zeitpläne.
-- **Abhängigkeit:** `anthropic-ai/sdk` ist optional wie das Paket für Passkeys. Lizenz und Pflege: ZU PRÜFEN vor dem Bau.
+- **Abhängigkeit:** `anthropic-ai/sdk` ist optional wie das Paket für Passkeys. Lizenz und Pflege geprüft am 01.01.2027: Apache-2.0, regelmässige Releases (EduKSX-Core #576).
 - **Schlüssel und Protokoll:** Core speichert keine Schlüssel, das Modul übergibt sie je Aufruf. Prompts, Antworten und
   Schlüssel stehen nie im Protokoll (KW11 h).
 - **Treffer im Filter** (VORSCHLAG 31.12.2026, mit dem Merge bestätigt): Der Aufruf unterbleibt; das Modul kann das nicht
@@ -158,12 +161,14 @@ Core übernimmt die gemeinsame Technik, herausgelöst aus dem bestehenden Code:
 | EduKSX-Core #2–#6, #11 | Grundgerüst und Bausteine 0.1 nach 4.1/4.2 | veröffentlicht als 0.1.0 und 0.1.1 |
 | EduKSX-Core #13–#16 | Fahrplan 0.2 (4.1a) | umgesetzt in EduKSX-Core PR #18, veröffentlicht als 0.2.0 |
 | #490 | Entscheid C12, Baustein «KI-Aufrufe» | beschlossen 29.12.2026 |
-| EduKSX-Core #576 | Baustein «KI-Aufrufe» umsetzen | `triage` |
+| EduKSX-Core #576 | Baustein «KI-Aufrufe» umsetzen | Im Test (EduKSX-Core #576 und #652, 0.20.0) |
 | Glossary #957, Codex #117, EduKSX-AI #50 | Baustein übernehmen | `triage` |
 | Glossary #193 | Bausteine abgrenzen – wird zur Umstellung auf Core 0.1 | `triage` |
 
 ## 6. Verlauf
 
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
+- 01.01.2027: Stand von 4.1 und 4.3a an Core 0.20.0 angeglichen: sicherer Abruf als eigener Bereich `Fetch`, Lizenz und Pflege von `anthropic-ai/sdk` geprüft; Regeln unverändert (#519).
 - 01.01.2027: Feste Core-Version im Einbindungs-Befehl entfernt (#515).
 - 29.12.2026: C12 und 4.3a, Baustein «KI-Aufrufe» als Zusatz (#490, beschlossen im Chat).
 - 18.12.2026: Baustein «Datensicherung» im Fahrplan (4.1a), Nichtziel «keine eigene Oberfläche» präzisiert (#246,
