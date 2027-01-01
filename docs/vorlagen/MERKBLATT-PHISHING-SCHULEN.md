@@ -16,7 +16,9 @@ künstlicher Intelligenz nachmachen. Eine vertraute Stimme am Telefon ist darum 
 2. **Selber zurückrufen.** Bei einer ungewöhnlichen Bitte legen Sie auf und rufen die Person auf der Nummer an, die Sie schon
    kennen. Verwenden Sie nie die Nummer aus der Nachricht.
 3. **Adresse selber öffnen.** Melden Sie sich über Ihr Lesezeichen an, nicht über einen Link in einer Mail. Geben Sie
-   Passwörter nur auf Seiten ein, die Sie selber geöffnet haben.
+   Passwörter nur auf Seiten ein, die Sie selber geöffnet haben. Ausnahme zu Regel 1: Ein Modul kann nach Ihrer Anmeldung nach dem
+   Passwort eines anderen Systems fragen, z. B. CMI. Das geschieht nur auf einer festen Seite im Modul, die das System nennt, und nie
+   über einen Link in einer Mail.
 4. **Zeitdruck ist ein Warnzeichen.** «Sofort», «vertraulich» und «die Schulleitung will das» sind typische Sätze. Nehmen Sie
    sich die Zeit für einen Rückruf. Niemand hat dadurch einen Nachteil.
 

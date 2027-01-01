@@ -17,21 +17,43 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 > keine Personendaten bearbeitet. Die Pflicht entsteht je Modul beim öffentlichen Organ, das es einsetzt. Begründung unter
 > [Entscheide](#entscheide); bestätigt durch Projektverantwortliche:r am 18.12.2026.
 
+## Geltung der Abschnitte 1 bis 6
+
+Dieses Repository bearbeitet selbst **keine Personendaten** (siehe oben, #169). Die Abschnitte 1 bis 6 beschreiben die
+**Plattform**, für die es die Regeln setzt. Massgebend ist die genannte Fundstelle. «BESCHLOSSEN» heisst: Die Regel ist
+beschlossen; ob ein Modul sie umsetzt, steht in [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md). Verantwortlich je
+Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B7).
+
 ## 1. Datenfluss
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Rechtsgrundlage je Schule, Vertrag mit Edulog, Fremdsysteme und Mailweg ZU PRÜFEN (#22).
 
-- Welche Personendaten werden erhoben, von wem, zu welchem Zweck?
-- Wo werden sie gespeichert (Server, Region, Anbieter) und wohin fliessen sie (Schnittstellen, Exporte, E-Mail)?
-- Skizze oder Tabelle: Quelle → Verarbeitung → Ablage → Empfänger.
+| Quelle | Verarbeitung | Ablage | Empfänger | Fundstelle | Status |
+| --- | --- | --- | --- | --- | --- |
+| Person selbst, Schulverwaltung, Anmeldeanbieter | Anmeldung und Konten | lokal je Modul; optional Ident mit Identität, Mitgliedschaften und Rollen, nie Fachinhalte | Module (pseudonyme Kennung, Organisation, Rollen; beim Anlegen eines Kontos zusätzlich Name und, wo nötig, bestätigte E-Mail-Adresse, FA8, GR6) | AN1; [KONZEPT-IDENT.md](KONZEPT-IDENT.md) | BESCHLOSSEN |
+| Edulog | Anmeldung und Rollenvorschlag | Ident | Organisations-Admin bestätigt | I6, I7 | BESCHLOSSEN; Vertrag ZU PRÜFEN |
+| Schule | Fachdaten je Zweck, Rechtsgrundlage je Tabelle | eigene Datenbank bzw. eigenes Schema je Modul | Berechtigte der Organisation | DB B5, B9 | BESCHLOSSEN |
+| Module | Austausch zwischen Modulen nur über APIs; Ereignisse nur mit Kennungen | beim führenden Modul | Module mit Scope | DB B5, API C9, Plattform S4 | BESCHLOSSEN |
+| Fremdsysteme der Schule | Abgleich über Connectors und `connect` | Modul bzw. Fremdsystem | Schule | CONNECT §5b, Plattform §4.2 | BESCHLOSSEN; Rechtsgrundlage und Verträge ZU PRÜFEN |
+| Module und Ident | Mailversand | Warteschlange verschlüsselt | Empfängerin oder Empfänger | EL12, RG7 | BESCHLOSSEN; Versand aus Ident ZU PRÜFEN |
+| Betrieb | prod und test in der Schweiz; dev nur mit erfundenen oder anonymisierten Daten; keine Moduldaten bei Cloudflare und GitHub | siehe Abschnitte 4 und 5 | Betrieb im Auftrag | DZ3, DB B12 | BESCHLOSSEN; ZU PRÜFEN (#22) |
 
 ## 2. Aufbewahrung und Löschung
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Fristen und Archivzuständigkeit ZU PRÜFEN (#22).
 
-- Aufbewahrungsfrist je Datenart (gesetzliche Grundlage bzw. Archivpflicht).
-- Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
-- Umgang mit Daten ausgetretener Personen und mit Testdaten.
+| Datenart | Frist | Löschung und Nachweis | Fundstelle | Status |
+| --- | --- | --- | --- | --- |
+| Fachdaten | je Tabelle im Modul festgelegt; Papierkorb ab Werk 30 Tage, auf Verlangen sofort | Löschregister ausserhalb der Datenbank | DB B3, B9 | BESCHLOSSEN; Fristen ZU PRÜFEN |
+| Unterlagen mit Archivpflicht | nach Fristablauf zuerst Archivangebot | erst nach Antwort der Schule löschen | DZ4 | BESCHLOSSEN; Fristen ZU PRÜFEN |
+| Fachliche Historie | solange das Objekt besteht | mit der endgültigen Löschung | DB B9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Sicherheitsprotokoll | 1 Jahr, Rechteverwaltung und besonders schützenswerte Daten bis 5 Jahre; Halt verlängert | leere Hülle, Eintrag je Löschlauf | DB A7a, B9 | BESCHLOSSEN; Werte ZU PRÜFEN |
+| Anzeige geschützter Werte | 12 Monate bzw. 5 Jahre | wie Sicherheitsprotokoll | [PROTOKOLLIERUNG §3a](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; Werte ZU PRÜFEN |
+| Anwendungs-, Job- und Zugriffsprotokoll | höchstens 30 bzw. 90 Tage | Protokollspeicher des Betriebs | [PROTOKOLLIERUNG §3](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Datenexporte der Auskunft | Download höchstens 7 Tage | selbsttätig | API C9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Ausgetretene und gelöschte Konten | Sperre oder Löschung nach Ereignis aus Ident bzw. Bestandsabgleich | Bestätigung im Sicherheitsprotokoll | API C9, [BESTANDSABGLEICH](KONZEPT-BESTANDSABGLEICH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Testdaten | nur erfunden oder anonymisiert | Dump ohne Anonymisierung wird auf dev und test abgewiesen | DB B12 | BESCHLOSSEN |
+
 - Bestandsabgleich (#245, [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)): Höchstfrist für angehaltene
   Läufe (7 Tage), Zuständigkeit für Freigabe und Verwerfen (Betrieb nach Rücksprache, BA16) und das Restrisiko der
   Abfrage mit dem Dienst-Token (getragen) sind am 18.12.2026 entschieden. Nachtrag der Folgenabschätzung je Modul und
@@ -39,11 +61,19 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 3. Zugriffskonzept
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: die Einzelpunkte unter der Tabelle, Rechtsfragen ZU PRÜFEN (#22).
 
-- Rollen und Rechte: wer sieht und ändert welche Daten?
-- Anmeldung, Mehrfaktor, Protokollierung der Zugriffe.
-- Administratorzugänge und Notfallzugriff.
+| Bereich | Regel | Fundstelle | Status |
+| --- | --- | --- | --- |
+| Rollen und Rechte | Rechte je Ressource und Aktion; Standardrollen je Modul; Geltungsbereiche und Feldgruppen | [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) RO1 bis RO3 | BESCHLOSSEN |
+| Mandantentrennung | Trennung je Organisation; in PostgreSQL zusätzlich Row-Level Security | DB B1, DB-E5 | BESCHLOSSEN |
+| Felder mit erhöhtem Schutz | eigenes Recht, zweiter Faktor; in Export, Suche und Schnittstellen standardmässig nicht | DB B2a, B2b | BESCHLOSSEN |
+| Anmeldung | lokal als Vorgabe, Ident optional; Passkey-Pflicht für Erwachsene | AN1, AN13 | BESCHLOSSEN |
+| Administration | Zugang als Recht im Manifest; Rang regelt Sperren und Zurücksetzen | RO17, AN20 | BESCHLOSSEN |
+| Notfall und Ausfall | zwei Notfallkonten; bei Ausfall von Ident kein zweiter Anmeldeweg | AN8, AN23 | BESCHLOSSEN |
+| Dienste | Scopes statt Rollen | RO26, API C2 | BESCHLOSSEN |
+| Protokollierung der Zugriffe | Änderungen immer; Lesen bei besonders schützenswerten Feldern | DB A7, B11 | BESCHLOSSEN |
+
 - Sperrvermerke: Die Tatsache einer Einschränkung ist für Mitarbeitende mit Recht auf die Person erkennbar, Art und
   Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
 - Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
@@ -131,7 +161,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Status: OFFEN.
 - Vergabe im Modul ohne Schule beim Konto (KONZEPT-ROLLEN VM8, VM19, VM22 e, #481): seit dem 31.12.2026
   ausgeschlossen, damit kein Modul die Schule je Konto ableiten kann. Zu klären: Verhältnis zur Übergabe lokaler Rollen
-  (UE5, #496): Seit dem 31.12.2026 entschieden, dass dabei keine Modulzuweisung entsteht; offen ist die Übergabe ohne Angabe der Schule (Auflage 71). Status: OFFEN.
+  (UE5, #496): Seit dem 31.12.2026 entschieden, dass dabei keine Modulzuweisung entsteht; die Übergabe ist in diesen Modulen ganz
+  ausgeschlossen (UE5, #506). Offen ist nur die Umsetzung in Ident (EduKSX-Ident #246). Status: BESCHLOSSEN 31.12.2026.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
@@ -256,12 +287,15 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 4. Drittanbieter und KI-Dienste
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Verträge und Angaben je Anbieter ZU PRÜFEN (#22).
 
-- Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
-- KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
-  (Auftragsbearbeitung, Datenstandort, keine Nutzung zum Training)?
-- Verträge und Auftragsbearbeitungen sind festgehalten (Ablageort).
+| Dienst | Personendaten | Bedingung | Fundstelle | Status |
+| --- | --- | --- | --- | --- |
+| Hosting, DNS, Code-Plattform | nur beim Hosting von prod und test | Anbietertabelle; neue Anbieter nur mit Eintrag und Risikoanalyse | [DATENSCHUTZ-ZH §4](KONZEPT-DATENSCHUTZ-ZH.md) (DZ3) | BESCHLOSSEN |
+| Bearbeiten im Auftrag | ja | schriftlicher Vertrag mit AGB des Kantons und Vorlage; Ablage beim Vertrag je Schule | DZ2, [Vorlage](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| KI-Werkzeuge der Entwicklung | keine echten Daten und keine Geheimnisse | Vertrag, Standort, Trainingsausschluss, Löschung festhalten | KW16, KW17 | BESCHLOSSEN; Angaben je Anbieter Offen |
+| KI-Aufrufe der Module | Treffer im Filter verhindert den Aufruf; kein Nachweis der Vollständigkeit | Anbieter nur mit Angaben nach KW17, Entscheid je Modul | CORE 4.3a, KW11 | Technik BESCHLOSSEN; Anbieter und Vertrag je Modul Offen (KW17) |
+| Anmeldung über Entra ID und Google | Kennung, Mandant, Name, E-Mail, Sprache | eigene Datenschutzprüfung vor Etappe 3 | ZK5, ZK11 | Offen |
 
 - KI-Werkzeuge in der Entwicklung (KONZEPT-KI-WERKZEUGE KW17, #286): Anbieter, Vertrag, Datenstandort, Ausschluss des
   Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
@@ -271,10 +305,17 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 5. Backups und Wiederherstellung
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Meldepflicht und Vorabkontrolle ZU PRÜFEN (#22). Nachweis der Wiederherstellungstests beim Betrieb.
 
-- Was wird wie oft gesichert, wo liegen die Sicherungen, wie lange werden sie aufbewahrt?
-- Sind Sicherungen verschlüsselt? Wann wurde die Wiederherstellung zuletzt getestet?
+| Punkt | Regel | Fundstelle | Status |
+| --- | --- | --- | --- |
+| Laufende Sicherung | Wiederherstellung auf einen wählbaren Zeitpunkt; Ziele für RPO und RTO je Dienstart | DB C2 | BESCHLOSSEN |
+| Einzelsnapshot | vor Update, Migration und grossem Import; auf dem Server höchstens 30 Tage | DB C2, SI14 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Verschlüsselung | immer; Schlüssel getrennt vom System und von der Sicherung | DB C2, SI3, SI4 | BESCHLOSSEN |
+| Prüfung | Wiederherstellung monatlich auf einer Kopie, mit Prüfprotokoll | DB C2 | BESCHLOSSEN |
+| Zurückspielen | Löschregister und Fristen vor der ersten Anfrage; Sicherheitsprotokoll, Halte und Sperrstand gehen nie zurück | DB B3, C2, SI15 | BESCHLOSSEN |
+| Heruntergeladene Kopien | Download ab Werk aus; Frist höchstens 30 Tage mit Vernichtungsnachweis | SI10, SI20 | BESCHLOSSEN |
+
 - Baustein «Datensicherung» im Core (#246, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)): Zweck des
   Downloads, Schlüsselhalter, Fristen und Regel für heruntergeladene Kopien sind am 18.12.2026 entschieden (SI4, SI10,
   SI14, SI20).
@@ -283,10 +324,16 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 6. Rechte der betroffenen Personen
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Auskunft bei Sperrvermerken, Fristen und Texte der Information ZU PRÜFEN (#22).
 
-- Auskunft, Berichtigung, Löschung: Ablauf und zuständige Stelle.
-- Information der betroffenen Personen (Datenschutzerklärung bzw. Hinweis in der Anwendung).
+| Recht | Ablauf | Zuständig | Fundstelle | Status |
+| --- | --- | --- | --- | --- |
+| Auskunft und Herausgabe | «alle Daten einer Person», selbst oder auf Anfrage über die Administration; jeder Aufruf protokolliert | öffentliches Organ; das Modul liefert den Export | DB B8, API C9 | BESCHLOSSEN |
+| Sperren zum Schutz Dritter | nicht in der automatischen Auskunft, Einzelfall durch die Verwaltung | Verwaltung der Schule | DB B2b Ziffer 3 (AS1 bis AS6) | BESCHLOSSEN; ZU PRÜFEN |
+| Berichtigung | Änderung mit Historie | berechtigte Rolle im Modul | DB B8 | BESCHLOSSEN |
+| Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; Fristen ZU PRÜFEN |
+| Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8) | BESCHLOSSEN; ZU PRÜFEN |
+| Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | VORSCHLAG 01.01.2027 (#522) |
 
 ## Entscheide
 

@@ -147,7 +147,8 @@ Person liest (EduKSX-Connectors #383).
   weicht nie auf das technische Konto aus. Status: Offen.
 - **CP5 Protokoll:** Festgehalten werden Zeitpunkt, Modul, Fremdsystem, Art des Abrufs und die pseudonyme Kennung der
   Person, nie Passwort, Sitzungsschlüssel oder gelesene Inhalte. Zweck sind nur Sicherheit und Nachweis, keine
-  Leistungskontrolle; Frist und Einsicht nach [KONZEPT-PROTOKOLLIERUNG](KONZEPT-PROTOKOLLIERUNG.md). Status: Offen.
+  Leistungskontrolle. Die Einträge gelten als Protokollart «Zugriff» ([KONZEPT-PROTOKOLLIERUNG](KONZEPT-PROTOKOLLIERUNG.md) §3):
+  90 Tage, Einsicht nur Betrieb und Sicherheit (VORSCHLAG 01.01.2027, #522; Frist ZU PRÜFEN, #22). Status: Offen.
 - **CP6 Pflichten des Moduls beim Speichern:** Sobald ein Modul gelesene Daten speichert, gelten die Rechte des Fremdsystems
   dafür nicht mehr. Das Modul braucht darum eigene Rechte je Feldgruppe (KONZEPT-ROLLEN §5), Zweck und Löschfrist je
   Tabelle (DB B9) und übernimmt nur die nötigen Felder. Besonders schützenswerte Angaben sind ab Werk nicht dabei; sie

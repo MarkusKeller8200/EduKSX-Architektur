@@ -23,8 +23,8 @@ Entscheid per Kachel am 01.01.2027: «Ja, aufteilen und starten». Die Prüfunge
 | #518, #519 | In KONZEPT-PROTOKOLLIERUNG (PR6), IDENT UT9, ROLLEN RO21 und CORE 4.3a eingetragen | EduKSX-Core #649 erscheint mit 0.21.0 | Im Test |
 | #520 | – | Wartet auf EduKSX-Core 0.22.0 | Offen |
 | #513 | In Core 0.19.0 umgesetzt (EduKSX-Core #645) | Abhaken und schliessen per Kachel | Im Test |
-| #522 Konzeptlücken | – | Etappe 2 | Offen |
-| #523 Entscheide | – | Etappe 3, 20 Punkte | Offen |
+| #522 Konzeptlücken | 72 Auflagen nachgeprüft (P14), DATENSCHUTZ §1 bis §6 und STAND-DER-UMSETZUNG geschrieben, KI-Angriffswege mit Status, Passkey-Leitfaden, Regeln für die Adminseiten 2 bis 4 (P15) | Testliste im Issue | Im Test |
+| #523 Entscheide | 17 Vorschläge im [Plan](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK) | Kachel; Rechtsfragen bei der Fachperson (#22) | In Arbeit |
 | #524 Übergabe an andere Repositorys | – | Etappe 4, zuerst Abgleich mit EduKSX-Ident | Offen |
 | #22, #36, #285, #353, #461 | Nach 0.13.0 verschoben | Dritte und Erprobung | Offen |
 | #234 | In der Sammlung «Anpassungen aus der Umsetzung» | Revidiertes IDG | Offen |
