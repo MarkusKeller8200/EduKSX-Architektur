@@ -143,7 +143,7 @@ die Umsetzung.
 | 103 | P11 | blockierend | Datenklasse des Portals benannt | MODULE-UEBERSICHT §3 | Im Test |
 | 104 | P11 | vor dem Echtbetrieb | Portal: echte Daten erst nach Rechtsgrundlage und Folgenabschätzung | MODULE-UEBERSICHT §3 | Offen |
 | 105 | P11 | vor dem Echtbetrieb | Portal: Frist je Datenart, Löschen nach der Übernahme | MODULE-UEBERSICHT §3; #22 | Offen |
-| 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5; EduKSX-Core #633, EduKSX-Ident | Im Test |
+| 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5; EduKSX-Core #633, EduKSX-Ident #246 | Im Test |
 | 107 | P11 | Hinweis | Erneute Bestätigung mit frischem Faktor | DESIGN DS43 | Im Test |
 | 108 | P11 | vor dem Echtbetrieb | Bedingungen für das Lesen in die Zwischenablage | entfällt nach dem Entscheid zu #278, ersetzt durch 110 bis 117 | 🟢 Erledigt |
 | 109 | P11 | Hinweis | Auflagen und Zugriffskonzept nachführen | DATENSCHUTZ §3 | Im Test |
