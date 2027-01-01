@@ -1,7 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 01.01.2027 (Nachtrag 92): Release 0.11.0 «Übertritt und Nachführungen». #284, #478, #484 und #486 sind entschieden und warten in 0.12.0
-> auf andere Repositorys; weiter mit 0.12.0 «Prüfungen vor echten Daten».
+> Stand 01.01.2027 (Nachtrag 92): Release 0.11.0 «Übertritt und Nachführungen». #284, #478, #484 und #486 sind geschlossen, der Rest läuft in
+> anderen Repositorys (Übergabe, Nachtrag 78); weiter mit 0.12.0 «Prüfungen vor echten Daten».
 >
 > Stand 31.12.2026 (Nachtrag 91): Etappe 1 von 0.11.0 ist gemergt (PR 510). Etappe 2 und 3 sind beschlossen und auf Datenschutz geprüft (P11,
 > Auflagen 97 bis 117).
