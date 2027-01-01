@@ -678,7 +678,7 @@ automatisch auffallen:
    **Bestätigt am 20.12.2026 (#285)** für Registry, Ident und Core: ein externer Test vor dem ersten Einsatz mit
    echten Daten. Anlass: automatisierte Angriffe mit KI-Agenten und die Empfehlung des Bundesamts für Cybersicherheit
    (BACS) vom November und Dezember 2026, regelmässig Angriffstests durchzuführen. Umfang: [PRUEFAUFTRAG-SICHERHEITSTEST](PRUEFAUFTRAG-SICHERHEITSTEST.md)
-   (VORSCHLAG 01.01.2027); Zeitpunkt und Kostenrahmen: Status **Offen**, bis ein Angebot vorliegt. **Glossary (VORSCHLAG 01.01.2027):** Das
+   (beschlossen 01.01.2027); Zeitpunkt und Kostenrahmen: Status **Offen**, bis ein Angebot vorliegt. **Glossary (BESCHLOSSEN 01.01.2027, EduKSX-Glossary #965):** Das
    Glossary sieht bisher nur den Selbsttest vor (`docs/SECURITY-REVIEW.md` dort, Entscheid vom 01.12.2026). Es wird im selben Auftrag als
    kleiner Zusatz mitgetestet, weil es schon öffentlich läuft; C10 gilt damit ohne Ausnahme.
 4. **Grundhärtung** (Stufe 1): nur TLS 1.2 oder höher, keine Versionsangaben in Kopfzeilen (`Server`, `X-Powered-By`),

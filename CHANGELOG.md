@@ -8,14 +8,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- PRUEFAUFTRAG-SICHERHEITSTEST: Umfang, Bedingungen und Text für die Anfrage (Vorschlag, #285).
+- PRUEFAUFTRAG-SICHERHEITSTEST: Umfang, Bedingungen und Text für die Anfrage (beschlossen, #285).
 - PRUEFAUFTRAG-DATENSCHUTZ: 14 weitere Fragen, Reihenfolge und Text für die Anfrage (#22, #461).
-- KONZEPT-IDENT GS13: Anmeldung mit Passkey ohne Eingabe eines Namens (Vorschlag, #353).
+- KONZEPT-IDENT GS13: Anmeldung mit Passkey ohne Eingabe eines Namens (beschlossen, Erprobung offen, #353).
 
 ### Geändert
 
-- KONZEPT-ANMELDUNG AU4: Notausgang für Module ohne Rückweg (Vorschlag, #513).
-- KONZEPT-API-GUIDELINE C10 Nr. 3: Glossary im externen Test (Vorschlag, #285).
+- KONZEPT-ANMELDUNG AU4: Notausgang für Module ohne Rückweg (beschlossen, #513).
+- KONZEPT-API-GUIDELINE C10 Nr. 3: Glossary im externen Test (beschlossen, #285).
 
 ## [0.11.0] – 2027-01-01
 

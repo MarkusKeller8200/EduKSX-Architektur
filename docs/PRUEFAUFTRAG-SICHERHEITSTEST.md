@@ -1,6 +1,6 @@
 # Prüfauftrag: externer Sicherheitstest (#285)
 
-Stand: 01.01.2027 · Status: **VORSCHLAG** – Grundlage für Offerten. Kein Termin und kein Preis, bis ein Angebot vorliegt.
+Stand: 01.01.2027 · Status: Umfang und Bedingungen **BESCHLOSSEN** (Kachel, 01.01.2027) – Grundlage für Offerten. Kein Termin und kein Preis, bis ein Angebot vorliegt.
 
 Grundlage: [API-Standard C10](KONZEPT-API-GUIDELINE.md) Nr. 3 (API-E30). Dieses Dokument enthält keine Befunde und keine Adressen;
 Einzelheiten erhält die Prüfstelle nach Unterschrift der Vertraulichkeit auf einem geschützten Weg.
@@ -56,4 +56,4 @@ Nicht enthalten: Betrieb und Netz der Server, Täuschung von Personen, Überlast
 
 ## 5. Verlauf
 
-- 01.01.2027: Angelegt (#285).
+- 01.01.2027: Angelegt und Umfang beschlossen (#285).
