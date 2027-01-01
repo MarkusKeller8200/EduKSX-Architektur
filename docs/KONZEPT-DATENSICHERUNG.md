@@ -142,7 +142,7 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
 | Issue | Inhalt | Status |
 | --- | --- | --- |
 | #246 | Dieses Konzept | abgenommen 18.12.2026 |
-| EduKSX-Core #94 | Auftrag und Plan | In Arbeit |
+| EduKSX-Core #94 | Auftrag und Plan | 🟢 Erledigt (EduKSX-Core #94, 0.9.0) |
 | EduKSX-Core #276 | Löschregister (B3) | `triage` |
 | EduKSX-Core #277 | Liste, Schalter, Systemprüfung | `triage` |
 | EduKSX-Core #278 | Verschlüsselter Dump | `triage` |
@@ -162,3 +162,4 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
 - 18.12.2026: SI4 beschlossen – den privaten Schlüssel hält im Plattformbetrieb der Betrieb, getrennt von der Person, die
   herunterlädt.
 - 18.12.2026: Konzept angelegt nach dem Entscheid zu EduKSX-Core #94 (SI1) und der Freigabe «Konzept zuerst».
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.

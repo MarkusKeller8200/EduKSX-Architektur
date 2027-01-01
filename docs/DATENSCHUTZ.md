@@ -292,7 +292,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 | Datum | Punkt | Entscheid | Quelle | Status |
 | ----- | ----- | --------- | ------ | ------ |
-| 2026-12-18 | DSFA bzw. Vorabkontrolle (#169) | Für EduKSX-Architektur **nicht nötig**: Das Repository enthält Konzepte, Schemas und erfundene Beispiele, keine Personendaten. Die DSFA entsteht **je Modul** (DB-Standard B10, API C9); einreichen muss das öffentliche Organ, das ein Modul einsetzt. | IDG ZH § 10, IDV § 24; Merkblatt «Vorabkontrolle» der Datenschutzbeauftragten des Kantons Zürich; DB-Standard B10; Entscheid Projektverantwortliche:r 18.12.2026 (Kachel) | Im Test |
+| 2026-12-18 | DSFA bzw. Vorabkontrolle (#169) | Für EduKSX-Architektur **nicht nötig**: Das Repository enthält Konzepte, Schemas und erfundene Beispiele, keine Personendaten. Die DSFA entsteht **je Modul** (DB-Standard B10, API C9); einreichen muss das öffentliche Organ, das ein Modul einsetzt. | IDG ZH § 10, IDV § 24; Merkblatt «Vorabkontrolle» der Datenschutzbeauftragten des Kantons Zürich; DB-Standard B10; Entscheid Projektverantwortliche:r 18.12.2026 (Kachel) | 🟢 Erledigt (#169, #299) |
 
 ### Bestätigung zu #299 (31.12.2026)
 

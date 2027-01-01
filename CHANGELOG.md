@@ -18,6 +18,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-ANMELDUNG AU4: Notausgang für Module ohne Rückweg (beschlossen, #513).
 - KONZEPT-API-GUIDELINE C10 Nr. 3: Glossary im externen Test (beschlossen, #285).
 - KONZEPT-PLATTFORM 7.4 und KONZEPT-IDENT I2: Dependabot statt Renovate für die Images im Betrieb (beschlossen, #515).
+- Konzepte: rund 450 Statusangaben mit Beleg an den gebauten Stand angeglichen; Statusregel in KONZEPT-QUALITAET (#521).
+- KONZEPT-PROTOKOLLIERUNG PR6: Text von Ausnahmen weglassen, nur im befristeten Debug (beschlossen, #518).
+- KONZEPT-IDENT UT9, KONZEPT-ROLLEN RO21, KONZEPT-CORE 4.3a: Stand von EduKSX-Core 0.20.0 (#519).
+- Übergabe und Projektstand: ältere Nachträge im Archiv (#521).
 
 ## [0.11.0] – 2027-01-01
 

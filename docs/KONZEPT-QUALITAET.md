@@ -86,9 +86,9 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
 
 | Punkt | Status |
 | --- | --- |
-| Zwei Stufen im Standard beschrieben (dieser Abschnitt; KONZEPT-STACK §5, KONZEPT-DESIGN §7 und KONZEPT-MODULVORLAGE nachgeführt) | Im Test |
-| Endtest im Glossary ([EduKSX-Glossary#683](https://github.com/MarkusKeller8200/EduKSX-Glossary/issues/683)) | Offen |
-| Endtest in der Registry ([EduKSX-Registry#341](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/341), [EduKSX-Registry#367](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/367)) | Offen |
+| Zwei Stufen im Standard beschrieben (dieser Abschnitt; KONZEPT-STACK §5, KONZEPT-DESIGN §7 und KONZEPT-MODULVORLAGE nachgeführt) | 🟢 Erledigt (#193) |
+| Endtest im Glossary ([EduKSX-Glossary#683](https://github.com/MarkusKeller8200/EduKSX-Glossary/issues/683)) | 🟢 Erledigt (EduKSX-Glossary #683, 0.23.0) |
+| Endtest in der Registry ([EduKSX-Registry#341](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/341), [EduKSX-Registry#367](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/367)) | 🟢 Erledigt (EduKSX-Registry #341, #367, 0.5.0) |
 | Vorlage für den Workflow «Endtest» im Blueprint | Offen |
 
 ## 5. Messung (EMPFOHLEN)
@@ -121,7 +121,18 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
 | QZ4 | Verfehlen | interne Ziele / Zusage an Kunden | interne Ziele, Issue `fehler`, Monatsbericht | BESCHLOSSEN 25.11.2026 |
 | QZ5 | Prüfstufen | alles je Push / zwei Stufen / Oberflächentests weglassen | zwei Stufen: schnelle Prüfung je Push, Endtest mit Oberflächentests vor Beta und Release | BESCHLOSSEN 17.12.2026 (Kommentar Markus zur Architekturbewertung) |
 
+## Statusregel für Konzepte (BESCHLOSSEN 01.01.2027, Kachel, #521)
+
+- «🟢 Erledigt» gilt, sobald das Issue zur Umsetzung geschlossen und die Version veröffentlicht ist. Der Status nennt beides, z. B.
+  «🟢 Erledigt (EduKSX-Core #442, 0.12.0)». Es heisst gebaut, nicht in jedem Modul übernommen oder eingeschaltet.
+- «Im Test» bleibt ein Punkt, wenn sein Beleg auf test noch fehlt (Liste: EduKSX-Core #585).
+- Auflagen der Datenschutzprüfung bleiben «Im Test», bis das Modul den Core übernommen hat. Ausgenommen sind
+  Auflagen, die nur ein Dokument betreffen.
+- Ist ein Teil offen, steht er eigens: «Core 🟢 Erledigt (…); Registry Offen». Rechtliche Fragen behalten «ZU PRÜFEN», bis die Fachperson
+  geantwortet hat (#22).
+
 ## 8. Verlauf
 
 - 25.11.2026: Konzept angelegt (#80), QZ1–QZ4 im Chat entschieden.
 - 17.12.2026: §4a Prüfstufen ergänzt (#193, QZ5).
+- 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.

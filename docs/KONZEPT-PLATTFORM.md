@@ -109,7 +109,7 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
 - **`Permissions-Policy` (BESCHLOSSEN 28.12.2026, Kachel):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
   gibt es eine Einstellung im Core, mit der ein Modul `geolocation` für einzelne benannte Seiten auf die eigene Herkunft
   (`self`) öffnet; nie für alle Seiten, nie für fremde Herkunft, und die Systemprüfung zeigt es an. Module
-  überschreiben die Kopfzeile nicht selbst. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+  überschreiben die Kopfzeile nicht selbst. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung 🟢 Erledigt (EduKSX-Core #562, 0.15.0).
 
 **Öffentlicher Service der Connectors (BESCHLOSSEN 23.12.2026, #419):** Neben dem Connector-Server im internen Netz gibt es
 einen getrennten, öffentlichen Service unter `connectors.eduksx.ch`. Eine Person meldet sich dort mit ihrem eigenen
@@ -247,7 +247,7 @@ gesperrt (Notfallkonten bleiben). Regeln: [KONZEPT-ANMELDUNG.md](KONZEPT-ANMELDU
 - **Umsetzungsplan (17.12.2026, #189):** Fälle von der ersten Anmeldung bis zur Löschung, Reihenfolge und Folge-Issues in
   [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §1. SCIM bleibt zurückgestellt (I8).
 - **Verpasste Löschung und Entzug (BESCHLOSSEN 18.12.2026, #245):** Das Modul gleicht seinen Bestand regelmässig mit
-  Ident ab ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)). Umsetzung offen. Status: Offen.
+  Ident ab ([KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)). Status: Core 🟢 Erledigt (EduKSX-Core #310, 0.9.0); Ident (#91, #92) Offen.
 
 ### S4 · Ereignisse (Ident → Module)
 

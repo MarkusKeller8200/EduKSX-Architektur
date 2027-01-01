@@ -29,6 +29,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P10 | 31.12.2026 | ROLLEN RO21 c mit voller Sicht (#484), Einarbeitung von 73 bis 86 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 89 bis 96 |
 | P11 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 2 und 3 (#506, #507, #284, #480, #503, #278) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 97 bis 117 |
 | P12 | 01.01.2027 | Entwurf zu 0.12.0 (#22, #285, #353, #461, #513) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 118 bis 127 |
+| P13 | 01.01.2027 | 0.12.0, Etappe 1 (#518, #519, #521) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 128 bis 133 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -125,7 +126,7 @@ die Umsetzung.
 | 84 | P9 | vor dem Echtbetrieb | Protokoll lässt betroffene Kinder bestimmen | DB RS12 f | Im Test |
 | 85 | P9 | vor dem Echtbetrieb | Ende der Liste bei der übernehmenden Schule | DB RS12 a | Im Test |
 | 86 | P9 | Hinweis | Organisationsliste begrenzt, Zustimmung widerrufbar | IDENT UT17 | Im Test |
-| 87 | P9 | Hinweis | Core-Konzept R13, E43, E44, E71, E103 nachführen | EduKSX-Core #630 | Offen |
+| 87 | P9 | Hinweis | Core-Konzept R13, E43, E44, E71, E103 nachführen | EduKSX-Core #630 | 🟢 Erledigt (EduKSX-Core #630, 0.17.0) |
 | 88 | P9 | Hinweis | DATENSCHUTZ nachführen | DATENSCHUTZ | Im Test |
 | 89 | P10 | blockierend | Wunsch und Adresse nie über dasselbe Postfach | ROLLEN RO21 c | Im Test |
 | 90 | P10 | blockierend | Keine besonders schützenswerten Angaben im Elternzugang | ROLLEN RO21 c | Im Test |
@@ -166,5 +167,11 @@ die Umsetzung.
 | 125 | P12 | vor dem Echtbetrieb | Frage zu gesperrten und ruhenden Konten | PRUEFAUFTRAG-DATENSCHUTZ Frage 35 | Im Test |
 | 126 | P12 | Hinweis | Unterlagen ergänzt, doppelte Nummer bereinigt | PRUEFAUFTRAG-DATENSCHUTZ | Im Test |
 | 127 | P12 | Hinweis | Dringende Fragen ergänzt | PRUEFAUFTRAG-DATENSCHUTZ §3 | Im Test |
+| 128 | P13 | blockierend | Offenen Teil bei Ident sichtbar lassen | ANMELDUNG FA8 | Im Test |
+| 129 | P13 | vor dem Echtbetrieb | Traces und `failed_jobs` regeln | PROTOKOLLIERUNG §6 | Im Test |
+| 130 | P13 | vor dem Echtbetrieb | Zugangscode erst produktiv, wenn das Modul den zweiten Schritt hat | ROLLEN RO21 b | Im Test |
+| 131 | P13 | Hinweis | Zählregel vollständig nennen | ROLLEN RO21 b | Im Test |
+| 132 | P13 | Hinweis | Offenes Feld im Steckbrief nennen | MODULVORLAGE MV5 | Im Test |
+| 133 | P13 | Hinweis | Ausnahme für Auflagen zu Dokumenten | QUALITAET, Statusregel | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
