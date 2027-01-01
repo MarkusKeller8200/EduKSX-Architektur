@@ -221,7 +221,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#22). Status: OFFEN.
 - Klärungen aus Ident (#369): Profilangaben nur über Abweisung steuerbar, E-Mail-Adresse nach VK13 mit eigenem Vermerk
   (zweite Person, bei fester Organisation Zustimmung der Schule),
-  Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: OFFEN.
+  Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - MX22 präzisiert (#366): Eine Sperre des Kontos setzt `valid_from` nicht neu; eine spätere Zuordnung mit Freigaberecht
   wirkt ohne neue Wartefrist nur, weil eine zweite Person sie bestätigt (Core-Konzept R15). Frist nach dem Zurücksetzen
   von Anmeldemitteln ZU PRÜFEN. Status: OFFEN.
@@ -236,12 +236,12 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Folgenabschätzung von Ident nötig ist: ZU PRÜFEN (#22). Status: OFFEN.
 - Nachträge zu verknüpften Konten (KONZEPT-ROLLEN AI10, MX21, MX22; KONZEPT-ANMELDUNG VK14; #356, #357): Organisation im
   Protokoll nur, wo eindeutig; keine Meldungen und Sitzungen über Ident ohne eingetragene Adresse; `valid_from` im Token nur
-  für die Wartefrist, auf 30 Tage begrenzt, ohne Speicherung; Lösen als Folge nur mit Absicherung nach VK6. Status: OFFEN.
+  für die Wartefrist, auf 30 Tage begrenzt, ohne Speicherung; Lösen als Folge nur mit Absicherung nach VK6. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Angaben zu Herkunft und Sprache von Lernenden (DB-Standard B2b RS7 bis RS9, DB-E36, #355): Schnitt nach Zweck, Import mit
   Schreibrecht je Feldgruppe, Erfassung der liefernden Stelle als befristete Sicht. Aufenthaltsbewilligung: Aufgabe und
   gesetzliche Grundlage je Schule, Einstufung durch die Fachperson (#22), Folgenabschätzung. Status: OFFEN.
 - Bezeichnung des Ident-Kontos beim Verknüpfen (KONZEPT-ANMELDUNG §4a, VK13, EduKSX-Core #455): bestätigte E-Mail-Adresse,
-  nur für diesen Vorgang, höchstens 10 Minuten in der Sitzung, nie gespeichert oder protokolliert; ab Werk aus. Status: OFFEN.
+  nur für diesen Vorgang, höchstens 10 Minuten in der Sitzung, nie gespeichert oder protokolliert; ab Werk aus. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Zugangsrolle eines Moduls (KONZEPT-ROLLEN §8j, RO27, EduKSX-Glossary #185, #186): Konto im Modul für Mitarbeitende bei der
   ersten Anmeldung über Ident, abschliessende Feldliste, Hinweis vor dem Anlegen, Freigabe und Information durch die
   Schule, Sperre und Löschung nach dem Bestandsabgleich. Ausschluss Lernender bei mehreren Personengruppen, Berufslernende
