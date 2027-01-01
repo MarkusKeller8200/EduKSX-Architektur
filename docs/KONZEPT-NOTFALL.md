@@ -62,9 +62,10 @@ der älteren Sicherungen. So kommt kein gelöschter Datensatz zurück.
 | NF1 | Ort des Löschregisters beim Selbst-Hosting | eigener Ordner ausserhalb `data/`, eigenes restic-Repository | BESCHLOSSEN 22.11.2026 (W8) |
 | NF2 | Schlüsselablage | Tresor + Wiederherstellungsblatt vom Installer | BESCHLOSSEN 22.11.2026 |
 | NF3 | Register und Schlüssel verloren | neues Register ab Stichtag, ältere Sicherungen gesperrt (N3) | BESCHLOSSEN 22.11.2026 |
-| NF4 | Übungen beim Kunden | jährlich empfohlen, geführte Übung | ZU PRÜFEN |
+| NF4 | Übungen beim Kunden | jährlich empfohlen, keine Pflicht; geführte Übung nur mit erfundenen Daten | BESCHLOSSEN 01.01.2027 (Kachel, #523); geführte Übung auf der Seite «System» offen |
 
 ## 6. Verlauf
 
+- 01.01.2027: NF4 beschlossen (Kachel, #523).
 - 18.12.2026: Dump aus der Anwendung und sein Schlüssel ergänzt (§2, #246).
 - 22.11.2026: Angelegt nach Entscheid W8 (Gesamtprüfung 0.4.0).

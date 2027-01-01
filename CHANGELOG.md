@@ -17,6 +17,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- 17 Entscheide eingetragen, unter anderem Rollenanträge (30 Tage), Auskunft, Notfallkonto, Notzugang, Restrisiken und Passwort jüngerer Lernender (beschlossen, #523).
 - KONZEPT-ANMELDUNG AU4: Notausgang für Module ohne Rückweg (beschlossen, #513).
 - KONZEPT-API-GUIDELINE C10 Nr. 3: Glossary im externen Test (beschlossen, #285).
 - KONZEPT-PLATTFORM 7.4 und KONZEPT-IDENT I2: Dependabot statt Renovate für die Images im Betrieb (beschlossen, #515).

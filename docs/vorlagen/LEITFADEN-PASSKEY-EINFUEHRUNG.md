@@ -41,7 +41,9 @@ Ein Passkey ersetzt das Passwort bei der Anmeldung; das Gerät prüft die Person
   Geräte, bleibt die Pflicht aus, oder die Schule gibt Schlüssel ab und trägt die Kosten, auch bei Verlust (PL3).
 - Die PIN des Geräts genügt. Fingerabdruck oder Gesichtserkennung verlangt die Schule nie. Die PIN steht auf keiner Liste (PL4).
 - Synchronisierte Passkeys für Lernende (PL5) und eigene Geräte auf der Sekundarstufe II (PL7): ZU PRÜFEN.
-- Lernende ohne Pflicht melden sich wie bisher an (PL2). Die Passwortregel für jüngere Kinder ist offen (PL-O4).
+- Lernende ohne Pflicht melden sich wie bisher an (PL2). Ihr Passwort hat mindestens 15 Zeichen, am besten aus
+  mehreren Wörtern. Vergisst ein Kind es, gibt die Lehrperson das Zurücksetzen am Gerät frei und das Kind setzt selbst ein
+  neues. Die Schule führt keine Passwortlisten (PL-O4; Umsetzung offen).
 
 ## 4. Erste Einrichtung
 

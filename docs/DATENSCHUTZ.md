@@ -108,19 +108,21 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
   Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
 - Notfallkonto bei gestörtem Sicherheitsprotokoll (KONZEPT-ANMELDUNG NK4, #448): Notiz von Hand beim Betrieb, 1 Jahr.
-  Zu klären: Erkennen des doppelten Ausfalls (Protokoll und Meldung), Zugriff auf die Notizen, Information der Schule.
-  Status: OFFEN.
+  Einsicht nur zu zweit, Information der Schule innert 1 Arbeitstag, doppelter Ausfall gilt als Vorfall.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); technisches Erkennen des doppelten Ausfalls OFFEN.
 - Gestaltung der Anmeldeseite je Schule (KONZEPT-IDENT §3a, I16, #343): Zugehörigkeit nicht ableitbar (GS3), Logo ohne
   Metadaten, Protokoll der Einstellungen; Erprobung ZU PRÜFEN. Status: OFFEN.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
 - `access.overview_roles` (#386) liegt ausserhalb des freigegebenen Stands der Rechte; Restrisiko: Anzeige neuer
-  Rollenbezeichnungen nach einem Update. Status: OFFEN.
+  Rollenbezeichnungen nach einem Update. Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
 - Rechteübersicht der Person (KONZEPT-ROLLEN §8l, RO29, #384): eigene Rollen samt ruhenden als Auskunft, ausgegraut nur
   gekennzeichnete Rollen und nur für Mitarbeitende, abschliessende Gründe ohne Sperre und Halt, Abruf nur aus der
   Sitzung, Kontaktangabe der Stelle als neuer Datenbestand. Restrisiko Kontoübernahme in die Folgenabschätzung je Modul.
-  Status: OFFEN.
+  Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
 - Rollen im Modul vergeben, in Ident gespeichert (KONZEPT-ROLLEN §8m, RO30, #389): neuer Bestand Modulzuweisung und
   Aussetzung in Ident; Abruf der Rollen anderer Konten durch das Modul nur im Durchlauf; Bestätigung bei Ident; zweite
   Person und Sichtung durch eine unabhängige Stelle; Grenzen, Dauer und neutrale Gründe des Aussetzens. Zu klären:
@@ -139,10 +141,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Status: OFFEN.
 - Klärungen aus Ident (#373): Vermerk nach VK13 setzen mit zweiter Person, entfernen allein; Antrag durch Begünstigte,
   Bestätigung nie; zweite Person bei neuer Kennzeichnung «fachlich». Aufbewahrungsfrist der Protokolleinträge mit beiden
-  Personen ZU PRÜFEN. Status: OFFEN.
+  Personen ZU PRÜFEN. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); Frist ZU PRÜFEN.
 - Anwendungen ohne Eintrag im Modulverzeichnis (KONZEPT-ANMELDUNG OA10, #371): kein Token, Liste der Anwendungen des
   Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten; vor dem Abweisen
-  der Beleg nach PP16 (#392). Status: OFFEN.
+  der Beleg nach PP16 (#392). Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); Beleg OFFEN.
 - Im Modul ausgesetzte Rollen im Token (KONZEPT-ROLLEN VM21, #391): Das Feld `eduksx_roles.suspended` zeigt dem Modul,
   dass und bis wann eine Rolle einer Person ruht; Zweck ist allein die Anzeige für die betroffene Person. Zu klären:
   Aufnahme in die Folgenabschätzung von Ident und der Module. Signal und Geltungsbereich sind seit dem 28.12.2026
@@ -182,9 +184,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   und Ruhetage nach dem Ende der Zuordnung, die Wirkung der Anmeldung nur für den Halt auf Frist, Zahl und Merkmal
   sowie die Einsicht der Seiten zum Halt in Protokolle mit Personenbezug (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
-  wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
-  von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
-  Prüfung, Information der Schulen. Status: OFFEN.
+  wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Schriftlicher Auftrag mit
+  zwei Namen, Ende nach 24 Stunden, Meldung an zwei Adressen, Information der Schulen innert 1 Arbeitstag: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
+  Zu klären: Durchsetzbarkeit von «nicht allein», Protokollierung durch den Dienst, Sperre bei gelöster Prüfung, von den
+  Handelnden unabhängige Meldung, selbsttätiges Ende nach 24 Stunden, Meldepflicht (#22). Status: OFFEN.
 - Übertritt Fall B, Klärungen (KONZEPT-IDENT UT16, #443): Beenden einzelner Zuweisungen durch die Registry mit
   Dienst-Token (nur beendend); Frist des Protokolls dazu ZU PRÜFEN (#22). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
 - Zuweisungen im Übertritt zu Ident (KONZEPT-IDENT UT14, IA13, #439): Ident erhält je Zuweisung Konto, Rolle,
@@ -245,10 +248,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   und Fristen ZU PRÜFEN (#22). Status: OFFEN.
 - Aktive Organisation in Ident (KONZEPT-ANMELDUNG §4b, AN17, OA3, OA7, OA9, #335): Wahl der Person je Installation, nur von
   ihr änderbar, protokolliert, gelöscht mit Zuweisung, Konto, Austritt der Schule oder Ende der Installation; Anzeige der
-  Organisation im Modul. `eduksx_orgs` nennt seit dem 23.12.2026 nur die Organisation des Tokens (#352). Status: OFFEN.
+  Organisation im Modul. `eduksx_orgs` nennt seit dem 23.12.2026 nur die Organisation des Tokens (#352). Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Verknüpfung je Konto und Aussteller (KONZEPT-ANMELDUNG §4a, AN16, #336): Protokollfelder, neue Verknüpfung nach dem
   Lösen, Rolle der Kontoverwaltung, Ruhen und Auskunft zu nicht zuordenbaren Einträgen nach den Auflagen der Prüfung.
-  Frist der Klärung (VK9) ZU PRÜFEN. Status: OFFEN.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); Frist der Klärung (VK9) ZU PRÜFEN.
 - Lokale Zuweisungen neben Ident (KONZEPT-ROLLEN §8h, RO25, #325): Wiederherstellung, Übergangsfrist, Notfallkonten
   und privilegierte Externe nach den Auflagen der Prüfung vom 22.12.2026; Restrisiko zweier Konten einer Person in
   der Folgenabschätzung je Modul. Fristen ZU PRÜFEN. Status: OFFEN.
@@ -258,7 +261,9 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Merkmal `eduksx_passkey_required` im Token von Ident (KONZEPT-ANMELDUNG §3d, PM1 bis PM8, #309): Zweck ist
   nur die Prüfung bei der Anmeldung und bei der erneuten Bestätigung. `false` kann auf eine Ausnahme schliessen lassen
   (PP7, möglicher Bezug zur Gesundheit); deshalb kein Grund im Token, kein Speichern, kein Protokoll, keine Auswertung.
-  Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), zweiter Faktor bei Ausnahme (PM4). Status: OFFEN.
+  Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), Rückschluss auf eine Ausnahme. Zweiter Faktor bei Ausnahme (PM4):
+  OFFEN (EduKSX-Ident #118); Vorabkontrolle ZU PRÜFEN. Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
 - Stand der Durchsetzung im Steckbrief (KONZEPT-ANMELDUNG §3d, PD1 bis PD12, #311): Angabe über das Modul,
   keine Personendaten. Ident liefert das Merkmal danach nur noch an Module, die es verlangen (PD6, Datenminimierung),
   und zeigt der Schule, wo die Pflicht nicht wirkt (PD5). Restrisiken für die Folgenabschätzung: öffentliche Liste von
@@ -269,8 +274,11 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Sitzung im Arbeitsspeicher, Kopien im Modul ohne die Rechte des Fremdsystems. Zu klären: Rechtsgrundlage der Übernahme,
   Nutzungsbedingungen der Fremdsysteme, Nachtrag der Folgenabschätzung von Connectors und Registry (#22). Status: OFFEN.
 - Prüfweg beim Zurücksetzen geschützter Konten (KONZEPT-ANMELDUNG ZF11, #287, beschlossen 31.12.2026): im Protokoll nur «persönlich» oder «Rückruf», keine Nummer; Rückruf
-  nur auf eine schon bekannte Nummer. Restrisiko: Bei gewöhnlichen Konten (Rang 1) genügt der Link an die bisherige Adresse. Status: OFFEN.
-- Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben. Status: OFFEN.
+  nur auf eine schon bekannte Nummer. Restrisiko: Bei gewöhnlichen Konten (Rang 1) genügt der Link an die bisherige Adresse.
+  Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
+- Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Anmeldungen über Ident im Protokoll der Schule (KONZEPT-ROLLEN §8g, RO24, #322): Verhaltenskontrolle, Information
   der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#22).
   Status: OFFEN.
@@ -299,7 +307,9 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 
 - KI-Werkzeuge in der Entwicklung (KONZEPT-KI-WERKZEUGE KW17, #286): Anbieter, Vertrag, Datenstandort, Ausschluss des
   Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
-- Baustein «KI-Aufrufe» (KONZEPT-CORE C12, #490): Restrisiko unerkannter Personenangaben, Anbieter je Modul. Status: OFFEN.
+- Baustein «KI-Aufrufe» (KONZEPT-CORE C12, #490): Restrisiko unerkannter Personenangaben.
+  Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22); Anbieter je Modul OFFEN.
 - Mailversand aus Ident (KONZEPT-IDENT EL12) sowie Entra ID und Google als Anmeldewege (ZK5, ZK11): Vertrag, Standort,
   gelieferte Angaben. Status: OFFEN.
 
@@ -333,7 +343,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 | Berichtigung | Änderung mit Historie | berechtigte Rolle im Modul | DB B8 | BESCHLOSSEN |
 | Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; Fristen ZU PRÜFEN |
 | Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8) | BESCHLOSSEN; ZU PRÜFEN |
-| Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | VORSCHLAG 01.01.2027 (#522) |
+| Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | BESCHLOSSEN 01.01.2027 (Kachel, #523), alle Module; Inhalt ZU PRÜFEN (#22) |
 
 ## Entscheide
 

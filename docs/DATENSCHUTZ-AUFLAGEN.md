@@ -32,6 +32,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P13 | 01.01.2027 | 0.12.0, Etappe 1 (#518, #519, #521) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 128 bis 133 |
 | P14 | 01.01.2027 | Nachprüfung der Einarbeitung, 72 Auflagen (#522) | 68 eingearbeitet, 4 ergänzt (67, 68, 109, 120); gilt nur für den Konzepttext | – |
 | P15 | 01.01.2027 | 0.12.0, Etappe 2 (#522): Adminseiten 2 bis 4, Passkey-Leitfaden, DATENSCHUTZ §1 bis §6, KI-Angriffswege | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 134 bis 145 |
+| P16 | 01.01.2027 | 0.12.0, Etappe 3 (#523): eingetragene Entscheide | mit Auflagen, nichts blockierend; danach eingearbeitet, nicht erneut geprüft | 146 bis 153 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -187,5 +188,13 @@ die Umsetzung.
 | 143 | P15 | vor dem Echtbetrieb | Anbieter der KI-Aufrufe offen | DATENSCHUTZ §4 | Im Test |
 | 144 | P15 | vor dem Echtbetrieb | Name und Adresse beim Anlegen nennen | DATENSCHUTZ §1 | Im Test |
 | 145 | P15 | vor dem Echtbetrieb | Lücken nicht öffentlich aufzählen | KI-WERKZEUGE §3.2, §4 | Im Test |
+| 146 | P16 | Hinweis | Testmail: fester Text, Zahl begrenzt, Hinweis auf der Seite | ADMINSEITEN E3-4 | Im Test |
+| 147 | P16 | vor dem Echtbetrieb | Bedingungen für das Zurücksetzen durch die Lehrperson | ANMELDUNG PL-O4 | Im Test |
+| 148 | P16 | vor dem Echtbetrieb | Fristbeginn der Information an die Schule | ANMELDUNG NK4, PP16 | Im Test |
+| 149 | P16 | vor dem Echtbetrieb | Offene Punkte des Notzugangs nennen | DATENSCHUTZ (PP16) | Im Test |
+| 150 | P16 | vor dem Echtbetrieb | Restrisiken entscheidet je Einsatz das öffentliche Organ | DATENSCHUTZ | Im Test |
+| 151 | P16 | vor dem Echtbetrieb | Zweiter Faktor bei Ausnahme bleibt offen | DATENSCHUTZ (PM4) | Im Test |
+| 152 | P16 | Hinweis | Inhalt der Datenschutzerklärung prüfen | DATENSCHUTZ §6 | Im Test |
+| 153 | P16 | Hinweis | Einsicht in Zugriffsprotokolle nur Betrieb | PLATTFORM CP5 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
