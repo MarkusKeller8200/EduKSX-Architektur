@@ -1,6 +1,6 @@
 # Stand der Umsetzung
 
-**Stand:** 17.12.2026 (#185). Diese Seite sagt je Konzept in wenigen Zeilen, was davon in den Modul-Repos umgesetzt ist.
+**Stand:** 01.01.2027 (#522). Diese Seite sagt je Konzept in wenigen Zeilen, was davon in den Modul-Repos umgesetzt ist.
 Sie ersetzt verstreute Nachträge in den Konzepten: Ein Konzept beschreibt, was gilt; hier steht, wie weit die Umsetzung ist.
 
 **Massgebend** bleibt das jeweilige Repo (`CHANGELOG.md`, `docs/PROJEKTSTAND.md`). Weicht diese Seite davon ab, gilt das
@@ -10,20 +10,25 @@ Version.
 **Status je Zeile:** Offen (noch nichts umgesetzt), In Arbeit (teilweise umgesetzt), Im Test (umgesetzt, Prüfung oder
 Veröffentlichung steht aus), 🟢 Erledigt (umgesetzt und veröffentlicht).
 
+**Nicht geprüft:** EduKSX-Ident, EduKSX-Suite und das Repository my-github-blueprint waren nicht erreichbar. Angaben zu
+ihnen sind so bezeichnet. Laufende Instanzen wurden nicht geprüft.
+
 ## 1. Veröffentlichte Versionen
 
 | Repo | Version | Bemerkung | Status |
 | --- | --- | --- | --- |
-| EduKSX-Core (`eduksx/core`) | 0.8.0 | Registry, Glossary und Ident binden `^0.8` ein | 🟢 Erledigt |
-| EduKSX-UI (`@eduksx/ui`) | 0.13.0 | in Registry und Glossary eingebunden | 🟢 Erledigt |
-| EduKSX-Ident | 0.1.0 | Brücke zu Zitadel; aktives Vorhaben, siehe §3 | 🟢 Erledigt |
-| EduKSX-Glossary | 0.23.0-beta.2 | Vorabversion | Im Test |
-| EduKSX-Registry | 0.4.0 | Start im Januar 2027 | 🟢 Erledigt |
-| EduKSX-Connectors | 0.1.0 | Python/FastAPI, kein Modulschlüssel | 🟢 Erledigt |
-| MarKusSX-Operation | 0.3.0 | Quelle für alles zum Betrieb | 🟢 Erledigt |
-| my-github-blueprint | 0.13.0 | Stand in den Repos unterschiedlich (0.10.0 bis 0.13.0) | In Arbeit |
+| EduKSX-Core (`eduksx/core`) | 0.20.0 | weitere Bausteine sind gemergt, noch ohne Version | 🟢 Erledigt |
+| EduKSX-UI (`@eduksx/ui`) | 0.19.0 | Registry und Glossary binden `^0.18.0` ein | 🟢 Erledigt |
+| EduKSX-Ident | nicht geprüft | Brücke zu Zitadel | Offen |
+| EduKSX-Glossary | 0.25.0 | `eduksx/core` 0.13.0, `@eduksx/ui` `^0.18.0` | 🟢 Erledigt |
+| EduKSX-Registry | 0.10.0 | `eduksx/core` 0.13.0, `@eduksx/ui` `^0.18.0` | 🟢 Erledigt |
+| EduKSX-Connectors | 0.2.0 | Python/FastAPI, kein Modulschlüssel; weitere Änderungen gemergt | 🟢 Erledigt |
+| EduKSX-Suite | nicht geprüft | Installer und Update-Dienst | Offen |
+| MarKusSX-Operation | 0.5.0 | Quelle für alles zum Betrieb | 🟢 Erledigt |
+| my-github-blueprint | 0.17.0 in den geprüften Repos | Core, UI, Registry, Glossary, Connectors, Operation und Architektur (`.github/blueprint/VERSION`) | 🟢 Erledigt |
 
-Dieselben Versionen stehen in [REGISTER-MODULE.md](REGISTER-MODULE.md) und [MODULE-UEBERSICHT.md](MODULE-UEBERSICHT.md).
+**Lücke:** Registry und Glossary stehen auf `eduksx/core` 0.13.0. Was der Core seit 0.14.0 liefert, ist dort noch nicht
+übernommen.
 
 ## 2. Plattform: Schnittstellen S1–S8
 
@@ -31,14 +36,14 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 
 | Schnittstelle | Stand | Status |
 | --- | --- | --- |
-| S1 Anmeldung (OIDC) | Ident liefert die Claims `eduksx_orgs` und `eduksx_roles`; OIDC-Client und JWT-Prüfung im Core fehlen | In Arbeit |
-| S2 Dienst-Token | Servicekonten mit modul-eigenen Tokens veröffentlicht (Core 0.5.0); Token-Wechsel gemergt (Core #163); JWT über JWKS folgt mit Ident | In Arbeit |
-| S3 Konten in isolierte Instanzen | nichts umgesetzt; [Plan](PLAN-S3-S6-S7-2026-12.md) §1: Anlage beim ersten Login, SCIM zurückgestellt | Offen |
-| S4 Ereignisse | Empfang, Signatur und CloudEvent veröffentlicht (Core 0.2.0); Absender-Pflicht gemergt (Core #158); Versand aus Ident gebaut (Stand 28.12.2026) | In Arbeit |
-| S5 Steckbrief, `/health`, `/metrics` | Steckbrief und `/health` veröffentlicht (Core 0.2.0); `/metrics` gemergt (Core #161) | Im Test |
-| S6 Heartbeat und Aufträge | nur Schema in `spec/`; Glossary hat einen eigenen Update-Dienst; [Plan](PLAN-S3-S6-S7-2026-12.md) §2 | Offen |
-| S7 Modulwechsel und Navigation | nichts umgesetzt; [Plan](PLAN-S3-S6-S7-2026-12.md) §3 | Offen |
-| S8 Daten-APIs | je Modul: Glossary, Registry und Ident mit OpenAPI-Vertrag; kein gemeinsamer Baustein im Core | In Arbeit |
+| S1 Anmeldung (OIDC) | Core: Anmeldung über OIDC mit Prüfung über JWKS und Abmeldung vom Anbieter (ab 0.9.0). Glossary und Registry: Anmeldung und Rollen aus Ident als Schalter, ab Werk aus | In Arbeit |
+| S2 Dienst-Token | Core: Servicekonten mit eigenen Tokens (ab 0.5.0). Glossary nimmt Dienst-Token aus Ident an. Registry: nicht belegt | In Arbeit |
+| S3 Konten in isolierte Instanzen | Anlage beim ersten Login über Ident im Glossary gebaut; SCIM zurückgestellt ([Plan](PLAN-S3-S6-S7-2026-12.md) §1) | In Arbeit |
+| S4 Ereignisse | Core: Empfang (0.2.0) und Senden (0.19.0). Glossary verarbeitet Ereignisse aus Ident. Versand aus Ident: nicht geprüft | In Arbeit |
+| S5 Steckbrief, `/health`, `/metrics` | im Core veröffentlicht; Registry und Glossary liefern den Steckbrief | 🟢 Erledigt |
+| S6 Heartbeat und Aufträge | im Core kein Baustein; Glossary hat einen eigenen Update-Dienst ([Plan](PLAN-S3-S6-S7-2026-12.md) §2) | Offen |
+| S7 Modulwechsel und Navigation | Core: Modulliste für die Kopfzeile, Stufen 1 und 2 (0.15.0). Module noch ohne diesen Stand | In Arbeit |
+| S8 Daten-APIs | je Modul: Registry und Glossary mit OpenAPI-Vertrag; Ident nicht geprüft | In Arbeit |
 
 **Betrieb:** Server, Werkzeuge, Zugang, Sicherung und Überwachung beschreibt nur MarKusSX-Operation
 (`docs/KONZEPT-PLATTFORM.md` und `docs/PROJEKTSTAND.md` dort). Dieses Repo nennt Anforderungen, keine Werkzeuge
@@ -46,24 +51,30 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 
 ## 3. Übrige Konzepte
 
+«Core» nennt die Version, ab der ein Baustein veröffentlicht ist. Für die Module gilt die Lücke aus §1.
+
 | Konzept | Stand | Status |
 | --- | --- | --- |
-| [Core](KONZEPT-CORE.md) | veröffentlicht bis 0.8.0 (HTTP-Basis, Listen, Historie, E-Mail-Versand, Servicekonten, Protokolle). Offen ist der Teil nach dem PoC: OIDC-Client, JWT-Prüfung, Standardtabellen | In Arbeit |
-| [Ident](KONZEPT-IDENT.md) | **Aktives Vorhaben, wird hochgezogen** (Entscheid 17.12.2026). Brücke 0.1.0 veröffentlicht (Organisationen, Konten, Claims, Aktionen für Zitadel). PoC #36: P2–P5, P7–P9 bestanden bzw. festgehalten; Admin-MFA (P1) auf test erzwungen; offen echter Edulog-Anschluss (P10). Zitadel bleibt, mit Auflagen Z1–Z6 ([Vergleich](VERGLEICH-IDENT-2026-12.md), Entscheid 17.12.2026) | In Arbeit |
-| [Anmeldung](KONZEPT-ANMELDUNG.md) | Stufe 1 im Core veröffentlicht (TOTP, Wiederherstellungscodes, Passwortregeln, Sitzung: 0.4.0; Step-up: 0.5.0). Glossary und Registry melden noch selbst an; Umstellung auf Ident offen | In Arbeit |
-| [Rollen](KONZEPT-ROLLEN.md) | Massgebend ist das Rollenkonzept im Core (`docs/KONZEPT-ROLLEN.md` dort, Version 1.6, #195). Umgesetzt ist das alte Modell (Core 0.4.0); vom neuen Konzept noch kein Code (Etappe 2a: Core #148) | Offen |
-| [Protokollierung](KONZEPT-PROTOKOLLIERUNG.md) | Core: JSON-Protokolle, Maskierung, `traceparent`, befristetes Debug (0.3.0), Sicherheits- und Mail-Protokoll. Ablage der Protokolle im Betrieb: siehe Operation | 🟢 Erledigt |
-| [Datenschutz Kanton Zürich](KONZEPT-DATENSCHUTZ-ZH.md) | Core: Codelisten, Pflichtspalten, Archivangebot «anbieten, dann löschen» (0.6.0). Prüfung durch eine Fachperson offen (#22). Cloudflare: gilt als datenschutzkonform, erneute Prüfung später; DZ3 an den Betrieb angeglichen (§4 dort) | In Arbeit |
-| [DB-Standard](KONZEPT-DB-GUIDELINE.md) | Core und Registry prüfen in der CI gegen PostgreSQL 18. Registry: PostgreSQL für den Betrieb gemergt (Registry #333), Umzug von SQLite als Befehl (Registry #368). Glossary bleibt auf SQLite (ST7). Wiederherstellung auf einen Zeitpunkt: Operation #173 | In Arbeit |
-| [API-Standard](KONZEPT-API-GUIDELINE.md) | OpenAPI-Vertrag in Glossary, Registry und Ident; Regelsatz und Konformitätstest im Core. Connectors: Vertrag als Schema (`spec/v1/connector.schema.json`, #188), Angleichung der Pfade offen (Connectors #250) | In Arbeit |
-| [Design](KONZEPT-DESIGN.md) | `@eduksx/ui` 0.13.0 in Registry und Glossary. axe-core läuft im Endtest (QZ5) | In Arbeit |
-| [Stack](KONZEPT-STACK.md) | Core, Ident, Registry und Glossary auf PHP 8.5 und Laravel 13 (ST2). Connectors: Python ab 3.12 (Ausnahmeregister API D8). Node 26 und PostgreSQL 18 je Modul hier nicht geprüft (#83) | In Arbeit |
-| [Qualität](KONZEPT-QUALITAET.md) | `composer ci:check` in Core, Ident, Registry und Glossary (PHPStan Stufe 8, Abdeckung 80 %). Prüfstufen QZ5 beschlossen (#193); Endtest im Browser je Modul und Messung im Betrieb offen | In Arbeit |
-| [Modulvorlage](KONZEPT-MODULVORLAGE.md) | Grundgerüst als Befehl `eduksx:module-init` im Core. Blueprint in den Repos unterschiedlich weit; Probe-Modul von Hand bestanden, Lauf in der CI offen (#37) | In Arbeit |
-| [Leitstand](KONZEPT-LEITSTAND.md) | kein Modul `ops`; die Lagekarte in Operation deckt den Zustand der Server ab | Offen |
-| [Selbst-Hosting](KONZEPT-SELBSTHOSTING.md) | Glossary bringt einen eigenen Update-Dienst mit Rücksprung und Sicherung ausser Haus mit; EduKSX-Suite: Installer, Update-Dienst und VM-Vorlage gebaut, Probe in der CI grün; Laienprobe und Update zwischen echten Versionen offen (#51) | In Arbeit |
-| [Plugins](KONZEPT-PLUGINS.md) | Glossary: Steckbrief mit `ui` und Web-Komponenten gebaut; einheitliche Suche (P10), Kacheln und gemeinsame Suche im Intranet offen | In Arbeit |
-| [Notfall](KONZEPT-NOTFALL.md) | Operation: Notfall-Export der Geheimnisse; Notfallübung geplant (Operation #85). Löschregister mit eigener Ablage nicht umgesetzt | In Arbeit |
+| [Core](KONZEPT-CORE.md) | veröffentlicht bis 0.20.0, darunter HTTP-Basis, Anmeldung, Rechte, Protokolle, Datensicherung, Löschregister (0.9.0), Trennung der Organisationen (0.15.0), Seiten für Administration (0.16.0), Testmatrix (0.17.0), sicherer Abruf und KI-Aufrufe (0.20.0) | In Arbeit |
+| [Ident](KONZEPT-IDENT.md) | Stand im Repo nicht geprüft. Der Anschluss an Edulog ist offen (#36) | In Arbeit |
+| [Anmeldung](KONZEPT-ANMELDUNG.md) | Core: lokale Anmeldung, Passkeys und Notfallkonten (0.9.0), Rückweg bei dauerhaftem Ausfall von Ident (0.17.0). Module: Ident wahlweise, ab Werk aus | In Arbeit |
+| [Rollen](KONZEPT-ROLLEN.md) | Rollenmodell im Core (ab 0.9.0; massgebend ist `docs/KONZEPT-ROLLEN.md` dort). Registry: übernommen hinter dem Schalter `REGISTRY_ACCESS_CORE`, ab Werk aus (0.6.0). Glossary: Benutzerverwaltung nach den Regeln des Core | In Arbeit |
+| [Bestandsabgleich](KONZEPT-BESTANDSABGLEICH.md) | Core (0.11.0) und Registry gebaut; Gegenseite in Ident nicht geprüft | Im Test |
+| [Administrationsseiten](KONZEPT-ADMINSEITEN.md) | Core (0.16.0) und UI (0.19.0) gebaut; Übernahme in den Modulen offen | In Arbeit |
+| [Protokollierung](KONZEPT-PROTOKOLLIERUNG.md) | Core: Protokolle, Maskierung, befristetes Debug, Sicherheits- und Mail-Protokoll; Anzeige geschützter Werte (0.16.0), in den Modulen offen | In Arbeit |
+| [Datenschutz Kanton Zürich](KONZEPT-DATENSCHUTZ-ZH.md) | Core: Codelisten, Pflichtspalten, Archivangebot. Prüfung durch eine Fachperson offen (#22) | In Arbeit |
+| [DB-Standard](KONZEPT-DB-GUIDELINE.md) | Core, Registry und Glossary prüfen in der CI gegen PostgreSQL 18. Row-Level Security im Core (0.15.0), in den Modulen offen | In Arbeit |
+| [Datensicherung](KONZEPT-DATENSICHERUNG.md) | Baustein im Core (0.9.0), in Registry und Glossary eingebunden. Wiederherstellungstests: Betrieb | Im Test |
+| [API-Standard](KONZEPT-API-GUIDELINE.md) | OpenAPI-Vertrag in Registry und Glossary; Regelsatz und Konformitätstest im Core. Externer Penetrationstest offen (#285) | In Arbeit |
+| [Design](KONZEPT-DESIGN.md) | `@eduksx/ui` 0.19.0 veröffentlicht, Module auf `^0.18.0` | In Arbeit |
+| [Stack](KONZEPT-STACK.md) | Core, Registry und Glossary: PHP 8.5 und Laravel 13; Registry und Glossary: Node 26, PostgreSQL 18 in der CI. Connectors: Python 3.12 und 3.13. Ident: nicht geprüft | In Arbeit |
+| [Qualität](KONZEPT-QUALITAET.md) | `composer ci:check` in Core, Registry und Glossary. Endtest in Glossary und Registry gebaut. Testmatrix je Route (Core 0.17.0) in den Modulen offen | In Arbeit |
+| [Modulvorlage](KONZEPT-MODULVORLAGE.md) | Grundgerüst als Befehl `eduksx:module-init` im Core; Probe-Modul abgeschlossen (#37) | 🟢 Erledigt |
+| [KI-Werkzeuge](KONZEPT-KI-WERKZEUGE.md) | Baustein «KI-Aufrufe» im Core (0.20.0), in keinem der geprüften Module eingebunden; Angaben je Anbieter offen (KW17) | In Arbeit |
+| [Leitstand](KONZEPT-LEITSTAND.md) | kein Modul `ops`; Operation zeigt den Zustand der Server im Operation Center | Offen |
+| [Selbst-Hosting](KONZEPT-SELBSTHOSTING.md) | Glossary bringt einen eigenen Update-Dienst mit. EduKSX-Suite: nicht geprüft | In Arbeit |
+| [Plugins](KONZEPT-PLUGINS.md) | Glossary: Steckbrief mit `ui`. Einheitliche Suche und Kacheln im Intranet: nicht belegt | In Arbeit |
+| [Notfall](KONZEPT-NOTFALL.md) | Löschregister im Core (0.9.0); Operation: Notfallplan (0.5.0). Übungen offen (Operation #85, #448) | In Arbeit |
 
 ## 4. Pflege
 

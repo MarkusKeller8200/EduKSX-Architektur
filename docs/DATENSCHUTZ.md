@@ -17,21 +17,43 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 > keine Personendaten bearbeitet. Die Pflicht entsteht je Modul beim öffentlichen Organ, das es einsetzt. Begründung unter
 > [Entscheide](#entscheide); bestätigt durch Projektverantwortliche:r am 18.12.2026.
 
+## Geltung der Abschnitte 1 bis 6
+
+Dieses Repository bearbeitet selbst **keine Personendaten** (siehe oben, #169). Die Abschnitte 1 bis 6 beschreiben die
+**Plattform**, für die es die Regeln setzt. Massgebend ist die genannte Fundstelle. «BESCHLOSSEN» heisst: Die Regel ist
+beschlossen; ob ein Modul sie umsetzt, steht in [STAND-DER-UMSETZUNG.md](STAND-DER-UMSETZUNG.md). Verantwortlich je
+Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B7).
+
 ## 1. Datenfluss
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Rechtsgrundlage je Schule, Vertrag mit Edulog, Fremdsysteme und Mailweg ZU PRÜFEN (#22).
 
-- Welche Personendaten werden erhoben, von wem, zu welchem Zweck?
-- Wo werden sie gespeichert (Server, Region, Anbieter) und wohin fliessen sie (Schnittstellen, Exporte, E-Mail)?
-- Skizze oder Tabelle: Quelle → Verarbeitung → Ablage → Empfänger.
+| Quelle | Verarbeitung | Ablage | Empfänger | Fundstelle | Status |
+| --- | --- | --- | --- | --- | --- |
+| Person selbst, Schulverwaltung, Anmeldeanbieter | Anmeldung und Konten | lokal je Modul; optional Ident mit Identität, Mitgliedschaften und Rollen, nie Fachinhalte | Module (pseudonyme Kennung, Organisation, Rollen; beim Anlegen eines Kontos zusätzlich Name und, wo nötig, bestätigte E-Mail-Adresse, FA8, GR6) | AN1; [KONZEPT-IDENT.md](KONZEPT-IDENT.md) | BESCHLOSSEN |
+| Edulog | Anmeldung und Rollenvorschlag | Ident | Organisations-Admin bestätigt | I6, I7 | BESCHLOSSEN; Vertrag ZU PRÜFEN |
+| Schule | Fachdaten je Zweck, Rechtsgrundlage je Tabelle | eigene Datenbank bzw. eigenes Schema je Modul | Berechtigte der Organisation | DB B5, B9 | BESCHLOSSEN |
+| Module | Austausch zwischen Modulen nur über APIs; Ereignisse nur mit Kennungen | beim führenden Modul | Module mit Scope | DB B5, API C9, Plattform S4 | BESCHLOSSEN |
+| Fremdsysteme der Schule | Abgleich über Connectors und `connect` | Modul bzw. Fremdsystem | Schule | CONNECT §5b, Plattform §4.2 | BESCHLOSSEN; Rechtsgrundlage und Verträge ZU PRÜFEN |
+| Module und Ident | Mailversand | Warteschlange verschlüsselt | Empfängerin oder Empfänger | EL12, RG7 | BESCHLOSSEN; Versand aus Ident ZU PRÜFEN |
+| Betrieb | prod und test in der Schweiz; dev nur mit erfundenen oder anonymisierten Daten; keine Moduldaten bei Cloudflare und GitHub | siehe Abschnitte 4 und 5 | Betrieb im Auftrag | DZ3, DB B12 | BESCHLOSSEN; ZU PRÜFEN (#22) |
 
 ## 2. Aufbewahrung und Löschung
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Fristen und Archivzuständigkeit ZU PRÜFEN (#22).
 
-- Aufbewahrungsfrist je Datenart (gesetzliche Grundlage bzw. Archivpflicht).
-- Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
-- Umgang mit Daten ausgetretener Personen und mit Testdaten.
+| Datenart | Frist | Löschung und Nachweis | Fundstelle | Status |
+| --- | --- | --- | --- | --- |
+| Fachdaten | je Tabelle im Modul festgelegt; Papierkorb ab Werk 30 Tage, auf Verlangen sofort | Löschregister ausserhalb der Datenbank | DB B3, B9 | BESCHLOSSEN; Fristen ZU PRÜFEN |
+| Unterlagen mit Archivpflicht | nach Fristablauf zuerst Archivangebot | erst nach Antwort der Schule löschen | DZ4 | BESCHLOSSEN; Fristen ZU PRÜFEN |
+| Fachliche Historie | solange das Objekt besteht | mit der endgültigen Löschung | DB B9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Sicherheitsprotokoll | 1 Jahr, Rechteverwaltung und besonders schützenswerte Daten bis 5 Jahre; Halt verlängert | leere Hülle, Eintrag je Löschlauf | DB A7a, B9 | BESCHLOSSEN; Werte ZU PRÜFEN |
+| Anzeige geschützter Werte | 12 Monate bzw. 5 Jahre | wie Sicherheitsprotokoll | [PROTOKOLLIERUNG §3a](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; Werte ZU PRÜFEN |
+| Anwendungs-, Job- und Zugriffsprotokoll | höchstens 30 bzw. 90 Tage | Protokollspeicher des Betriebs | [PROTOKOLLIERUNG §3](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Datenexporte der Auskunft | Download höchstens 7 Tage | selbsttätig | API C9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Ausgetretene und gelöschte Konten | Sperre oder Löschung nach Ereignis aus Ident bzw. Bestandsabgleich | Bestätigung im Sicherheitsprotokoll | API C9, [BESTANDSABGLEICH](KONZEPT-BESTANDSABGLEICH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Testdaten | nur erfunden oder anonymisiert | Dump ohne Anonymisierung wird auf dev und test abgewiesen | DB B12 | BESCHLOSSEN |
+
 - Bestandsabgleich (#245, [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)): Höchstfrist für angehaltene
   Läufe (7 Tage), Zuständigkeit für Freigabe und Verwerfen (Betrieb nach Rücksprache, BA16) und das Restrisiko der
   Abfrage mit dem Dienst-Token (getragen) sind am 18.12.2026 entschieden. Nachtrag der Folgenabschätzung je Modul und
@@ -39,11 +61,19 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 3. Zugriffskonzept
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: die Einzelpunkte unter der Tabelle, Rechtsfragen ZU PRÜFEN (#22).
 
-- Rollen und Rechte: wer sieht und ändert welche Daten?
-- Anmeldung, Mehrfaktor, Protokollierung der Zugriffe.
-- Administratorzugänge und Notfallzugriff.
+| Bereich | Regel | Fundstelle | Status |
+| --- | --- | --- | --- |
+| Rollen und Rechte | Rechte je Ressource und Aktion; Standardrollen je Modul; Geltungsbereiche und Feldgruppen | [KONZEPT-ROLLEN.md](KONZEPT-ROLLEN.md) RO1 bis RO3 | BESCHLOSSEN |
+| Mandantentrennung | Trennung je Organisation; in PostgreSQL zusätzlich Row-Level Security | DB B1, DB-E5 | BESCHLOSSEN |
+| Felder mit erhöhtem Schutz | eigenes Recht, zweiter Faktor; in Export, Suche und Schnittstellen standardmässig nicht | DB B2a, B2b | BESCHLOSSEN |
+| Anmeldung | lokal als Vorgabe, Ident optional; Passkey-Pflicht für Erwachsene | AN1, AN13 | BESCHLOSSEN |
+| Administration | Zugang als Recht im Manifest; Rang regelt Sperren und Zurücksetzen | RO17, AN20 | BESCHLOSSEN |
+| Notfall und Ausfall | zwei Notfallkonten; bei Ausfall von Ident kein zweiter Anmeldeweg | AN8, AN23 | BESCHLOSSEN |
+| Dienste | Scopes statt Rollen | RO26, API C2 | BESCHLOSSEN |
+| Protokollierung der Zugriffe | Änderungen immer; Lesen bei besonders schützenswerten Feldern | DB A7, B11 | BESCHLOSSEN |
+
 - Sperrvermerke: Die Tatsache einer Einschränkung ist für Mitarbeitende mit Recht auf die Person erkennbar, Art und
   Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
 - Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
@@ -78,19 +108,21 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
   Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
 - Notfallkonto bei gestörtem Sicherheitsprotokoll (KONZEPT-ANMELDUNG NK4, #448): Notiz von Hand beim Betrieb, 1 Jahr.
-  Zu klären: Erkennen des doppelten Ausfalls (Protokoll und Meldung), Zugriff auf die Notizen, Information der Schule.
-  Status: OFFEN.
+  Einsicht nur zu zweit, Information der Schule innert 1 Arbeitstag, doppelter Ausfall gilt als Vorfall.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); technisches Erkennen des doppelten Ausfalls OFFEN.
 - Gestaltung der Anmeldeseite je Schule (KONZEPT-IDENT §3a, I16, #343): Zugehörigkeit nicht ableitbar (GS3), Logo ohne
   Metadaten, Protokoll der Einstellungen; Erprobung ZU PRÜFEN. Status: OFFEN.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,
   verschlüsselt je Sitzung, höchstens 12 Stunden; geht beim Abmelden mit Vorrang von Server zu Server an den Anbieter,
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
 - `access.overview_roles` (#386) liegt ausserhalb des freigegebenen Stands der Rechte; Restrisiko: Anzeige neuer
-  Rollenbezeichnungen nach einem Update. Status: OFFEN.
+  Rollenbezeichnungen nach einem Update. Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
 - Rechteübersicht der Person (KONZEPT-ROLLEN §8l, RO29, #384): eigene Rollen samt ruhenden als Auskunft, ausgegraut nur
   gekennzeichnete Rollen und nur für Mitarbeitende, abschliessende Gründe ohne Sperre und Halt, Abruf nur aus der
   Sitzung, Kontaktangabe der Stelle als neuer Datenbestand. Restrisiko Kontoübernahme in die Folgenabschätzung je Modul.
-  Status: OFFEN.
+  Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
 - Rollen im Modul vergeben, in Ident gespeichert (KONZEPT-ROLLEN §8m, RO30, #389): neuer Bestand Modulzuweisung und
   Aussetzung in Ident; Abruf der Rollen anderer Konten durch das Modul nur im Durchlauf; Bestätigung bei Ident; zweite
   Person und Sichtung durch eine unabhängige Stelle; Grenzen, Dauer und neutrale Gründe des Aussetzens. Zu klären:
@@ -109,10 +141,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Status: OFFEN.
 - Klärungen aus Ident (#373): Vermerk nach VK13 setzen mit zweiter Person, entfernen allein; Antrag durch Begünstigte,
   Bestätigung nie; zweite Person bei neuer Kennzeichnung «fachlich». Aufbewahrungsfrist der Protokolleinträge mit beiden
-  Personen ZU PRÜFEN. Status: OFFEN.
+  Personen ZU PRÜFEN. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); Frist ZU PRÜFEN.
 - Anwendungen ohne Eintrag im Modulverzeichnis (KONZEPT-ANMELDUNG OA10, #371): kein Token, Liste der Anwendungen des
   Anmeldedienstes mit zweiter Person, Meldung an den Betrieb ohne Kennungen von Personen; Übergang nur auf test mit erfundenen Konten; vor dem Abweisen
-  der Beleg nach PP16 (#392). Status: OFFEN.
+  der Beleg nach PP16 (#392). Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); Beleg OFFEN.
 - Im Modul ausgesetzte Rollen im Token (KONZEPT-ROLLEN VM21, #391): Das Feld `eduksx_roles.suspended` zeigt dem Modul,
   dass und bis wann eine Rolle einer Person ruht; Zweck ist allein die Anzeige für die betroffene Person. Zu klären:
   Aufnahme in die Folgenabschätzung von Ident und der Module. Signal und Geltungsbereich sind seit dem 28.12.2026
@@ -131,7 +163,8 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Status: OFFEN.
 - Vergabe im Modul ohne Schule beim Konto (KONZEPT-ROLLEN VM8, VM19, VM22 e, #481): seit dem 31.12.2026
   ausgeschlossen, damit kein Modul die Schule je Konto ableiten kann. Zu klären: Verhältnis zur Übergabe lokaler Rollen
-  (UE5, #496): Seit dem 31.12.2026 entschieden, dass dabei keine Modulzuweisung entsteht; offen ist die Übergabe ohne Angabe der Schule (Auflage 71). Status: OFFEN.
+  (UE5, #496): Seit dem 31.12.2026 entschieden, dass dabei keine Modulzuweisung entsteht; die Übergabe ist in diesen Modulen ganz
+  ausgeschlossen (UE5, #506). Offen ist nur die Umsetzung in Ident (EduKSX-Ident #246). Status: BESCHLOSSEN 31.12.2026.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
   klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
@@ -151,9 +184,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   und Ruhetage nach dem Ende der Zuordnung, die Wirkung der Anmeldung nur für den Halt auf Frist, Zahl und Merkmal
   sowie die Einsicht der Seiten zum Halt in Protokolle mit Personenbezug (#22). Status: OFFEN.
 - Rückweg bei stehendem Ident (KONZEPT-ANMELDUNG PP16, OA10, #392): Der Notzugang zur Verwaltung des Anmeldedienstes
-  wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Zu klären: Durchsetzbarkeit
-  von «nicht allein», unabhängige Meldung, Protokollierung durch den Dienst, Frist von 24 Stunden, Sperre bei gelöster
-  Prüfung, Information der Schulen. Status: OFFEN.
+  wird erst im Notfall eingerichtet, zu zweit, zweckgebunden und befristet, und danach entfernt. Schriftlicher Auftrag mit
+  zwei Namen, Ende nach 24 Stunden, Meldung an zwei Adressen, Information der Schulen innert 1 Arbeitstag: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
+  Zu klären: Durchsetzbarkeit von «nicht allein», Protokollierung durch den Dienst, Sperre bei gelöster Prüfung, von den
+  Handelnden unabhängige Meldung, selbsttätiges Ende nach 24 Stunden, Meldepflicht (#22). Status: OFFEN.
 - Übertritt Fall B, Klärungen (KONZEPT-IDENT UT16, #443): Beenden einzelner Zuweisungen durch die Registry mit
   Dienst-Token (nur beendend); Frist des Protokolls dazu ZU PRÜFEN (#22). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
 - Zuweisungen im Übertritt zu Ident (KONZEPT-IDENT UT14, IA13, #439): Ident erhält je Zuweisung Konto, Rolle,
@@ -187,7 +221,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#22). Status: OFFEN.
 - Klärungen aus Ident (#369): Profilangaben nur über Abweisung steuerbar, E-Mail-Adresse nach VK13 mit eigenem Vermerk
   (zweite Person, bei fester Organisation Zustimmung der Schule),
-  Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: OFFEN.
+  Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - MX22 präzisiert (#366): Eine Sperre des Kontos setzt `valid_from` nicht neu; eine spätere Zuordnung mit Freigaberecht
   wirkt ohne neue Wartefrist nur, weil eine zweite Person sie bestätigt (Core-Konzept R15). Frist nach dem Zurücksetzen
   von Anmeldemitteln ZU PRÜFEN. Status: OFFEN.
@@ -202,22 +236,22 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Folgenabschätzung von Ident nötig ist: ZU PRÜFEN (#22). Status: OFFEN.
 - Nachträge zu verknüpften Konten (KONZEPT-ROLLEN AI10, MX21, MX22; KONZEPT-ANMELDUNG VK14; #356, #357): Organisation im
   Protokoll nur, wo eindeutig; keine Meldungen und Sitzungen über Ident ohne eingetragene Adresse; `valid_from` im Token nur
-  für die Wartefrist, auf 30 Tage begrenzt, ohne Speicherung; Lösen als Folge nur mit Absicherung nach VK6. Status: OFFEN.
+  für die Wartefrist, auf 30 Tage begrenzt, ohne Speicherung; Lösen als Folge nur mit Absicherung nach VK6. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Angaben zu Herkunft und Sprache von Lernenden (DB-Standard B2b RS7 bis RS9, DB-E36, #355): Schnitt nach Zweck, Import mit
   Schreibrecht je Feldgruppe, Erfassung der liefernden Stelle als befristete Sicht. Aufenthaltsbewilligung: Aufgabe und
   gesetzliche Grundlage je Schule, Einstufung durch die Fachperson (#22), Folgenabschätzung. Status: OFFEN.
 - Bezeichnung des Ident-Kontos beim Verknüpfen (KONZEPT-ANMELDUNG §4a, VK13, EduKSX-Core #455): bestätigte E-Mail-Adresse,
-  nur für diesen Vorgang, höchstens 10 Minuten in der Sitzung, nie gespeichert oder protokolliert; ab Werk aus. Status: OFFEN.
+  nur für diesen Vorgang, höchstens 10 Minuten in der Sitzung, nie gespeichert oder protokolliert; ab Werk aus. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Zugangsrolle eines Moduls (KONZEPT-ROLLEN §8j, RO27, EduKSX-Glossary #185, #186): Konto im Modul für Mitarbeitende bei der
   ersten Anmeldung über Ident, abschliessende Feldliste, Hinweis vor dem Anlegen, Freigabe und Information durch die
   Schule, Sperre und Löschung nach dem Bestandsabgleich. Ausschluss Lernender bei mehreren Personengruppen, Berufslernende
   und Fristen ZU PRÜFEN (#22). Status: OFFEN.
 - Aktive Organisation in Ident (KONZEPT-ANMELDUNG §4b, AN17, OA3, OA7, OA9, #335): Wahl der Person je Installation, nur von
   ihr änderbar, protokolliert, gelöscht mit Zuweisung, Konto, Austritt der Schule oder Ende der Installation; Anzeige der
-  Organisation im Modul. `eduksx_orgs` nennt seit dem 23.12.2026 nur die Organisation des Tokens (#352). Status: OFFEN.
+  Organisation im Modul. `eduksx_orgs` nennt seit dem 23.12.2026 nur die Organisation des Tokens (#352). Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Verknüpfung je Konto und Aussteller (KONZEPT-ANMELDUNG §4a, AN16, #336): Protokollfelder, neue Verknüpfung nach dem
   Lösen, Rolle der Kontoverwaltung, Ruhen und Auskunft zu nicht zuordenbaren Einträgen nach den Auflagen der Prüfung.
-  Frist der Klärung (VK9) ZU PRÜFEN. Status: OFFEN.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); Frist der Klärung (VK9) ZU PRÜFEN.
 - Lokale Zuweisungen neben Ident (KONZEPT-ROLLEN §8h, RO25, #325): Wiederherstellung, Übergangsfrist, Notfallkonten
   und privilegierte Externe nach den Auflagen der Prüfung vom 22.12.2026; Restrisiko zweier Konten einer Person in
   der Folgenabschätzung je Modul. Fristen ZU PRÜFEN. Status: OFFEN.
@@ -227,7 +261,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 - Merkmal `eduksx_passkey_required` im Token von Ident (KONZEPT-ANMELDUNG §3d, PM1 bis PM8, #309): Zweck ist
   nur die Prüfung bei der Anmeldung und bei der erneuten Bestätigung. `false` kann auf eine Ausnahme schliessen lassen
   (PP7, möglicher Bezug zur Gesundheit); deshalb kein Grund im Token, kein Speichern, kein Protokoll, keine Auswertung.
-  Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), zweiter Faktor bei Ausnahme (PM4). Status: OFFEN.
+  Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), Rückschluss auf eine Ausnahme. Zweiter Faktor bei Ausnahme (PM4):
+  OFFEN (EduKSX-Ident #118); Vorabkontrolle ZU PRÜFEN. Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
 - Stand der Durchsetzung im Steckbrief (KONZEPT-ANMELDUNG §3d, PD1 bis PD12, #311): Angabe über das Modul,
   keine Personendaten. Ident liefert das Merkmal danach nur noch an Module, die es verlangen (PD6, Datenminimierung),
   und zeigt der Schule, wo die Pflicht nicht wirkt (PD5). Restrisiken für die Folgenabschätzung: öffentliche Liste von
@@ -238,8 +274,11 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
   Sitzung im Arbeitsspeicher, Kopien im Modul ohne die Rechte des Fremdsystems. Zu klären: Rechtsgrundlage der Übernahme,
   Nutzungsbedingungen der Fremdsysteme, Nachtrag der Folgenabschätzung von Connectors und Registry (#22). Status: OFFEN.
 - Prüfweg beim Zurücksetzen geschützter Konten (KONZEPT-ANMELDUNG ZF11, #287, beschlossen 31.12.2026): im Protokoll nur «persönlich» oder «Rückruf», keine Nummer; Rückruf
-  nur auf eine schon bekannte Nummer. Restrisiko: Bei gewöhnlichen Konten (Rang 1) genügt der Link an die bisherige Adresse. Status: OFFEN.
-- Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben. Status: OFFEN.
+  nur auf eine schon bekannte Nummer. Restrisiko: Bei gewöhnlichen Konten (Rang 1) genügt der Link an die bisherige Adresse.
+  Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
+- Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Anmeldungen über Ident im Protokoll der Schule (KONZEPT-ROLLEN §8g, RO24, #322): Verhaltenskontrolle, Information
   der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#22).
   Status: OFFEN.
@@ -256,25 +295,37 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 4. Drittanbieter und KI-Dienste
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Verträge und Angaben je Anbieter ZU PRÜFEN (#22).
 
-- Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
-- KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
-  (Auftragsbearbeitung, Datenstandort, keine Nutzung zum Training)?
-- Verträge und Auftragsbearbeitungen sind festgehalten (Ablageort).
+| Dienst | Personendaten | Bedingung | Fundstelle | Status |
+| --- | --- | --- | --- | --- |
+| Hosting, DNS, Code-Plattform | nur beim Hosting von prod und test | Anbietertabelle; neue Anbieter nur mit Eintrag und Risikoanalyse | [DATENSCHUTZ-ZH §4](KONZEPT-DATENSCHUTZ-ZH.md) (DZ3) | BESCHLOSSEN |
+| Bearbeiten im Auftrag | ja | schriftlicher Vertrag mit AGB des Kantons und Vorlage; Ablage beim Vertrag je Schule | DZ2, [Vorlage](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| KI-Werkzeuge der Entwicklung | keine echten Daten und keine Geheimnisse | Vertrag, Standort, Trainingsausschluss, Löschung festhalten | KW16, KW17 | BESCHLOSSEN; Angaben je Anbieter Offen |
+| KI-Aufrufe der Module | Treffer im Filter verhindert den Aufruf; kein Nachweis der Vollständigkeit | Anbieter nur mit Angaben nach KW17, Entscheid je Modul | CORE 4.3a, KW11 | Technik BESCHLOSSEN; Anbieter und Vertrag je Modul Offen (KW17) |
+| Anmeldung über Entra ID und Google | Kennung, Mandant, Name, E-Mail, Sprache | eigene Datenschutzprüfung vor Etappe 3 | ZK5, ZK11 | Offen |
 
 - KI-Werkzeuge in der Entwicklung (KONZEPT-KI-WERKZEUGE KW17, #286): Anbieter, Vertrag, Datenstandort, Ausschluss des
   Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
-- Baustein «KI-Aufrufe» (KONZEPT-CORE C12, #490): Restrisiko unerkannter Personenangaben, Anbieter je Modul. Status: OFFEN.
+- Baustein «KI-Aufrufe» (KONZEPT-CORE C12, #490): Restrisiko unerkannter Personenangaben.
+  Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
+  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22); Anbieter je Modul OFFEN.
 - Mailversand aus Ident (KONZEPT-IDENT EL12) sowie Entra ID und Google als Anmeldewege (ZK5, ZK11): Vertrag, Standort,
   gelieferte Angaben. Status: OFFEN.
 
 ## 5. Backups und Wiederherstellung
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Meldepflicht und Vorabkontrolle ZU PRÜFEN (#22). Nachweis der Wiederherstellungstests beim Betrieb.
 
-- Was wird wie oft gesichert, wo liegen die Sicherungen, wie lange werden sie aufbewahrt?
-- Sind Sicherungen verschlüsselt? Wann wurde die Wiederherstellung zuletzt getestet?
+| Punkt | Regel | Fundstelle | Status |
+| --- | --- | --- | --- |
+| Laufende Sicherung | Wiederherstellung auf einen wählbaren Zeitpunkt; Ziele für RPO und RTO je Dienstart | DB C2 | BESCHLOSSEN |
+| Einzelsnapshot | vor Update, Migration und grossem Import; auf dem Server höchstens 30 Tage | DB C2, SI14 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Verschlüsselung | immer; Schlüssel getrennt vom System und von der Sicherung | DB C2, SI3, SI4 | BESCHLOSSEN |
+| Prüfung | Wiederherstellung monatlich auf einer Kopie, mit Prüfprotokoll | DB C2 | BESCHLOSSEN |
+| Zurückspielen | Löschregister und Fristen vor der ersten Anfrage; Sicherheitsprotokoll, Halte und Sperrstand gehen nie zurück | DB B3, C2, SI15 | BESCHLOSSEN |
+| Heruntergeladene Kopien | Download ab Werk aus; Frist höchstens 30 Tage mit Vernichtungsnachweis | SI10, SI20 | BESCHLOSSEN |
+
 - Baustein «Datensicherung» im Core (#246, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)): Zweck des
   Downloads, Schlüsselhalter, Fristen und Regel für heruntergeladene Kopien sind am 18.12.2026 entschieden (SI4, SI10,
   SI14, SI20).
@@ -283,10 +334,16 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 ## 6. Rechte der betroffenen Personen
 
-**Status: OFFEN**
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Auskunft bei Sperrvermerken, Fristen und Texte der Information ZU PRÜFEN (#22).
 
-- Auskunft, Berichtigung, Löschung: Ablauf und zuständige Stelle.
-- Information der betroffenen Personen (Datenschutzerklärung bzw. Hinweis in der Anwendung).
+| Recht | Ablauf | Zuständig | Fundstelle | Status |
+| --- | --- | --- | --- | --- |
+| Auskunft und Herausgabe | «alle Daten einer Person», selbst oder auf Anfrage über die Administration; jeder Aufruf protokolliert | öffentliches Organ; das Modul liefert den Export | DB B8, API C9 | BESCHLOSSEN |
+| Sperren zum Schutz Dritter | nicht in der automatischen Auskunft, Einzelfall durch die Verwaltung | Verwaltung der Schule | DB B2b Ziffer 3 (AS1 bis AS6) | BESCHLOSSEN; ZU PRÜFEN |
+| Berichtigung | Änderung mit Historie | berechtigte Rolle im Modul | DB B8 | BESCHLOSSEN |
+| Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; Fristen ZU PRÜFEN |
+| Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8) | BESCHLOSSEN; ZU PRÜFEN |
+| Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | BESCHLOSSEN 01.01.2027 (Kachel, #523), alle Module; Inhalt ZU PRÜFEN (#22) |
 
 ## Entscheide
 

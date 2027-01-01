@@ -30,11 +30,14 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P11 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 2 und 3 (#506, #507, #284, #480, #503, #278) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 97 bis 117 |
 | P12 | 01.01.2027 | Entwurf zu 0.12.0 (#22, #285, #353, #461, #513) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 118 bis 127 |
 | P13 | 01.01.2027 | 0.12.0, Etappe 1 (#518, #519, #521) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 128 bis 133 |
+| P14 | 01.01.2027 | Nachprüfung der Einarbeitung, 72 Auflagen (#522) | 68 eingearbeitet, 4 ergänzt (67, 68, 109, 120); gilt nur für den Konzepttext | – |
+| P15 | 01.01.2027 | 0.12.0, Etappe 2 (#522): Adminseiten 2 bis 4, Passkey-Leitfaden, DATENSCHUTZ §1 bis §6, KI-Angriffswege | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 134 bis 145 |
+| P16 | 01.01.2027 | 0.12.0, Etappe 3 (#523): eingetragene Entscheide | mit Auflagen, nichts blockierend; danach eingearbeitet, nicht erneut geprüft | 146 bis 153 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung und die Einarbeitung der Auflagen 20 bis 36, 48 bis 72 und 87 bis 96.
+**Nicht geprüft:** Verträge, Hosting, Einstellungen des Anmeldedienstes, Rechtsgrundlagen der Schulen, die Umsetzung ausserhalb des Core und die Einarbeitung der Auflagen 36, 60, 87 und 95.
 
 ## Auflagen
 
@@ -111,7 +114,7 @@ die Umsetzung.
 | 69 | P7 | vor dem Echtbetrieb | Herkunft der Rückrufnummer | ANMELDUNG ZF11 | Im Test |
 | 70 | P7 | vor dem Echtbetrieb | Treffer im Filter verhindert den Aufruf | CORE 4.3a | Im Test |
 | 71 | P7 | vor dem Echtbetrieb | Übergabe nennt die Schule | ROLLEN UE5; Übergabe ohne Schule ausgeschlossen (BESCHLOSSEN, #506) | Im Test |
-| 72 | P7 | Hinweis | Folgenabschätzung je Modul | DATENSCHUTZ, Bestätigung zu #299 | Im Test |
+| 72 | P7 | Hinweis | Folgenabschätzung je Modul | DATENSCHUTZ, Bestätigung zu #299 | 🟢 Erledigt (Dokument, P14) |
 | 73 | P9 | blockierend | Einmalcode für besonders schützenswerte Angaben über zweiten Kanal | IDENT UT9 d | Im Test |
 | 74 | P9 | blockierend | Einschalten nur mit zweiter Person | IDENT UT9 g | Im Test |
 | 75 | P9 | blockierend | Liefernde Stelle: Recht nur in der Registry, nicht über Ident | DB RS12 d | Im Test |
@@ -127,7 +130,7 @@ die Umsetzung.
 | 85 | P9 | vor dem Echtbetrieb | Ende der Liste bei der übernehmenden Schule | DB RS12 a | Im Test |
 | 86 | P9 | Hinweis | Organisationsliste begrenzt, Zustimmung widerrufbar | IDENT UT17 | Im Test |
 | 87 | P9 | Hinweis | Core-Konzept R13, E43, E44, E71, E103 nachführen | EduKSX-Core #630 | 🟢 Erledigt (EduKSX-Core #630, 0.17.0) |
-| 88 | P9 | Hinweis | DATENSCHUTZ nachführen | DATENSCHUTZ | Im Test |
+| 88 | P9 | Hinweis | DATENSCHUTZ nachführen | DATENSCHUTZ | 🟢 Erledigt (Dokument, P14) |
 | 89 | P10 | blockierend | Wunsch und Adresse nie über dasselbe Postfach | ROLLEN RO21 c | Im Test |
 | 90 | P10 | blockierend | Keine besonders schützenswerten Angaben im Elternzugang | ROLLEN RO21 c | Im Test |
 | 91 | P10 | blockierend | Geteiltes Postfach und Schutzvermerke schliessen den Weg aus | ROLLEN RO21 c | Im Test |
@@ -142,7 +145,7 @@ die Umsetzung.
 | 100 | P11 | vor dem Echtbetrieb | Abgleich mit der Personalliste, bis dahin gesperrt | ANMELDUNG §2a AU4 | Im Test |
 | 101 | P11 | blockierend | Prüfberichte nicht öffentlich, keine automatischen Issues | API-GUIDELINE C10 Nr. 5 | Im Test |
 | 102 | P11 | vor dem Echtbetrieb | Grenzen für den KI-gestützten Testlauf | API-GUIDELINE C10 Nr. 5 | Im Test |
-| 103 | P11 | blockierend | Datenklasse des Portals benannt | MODULE-UEBERSICHT §3 | Im Test |
+| 103 | P11 | blockierend | Datenklasse des Portals benannt | MODULE-UEBERSICHT §3 | 🟢 Erledigt (Dokument, P14) |
 | 104 | P11 | vor dem Echtbetrieb | Portal: echte Daten erst nach Rechtsgrundlage und Folgenabschätzung | MODULE-UEBERSICHT §3 | Offen |
 | 105 | P11 | vor dem Echtbetrieb | Portal: Frist je Datenart, Löschen nach der Übernahme | MODULE-UEBERSICHT §3; #22 | Offen |
 | 106 | P11 | vor dem Echtbetrieb | Ident weist Übergaben ohne Schule ab | ROLLEN UE5; EduKSX-Core #633, EduKSX-Ident #246 | Im Test |
@@ -160,18 +163,38 @@ die Umsetzung.
 | 118 | P12 | blockierend | Verknüpfte Konten vor dem Notausgang sperren | ANMELDUNG §2a AU4 | Im Test |
 | 119 | P12 | blockierend | Anmeldeweg, Rechte und Rückkehr geregelt | ANMELDUNG §2a AU4 | Im Test |
 | 120 | P12 | vor dem Echtbetrieb | Schulen informieren, verantwortliche Stelle im Steckbrief | ANMELDUNG §2a AU4 | Im Test |
-| 121 | P12 | Hinweis | Keine Einzelheiten zu test öffentlich | IDENT GS13 | Im Test |
+| 121 | P12 | Hinweis | Keine Einzelheiten zu test öffentlich | IDENT GS13 | 🟢 Erledigt (Dokument, P14) |
 | 122 | P12 | vor dem Echtbetrieb | Antwortzeit, Lernende, befristetes Restrisiko | IDENT GS13 | Im Test |
-| 123 | P12 | vor dem Echtbetrieb | Bedingungen für die Prüfstelle | PRUEFAUFTRAG-SICHERHEITSTEST §2 | Im Test |
-| 124 | P12 | Hinweis | Befunde im Glossary sofort beheben | PRUEFAUFTRAG-SICHERHEITSTEST §3 | Im Test |
-| 125 | P12 | vor dem Echtbetrieb | Frage zu gesperrten und ruhenden Konten | PRUEFAUFTRAG-DATENSCHUTZ Frage 35 | Im Test |
-| 126 | P12 | Hinweis | Unterlagen ergänzt, doppelte Nummer bereinigt | PRUEFAUFTRAG-DATENSCHUTZ | Im Test |
-| 127 | P12 | Hinweis | Dringende Fragen ergänzt | PRUEFAUFTRAG-DATENSCHUTZ §3 | Im Test |
-| 128 | P13 | blockierend | Offenen Teil bei Ident sichtbar lassen | ANMELDUNG FA8 | Im Test |
+| 123 | P12 | vor dem Echtbetrieb | Bedingungen für die Prüfstelle | PRUEFAUFTRAG-SICHERHEITSTEST §2 | 🟢 Erledigt (Dokument, P14) |
+| 124 | P12 | Hinweis | Befunde im Glossary sofort beheben | PRUEFAUFTRAG-SICHERHEITSTEST §3 | 🟢 Erledigt (Dokument, P14) |
+| 125 | P12 | vor dem Echtbetrieb | Frage zu gesperrten und ruhenden Konten | PRUEFAUFTRAG-DATENSCHUTZ Frage 35 | 🟢 Erledigt (Dokument, P14) |
+| 126 | P12 | Hinweis | Unterlagen ergänzt, doppelte Nummer bereinigt | PRUEFAUFTRAG-DATENSCHUTZ | 🟢 Erledigt (Dokument, P14) |
+| 127 | P12 | Hinweis | Dringende Fragen ergänzt | PRUEFAUFTRAG-DATENSCHUTZ §3 | 🟢 Erledigt (Dokument, P14) |
+| 128 | P13 | blockierend | Offenen Teil bei Ident sichtbar lassen | ANMELDUNG FA8 | 🟢 Erledigt (Dokument, P14) |
 | 129 | P13 | vor dem Echtbetrieb | Traces und `failed_jobs` regeln | PROTOKOLLIERUNG §6 | Im Test |
 | 130 | P13 | vor dem Echtbetrieb | Zugangscode erst produktiv, wenn das Modul den zweiten Schritt hat | ROLLEN RO21 b | Im Test |
-| 131 | P13 | Hinweis | Zählregel vollständig nennen | ROLLEN RO21 b | Im Test |
-| 132 | P13 | Hinweis | Offenes Feld im Steckbrief nennen | MODULVORLAGE MV5 | Im Test |
-| 133 | P13 | Hinweis | Ausnahme für Auflagen zu Dokumenten | QUALITAET, Statusregel | Im Test |
+| 131 | P13 | Hinweis | Zählregel vollständig nennen | ROLLEN RO21 b | 🟢 Erledigt (Dokument, P14) |
+| 132 | P13 | Hinweis | Offenes Feld im Steckbrief nennen | MODULVORLAGE MV5 | 🟢 Erledigt (Dokument, P14) |
+| 133 | P13 | Hinweis | Ausnahme für Auflagen zu Dokumenten | QUALITAET, Statusregel | 🟢 Erledigt (Dokument, P14) |
+| 134 | P15 | blockierend (vor dem Bau) | Auskunft mit besonderen Daten nur zu zweit | ADMINSEITEN E4-3 | Im Test |
+| 135 | P15 | vor dem Echtbetrieb | Übergabe der Auskunft und Identität | ADMINSEITEN E4-1 | Im Test |
+| 136 | P15 | vor dem Echtbetrieb | Wiederholen nur nach Prüfung, Löschaufträge nie verwerfen | ADMINSEITEN E3-7 | Im Test |
+| 137 | P15 | vor dem Echtbetrieb | Verfallene Anträge löschen | ADMINSEITEN E2-3 | Im Test |
+| 138 | P15 | Hinweis | Kleine Zahlen nicht aus Summen berechenbar | ADMINSEITEN E4-10 | Im Test |
+| 139 | P15 | Hinweis | Frist des Mailprotokolls als Vorschlag | ADMINSEITEN E3-3 | Im Test |
+| 140 | P15 | vor dem Echtbetrieb | Folgenabschätzung vor dem Einschalten | LEITFADEN-PASSKEY §7 | Im Test |
+| 141 | P15 | Hinweis | Einrichtung Lernender mit Passwort | LEITFADEN-PASSKEY §4 | Im Test |
+| 142 | P15 | vor dem Echtbetrieb | Offene Rechtsfragen in den Tabellen nennen | DATENSCHUTZ §1, §2, §4, §5 | Im Test |
+| 143 | P15 | vor dem Echtbetrieb | Anbieter der KI-Aufrufe offen | DATENSCHUTZ §4 | Im Test |
+| 144 | P15 | vor dem Echtbetrieb | Name und Adresse beim Anlegen nennen | DATENSCHUTZ §1 | Im Test |
+| 145 | P15 | vor dem Echtbetrieb | Lücken nicht öffentlich aufzählen | KI-WERKZEUGE §3.2, §4 | Im Test |
+| 146 | P16 | Hinweis | Testmail: fester Text, Zahl begrenzt, Hinweis auf der Seite | ADMINSEITEN E3-4 | Im Test |
+| 147 | P16 | vor dem Echtbetrieb | Bedingungen für das Zurücksetzen durch die Lehrperson | ANMELDUNG PL-O4 | Im Test |
+| 148 | P16 | vor dem Echtbetrieb | Fristbeginn der Information an die Schule | ANMELDUNG NK4, PP16 | Im Test |
+| 149 | P16 | vor dem Echtbetrieb | Offene Punkte des Notzugangs nennen | DATENSCHUTZ (PP16) | Im Test |
+| 150 | P16 | vor dem Echtbetrieb | Restrisiken entscheidet je Einsatz das öffentliche Organ | DATENSCHUTZ | Im Test |
+| 151 | P16 | vor dem Echtbetrieb | Zweiter Faktor bei Ausnahme bleibt offen | DATENSCHUTZ (PM4) | Im Test |
+| 152 | P16 | Hinweis | Inhalt der Datenschutzerklärung prüfen | DATENSCHUTZ §6 | Im Test |
+| 153 | P16 | Hinweis | Einsicht in Zugriffsprotokolle nur Betrieb | PLATTFORM CP5 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

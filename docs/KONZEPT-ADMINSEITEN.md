@@ -140,13 +140,37 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
   der Datenschutz den Plan. Etappe 1 ist geprüft (P6, 31.12.2026): «unbedenklich mit Auflagen» ([Register](DATENSCHUTZ-AUFLAGEN.md)). Das
   Urteil gilt für den Plan, nicht für die Umsetzung.
 
-Die Prüfung der Etappen 2 bis 4 klärt mindestens:
+Regeln zu den offenen Fragen der Etappen 2 bis 4. «BESCHLOSSEN» verweist auf eine bestehende Regel oder auf den Entscheid
+vom 01.01.2027 (Kacheln, #523), alles andere ist ein Vorschlag. Die Etappen sind nicht gebaut. Datenschutzprüfung des Plans am 01.01.2027 (P15): «mit Auflagen», eingearbeitet. Für A7 und A9 sind Grundlagen im Core
+gemergt, aber nicht veröffentlicht (#520).
 
-| Etappe | Zu klären | Status |
-| --- | --- | --- |
-| 2 | Sicht je Organisation, Felder je Recht, Frist für Rollenanträge, Freigabe zu zweit, Token nur einmal sichtbar, Protokoll geänderter Einstellungen | Offen |
-| 3 | S3: Recht für Empfängeradressen, Frist, Ziel der Testmail; S4: Zweck, Leserecht getrennt von der Technik, Protokoll des Lesens; S5: keine Fehlermeldung im Wortlaut, Wirkung von «erneut versuchen»; S2: Dateinamen ohne Organisation; D4: Umfang in der Produktion | Offen |
-| 4 | A7: geprüfte Identität, besondere Personendaten, Rechte Dritter, zweite Person, Ablage, Folgenabschätzung bzw. Vorabkontrolle; A8 und A9: Fristen, Archiv, Löschung in Sicherungen, Leserechte wie am Original; S6: nur Zahlen, kleine Zahlen schützen | Offen |
+| Nr. | Seite | Zu klären | Regel | Grundlage | Status |
+| --- | --- | --- | --- | --- | --- |
+| E2-1 | A3 | Sicht und Felder | Nur Konten der eigenen Organisation, feste Feldliste. Sperren und Zurücksetzen nach Rang; geschützte Konten zu zweit | Core `AccountManagement`; KONZEPT-ANMELDUNG ZF1 bis ZF11, RG1 bis RG10 | BESCHLOSSEN (§3b, §3c) |
+| E2-2 | A4 | Sicht und Felder | Nur die Rechteverwaltung der betroffenen Organisation. Person, Rolle, Geltungsbereich, Befristung, beantragende Person, Zeitpunkt, Status; kein Freitext zur Person | KONZEPT-ROLLEN E41; Datenminimierung | VORSCHLAG 01.01.2027 (#522) |
+| E2-3 | A4 | Frist für Rollenanträge | Ein offener Antrag verfällt nach 30 Tagen (wie eine offene Kontoanfrage, RG3) und steht im Protokoll. Verfallene Anträge werden nach 30 Tagen aus dem Bestand gelöscht; Frist im Protokoll nach DB B9 | Ändert für offene Anträge «bleibt offen» (KONZEPT-ROLLEN §8b P3) | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E2-4 | A4 | Zweite Person | Wo eine Vergabe zwei Personen verlangt, bestätigt eine andere, nie die begünstigte. Die Seite senkt keine Anforderung | KONZEPT-ROLLEN E41 | BESCHLOSSEN (E41) |
+| E2-5 | A5 | Sicht, Token | Verantwortliche Person oder Recht für alle Servicekonten, je Organisation. Token nur einmal sichtbar, gespeichert als Hash, höchstens 365 Tage, einzeln widerrufbar; Protokoll `service_account_audit` | Core `ServiceAccounts`; API-Standard C1 | BESCHLOSSEN (C1) |
+| E2-6 | A6 | Sicht und Recht | Eigenes Recht des Moduls. Geheimnisse nur als «gesetzt»; Werte aus der Umgebung sind gesperrt. Auf Instanzen mit mehreren Organisationen sieht und ändert instanzweite Einstellungen nur der Betrieb | Core `Settings` (KONZEPT-STACK ST5); sinngemäss ADS15 | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E2-7 | A6 | Protokoll geänderter Einstellungen | Jede Änderung in der Historie mit Konto und Zeitpunkt, Geheimnisse nur als «gesetzt» oder «entfernt». Die Seite zeigt die letzten Änderungen mit fester Feldliste | Core `Settings` (DB-Standard A7); MV3 | BESCHLOSSEN (A7, MV3) |
+| E3-1 | S2 | Liste, Dateinamen | Nur Liste, ohne Download und Wiederherstellen; weder Dateinamen noch Pfade und damit keine Namen von Organisationen | MV4; KONZEPT-DATENSICHERUNG SI7, SI8; Core `BackupStore` | BESCHLOSSEN (MV4) |
+| E3-2 | S2 | Sicht | Eigenes Recht; auf Instanzen mit mehreren Organisationen nur der Betrieb | sinngemäss ADS15 | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E3-3 | S3 | Empfängeradressen, Frist | Maskierte Adresse nur mit `mail_recipients.read`. Kein Inhalt, kein Betreff. Frist 90 Tage | MV3; Core `MailLog` | BESCHLOSSEN (MV3); Frist VORSCHLAG, ZU PRÜFEN (#22) |
+| E3-4 | S3 | Ziel der Testmail | An jede Adresse, wie heute im Core. Fester Text; frei ist nur die Bezeichnung der Verbindung, ohne Personendaten. Nur mit Schreibrecht, Zahl begrenzt; im Sicherheitsprotokoll ohne Adresse. Die Seite weist darauf hin, nur eigene oder abgesprochene Adressen zu verwenden | Core `MailConnections`, `TestMail`; der Vorschlag «nur an die eigene Adresse» ist abgelehnt | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E3-5 | S4 | Zweck, Leserecht, Protokoll | Die Seite nutzt den Leseweg des Core: `access.audit.read`, Zweck und Geschäftsnummer, jeder Aufruf steht im Protokoll; Export mit eigenem Recht. `administration.access` allein öffnet sie nicht (ADS1). Das Protokoll der Plattform bleibt getrennt | Core `AuditLog`; KONZEPT-ROLLEN AI1 bis AI3, RO16 | BESCHLOSSEN (AI3, RO16) |
+| E3-6 | S5 | Felder | Art, Zeitpunkt und Fehlerklasse, nie Inhalt oder Fehlermeldung im Wortlaut | ADS6, MV3 | BESCHLOSSEN (ADS6) |
+| E3-7 | S5 | «Erneut versuchen» und verwerfen | Eigenes Recht. Wiederholen nur für Auftragsarten, die das Modul als wiederholbar meldet; sonst nur verwerfen. Der Auftrag läuft unverändert; beides steht mit Art und Konto im Sicherheitsprotokoll. Vor dem Wiederholen prüft das Modul, ob Konto und Datensatz noch bestehen und nicht gesperrt sind. Lösch- und Sperraufträge lassen sich nicht verwerfen | Schutz vor doppelten Wirkungen, etwa doppeltem Versand | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E3-8 | D4 | Umfang in der Produktion | Wie auf TEST: Versionen, Treiber, Schalter und Migrationen, nur lesend, ohne Werte der Umgebung; eigenes Recht, Betrieb bei mehreren Organisationen | ADS4, ADS8, ADS15; §4.3 (EMPFOHLEN) | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E4-1 | A7 | Geprüfte Identität | Gesuch nur nach Prüfung persönlich oder mit Rückruf auf eine bekannte Nummer, wie bei geschützten Konten; Geschäftsnummer und frische Bestätigung vor der Ausgabe. Übergabe persönlich, per Einschreiben oder verschlüsselt, nie als gewöhnliche E-Mail. Ist die Person nicht bekannt: amtlicher Ausweis, ohne Kopie abzulegen. Vertretung nach AS5 | sinngemäss ZF11; Core `PersonalData` | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E4-2 | A7 | Besondere Personendaten, Rechte Dritter | Nur gemeldete Felder, nur die eigene Organisation. Andere Personen ersetzt, Sperren zum Schutz Dritter nie erwähnt, zurückgehaltene Angaben nur mit `read_protected`; Prüfung vor der Herausgabe | DB-Standard B2b AS1 bis AS6, B8 | BESCHLOSSEN (B8; AS1 bis AS6 Im Test) |
+| E4-3 | A7 | Zweite Person | Eigenes Recht, frische Bestätigung und Protokoll `personal_data.disclosed` ohne Inhalt. Bei besonders schützenswerten Angaben oder Konten ab Rang 2 bestätigt eine zweite Person; nie für das eigene Konto. Jede Ausgabe meldet das Modul ohne Namen an die Funktionsadresse | Core `PersonalData` | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
+| E4-4 | A7 | Ablage | Die Datei entsteht beim Abruf und bleibt nicht auf dem Server (`no-store`). Ablage des Gesuchs regelt die Schule | Core `PersonalData` | VORSCHLAG 01.01.2027 (#522) |
+| E4-5 | A7 | Folgenabschätzung, Vorabkontrolle | Folgenabschätzung des Moduls vor dem Einschalten nachführen; ob eine Vorabkontrolle nötig ist, ZU PRÜFEN (#22) | MV5 | VORSCHLAG 01.01.2027 (#522) |
+| E4-6 | A8 | Fristen, Archiv | «Anbieten, dann löschen»: Die Schule entscheidet, ohne Antwort wird erinnert, nie still gelöscht. Fristen je Unterlagenart ZU PRÜFEN (#22) | DB-Standard B3, DB-E20; Core `ArchiveOffers` | BESCHLOSSEN (DB-E20) |
+| E4-7 | A8 | Leserechte, Sicherungen | Lesen und Entscheiden verlangen ein eigenes Recht und das Leserecht am Original. Gelöschtes bleibt in Sicherungen bis zu deren Ablauf; das Löschregister verhindert die Rückkehr | DB-Standard B3 | VORSCHLAG 01.01.2027 (#522) |
+| E4-8 | A9 | Frist, Rechte, Sicherungen | 30 Tage, dann endgültig im Löschlauf. Ansehen und Wiederherstellen mit demselben Recht je Art, nur eigene Organisation. Sicherungen wie E4-7 | Core `Trash`; DB-Standard B3 | VORSCHLAG 01.01.2027 (#522) |
+| E4-9 | S6 | Nur Zahlen | Vorschau je Organisation und Art nur als Anzahl, ohne Namen und IDs; eigenes Recht | Core `RetentionRun` (#595) | VORSCHLAG 01.01.2027 (#522) |
+| E4-10 | S6 | Kleine Zahlen | Werte von 1 bis 4 als «< 5», wie in Statistiken. Lässt sich ein Wert aus Summen berechnen, wird auch er unterdrückt | DS17 | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
 
 ### 4.4 Tests
 
@@ -178,3 +202,5 @@ Die Prüfung der Etappen 2 bis 4 klärt mindestens:
 - 31.12.2026: ADS8 bis ADS16 per Kachel beschlossen.
 - 31.12.2026: Etappe 1 im Core gebaut (EduKSX-Core PR 622), unabhängig auf Datenschutz geprüft; Befunde behoben.
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
+- 01.01.2027: Neun Regeln der Etappen 2 bis 4 per Kachel beschlossen; Testmail bleibt an jede Adresse möglich (#523).
+- 01.01.2027: Regeln zu den offenen Fragen der Etappen 2 bis 4 als Vorschlag ergänzt, §4.3 (#522).
