@@ -28,13 +28,22 @@ Modulregister eingetragen ist – ohne Fachcode.
    `docs/PROJEKTSTART.md`), danach `apply.py --ziel . --probelauf` und ohne `--probelauf`. Neu dazu kommt ein Profil
    `eduksx-modul` (M1, muss im Blueprint noch entstehen), das Modulschlüssel, Betriebsart (`central`/`isolated`) und
    höchste Datenklasse abfragt.
-4. **Laravel-Gerüst:** `composer create-project laravel/laravel .`, dann `composer require eduksx/core:^0.1` und
+4. **Laravel-Gerüst:** `composer create-project laravel/laravel .`, dann `composer require eduksx/core` und
    `php artisan eduksx:module-init` (aus Core, siehe 4.2) – legt die Dateien aus 4.1 an.
-5. **Vertrag zuerst:** `openapi/<modul>-v1.json` ergänzen (API D3), erst dann Routen.
-6. **Prüfen:** `composer test` (inkl. Konformitätstest) und CI grün; Steckbrief besteht
+5. **Dependabot einrichten**, sobald `composer.json` und `package.json` bestehen: in `.github/blueprint.toml` unter `[dependabot]` die
+   Ökosysteme `github-actions`, `composer`, `npm` und `docker` nennen und `eigene_pakete = ["eduksx/core"]` setzen, dann `apply.py`
+   erneut ausführen. Ein Ökosystem ohne passende Datei trägt der Blueprint nicht ein. Kontrolle: `.github/dependabot.yml` nennt alle
+   vier. Neue Core-Versionen kommen so als eigener Pull Request ohne Wartezeit, nie mit automatischem Merge.
+6. **Vertrag zuerst:** `openapi/<modul>-v1.json` ergänzen (API D3), erst dann Routen.
+7. **Prüfen:** `composer test` (inkl. Konformitätstest) und CI grün; Steckbrief besteht
    [module-manifest.schema.json](../spec/v1/module-manifest.schema.json).
-7. **Datenschutz:** Verzeichnis der Bearbeitungen und – falls nötig – Folgenabschätzung aus den Vorlagen (4.3) ausfüllen.
-8. **Register nachführen:** Status `aktiv`, Repo eintragen (Pull Request hier).
+8. **Datenschutz:** Verzeichnis der Bearbeitungen und – falls nötig – Folgenabschätzung aus den Vorlagen (4.3) ausfüllen.
+9. **Register nachführen:** Status `aktiv`, Repo eintragen (Pull Request hier).
+10. **Core-Liste:** Modul in EduKSX-Core in `.github/module.json` und `site/module.html` eintragen (Issue mit `triage` dort). Damit steht es
+    in der Versionsübersicht; `"nachtlauf": true` nimmt es auch in den Nachtlauf des Core auf.
+11. **Anschluss an Ident**, nur für den Betrieb mit zentraler Anmeldung: Modul im Betreiberbereich «Module der Plattform» erfassen,
+    Schlüssel ausstellen, im Modul eintragen, dann einschalten (EduKSX-Ident `docs/BETRIEB.md`, «Modul anschliessen»). Eigenständige
+    Module brauchen diesen Schritt nicht.
 
 ## 3. Entscheide
 
@@ -231,9 +240,11 @@ mit Lizenz (W9) und Fehler melden (W13). Die gemeinsamen Regeln gelten auch hier
 | #37 (0.3.0) | Profil `eduksx-modul` im my-github-blueprint und Probe-Modul (M1, M5) | Probe von Hand bestanden (§4.4a), Lauf in der CI Offen |
 | EduKSX-Core #63 | Befehl `eduksx:module-init` (4.2) | gebaut |
 | #294 | Pflichtseiten eines Moduls (§4.7, MV8) | `_2 in Arbeit` |
+| #515 | Registrierung neuer Module vollständig beschreiben (§2) | Im Test |
 
 ## 6. Verlauf
 
+- 01.01.2027: §2 um Dependabot, Core-Liste und Anschluss an Ident ergänzt, feste Core-Version entfernt (#515).
 - 31.12.2026: §4.4a nach `eduksx/core` 0.15.0 nachgeführt: Konformitätstest ohne Handarbeit grün (#502).
 - 28.12.2026: Probe-Modul von Hand erzeugt, Lücken des Befehls festgehalten (§4.4a, #37).
 - 20.12.2026: MV8-O1 entschieden: Testoberflächen verkürzt mit fünf Links (#294).

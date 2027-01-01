@@ -10,6 +10,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - PRUEFAUFTRAG-SICHERHEITSTEST: Umfang, Bedingungen und Text für die Anfrage (beschlossen, #285).
 - PRUEFAUFTRAG-DATENSCHUTZ: 14 weitere Fragen, Reihenfolge und Text für die Anfrage (#22, #461).
+- KONZEPT-MODULVORLAGE §2: Schritte für Dependabot, Core-Liste und Anschluss an Ident (#515).
 - KONZEPT-IDENT GS13: Anmeldung mit Passkey ohne Eingabe eines Namens (beschlossen, Erprobung offen, #353).
 
 ### Geändert

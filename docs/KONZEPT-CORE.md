@@ -30,7 +30,7 @@ braucht und er im Glossary oder Intranet schon erprobt ist. Core 0.1 wird **hera
 
 So arbeitet ein Modul mit Core:
 
-1. `composer require eduksx/core:^0.1` – der Service-Provider registriert sich selbst (Laravel Package Discovery).
+1. `composer require eduksx/core` – der Service-Provider registriert sich selbst (Laravel Package Discovery).
 2. Das Modul setzt seinen Schlüssel aus dem Register: `EDUKSX_MODULE=glossary`. Daraus leitet Core Präfixe für
    Fehlertypen, Tokens, Ereignisse und MCP-Werkzeuge ab.
 3. Migrationen nutzen die Helfer (`StrictSchema`), Controller die Antwort-Bausteine (Fehler, Cursor, ETag).
@@ -164,6 +164,7 @@ Core übernimmt die gemeinsame Technik, herausgelöst aus dem bestehenden Code:
 
 ## 6. Verlauf
 
+- 01.01.2027: Feste Core-Version im Einbindungs-Befehl entfernt (#515).
 - 29.12.2026: C12 und 4.3a, Baustein «KI-Aufrufe» als Zusatz (#490, beschlossen im Chat).
 - 18.12.2026: Baustein «Datensicherung» im Fahrplan (4.1a), Nichtziel «keine eigene Oberfläche» präzisiert (#246,
   beschlossen).
