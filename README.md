@@ -20,6 +20,7 @@ Architektur, Schnittstellen und Betriebskonzept der EduKSX-Plattform (Ident, Mod
 | Bestandsabgleich: verpasste Löschung und Entzug zwischen Ident und Modulen | [docs/KONZEPT-BESTANDSABGLEICH.md](docs/KONZEPT-BESTANDSABGLEICH.md) |
 | `connect`: Kontaktmodell (Entwurf) | [docs/KONZEPT-CONNECT.md](docs/KONZEPT-CONNECT.md) |
 | Prüfauftrag Datenschutz für die Fachperson | [docs/PRUEFAUFTRAG-DATENSCHUTZ.md](docs/PRUEFAUFTRAG-DATENSCHUTZ.md) |
+| Prüfauftrag externer Sicherheitstest | [docs/PRUEFAUFTRAG-SICHERHEITSTEST.md](docs/PRUEFAUFTRAG-SICHERHEITSTEST.md) |
 | Gemeinsame Bibliothek `eduksx/core` | [docs/KONZEPT-CORE.md](docs/KONZEPT-CORE.md) |
 | Ident mit Zitadel, Proof of Concept | [docs/KONZEPT-IDENT.md](docs/KONZEPT-IDENT.md) |
 | Vorlage für neue Module, Datenschutz-Vorlagen | [docs/KONZEPT-MODULVORLAGE.md](docs/KONZEPT-MODULVORLAGE.md), [docs/vorlagen/](docs/vorlagen/DATENSCHUTZ-VERZEICHNIS.md) |
