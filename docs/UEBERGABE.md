@@ -1,17 +1,25 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **01.01.2027** – Release 0.11.0 «Übertritt und Nachführungen»; nächste Version «0.12.0 – Offene Punkte nachführen» (Nachtrag 79).
+Stand: **01.01.2027** – Release 0.12.0 «Offene Punkte nachführen»; nächste Version «0.13.0 – Prüfungen vor echten Daten» (Nachtrag 80).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.12.0 abschliessen: Testlisten und Release per Kachel, #518 und #520 nach EduKSX-Core 0.21.0 (Tabelle unten). Der Plan ist am 01.01.2027 freigegeben:
-   [Plan 0.12.0](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK).
+1. 0.13.0: zuerst #520 und der Stand von #518 nach EduKSX-Core 0.21.0 nachführen, danach die Anfragen an Dritte (#22, #36, #285, #461).
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
+
+## Nachtrag 01.01.2027 (80): Release 0.12.0
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Release 0.12.0 «Offene Punkte nachführen» | Freigegeben per Kachel am 01.01.2027; PR 525, 526 und 528 gemergt | – | 🟢 Erledigt |
+| #513, #518, #519, #521 bis #524 | Einzeln per Kachel geschlossen | #518: Umsetzung EduKSX-Core #649 erscheint mit 0.21.0 | 🟢 Erledigt |
+| #520, #234 | Per Kachel nach 0.13.0 verschoben | #520: EduKSX-Core 0.21.0; #234: Inkrafttreten des revidierten IDG, voraussichtlich Mitte 2027 | Offen |
+| Adminseiten, sieben Vorschläge | E2-2, E3-3, E4-4, E4-5, E4-7 bis E4-9 stehen als VORSCHLAG in KONZEPT-ADMINSEITEN §4.3 | Entscheid vor dem Bau (EduKSX-Core #679 bis #681) | Offen |
 
 ## Nachtrag 01.01.2027 (79): 0.12.0 geplant, Etappen 1 bis 4 umgesetzt
 
@@ -19,17 +27,17 @@ Entscheid per Kachel am 01.01.2027: «Ja, aufteilen und starten». Die Prüfunge
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #521 Status nachführen | Rund 450 Angaben in 17 Dokumenten mit Beleg (Issue und Version) angeglichen, ältere Nachträge archiviert | Testliste im Issue | Im Test |
-| #518, #519 | In KONZEPT-PROTOKOLLIERUNG (PR6), IDENT UT9, ROLLEN RO21 und CORE 4.3a eingetragen | EduKSX-Core #649 erscheint mit 0.21.0 | Im Test |
-| #520 | – | Wartet auf EduKSX-Core 0.21.0 (EduKSX-Core #657 und #658 sind geschlossen, aber nicht veröffentlicht) | Offen |
-| #513 | In Core 0.19.0 umgesetzt (EduKSX-Core #645) | Abhaken und schliessen per Kachel | Im Test |
-| #522 Konzeptlücken | 72 Auflagen nachgeprüft (P14), DATENSCHUTZ §1 bis §6 und STAND-DER-UMSETZUNG geschrieben, KI-Angriffswege mit Status, Passkey-Leitfaden, Regeln für die Adminseiten 2 bis 4 (P15) | Testliste im Issue | Im Test |
-| #523 Entscheide | 17 Vorschläge aus dem [Plan](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK) einzeln per Kachel entschieden und eingetragen. Abweichend vom Vorschlag: Testmail weiter an jede Adresse (Nr. 4) | Umsetzung in den Modulen (Etappe 4), Testliste im Issue; Rechtsfragen bei der Fachperson (#22) | Im Test |
-| #524 Übergabe an andere Repositorys | Rund 320 Statusangaben angeglichen, davon 230 mit EduKSX-Ident (0.5.0-beta.2); 23 Issues mit `triage` angelegt; übrige offene Punkte mit Auslöser. Datenschutzprüfung P17: «mit Auflagen», eingearbeitet, nicht erneut geprüft | Freigabe je Issue, Testliste im Issue | Im Test |
+| #521 Status nachführen | Rund 450 Angaben in 17 Dokumenten mit Beleg (Issue und Version) angeglichen, ältere Nachträge archiviert | – | 🟢 Erledigt |
+| #518, #519 | In KONZEPT-PROTOKOLLIERUNG (PR6), IDENT UT9, ROLLEN RO21 und CORE 4.3a eingetragen | EduKSX-Core #649 erscheint mit 0.21.0 | 🟢 Erledigt |
+| #520 | Nach 0.13.0 verschoben (Nachtrag 80) | Wartet auf EduKSX-Core 0.21.0 (EduKSX-Core #657 und #658 sind geschlossen, aber nicht veröffentlicht) | Offen |
+| #513 | In Core 0.19.0 umgesetzt (EduKSX-Core #645) | – | 🟢 Erledigt |
+| #522 Konzeptlücken | 72 Auflagen nachgeprüft (P14), DATENSCHUTZ §1 bis §6 und STAND-DER-UMSETZUNG geschrieben, KI-Angriffswege mit Status, Passkey-Leitfaden, Regeln für die Adminseiten 2 bis 4 (P15) | – | 🟢 Erledigt |
+| #523 Entscheide | 17 Vorschläge aus dem [Plan](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK) einzeln per Kachel entschieden und eingetragen. Abweichend vom Vorschlag: Testmail weiter an jede Adresse (Nr. 4) | Umsetzung in den Modulen (Etappe 4), –; Rechtsfragen bei der Fachperson (#22) | 🟢 Erledigt |
+| #524 Übergabe an andere Repositorys | Rund 320 Statusangaben angeglichen, davon 230 mit EduKSX-Ident (0.5.0-beta.2); 23 Issues mit `triage` angelegt; übrige offene Punkte mit Auslöser. Datenschutzprüfung P17: «mit Auflagen», eingearbeitet, nicht erneut geprüft | Freigabe je Issue, – | 🟢 Erledigt |
 | Neue Issues aus #524 | EduKSX-Core #676 bis #683, EduKSX-Registry #1057 und #1058, EduKSX-UI #510, EduKSX-Ident #253 bis #261 und #262, MarKusSX-Operation #461, hier #527 (0.13.0) | Freigabe je Issue | Offen |
 | Arbeit in Repositorys ohne Zugang | Dem Koordinator gemeldet: Referenzdaten-Paket (EduKSX-Suite), Endtest-Vorlage und Probe-Modul in der CI (my-github-blueprint) | Issues dort anlegen | Offen |
 | #22, #36, #285, #353, #461 | Nach 0.13.0 verschoben | Dritte und Erprobung | Offen |
-| #234 | In der Sammlung «Anpassungen aus der Umsetzung» | Revidiertes IDG | Offen |
+| #234 | Nach 0.13.0 verschoben (Nachtrag 80) | Revidiertes IDG | Offen |
 
 ## Nachtrag 01.01.2027 (78): Release 0.11.0
 
