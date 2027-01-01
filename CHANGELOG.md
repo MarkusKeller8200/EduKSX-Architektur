@@ -6,6 +6,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.12.0] – 2027-01-01
+
 ### In Kürze
 
 Diese Version räumt auf. Alle Konzepte zeigen jetzt, was schon gebaut ist und was noch fehlt. Offene Punkte nennen eine Aufgabe oder den Anlass, der sie startet. Mehrere Fragen sind entschieden: Unbeantwortete Anträge auf Rollen verfallen nach 30 Tagen. Auskunft mit besonders heiklen Angaben geben immer zwei Personen frei. Vergisst ein Kind sein Passwort, kann die Lehrperson das Zurücksetzen am Gerät freigeben, wenn die Schule das einschaltet. Für Schulen gibt es einen Entwurf für einen Leitfaden zum Anmelden mit Passkey. Es sind Regeln und Beschreibungen; gebaut wird in den einzelnen Modulen.
