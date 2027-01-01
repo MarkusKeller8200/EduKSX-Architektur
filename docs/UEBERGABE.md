@@ -20,7 +20,7 @@ danach wird er geschlossen.
 | #285 | Umfang und Glossary beschlossen per Kachel am 01.01.2027 | Offerten, Anbieter, Termin; EduKSX-Glossary #965 | In Arbeit |
 | #22, #461 | Prüfauftrag Datenschutz um 14 Fragen und Anfragetext ergänzt (PR 514) | Fachperson und Datenschutzstelle der Schule bestimmen | Offen |
 | #36 | Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage senden, Vertrag, Zugang | Offen |
-| #515 | Modulvorlage §2: Registrierung neuer Module vollständig | Renovate oder Dependabot im Serverbetrieb (Plattform 7.3, Ident I2) | Im Test |
+| #515 | Modulvorlage §2: Registrierung neuer Module vollständig | Renovate oder Dependabot im Serverbetrieb (Plattform 7.4, Ident I2) | Im Test |
 | #234 | Wartet auf das Inkrafttreten des revidierten IDG | Datum | Offen |
 
 ## Nachtrag 31.12.2026 (77): Etappe 1 gemergt, Etappe 2 und 3 beschlossen
