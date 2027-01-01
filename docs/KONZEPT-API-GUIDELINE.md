@@ -677,10 +677,10 @@ automatisch auffallen:
    nachgetestet; «tief» mit Termin. Akzeptierte Restrisiken nur mit Eintrag im Ausnahmeregister (D8).
    **Bestätigt am 20.12.2026 (#285)** für Registry, Ident und Core: ein externer Test vor dem ersten Einsatz mit
    echten Daten. Anlass: automatisierte Angriffe mit KI-Agenten und die Empfehlung des Bundesamts für Cybersicherheit
-   (BACS) vom November und Dezember 2026, regelmässig Angriffstests durchzuführen. Umfang, Zeitpunkt und
-   Kostenrahmen: Status **Offen**. **Abweichung Glossary – Status Offen:** Das Glossary sieht bisher nur den
-   Selbsttest vor (`docs/SECURITY-REVIEW.md` dort, Entscheid vom 01.12.2026). Ob es mitgetestet wird oder eine
-   Ausnahme ins Ausnahmeregister (D8) kommt, wird entschieden, sobald Umfang und Kosten des Tests bekannt sind.
+   (BACS) vom November und Dezember 2026, regelmässig Angriffstests durchzuführen. Umfang: [PRUEFAUFTRAG-SICHERHEITSTEST](PRUEFAUFTRAG-SICHERHEITSTEST.md)
+   (VORSCHLAG 01.01.2027); Zeitpunkt und Kostenrahmen: Status **Offen**, bis ein Angebot vorliegt. **Glossary (VORSCHLAG 01.01.2027):** Das
+   Glossary sieht bisher nur den Selbsttest vor (`docs/SECURITY-REVIEW.md` dort, Entscheid vom 01.12.2026). Es wird im selben Auftrag als
+   kleiner Zusatz mitgetestet, weil es schon öffentlich läuft; C10 gilt damit ohne Ausnahme.
 4. **Grundhärtung** (Stufe 1): nur TLS 1.2 oder höher, keine Versionsangaben in Kopfzeilen (`Server`, `X-Powered-By`),
    keine Debug-Ausgaben, gleiche Antwort für «gibt es nicht» und «darfst du nicht sehen» (A7), Abhängigkeiten mit
    Sicherheitsprüfung in der CI (CodeQL, Abhängigkeitswarnungen).

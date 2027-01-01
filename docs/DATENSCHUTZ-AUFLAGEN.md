@@ -28,6 +28,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P9 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 1 (#484, #485, #486, #495) | mit Auflagen; eingearbeitet und mit P10 nachgeprüft | 73 bis 88 |
 | P10 | 31.12.2026 | ROLLEN RO21 c mit voller Sicht (#484), Einarbeitung von 73 bis 86 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 89 bis 96 |
 | P11 | 31.12.2026 | Entwurf zu 0.11.0, Etappe 2 und 3 (#506, #507, #284, #480, #503, #278) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 97 bis 117 |
+| P12 | 01.01.2027 | Entwurf zu 0.12.0 (#22, #285, #353, #461, #513) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 118 bis 127 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -155,5 +156,15 @@ die Umsetzung.
 | 115 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Eigene Tresore, namentlich Berechtigte | MarKusSX-Operation #449 | Offen |
 | 116 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Erneuern und Löschen | MarKusSX-Operation #449 | Offen |
 | 117 | P11 | vor dem Echtbetrieb | 1Password-Abgleich, Bewertung des Anbieters vor prod | MarKusSX-Operation #449 | Offen |
+| 118 | P12 | blockierend | Verknüpfte Konten vor dem Notausgang sperren | ANMELDUNG §2a AU4 | Im Test |
+| 119 | P12 | blockierend | Anmeldeweg, Rechte und Rückkehr geregelt | ANMELDUNG §2a AU4 | Im Test |
+| 120 | P12 | vor dem Echtbetrieb | Schulen informieren, verantwortliche Stelle im Steckbrief | ANMELDUNG §2a AU4 | Im Test |
+| 121 | P12 | Hinweis | Keine Einzelheiten zu test öffentlich | IDENT GS13 | Im Test |
+| 122 | P12 | vor dem Echtbetrieb | Antwortzeit, Lernende, befristetes Restrisiko | IDENT GS13 | Im Test |
+| 123 | P12 | vor dem Echtbetrieb | Bedingungen für die Prüfstelle | PRUEFAUFTRAG-SICHERHEITSTEST §2 | Im Test |
+| 124 | P12 | Hinweis | Befunde im Glossary sofort beheben | PRUEFAUFTRAG-SICHERHEITSTEST §3 | Im Test |
+| 125 | P12 | vor dem Echtbetrieb | Frage zu gesperrten und ruhenden Konten | PRUEFAUFTRAG-DATENSCHUTZ Frage 35 | Im Test |
+| 126 | P12 | Hinweis | Unterlagen ergänzt, doppelte Nummer bereinigt | PRUEFAUFTRAG-DATENSCHUTZ | Im Test |
+| 127 | P12 | Hinweis | Dringende Fragen ergänzt | PRUEFAUFTRAG-DATENSCHUTZ §3 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

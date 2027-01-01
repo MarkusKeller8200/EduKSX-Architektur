@@ -252,6 +252,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 - **Portal (#480, 31.12.2026):** führt vorerst Noten, Prüfungsresultate, Journal und Absenzen. Rechtsgrundlage, Fristen, Folgenabschätzung
   und Vorabkontrolle vor echten Daten. Status: OFFEN.
+- **Anmeldung ohne Ident (#513) und Rückschlüsse auf Konten (#353):** Restrisiko in die Folgenabschätzung aufnehmen. Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 
