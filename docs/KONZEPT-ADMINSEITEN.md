@@ -37,24 +37,24 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | --- | --- | --- | --- | --- | --- |
 | A1 | Berechtigungen und Rollen, mit «Zugriff je Seite» | Glossary, Registry | Seiten mit «Zugriff je Seite» (0.16.0) | 1 | 🟢 Erledigt (Core: EduKSX-Core #601, 0.16.0) |
 | A2 | Sitemap | alle drei | Route und Daten; Darstellung in `@eduksx/ui` (0.16.0) | 1 | 🟢 Erledigt (Core: EduKSX-Core #602, 0.16.0) |
-| A3 | Benutzer und Konten | alle drei | Logik | 2 | Offen |
-| A4 | Rollenanträge | Glossary, Registry | Logik | 2 | Offen |
-| A5 | Servicekonten | Glossary, Intranet; Registry geplant | Logik | 2 | Offen |
-| A6 | Einstellungen | alle drei | Logik | 2 | Offen |
-| A7 | Auskunft an Personen | Registry, Intranet | nur Rechte und Protokoll | 4 | Offen |
-| A8 | Archiv | Intranet | Logik | 4 | Offen |
-| A9 | Papierkorb | Glossary, Intranet | fehlt | 4 | Offen |
+| A3 | Benutzer und Konten | alle drei | Logik | 2 | Offen (EduKSX-Core #679) |
+| A4 | Rollenanträge | Glossary, Registry | Logik | 2 | Offen (EduKSX-Core #679) |
+| A5 | Servicekonten | Glossary, Intranet; Registry geplant | Logik | 2 | Offen (EduKSX-Core #679) |
+| A6 | Einstellungen | alle drei | Logik | 2 | Offen (EduKSX-Core #679) |
+| A7 | Auskunft an Personen | Registry, Intranet | nur Rechte und Protokoll | 4 | Offen (EduKSX-Core #681) |
+| A8 | Archiv | Intranet | Logik | 4 | Offen (EduKSX-Core #681) |
+| A9 | Papierkorb | Glossary, Intranet | fehlt | 4 | Offen (EduKSX-Core #681) |
 
 ### 2.2 System
 
 | Nr. | Seite | Heute in | Stand im Core | Etappe | Status |
 | --- | --- | --- | --- | --- | --- |
 | S1 | Systemzustand und Prüfungen | alle drei | Route und Daten (0.16.0) | 1 | 🟢 Erledigt (Core: EduKSX-Core #603, 0.16.0) |
-| S2 | Sicherungen | alle drei | Seite vorhanden | 3 | Offen |
-| S3 | Mail: Verbindungen, Testmail, Protokoll | Glossary, Registry | Logik und Routen | 3 | Offen |
-| S4 | Sicherheitsprotokoll | Intranet | Logik | 3 | Offen |
-| S5 | Warteschlange, fehlgeschlagene Aufträge | Registry; Glossary nur Mails | nur Prüfung | 3 | Offen |
-| S6 | Löschfristen, Vorschau | Registry | fehlt (EduKSX-Core #595) | 4 | Offen |
+| S2 | Sicherungen | alle drei | Seite vorhanden | 3 | Offen (EduKSX-Core #680) |
+| S3 | Mail: Verbindungen, Testmail, Protokoll | Glossary, Registry | Logik und Routen | 3 | Offen (EduKSX-Core #680) |
+| S4 | Sicherheitsprotokoll | Intranet | Logik | 3 | Offen (EduKSX-Core #680) |
+| S5 | Warteschlange, fehlgeschlagene Aufträge | Registry; Glossary nur Mails | nur Prüfung | 3 | Offen (EduKSX-Core #680) |
+| S6 | Löschfristen, Vorschau | Registry | fehlt (EduKSX-Core #595) | 4 | Offen (EduKSX-Core #681) |
 
 ### 2.3 Entwickler
 
@@ -63,7 +63,7 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | D1 | Umgebungsvariablen | Registry (eigene Seite), Glossary (Einstellungen), Intranet (System) | Route und Daten, eigenes Recht (0.16.0) | 1 | 🟢 Erledigt (Core: EduKSX-Core #604, 0.16.0) |
 | D2 | Datenbankschema: Diagramm, Tabellen, SQL nur mit Struktur | Glossary (öffentlich) | Route und Daten, öffentliche Fassung je Modul (0.16.0) | 1 | 🟢 Erledigt (Core: EduKSX-Core #605, 0.16.0) |
 | D3 | API-Beschreibung | Glossary (Scalar, Swagger), Registry und Intranet (eigene Seite) | Route und Daten für Scalar und Swagger UI (0.16.0) | 1 | 🟢 Erledigt (Core: EduKSX-Core #606, 0.16.0) |
-| D4 | Laufzeit: Versionen, Treiber, Schalter, Migrationen | Registry | fehlt | 3 | Offen |
+| D4 | Laufzeit: Versionen, Treiber, Schalter, Migrationen | Registry | fehlt | 3 | Offen (EduKSX-Core #680) |
 
 ### 2.4 Regeln
 
@@ -117,9 +117,9 @@ beim Öffnen der Seite geladen wird, ist wegen Grösse und Lizenz **ZU PRÜFEN**
 | Etappe | Inhalt | Voraussetzung | Status |
 | --- | --- | --- | --- |
 | 1 | Gerüst für die drei Menüs; A1, A2, S1, D1, D2, D3 | Freigabe je Issue | In Arbeit: Core 🟢 Erledigt (0.16.0), `@eduksx/ui` 🟢 Erledigt (0.19.0); Module offen |
-| 2 | A3 bis A6 | Etappe 1 | Offen |
-| 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen |
-| 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen |
+| 2 | A3 bis A6 | Etappe 1 | Offen (EduKSX-Core #679) |
+| 3 | S2 bis S5, D4 | Etappe 1; für S3 EduKSX-Core #390 | Offen (EduKSX-Core #680) |
+| 4 | A7 bis A9, S6 | Etappe 1; für S6 EduKSX-Core #595; für A7 bis A9 je ein Plan mit Datenschutzprüfung | Offen (EduKSX-Core #681) |
 
 Je Etappe: zuerst Core und `@eduksx/ui`, danach ein Modul auf test (Vorschlag: Registry, weil sie die meisten Seiten
 hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gemeinsame dort im Test bestanden hat.
@@ -188,7 +188,7 @@ gemergt, aber nicht veröffentlicht (#520).
 | #499 | dieses Konzept | 🟢 Erledigt (#499) |
 | EduKSX-Core #600 bis #606 | Etappe 1: Gerüst, Zugriff je Seite, Sitemap, Systemzustand, Umgebungsvariablen, Datenbankschema, API | 🟢 Erledigt (Core 0.16.0, PR 622) |
 | EduKSX-UI #479 bis #482 | Etappe 1: Bausteine dazu | 🟢 Erledigt (`@eduksx/ui` 0.19.0) |
-| folgt | Übernahme in den Modulen und Etappen 2 bis 4 | Offen |
+| folgt | Übernahme in den Modulen und Etappen 2 bis 4 | Etappen 2 bis 4 Offen (EduKSX-Core #679, #680, #681); Übernahme Offen, Auslöser: Modul hebt den Core an |
 
 ## 6. Verlauf
 

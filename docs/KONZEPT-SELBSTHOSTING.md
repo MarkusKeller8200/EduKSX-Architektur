@@ -76,12 +76,12 @@ eigenes **Datenpaket**.
 
 | Schritt | Inhalt | Status |
 | --- | --- | --- |
-| Paket | Datenpaket «Referenzdaten» mit eigener Version (Jahr.Monat), Prüfsumme und Signatur wie ein Image; je Liste Quelle und Stand | Offen (#51) |
-| Erste Installation | Das Image eines Moduls enthält den Stand zum Zeitpunkt des Baus | Offen (#51) |
-| Auftrag | Der Update-Dienst erhält den Auftrag «Referenzdaten» wie jeden anderen (Datei im Volume bzw. Leitstand, S6); zentral betriebene Instanzen über denselben Auftrag aus dem Leitstand | Offen (#51) |
-| Übernahme | Das Modul liest das Paket mit einem Befehl aus `eduksx/core` in einer Transaktion ein; mehrfaches Einlesen ändert nichts | Offen (Core) |
-| Schutz | Das Update ändert nur Einträge mit `entry_source = delivered`; eigene Einträge und die Aktivierung je Organisation bleiben unberührt; gelöscht wird nichts (Enddatum, Nachfolger) | Offen (Core) |
-| Bericht | neu, geändert, aufgehoben, Vorschläge zum Zusammenführen eigener Einträge; Eintrag in `reference_releases` | Offen (Core) |
+| Paket | Datenpaket «Referenzdaten» mit eigener Version (Jahr.Monat), Prüfsumme und Signatur wie ein Image; je Liste Quelle und Stand | Offen, Auslöser: Referenzdaten sind im Core übernehmbar (EduKSX-Core #676); Arbeit in EduKSX-Suite |
+| Erste Installation | Das Image eines Moduls enthält den Stand zum Zeitpunkt des Baus | Offen, Auslöser: Referenzdaten sind im Core übernehmbar (EduKSX-Core #676); Arbeit in EduKSX-Suite |
+| Auftrag | Der Update-Dienst erhält den Auftrag «Referenzdaten» wie jeden anderen (Datei im Volume bzw. Leitstand, S6); zentral betriebene Instanzen über denselben Auftrag aus dem Leitstand | Offen, Auslöser: Referenzdaten sind im Core übernehmbar (EduKSX-Core #676); Arbeit in EduKSX-Suite |
+| Übernahme | Das Modul liest das Paket mit einem Befehl aus `eduksx/core` in einer Transaktion ein; mehrfaches Einlesen ändert nichts | Offen (EduKSX-Core #676) |
+| Schutz | Das Update ändert nur Einträge mit `entry_source = delivered`; eigene Einträge und die Aktivierung je Organisation bleiben unberührt; gelöscht wird nichts (Enddatum, Nachfolger) | Offen (EduKSX-Core #676) |
+| Bericht | neu, geändert, aufgehoben, Vorschläge zum Zusammenführen eigener Einträge; Eintrag in `reference_releases` | Offen (EduKSX-Core #676) |
 
 Referenzdaten gelten als Korrektur und dürfen im Zeitfenster automatisch eingespielt werden (SH-E5). Ein Wartungsmodus
 ist nicht nötig.
@@ -131,8 +131,8 @@ der VM.
 |---|---|---|
 | Installation auf frischem Server in unter 15 Minuten | Paket mit Glossary und Registry installiert und durchgespielt in rund 1,5 Minuten (Server von GitHub, schnelle Leitung) | Erledigt 🟢 |
 | Update mit Rücksprung, Sicherung und Wiederherstellung | grün mit Attrappen, mit SQLite und PostgreSQL; zwischen zwei echten Versionen erst nach dem ersten Release möglich | In Arbeit |
-| VM-Vorlage | OVA, VHDX und qcow2 entstehen in der CI; Import in VMware, Hyper-V und Proxmox nicht geprüft | Offen |
-| Anleitung mit einer Person ohne Docker-Kenntnisse | nicht durchgeführt | Offen |
+| VM-Vorlage | OVA, VHDX und qcow2 entstehen in der CI; Import in VMware, Hyper-V und Proxmox nicht geprüft | Offen, Auslöser: erste Schule betreibt selbst |
+| Anleitung mit einer Person ohne Docker-Kenntnisse | nicht durchgeführt | Offen, Auslöser: erste Schule betreibt selbst |
 
 Die offenen Proben brauchen Geräte und Personen ausserhalb der CI; sie laufen in EduKSX-Suite weiter (dort #4, #6 und #8).
 

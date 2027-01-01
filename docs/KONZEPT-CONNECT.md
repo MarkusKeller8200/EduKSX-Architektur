@@ -146,9 +146,9 @@ Regeln:
 | CMI | lesen, später schreiben | Kontakte, Dossiers | gebaut, am echten System nicht geprüft | In Arbeit |
 | Microsoft Entra ID | schreiben | Konten und Gruppen; Abgleich mit Ident über KONZEPT-IDENT §3c | Durchreiche, nicht geprüft | In Arbeit |
 | Jamf | schreiben | Zuordnung von Geräten | Durchreiche, nicht geprüft | In Arbeit |
-| LMVZ | schreiben | Zugänge zu Lehrmitteln | inoffizielle Schnittstelle, nicht geprüft; Zulässigkeit ZU PRÜFEN | Offen |
-| Apple School Manager, Google Workspace | schreiben | Konten und Klassen | keine Anbindung vorhanden | Offen |
-| IDA | siehe K6 | Personen für Lizenzen und Geräte | vorbereitet, IDA bietet noch keine Schnittstelle | Offen |
+| LMVZ | schreiben | Zugänge zu Lehrmitteln | inoffizielle Schnittstelle, nicht geprüft; Zulässigkeit ZU PRÜFEN | Offen, Auslöser: eine Schule braucht diese Anbindung |
+| Apple School Manager, Google Workspace | schreiben | Konten und Klassen | keine Anbindung vorhanden | Offen, Auslöser: eine Schule braucht diese Anbindung |
+| IDA | siehe K6 | Personen für Lizenzen und Geräte | vorbereitet, IDA bietet noch keine Schnittstelle | Offen, Auslöser: eine Schule braucht diese Anbindung |
 
 ## 5c. Abgrenzungen und Übernahme (K6, K7 – BESCHLOSSEN 28.12.2026 (Kachel), #43)
 
@@ -185,11 +185,11 @@ Regeln:
 | Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), Fachperson (#22) | Im Test |
 | Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
-| Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | Offen |
-| Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | mit dem Bau von `connect`; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege (SV2) | Offen |
-| Wo die Zulassung der Personengruppen gepflegt wird (KONZEPT-ROLLEN §2) | mit dem Bau von `connect` | Offen |
+| Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | ZU PRÜFEN (#22) |
+| Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | mit dem Bau von `connect`; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege (SV2) | Offen, Auslöser: Bau von `connect` |
+| Wo die Zulassung der Personengruppen gepflegt wird (KONZEPT-ROLLEN §2) | mit dem Bau von `connect` | Offen, Auslöser: Bau von `connect` |
 | Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nachgeführt am 28.12.2026: Zuordnung nach K5, Tabelle für Notizen entfernt | 🟢 Erledigt (#43, Architektur 0.9.0) |
-| Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | mit dem Bau von `connect` (Schnitt verbindlich seit 18.12.2026, #247) | Offen |
+| Ressourcen von `connect` nach Zweckgruppen schneiden (DB B2b Ziffer 2, DB-E27) | mit dem Bau von `connect` (Schnitt verbindlich seit 18.12.2026, #247) | Offen, Auslöser: Bau von `connect` |
 
 ## 8. Entscheide
 

@@ -26,6 +26,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-IDENT UT9, KONZEPT-ROLLEN RO21, KONZEPT-CORE 4.3a: Stand von EduKSX-Core 0.20.0 (#519).
 - DATENSCHUTZ §1 bis §6, STAND-DER-UMSETZUNG und die Angriffswege in KONZEPT-KI-WERKZEUGE auf dem Stand vom 01.01.2027; 72 Auflagen nachgeprüft (#522).
 - Übergabe und Projektstand: ältere Nachträge im Archiv (#521).
+- Konzepte: rund 320 Statusangaben angeglichen, vor allem mit EduKSX-Ident; jeder offene Punkt nennt ein Issue oder einen Auslöser (#524).
 
 ## [0.11.0] – 2027-01-01
 

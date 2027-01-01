@@ -89,7 +89,7 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
 | Zwei Stufen im Standard beschrieben (dieser Abschnitt; KONZEPT-STACK §5, KONZEPT-DESIGN §7 und KONZEPT-MODULVORLAGE nachgeführt) | 🟢 Erledigt (#193) |
 | Endtest im Glossary ([EduKSX-Glossary#683](https://github.com/MarkusKeller8200/EduKSX-Glossary/issues/683)) | 🟢 Erledigt (EduKSX-Glossary #683, 0.23.0) |
 | Endtest in der Registry ([EduKSX-Registry#341](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/341), [EduKSX-Registry#367](https://github.com/MarkusKeller8200/EduKSX-Registry/issues/367)) | 🟢 Erledigt (EduKSX-Registry #341, #367, 0.5.0) |
-| Vorlage für den Workflow «Endtest» im Blueprint | Offen |
+| Vorlage für den Workflow «Endtest» im Blueprint | Offen (Arbeit im my-github-blueprint) |
 
 ## 5. Messung (EMPFOHLEN)
 
@@ -130,6 +130,8 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
   Auflagen, die nur ein Dokument betreffen.
 - Ist ein Teil offen, steht er eigens: «Core 🟢 Erledigt (…); Registry Offen». Rechtliche Fragen behalten «ZU PRÜFEN», bis die Fachperson
   geantwortet hat (#22).
+- Jeder offene Punkt nennt entweder das Issue zur Umsetzung oder ein Ereignis, das ihn startet: «Offen, Auslöser: erste Schule
+  betreibt selbst» (#524). Tritt das Ereignis ein, entsteht ein Issue mit `triage`.
 
 ## 8. Verlauf
 

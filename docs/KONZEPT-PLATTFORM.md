@@ -121,7 +121,7 @@ Konto am Fremdsystem an und erhält ein Sitzungstoken. Einzelheiten: EduKSX-Conn
 - Zugelassen sind nur freigegebene Schulen; ohne Freigabe ist keine Anmeldung an Systemen mit Personendaten möglich.
   Status: Im Test.
 - Bis zur Folgenabschätzung (DB B10, EduKSX-Connectors #301) sind nur Systeme ohne Personendaten öffentlich (SBB,
-  Schulferien, GeoAdmin, Glossary). Status: Offen.
+  Schulferien, GeoAdmin, Glossary). Status: Offen (EduKSX-Connectors #301).
 - Module nutzen weiterhin den internen Connector-Server, nie den öffentlichen Service. Er ersetzt weder Ident noch
   `connect` (bestätigt 23.12.2026). Status: Erledigt.
 
@@ -132,10 +132,10 @@ Person liest (EduKSX-Connectors #383).
 | Zugang | Rechte im Fremdsystem | Wofür | Status |
 | --- | --- | --- | --- |
 | Technisches Konto (wie bisher) | jene des technischen Kontos | Abläufe ohne Person, z. B. geplante Importe | Erledigt 🟢 |
-| Sitzung einer Person (neu) | jene der angemeldeten Person | Lesen auf Veranlassung dieser Person | Offen |
+| Sitzung einer Person (neu) | jene der angemeldeten Person | Lesen auf Veranlassung dieser Person | Offen (EduKSX-Connectors #383) |
 
 - **CP1 Nur intern:** Die Sitzung wird nur im internen Netz angeboten und nur angemeldeten Modulen. Die Regel «nie den
-  öffentlichen Service» bleibt; Code darf geteilt werden, Instanz und Zugangsdaten nicht. Status: Offen.
+  öffentlichen Service» bleibt; Code darf geteilt werden, Instanz und Zugangsdaten nicht. Status: Offen (CP1 bis CP5: EduKSX-Connectors #383).
 - **CP2 Passwort:** Es dient nur der Anmeldung am Fremdsystem, geht verschlüsselt durch und wird weder gespeichert noch
   protokolliert, auch nicht im Modul. Die Eingabe steht nur auf einer festen Seite nach der Anmeldung im Modul, nennt das
   Fremdsystem und wird nie per Mail verlinkt. Bietet das Fremdsystem eine delegierte Anmeldung, geht diese vor. Ein
@@ -152,11 +152,11 @@ Person liest (EduKSX-Connectors #383).
 - **CP6 Pflichten des Moduls beim Speichern:** Sobald ein Modul gelesene Daten speichert, gelten die Rechte des Fremdsystems
   dafür nicht mehr. Das Modul braucht darum eigene Rechte je Feldgruppe (KONZEPT-ROLLEN §5), Zweck und Löschfrist je
   Tabelle (DB B9) und übernimmt nur die nötigen Felder. Besonders schützenswerte Angaben sind ab Werk nicht dabei; sie
-  brauchen eine ausdrückliche Wahl, ein eigenes Recht und die Folgenabschätzung des Moduls (DB B10). Status: Offen.
+  brauchen eine ausdrückliche Wahl, ein eigenes Recht und die Folgenabschätzung des Moduls (DB B10). Status: Offen (EduKSX-Registry #1058).
 
 - **CP7 Ab Werk aus:** Mit echten Personendaten wird die Sitzung einer Person je Schule und Fremdsystem erst eingeschaltet,
   wenn Rechtsgrundlage, Nutzungsbedingungen bzw. Vertrag und die Folgenabschätzungen von Connectors und Modul vorliegen.
-  Vorabkontrolle **ZU PRÜFEN** (#22). Status: Offen.
+  Vorabkontrolle **ZU PRÜFEN** (#22). Status: Offen, Auslöser: erste Schule schaltet eine Sitzung mit echten Daten ein.
 
 Entschieden am 28.12.2026 sind die zwei Zugänge, der Umgang mit dem Passwort, die Sitzung im Arbeitsspeicher mit Ablauf und die
 Pflichten beim Speichern. Alles Weitere in CP1 bis CP7 ist Ausgestaltung (VORSCHLAG, mit dem Merge bestätigt). Ob die

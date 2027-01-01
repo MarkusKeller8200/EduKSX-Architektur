@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 01.01.2027 (Nachtrag 94): 0.12.0, alle vier Etappen im Test. Konzepte mit EduKSX-Ident abgeglichen, 22 Issues mit `triage` in den
+> Repositorys angelegt (#524, Übergabe Nachtrag 79). #518 und #520 warten auf EduKSX-Core 0.21.0.
+>
 > Stand 01.01.2027 (Nachtrag 93): 0.12.0 heisst neu «Offene Punkte nachführen»; die Prüfungen vor echten Daten liegen in 0.13.0. Etappe 1
 > (Status an den gebauten Stand angeglichen, #521) ist umgesetzt, im Test.
 >
