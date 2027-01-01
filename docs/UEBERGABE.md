@@ -25,8 +25,8 @@ Entscheid per Kachel am 01.01.2027: «Ja, aufteilen und starten». Die Prüfunge
 | #513 | In Core 0.19.0 umgesetzt (EduKSX-Core #645) | Abhaken und schliessen per Kachel | Im Test |
 | #522 Konzeptlücken | 72 Auflagen nachgeprüft (P14), DATENSCHUTZ §1 bis §6 und STAND-DER-UMSETZUNG geschrieben, KI-Angriffswege mit Status, Passkey-Leitfaden, Regeln für die Adminseiten 2 bis 4 (P15) | Testliste im Issue | Im Test |
 | #523 Entscheide | 17 Vorschläge aus dem [Plan](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK) einzeln per Kachel entschieden und eingetragen. Abweichend vom Vorschlag: Testmail weiter an jede Adresse (Nr. 4) | Umsetzung in den Modulen (Etappe 4), Testliste im Issue; Rechtsfragen bei der Fachperson (#22) | Im Test |
-| #524 Übergabe an andere Repositorys | Rund 320 Statusangaben angeglichen, davon 230 mit EduKSX-Ident (0.5.0-beta.2); 22 Issues mit `triage` angelegt; übrige offene Punkte mit Auslöser | Freigabe je Issue, Testliste im Issue | Im Test |
-| Neue Issues aus #524 | EduKSX-Core #676 bis #683, EduKSX-Registry #1057 und #1058, EduKSX-UI #510, EduKSX-Ident #253 bis #260 und #261, MarKusSX-Operation #461, hier #527 (0.13.0) | Freigabe je Issue | Offen |
+| #524 Übergabe an andere Repositorys | Rund 320 Statusangaben angeglichen, davon 230 mit EduKSX-Ident (0.5.0-beta.2); 23 Issues mit `triage` angelegt; übrige offene Punkte mit Auslöser. Datenschutzprüfung P17: «mit Auflagen», eingearbeitet, nicht erneut geprüft | Freigabe je Issue, Testliste im Issue | Im Test |
+| Neue Issues aus #524 | EduKSX-Core #676 bis #683, EduKSX-Registry #1057 und #1058, EduKSX-UI #510, EduKSX-Ident #253 bis #261 und #262, MarKusSX-Operation #461, hier #527 (0.13.0) | Freigabe je Issue | Offen |
 | Arbeit in Repositorys ohne Zugang | Dem Koordinator gemeldet: Referenzdaten-Paket (EduKSX-Suite), Endtest-Vorlage und Probe-Modul in der CI (my-github-blueprint) | Issues dort anlegen | Offen |
 | #22, #36, #285, #353, #461 | Nach 0.13.0 verschoben | Dritte und Erprobung | Offen |
 | #234 | In der Sammlung «Anpassungen aus der Umsetzung» | Revidiertes IDG | Offen |

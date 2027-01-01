@@ -146,7 +146,7 @@ Regeln:
 | CMI | lesen, später schreiben | Kontakte, Dossiers | gebaut, am echten System nicht geprüft | In Arbeit |
 | Microsoft Entra ID | schreiben | Konten und Gruppen; Abgleich mit Ident über KONZEPT-IDENT §3c | Durchreiche, nicht geprüft | In Arbeit |
 | Jamf | schreiben | Zuordnung von Geräten | Durchreiche, nicht geprüft | In Arbeit |
-| LMVZ | schreiben | Zugänge zu Lehrmitteln | inoffizielle Schnittstelle, nicht geprüft; Zulässigkeit ZU PRÜFEN | Offen, Auslöser: eine Schule braucht diese Anbindung |
+| LMVZ | schreiben | Zugänge zu Lehrmitteln | inoffizielle Schnittstelle, nicht geprüft; Zulässigkeit ZU PRÜFEN | Offen, Auslöser: eine Schule braucht diese Anbindung; Zulässigkeit ZU PRÜFEN |
 | Apple School Manager, Google Workspace | schreiben | Konten und Klassen | keine Anbindung vorhanden | Offen, Auslöser: eine Schule braucht diese Anbindung |
 | IDA | siehe K6 | Personen für Lizenzen und Geräte | vorbereitet, IDA bietet noch keine Schnittstelle | Offen, Auslöser: eine Schule braucht diese Anbindung |
 

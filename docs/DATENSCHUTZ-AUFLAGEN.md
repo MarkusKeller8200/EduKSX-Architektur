@@ -33,6 +33,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P14 | 01.01.2027 | Nachprüfung der Einarbeitung, 72 Auflagen (#522) | 68 eingearbeitet, 4 ergänzt (67, 68, 109, 120); gilt nur für den Konzepttext | – |
 | P15 | 01.01.2027 | 0.12.0, Etappe 2 (#522): Adminseiten 2 bis 4, Passkey-Leitfaden, DATENSCHUTZ §1 bis §6, KI-Angriffswege | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 134 bis 145 |
 | P16 | 01.01.2027 | 0.12.0, Etappe 3 (#523): eingetragene Entscheide | mit Auflagen, nichts blockierend; danach eingearbeitet, nicht erneut geprüft | 146 bis 153 |
+| P17 | 01.01.2027 | 0.12.0, Etappe 4 (#524): Stand von EduKSX-Ident, Auslöser | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 154 bis 158 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -196,5 +197,10 @@ die Umsetzung.
 | 151 | P16 | vor dem Echtbetrieb | Zweiter Faktor bei Ausnahme bleibt offen | DATENSCHUTZ (PM4) | Im Test |
 | 152 | P16 | Hinweis | Inhalt der Datenschutzerklärung prüfen | DATENSCHUTZ §6 | Im Test |
 | 153 | P16 | Hinweis | Einsicht in Zugriffsprotokolle nur Betrieb | PLATTFORM CP5 | Im Test |
+| 154 | P17 | vor dem Merge | Vier Angaben zu Ident nicht besser darstellen als belegt (Merkmal je Anwendung, Organisationen im Token, Löschregister, Lernende) | ANMELDUNG PD6, OA7; IDENT IA9; BESTANDSABGLEICH; ROLLEN GR7 | 🟢 Erledigt (Dokument, #524) |
+| 155 | P17 | vor dem Echtbetrieb | Zweite Person beim Halt in Ident technisch durchsetzen; Grundlage klären | ROLLEN HI11, RO11 | Offen |
+| 156 | P17 | vor dem Echtbetrieb | Stand der Passkey-Pflicht für die Schule anzeigen | ANMELDUNG PD4, PD5 (EduKSX-Ident #262) | Offen |
+| 157 | P17 | Hinweis | Auslöser liegen vor den echten Daten bzw. vor dem ersten Vertrag | PLATTFORM CP7, ANMELDUNG PL12, DATENSCHUTZ-ZH, ROLLEN PP12, IDENT §3b | 🟢 Erledigt (Dokument, #524) |
+| 158 | P17 | Hinweis | Offene Teilfragen im Status nennen («ZU PRÜFEN») | ANMELDUNG, IDENT, ROLLEN | 🟢 Erledigt (Dokument, #524) |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

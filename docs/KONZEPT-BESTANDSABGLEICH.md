@@ -168,7 +168,7 @@ Regeln:
 - **Voraussetzungen in Ident:** Prüfung von Dienst-Tokens je Instanz (dieselbe wie für
   `GET /api/v1/access/state`, E52), die Zuordnung Instanz zu Organisation (BA9), die Stand-Kennung (BA15) und das
   angewendete Löschregister nach einem Zurückspielen (EduKSX-Ident #84). Ohne sie wird der Endpunkt nicht
-  eingeschaltet. Status: 🟢 Erledigt (EduKSX-Ident #84, #91, #92, 0.4.0); der Endpunkt ist ab Werk aus.
+  eingeschaltet. Status: 🟢 Erledigt (EduKSX-Ident #91, #92, 0.4.0), Löschregister Im Test (EduKSX-Ident #84; getrennte Sicherung Offen: MarKusSX-Operation #214); der Endpunkt ist ab Werk aus.
 
 ### 4.2 Lauf im Modul (`eduksx/core`)
 
@@ -245,7 +245,7 @@ hier nicht geprüft (§4.5).
   Subjekt in allen vorgesehenen Abläufen stabil hält. Status: Offen (EduKSX-Ident #261).
 - **Zurückgespielter Stand in Ident:** Die Stand-Kennung wechselt, das Modul wendet nichts an (BA15). Dass Ident nach
   dem Zurückspielen gelöschte Konten wieder als `active` meldet, verhindert nur sein angewendetes Löschregister
-  (EduKSX-Ident #84); darum ist es Voraussetzung. Status: 🟢 Erledigt (EduKSX-Ident #84, 0.4.0).
+  (EduKSX-Ident #84); darum ist es Voraussetzung. Status: Im Test (EduKSX-Ident #84, 0.4.0; getrennte Sicherung Offen: MarKusSX-Operation #214).
 - **Instanz ohne eingehende Verbindungen (F11):** Der Abgleich schliesst die Lücke aus Auflage D3 für Konten und
   Sitzungen (BA13). Das Dienst-Token liegt dort ausserhalb unseres Betriebs; darum Token je Instanz (BA5, BA9). Heute
   gibt es beim Selbst-Hosting kein Ident (Plattform S1). Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
@@ -271,7 +271,7 @@ Rechtsauskunft und keine Freigabe der Umsetzung; die Umsetzungspläne in Ident u
 | A5 | Abfrage bleibt ein Restrisiko: benennen und entscheiden lassen, Mengenbegrenzung, Warnung, Token als Geheimnis | §2, §4.1, §4.4 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Ident #92, 0.4.0) |
 | A6 | Konto ohne Zuweisung zum Modul darf nicht unbefristet liegen bleiben (D2, S3) | BA10 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 | A7 | Entzug aus dem Abgleich nicht sofort unumkehrbar | BA6 (zwei Schritte auch für `removed`) | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
-| A8 | Abhängigkeit vom Löschregister in Ident (EduKSX-Ident #84) | BA15, §4.1 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Ident #84, 0.4.0) |
+| A8 | Abhängigkeit vom Löschregister in Ident (EduKSX-Ident #84) | BA15, §4.1 | 🟢 Erledigt (Konzept); Umsetzung Im Test (EduKSX-Ident #84, 0.4.0; getrennte Sicherung Offen: MarKusSX-Operation #214) |
 | A9 | Inhalt der Anfrage ausserhalb der Anwendung (Proxy, Fehlererfassung, `422`) | BA11, §4.1, §4.4 | 🟢 Erledigt (Konzept); Umsetzung: Core 🟢 Erledigt (EduKSX-Core #310, 0.9.0); MarKusSX-Operation Im Test (#212, Probe #246) |
 | A10 | Pflichtlauf nach dem Zurückspielen: Verhalten bei Ausfall und Notbremse | §4.2 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 | A11 | F11: Sitzungsende auch bei `removed`, kürzerer Takt; D3 umfasst auch Sicherungen, Exporte, Zwischenspeicher | BA13, §2, §4.2 | 🟢 Erledigt (Konzept); Umsetzung 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
@@ -292,7 +292,7 @@ Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel (EduKSX-Ident 
 | #258 | Schema `spec/v2/account-status` (BA14), abgenommen 18.12.2026 | 🟢 Erledigt |
 | EduKSX-Ident #91 | Dienst-Tokens je Instanz, Zuordnung Instanz zu Organisation (BA5, BA9) | 🟢 Erledigt (EduKSX-Ident #91, 0.4.0) |
 | EduKSX-Ident #92 | Endpunkt `POST /api/v1/accounts/status` | 🟢 Erledigt (EduKSX-Ident #92, 0.4.0) |
-| EduKSX-Ident #84 | Löschregister nach Wiederherstellung anwenden (Voraussetzung, BA15) | 🟢 Erledigt (EduKSX-Ident #84, 0.4.0) |
+| EduKSX-Ident #84 | Löschregister nach Wiederherstellung anwenden (Voraussetzung, BA15) | Im Test (EduKSX-Ident #84, 0.4.0; getrennte Sicherung Offen: MarKusSX-Operation #214) |
 | EduKSX-Ident #88 | Nicht zugestellte Ereignisse dem Betrieb melden (K7, bleibt nötig) | 🟢 Erledigt (EduKSX-Ident #88, 0.4.0) |
 | EduKSX-Core #310 | Lauf im Modul: zwei Schritte, Notbremse, Pflichtlauf | 🟢 Erledigt (EduKSX-Core #310, 0.9.0) |
 | MarKusSX-Operation #212 | Inhalt der Anfragen nirgends festhalten (A9) | Im Test (Probe MarKusSX-Operation #246) |

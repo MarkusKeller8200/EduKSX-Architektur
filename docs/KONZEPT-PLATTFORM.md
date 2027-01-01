@@ -156,7 +156,7 @@ Person liest (EduKSX-Connectors #383).
 
 - **CP7 Ab Werk aus:** Mit echten Personendaten wird die Sitzung einer Person je Schule und Fremdsystem erst eingeschaltet,
   wenn Rechtsgrundlage, Nutzungsbedingungen bzw. Vertrag und die Folgenabschätzungen von Connectors und Modul vorliegen.
-  Vorabkontrolle **ZU PRÜFEN** (#22). Status: Offen, Auslöser: erste Schule schaltet eine Sitzung mit echten Daten ein.
+  Vorabkontrolle **ZU PRÜFEN** (#22). Status: Offen, Auslöser: eine Schule will eine Sitzung einschalten; Abschluss vor echten Daten.
 
 Entschieden am 28.12.2026 sind die zwei Zugänge, der Umgang mit dem Passwort, die Sitzung im Arbeitsspeicher mit Ablauf und die
 Pflichten beim Speichern. Alles Weitere in CP1 bis CP7 ist Ausgestaltung (VORSCHLAG, mit dem Merge bestätigt). Ob die
