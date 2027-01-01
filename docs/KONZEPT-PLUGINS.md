@@ -93,9 +93,9 @@ Intranet (Gastgeber)                         Modul (z. B. Glossary)
 | Issue | Inhalt | Status |
 |---|---|---|
 | #44 | Dieses Konzept | abgenommen 13.11.2026 |
-| #52 | Schema der Such-Antwort (P10); Probe Glossary-Plugin im Intranet | Schema Im Test, Probe Offen |
-| Glossary | Steckbrief mit `ui` und Web-Komponenten unter `/ui/v1/` sind gebaut; die Suche antwortet noch im eigenen Format, nicht nach P10 | Folge-Issue Offen |
-| Intranet | liest heute Steckbrief und Menü eines Moduls; Kacheln und gemeinsame Suche fehlen | Folge-Issue Offen |
+| #52 | Schema der Such-Antwort (P10); Probe Glossary-Plugin im Intranet | Schema Im Test, Probe Offen, Auslöser: Glossary liefert die Such-Antwort (EduKSX-Glossary #953) |
+| Glossary | Steckbrief mit `ui` und Web-Komponenten unter `/ui/v1/` sind gebaut; die Suche antwortet noch im eigenen Format, nicht nach P10 | Offen (EduKSX-Glossary #953) |
+| Intranet | liest heute Steckbrief und Menü eines Moduls; Kacheln und gemeinsame Suche fehlen | Offen, Auslöser: nächste Version des Intranets |
 
 ## 6. Verlauf
 

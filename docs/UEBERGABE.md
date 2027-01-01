@@ -7,13 +7,13 @@ danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. Weiter mit 0.12.0, Etappe 2 bis 4 (Tabelle unten). Der Plan ist am 01.01.2027 freigegeben:
+1. 0.12.0 abschliessen: Testlisten und Release per Kachel, #518 und #520 nach EduKSX-Core 0.21.0 (Tabelle unten). Der Plan ist am 01.01.2027 freigegeben:
    [Plan 0.12.0](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK).
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
-3. EduKSX-Ident war beim Nachführen nicht erreichbar. Punkte dort stehen weiter auf «Offen» oder «Im Test», auch wenn sie gebaut sein können.
+3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
 
-## Nachtrag 01.01.2027 (79): 0.12.0 geplant, Etappe 1 umgesetzt
+## Nachtrag 01.01.2027 (79): 0.12.0 geplant, Etappen 1 bis 4 umgesetzt
 
 Entscheid per Kachel am 01.01.2027: «Ja, aufteilen und starten». Die Prüfungen vor echten Daten liegen neu in 0.13.0.
 
@@ -21,11 +21,13 @@ Entscheid per Kachel am 01.01.2027: «Ja, aufteilen und starten». Die Prüfunge
 | --- | --- | --- | --- |
 | #521 Status nachführen | Rund 450 Angaben in 17 Dokumenten mit Beleg (Issue und Version) angeglichen, ältere Nachträge archiviert | Testliste im Issue | Im Test |
 | #518, #519 | In KONZEPT-PROTOKOLLIERUNG (PR6), IDENT UT9, ROLLEN RO21 und CORE 4.3a eingetragen | EduKSX-Core #649 erscheint mit 0.21.0 | Im Test |
-| #520 | – | Wartet auf EduKSX-Core 0.22.0 | Offen |
+| #520 | – | Wartet auf EduKSX-Core 0.21.0 (EduKSX-Core #657 und #658 sind geschlossen, aber nicht veröffentlicht) | Offen |
 | #513 | In Core 0.19.0 umgesetzt (EduKSX-Core #645) | Abhaken und schliessen per Kachel | Im Test |
 | #522 Konzeptlücken | 72 Auflagen nachgeprüft (P14), DATENSCHUTZ §1 bis §6 und STAND-DER-UMSETZUNG geschrieben, KI-Angriffswege mit Status, Passkey-Leitfaden, Regeln für die Adminseiten 2 bis 4 (P15) | Testliste im Issue | Im Test |
 | #523 Entscheide | 17 Vorschläge aus dem [Plan](https://claude.ai/artifact/H4F4wAwkGhdSNTBpUqSDSK) einzeln per Kachel entschieden und eingetragen. Abweichend vom Vorschlag: Testmail weiter an jede Adresse (Nr. 4) | Umsetzung in den Modulen (Etappe 4), Testliste im Issue; Rechtsfragen bei der Fachperson (#22) | Im Test |
-| #524 Übergabe an andere Repositorys | – | Etappe 4, zuerst Abgleich mit EduKSX-Ident | Offen |
+| #524 Übergabe an andere Repositorys | Rund 320 Statusangaben angeglichen, davon 230 mit EduKSX-Ident (0.5.0-beta.2); 23 Issues mit `triage` angelegt; übrige offene Punkte mit Auslöser. Datenschutzprüfung P17: «mit Auflagen», eingearbeitet, nicht erneut geprüft | Freigabe je Issue, Testliste im Issue | Im Test |
+| Neue Issues aus #524 | EduKSX-Core #676 bis #683, EduKSX-Registry #1057 und #1058, EduKSX-UI #510, EduKSX-Ident #253 bis #261 und #262, MarKusSX-Operation #461, hier #527 (0.13.0) | Freigabe je Issue | Offen |
+| Arbeit in Repositorys ohne Zugang | Dem Koordinator gemeldet: Referenzdaten-Paket (EduKSX-Suite), Endtest-Vorlage und Probe-Modul in der CI (my-github-blueprint) | Issues dort anlegen | Offen |
 | #22, #36, #285, #353, #461 | Nach 0.13.0 verschoben | Dritte und Erprobung | Offen |
 | #234 | In der Sammlung «Anpassungen aus der Umsetzung» | Revidiertes IDG | Offen |
 
@@ -40,7 +42,7 @@ Entscheid per Kachel am 01.01.2027: «Ja, aufteilen und starten». Die Prüfunge
 | Umsetzung in den Modulen | Neu mit `triage`: EduKSX-Core #630 bis #633, EduKSX-Registry #1044 bis #1047, EduKSX-Ident #244 bis #246, EduKSX-UI #488, MarKusSX-Operation #449 | Freigabe je Issue | Offen |
 | #461, #36 | Übrige Punkte der Testlisten abgehakt | #461: Prüfung durch den Datenschutz der Schule; #36: Zugang zu Edulog und Schlussergebnis | Im Test |
 | #513 | Beschlossen per Kachel am 01.01.2027 (AU4, PR 514, Datenschutzprüfung P12) | EduKSX-Core #645 (F142 g) | In Arbeit |
-| #353 | Beschlossen per Kachel am 01.01.2027 (GS13) | Erprobung auf test in EduKSX-Ident | In Arbeit |
+| #353 | Beschlossen per Kachel am 01.01.2027 (GS13) | Erprobung auf test in EduKSX-Ident #247 | In Arbeit |
 | #285 | Umfang und Glossary beschlossen per Kachel am 01.01.2027 | Offerten, Anbieter, Termin; EduKSX-Glossary #965 | In Arbeit |
 | #22, #461 | Prüfauftrag Datenschutz um 14 Fragen und Anfragetext ergänzt (PR 514) | Fachperson und Datenschutzstelle der Schule bestimmen | Offen |
 | #36 | Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage senden, Vertrag, Zugang | Offen |

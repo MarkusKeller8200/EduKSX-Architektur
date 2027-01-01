@@ -113,7 +113,7 @@ Dateien aus dem Blueprint, Oberfläche, PostgreSQL und ein Lauf in GitHub Action
 | Konformitätstest nach den Ergänzungen | grün, 2 Prüfungen übersprungen, weil der Core ohne Angabe vom DB-Standard 1.2.1 ausgeht; PHPStan Stufe 8 und Pint ohne Befund | Erledigt 🟢 |
 | Steckbrief gegen `spec/v1/module-manifest.schema.json` | gültig | Erledigt 🟢 |
 | Nachtrag 31.12.2026 (#502): derselbe Test an einem frischen Laravel-13-Projekt mit `eduksx/core` 0.15.0 | direkt nach dem Befehl grün (EduKSX-Core #567, PR #599) | Erledigt 🟢 |
-| Dauerhafter Lauf in der CI (M5) | fehlt; Folge-Issue im my-github-blueprint | Offen |
+| Dauerhafter Lauf in der CI (M5) | fehlt; Folge-Issue im my-github-blueprint | Offen (Arbeit im my-github-blueprint) |
 
 Beim Probe-Modul von Hand nötig, **seit `eduksx/core` 0.15.0 vom Befehl erledigt** (EduKSX-Core #567, nachgeführt mit #502):
 `Problem::register()` in `bootstrap/app.php`, `UseEduksxFormat` am Kanal `stack`, `StrictSchema::harden('users')`, Datenklassen der
@@ -237,7 +237,7 @@ mit Lizenz (W9) und Fehler melden (W13). Die gemeinsamen Regeln gelten auch hier
 | Issue | Inhalt | Status |
 |---|---|---|
 | #28 | Dieses Konzept und die Datenschutz-Vorlagen | `_3 Beta-Test` |
-| #37 (0.3.0) | Profil `eduksx-modul` im my-github-blueprint und Probe-Modul (M1, M5) | Probe von Hand bestanden (§4.4a), Lauf in der CI Offen |
+| #37 (0.3.0) | Profil `eduksx-modul` im my-github-blueprint und Probe-Modul (M1, M5) | Probe von Hand bestanden (§4.4a), Lauf in der CI Offen (Arbeit im my-github-blueprint) |
 | EduKSX-Core #63 | Befehl `eduksx:module-init` (4.2) | gebaut |
 | #294 | Pflichtseiten eines Moduls (§4.7, MV8) | 🟢 Erledigt (#294, Architektur 0.6.0) |
 | #515 | Registrierung neuer Module vollständig beschreiben (§2) | Im Test |
