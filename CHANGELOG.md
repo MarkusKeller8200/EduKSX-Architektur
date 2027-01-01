@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.11.0] – 2027-01-01
+
+### In Kürze
+
+Diese Version regelt vor allem den Übertritt von der Primarschule in die Sekundarschule. Lehrpersonen ohne eigenes Konto dürfen besonders heikle Angaben nur unter strengen Bedingungen melden. Die Primarschule sieht ihre Liste so, wie sie geliefert wurde. Eltern erhalten auf Wunsch auch ohne Brief einen Zugang. Fällt die zentrale Anmeldung länger als fünf Arbeitstage aus, entscheidet jede Schulleitung selbst über den Weg zurück. Alle Module mit Angaben zu Personen werden künftig auf Angriffe getestet. Neu im Verzeichnis steht das Modul für Budget und Kosten. Es sind Regeln und Beschreibungen; gebaut wird in den einzelnen Modulen.
+
 ### Hinzugefügt
 
 - KONZEPT-IDENT UT9 (Nachtrag): Ausnahme für besonders schützenswerte Angaben im Zugang ohne Konto (beschlossen, #486).
