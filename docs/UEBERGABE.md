@@ -10,11 +10,17 @@ danach wird er geschlossen.
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | Release 0.11.0 «Übertritt und Nachführungen» | Freigegeben per Kachel am 01.01.2027 («Ja, jetzt veröffentlichen»); PR 510 und 511 gemergt, 10 Issues geschlossen | – | 🟢 Erledigt |
-| #484, #486 | Beschlossen, nach 0.12.0 verschoben | Core-Konzept: EduKSX-Core #630 | Im Test |
-| #478 | Eintrag im Register, nach 0.12.0 verschoben | Icon: EduKSX-UI #488 | Im Test |
-| #284 | Baustein beschrieben, nach 0.12.0 verschoben | Erster Testlauf je Modul: EduKSX-Core #631, EduKSX-Registry #1047, EduKSX-Ident #245 | Im Test |
+| #484, #486 | Beschlossen; geschlossen per Kachel am 01.01.2027, der Rest ist ausgelagert | EduKSX-Core #630, EduKSX-Registry #1046 | 🟢 Erledigt |
+| #478 | Eintrag im Register; geschlossen per Kachel am 01.01.2027 | Icon: EduKSX-UI #488 | 🟢 Erledigt |
+| #284 | Baustein beschrieben; geschlossen per Kachel am 01.01.2027 | Erster Testlauf je Modul: EduKSX-Core #631, EduKSX-Registry #1047, EduKSX-Ident #245 | 🟢 Erledigt |
 | Umsetzung in den Modulen | Neu mit `triage`: EduKSX-Core #630 bis #633, EduKSX-Registry #1044 bis #1047, EduKSX-Ident #244 bis #246, EduKSX-UI #488, MarKusSX-Operation #449 | Freigabe je Issue | Offen |
-| Nächste Version 0.12.0 | Dazu #22, #36, #285, #353, #461 | Fachperson, Angebot, Zugang zu Edulog, Erprobung auf test | Offen |
+| #461, #36 | Übrige Punkte der Testlisten abgehakt | #461: Prüfung durch den Datenschutz der Schule; #36: Zugang zu Edulog und Schlussergebnis | Im Test |
+| #513 | Beschlossen per Kachel am 01.01.2027 (AU4, PR 514, Datenschutzprüfung P12) | EduKSX-Core #645 (F142 g) | In Arbeit |
+| #353 | Beschlossen per Kachel am 01.01.2027 (GS13) | Erprobung auf test in EduKSX-Ident | In Arbeit |
+| #285 | Umfang und Glossary beschlossen per Kachel am 01.01.2027 | Offerten, Anbieter, Termin; EduKSX-Glossary #965 | In Arbeit |
+| #22, #461 | Prüfauftrag Datenschutz um 14 Fragen und Anfragetext ergänzt (PR 514) | Fachperson und Datenschutzstelle der Schule bestimmen | Offen |
+| #36 | Fragen an die Geschäftsstelle Edulog stehen in KONZEPT-IDENT §4.1a | Anfrage senden, Vertrag, Zugang | Offen |
+| #234 | Wartet auf das Inkrafttreten des revidierten IDG | Datum | Offen |
 
 ## Nachtrag 31.12.2026 (77): Etappe 1 gemergt, Etappe 2 und 3 beschlossen
 
