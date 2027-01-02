@@ -219,6 +219,8 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
   nach KONZEPT-DATENSCHUTZ-ZH §6b: Klassenlehrperson und Erziehungsberechtigte kontrollieren sie. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
   mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#544). Status: OFFEN.
+- Übertritt, notwendige Fördermassnahmen ohne Einwilligung (KONZEPT-IDENT UT13): Feldliste genehmigen; Folgenabschätzung und
+  Prüfung der Vorabkontrolle decken die Weitergabe ab. Status: OFFEN (EduKSX-Registry #1081).
 - AHV-Nummer (KONZEPT-DATENSCHUTZ-ZH §6b, DZ11): Ausnahmen zu UT9 und E44, Prüfung durch die Zentrale Ausgleichsstelle, Sperren, Papier, Kopien und
   Unterschriftsdienst. Status: OFFEN (EduKSX-Registry #1081).
 - Klärungen aus Ident (#369): Profilangaben nur über Abweisung steuerbar, E-Mail-Adresse nach VK13 mit eigenem Vermerk

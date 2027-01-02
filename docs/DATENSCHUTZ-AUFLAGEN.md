@@ -43,6 +43,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P24 | 02.01.2027 | Termine bei geschützten Kontaktangaben (RO21 d, EduKSX-Registry #1074) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 198 bis 200 |
 | P25 | 02.01.2027 | Antworten zum Prüfauftrag Datenschutz (#22, 38 Fragen) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 201 bis 216 |
 | P26 | 02.01.2027 | AHV-Nummer: eine Regel für alle Module (KONZEPT-DATENSCHUTZ-ZH §6b) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 217 bis 228 |
+| P27 | 02.01.2027 | Übertritt: notwendige Fördermassnahmen ohne Einwilligung (UT13) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 229 bis 233 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -281,5 +282,10 @@ die Umsetzung.
 | 226 | P26 | Hinweis | Status der angepassten Regeln in der DB-Guideline | DB RS10, RS11 | 🟢 Erledigt |
 | 227 | P26 | Hinweis | Restrisiko in der Folgenabschätzung festhalten | DATENSCHUTZ-ZH §6b; EduKSX-Registry #1081 | Offen |
 | 228 | P26 | vor dem Echtbetrieb | AHV-Nummer beim Unterschriftsdienst nur mit Vertrag, Datenort Schweiz, Folgenabschätzung, zweitem Faktor und Löschung (nach der Prüfung ergänzt) | DATENSCHUTZ-ZH AH8; EduKSX-Registry #1081 | Offen |
+| 229 | P27 | vor dem Merge | Weitere Angaben auf getrenntem Blatt, Notwendiges auch ohne Unterschrift | IDENT UT13 | 🟢 Erledigt |
+| 230 | P27 | vor dem Merge | Vorbehalt der Sperre auch für Fördermassnahmen | IDENT UT13 | 🟢 Erledigt |
+| 231 | P27 | vor dem Merge | «Notwendig» als genehmigte Liste ohne Diagnosen | IDENT UT13 | 🟢 Erledigt |
+| 232 | P27 | vor dem Merge | Kreis, Zeitpunkt und Löschen bei «nicht eintretend» | IDENT UT13 | 🟢 Erledigt |
+| 233 | P27 | vor dem Echtbetrieb | Rückseite als eigenes Dokument; Rechte in der Registry danach prüfen | DB RS10; EduKSX-Registry #1081 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
