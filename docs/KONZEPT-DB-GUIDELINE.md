@@ -488,13 +488,13 @@ Fachperson Datenschutz ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.m
 
 **Papierkorb (BESCHLOSSEN 12.11.2026, Geltung präzisiert in 1.1):** Hauptobjekte der Fachdaten und
 Organisationsdaten werden zuerst vorläufig gelöscht (`deleted_at`, `deleted_by_id`) und nach einer Frist endgültig.
-**Nicht** im Papierkorb: Verknüpfungs-, Hilfs- und Protokolltabellen – sie folgen ihrem Hauptobjekt. Fristen und das
-Recht zum Wiederherstellen stellen **nur Super-Admins** ein; Vorgabe [30 Tage].
+**Nicht** im Papierkorb: Verknüpfungs-, Hilfs- und Protokolltabellen – sie folgen ihrem Hauptobjekt. Die Frist
+beträgt 30 Tage; ändern kann sie nur der Betrieb in der Umgebung (BESCHLOSSEN 02.01.2027, Kachel, #520; bisher Super-Admins). Das Recht zum
+Wiederherstellen legt das Modul je Art fest.
 
 Stand im Core: 🟢 Erledigt (EduKSX-Core #657, 0.21.0) für Liste, Wiederherstellen und Löschen nach Frist (`Trash\Trash`, 30 Tage). Endgültig
 gelöscht wird erst, wenn das Modul den Löschlauf einschaltet (`eduksx.retention.enabled`); den Eintrag im Löschregister schreibt das Modul.
-**Abweichung:** Die Frist stellt der Betrieb in der Umgebung ein (`EDUKSX_TRASH_DAYS`), nicht Super-Admins; das Recht zum Wiederherstellen legt
-das Modul je Art fest. Status der Abweichung: Offen, Entscheid nötig (#520).
+Die Frist steht in `EDUKSX_TRASH_DAYS`.
 
 **Konten (BESCHLOSSEN 12.11.2026):** ebenfalls zuerst vorläufig gelöscht (Anmeldung gesperrt, Sitzungen und Tokens
 beendet), Wiederherstellung während der Frist durch Super-Admins. **Ausnahme:** Verlangt eine Person die sofortige
@@ -1038,4 +1038,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   swisstopo, BFS und Unicode CLDR an der Quelle geprüft (#231).
 - 31.12.2026: B2b RS12 (beschlossen per Kachel, #495) – Ausnahme von RS9 für Listen je Schulgemeinde bis zum Abschluss der Lieferung.
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
-- 02.01.2027: Stand von B3, B8 und B2b AS1 bis AS6 nach EduKSX-Core 0.21.0 nachgeführt (#520), Regeln unverändert.
+- 02.01.2027: Stand von B3, B8 und B2b AS1 bis AS6 nach EduKSX-Core 0.21.0 nachgeführt (#520). B3: Die Frist des Papierkorbs ändert nur
+  der Betrieb, nicht mehr Super-Admins (Kachel, #520).
