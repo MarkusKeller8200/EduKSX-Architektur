@@ -19,7 +19,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-ROLLEN §7: Der Zugriff der Eltern endet mit 18; vorher kann die Schule einzelne Angaben sperren (beschlossen, #22).
 - KONZEPT-DB-GUIDELINE B13: Strittige Angaben werden nur noch markiert; ausgeblendet wird, wenn eine Person die Verwendung ihrer Daten insgesamt bestreitet (beschlossen, #22).
 - KONZEPT-DATENSCHUTZ-ZH §3a und Vorlage Teil E: Klausel zum Halt auf Sicherheitsprotokollen beschlossen; Lesen des Plattformprotokolls im Vertrag geregelt (#22).
-- KONZEPT-IDENT UT13: Beim Übertritt erhält die neue Schule ohne Einwilligung der Eltern nur die Grunddaten (beschlossen, #22).
+- KONZEPT-IDENT UT13: Beim Übertritt erhält die neue Schule ohne Einwilligung der Eltern nur die Grunddaten samt Nationalität und Erstsprache (beschlossen, #22).
 - KONZEPT-DATENSCHUTZ-ZH §6b: eine Regel zur AHV-Nummer für alle Module; DB-GUIDELINE, CONNECT und IDENT verweisen darauf (beschlossen, #22).
 - KONZEPT-CONNECT: 90 Tage für beendete Zuordnungen, unbestätigte Vorschläge und das Rückgängigmachen (beschlossen, #22).
 - KONZEPT-ANMELDUNG RG11: Selbstregistrierung erst mit benannter Grundlage der Schule (beschlossen, #22).
