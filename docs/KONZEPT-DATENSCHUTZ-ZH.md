@@ -156,6 +156,31 @@ mit den Auslegungen vom 20.12.2026 (#232). Geprüft nach §7 (#22).
 | DZ9 | **Administration und Protokolle:** Übersicht nur mit Zahlen, keine Rohprotokolle, Personendaten in aufbereiteten Protokollen nur mit eigenem Recht, Sicherungen nur als Liste (KONZEPT-MODULVORLAGE MV2–MV4). | Im Test |
 | DZ10 | **Glossary-Einbindung in Produktion** erst, wenn die Betreiberin genannt und die Datenschutzerklärung des Moduls nachgeführt ist (KONZEPT-MODULVORLAGE MV6). | Im Test |
 
+## 6b. AHV-Nummer: eine Regel für alle Module (DZ11, BESCHLOSSEN 02.01.2027)
+
+Diese Regel gilt abschliessend für alle Module. Wo ein anderes Konzept oder ein Modul etwas anderes sagt, geht sie vor. Grundlage
+sind Art. 153c bis 153i AHVG (Bildungsinstitutionen dürfen die Nummer für ihre gesetzlichen Aufgaben systematisch verwenden) und
+§ 3b des Volksschulgesetzes (Bekanntgabe beim Schulwechsel). Das ist die Auslegung des Projekts, keine Rechtsauskunft (§7).
+
+| Nr. | Regel | Status |
+| --- | --- | --- |
+| AH1 | **Wer und wofür.** Nur die Registry führt die AHV-Nummer, nur für die Schulstatistik, die Übergabe an die Schulverwaltungssoftware (CMI, Escola) und die vorgeschriebene Prüfung der Nummer (AH6). Connectors reicht sie für diese Zwecke durch und speichert sie nicht. Alle anderen Module führen sie nie, auch nicht als Hashwert; ein weiteres Modul oder ein weiterer Zweck braucht einen eigenen Entscheid hier | Im Test |
+| AH2 | **Übertritt.** Sie geht ohne Einwilligung an die aufnehmende Schule, ausser eine Sperre deckt sie (DB B2b SV7; Art. 153g AHVG). Die Erziehungsberechtigten werden darüber informiert | Im Test |
+| AH3 | **Sicht.** Dauerhaft sieht sie nur die Schulverwaltung für Lernende (Sekretariat) mit eigenem Recht `*_sensitive`. Die liefernde Schulgemeinde sieht ihre eigene Liste bis zum Abschluss der Lieferung (DB RS12). Jede Anzeige steht im Protokoll, ohne den Wert | Im Test |
+| AH4 | **Kontrolle durch Klassenlehrperson und Erziehungsberechtigte.** Beide müssen die Nummer kontrollieren und tragen eine fehlende nach. Die Klassenlehrperson sieht sie dafür im Formular der eigenen Klasse, je Kind, nie als Liste, Suche oder Export, nur bis zum Abschluss der Klasse, mit Eintrag im Protokoll; im Zugang ohne Konto zusätzlich nach KONZEPT-IDENT UT9. Die Erziehungsberechtigten kontrollieren sie auf dem Übergabedokument (AH7, AH8). Im Elternzugang ist sie auf keinem Weg sichtbar (KONZEPT-ROLLEN RO21 c, Core-Konzept E44); eine fehlende tragen sie dort ohne spätere Anzeige nach. Eine vorhandene Nummer ändern beide nicht selbst: Sie melden eine Abweichung, das Sekretariat berichtigt sie. Die Prüfziffer wird beim Erfassen kontrolliert. Eine gesperrte Nummer erscheint wie nicht erfasst; ein Nachtrag überschreibt sie nie, die Antwort ist immer gleich, und nur das Sekretariat erfährt davon und von einer möglichen Dublette | Offen (EduKSX-Registry #1081) |
+| AH5 | **Schutz.** Sie wird überall wie «besonders schützenswert» geführt (DB B2a SE1): verschlüsselt, Recht mit zweiter Person, Folgenabschätzung. Sie ist nie Suchbegriff, Schlüssel oder Merkmal für einen Abgleich; ausgenommen sind die Prüfung nach AH6 und der Hinweis auf eine Dublette an das Sekretariat | Im Test |
+| AH6 | **Ausgabe.** Erlaubt sind nur die Dateien für CMI und Escola, die Schulstatistik, die Liste der liefernden Schulgemeinde und die Auskunft an die betroffene Person, dazu die vorgeschriebene Prüfung durch die Zentrale Ausgleichsstelle (Art. 134quinquies AHVV); je Datei mit eigenem Exportrecht und frischem zweitem Faktor | Im Test |
+| AH7 | **Druck.** Erlaubt ist der Druck auf dem Übergabedokument des einzelnen Kindes, damit Klassenlehrperson und Erziehungsberechtigte die Richtigkeit bestätigen. Ein Blatt je Kind, kein Sammeldruck, Abruf mit Eintrag im Protokoll; der Server speichert das gedruckte Blatt nicht. Deckt eine Sperre die Nummer, fehlt sie ohne Hinweis. In jeder gespeicherten Kopie des unterschriebenen Dokuments ist die Nummer für alle ausser dem Sekretariat abgedeckt, sonst öffnet die Kopie nur das Sekretariat. Jeder andere Druck ist ausgeschlossen | Offen (EduKSX-Registry #1081) |
+| AH8 | **Digitale Unterschrift (Antwort vom 02.01.2027).** Die Nummer steht auch auf dem Übergabedokument, das über den externen Unterschriftsdienst (Deepsign) unterschrieben wird. Bedingungen: Vertrag über das Bearbeiten im Auftrag, Datenort Schweiz samt Unterauftragnehmern, Folgenabschätzung; verschlüsselte Übertragung (Art. 153d AHVG); nur an Erziehungsberechtigte und Klassenlehrperson des Kindes; zweiter Faktor vor dem ersten Anzeigen; keine Nummer in Einladung, Titel und Dateiname, das Dokument nie als Anhang; Löschung beim Dienst nach jedem Ende des Auftrags (DB RS10 c, KONZEPT-IDENT UT9 p und q sinngemäss). Fehlt eine Bedingung, wird das Dokument auf Papier unterschrieben. **Nie** steht die Nummer in E-Mails, an KI, in Protokollen, Fehlermeldungen, Ereignissen und Adressen | Offen (EduKSX-Registry #1081) |
+| AH9 | **Löschen.** Drei Monate nach dem Stichtag des Übertritts, bei «nicht eintretend» sofort. Der gelieferte Stand der Schulgemeinde bleibt bis zum Abschluss der Lieferung (DB RS12). Die Frist gilt auch für gespeicherte Kopien; Blätter und Exportdateien vernichtet die Schule nach Gebrauch, Sicherungen folgen DB B3 | Im Test |
+| AH10 | **Pflichten der Schule.** Vor dem Einschalten bestätigt die Schule, dass sie die Verwendung der Zentralen Ausgleichsstelle gemeldet hat (oder eine Sammelmeldung des Kantons gilt), eine zuständige Person bezeichnet ist die Berechtigten geschult sind, das Vorgehen bei missbräuchlichem Zugriff festgelegt ist und wer die Nummern periodisch prüfen lässt (Art. 153d und 153f AHVG, Art. 134ter AHVV). Ohne Bestätigung bleibt das Feld ausgeschaltet | Offen (EduKSX-Registry #1081) |
+
+**Restrisiko, angenommen:** Mehr Personen sehen die Nummer, und Papier und Unterschriftsdienst liegen ausserhalb des Moduls. Die
+Kontrolle der Richtigkeit ist die Aufgabe im Übertritt, die das begründet; die Folgenabschätzung hält das fest.
+
+**Offen bei der Schule:** ob der Kanton die Meldung für die Schulen übernimmt. Eine Aussage der Datenschutzbeauftragten zur
+AHV-Nummer an Schulen ist nicht bekannt; das kantonale Recht nennt ausdrücklich nur die Bildungsdirektion (§ 6a BiG).
+
 ## 7. Prüfung der Regeln (#22)
 
 **BESCHLOSSEN 02.01.2027 (Kachel «Ich prüfe abschliessend», abweichend von der Empfehlung):** Die Regeln zum Datenschutz
@@ -182,6 +207,7 @@ Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen
 | DZ8 | Auslöser der Folgenabschätzung | nur die Datenklasse / nur DB B10 / beide | beide Auslöser nebeneinander; Datenklasse als Pflichtfeld im Steckbrief (§6a) | BESCHLOSSEN 18.12.2026 (#136) und 20.12.2026 (#232 Punkt 6); **Im Test** |
 | DZ9 | Protokolle auf Admin-Seiten | alles mit Personenbezug weg / nur ungefilterte Logs weg / zusätzlich Recht für Personendaten | nur ungefilterte Logs sind Rohprotokolle; Felder mit Personendaten nur mit eigenem Recht (§6a) | BESCHLOSSEN 18.12.2026 (#133) und 20.12.2026 (#232 Punkt 5); **Im Test** |
 | DZ10 | Glossary-Einbindung in Produktion | sofort / nach den Auflagen | erst nach den Auflagen (§6a) | BESCHLOSSEN 18.12.2026 (#138); **Im Test** |
+| DZ11 | AHV-Nummer | je Modul / eine Regel für alle | eine Regel für alle Module (§6b): nur die Registry führt sie; Übertritt ohne Einwilligung; Klassenlehrperson und Erziehungsberechtigte kontrollieren sie, auf dem Übergabedokument, gedruckt oder digital unterschrieben | BESCHLOSSEN 02.01.2027 (Antwort zur Kachel, mit Anpassung zu Sicht und Druck) |
 
 ## 9. Quellen
 
@@ -191,6 +217,7 @@ Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen
   Informationssicherheit in Volksschulen
 - Regierungsrat Kanton Zürich: AGB Datenbearbeitung durch Dritte (24.06.2015)
 - Staatsarchiv Kanton Zürich: Leitfaden Informationsverwaltung und Archivierung für Gemeinden
+- AHVG Art. 153c bis 153i (Stand 01.01.2027), AHVV Art. 134ter; Volksschulgesetz § 3b; Bildungsgesetz § 6a; Handbuch der Bildungsstatistik 2026
 
 ## 10. Verlauf
 
@@ -198,3 +225,4 @@ Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen
 - 18.12.2026: DZ6 entschieden – Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung.
 - 18.12.2026: §3a und DZ6 – Vorschlag für die Klausel zum Halt auf Sicherheitsprotokollen im Vertrag (Vorlage Teil E, #265).
 - 20.12.2026: §6a mit DZ7–DZ10 – Regeln für jedes Modul aus den Prüfpunkten #133, #136, #137, #138 und den Auslegungen aus #232 (#229).
+- 02.01.2027: §6b und DZ11 – AHV-Nummer, eine Regel für alle Module.

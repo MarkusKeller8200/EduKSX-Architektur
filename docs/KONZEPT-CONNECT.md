@@ -66,8 +66,9 @@ Massgebend für Tabellen und Felder ist die DBML-Datei; sie bleibt **Entwurf**, 
 ## 4. Datenklassen (K2)
 
 - `connect` enthält kein Feld der Klasse «besonders schützenswert».
-- Felder mit dem Merkmal **«erhöhter Schutz»** (DB B2a): AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht mit
+- Felder mit dem Merkmal **«erhöhter Schutz»** (DB B2a): Sperrvermerke, Sorge- und Auskunftsrecht mit
   «wohnt bei» und «abholberechtigt», Nationalität und Heimatort, Sprachen und Dolmetschbedarf.
+- Die AHV-Nummer führt `connect` nicht (KONZEPT-DATENSCHUTZ-ZH §6b AH1), auch nicht als Zusatzfeld.
 - Zusatzfelder der Schule tragen ihre Datenklasse und das Merkmal an der Definition.
 - Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) folgen DB E4a.
 
@@ -128,7 +129,7 @@ Regeln:
 
 - Je Feld ist genau ein System führend; der Abgleich schreibt nie in beide Richtungen auf dasselbe Feld.
 - Zugeordnet wird über eine Kennung. Ein Treffer nur über Name und Geburtsdatum ist ein Vorschlag, den eine Person bestätigt.
-- Die AHV-Nummer dient nie als Schlüssel der Zuordnung.
+- Die AHV-Nummer dient nie als Schlüssel der Zuordnung (KONZEPT-DATENSCHUTZ-ZH §6b AH5).
 - Der erste Abgleich und jede Änderung an vielen Personen laufen zuerst als Probelauf mit Anzahl; auffällig viele Löschungen halten an.
 - Jedes Fremdsystem erhält nur die Felder, die sein Zweck braucht; der Zweck steht im Verzeichnis der Bearbeitungen. Einträge
   im Protokoll nennen Kennungen und Anzahl, keine Werte.

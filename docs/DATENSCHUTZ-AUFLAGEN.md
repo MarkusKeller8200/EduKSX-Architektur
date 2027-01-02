@@ -42,6 +42,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P23 | 02.01.2027 | Digitale Unterschrift und Unterschrift vor Ort der Rückseite ohne Konto (UT9 n bis q, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 192 bis 197 |
 | P24 | 02.01.2027 | Termine bei geschützten Kontaktangaben (RO21 d, EduKSX-Registry #1074) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 198 bis 200 |
 | P25 | 02.01.2027 | Antworten zum Prüfauftrag Datenschutz (#22, 38 Fragen) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 201 bis 216 |
+| P26 | 02.01.2027 | AHV-Nummer: eine Regel für alle Module (KONZEPT-DATENSCHUTZ-ZH §6b) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 217 bis 228 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -268,5 +269,17 @@ die Umsetzung.
 | 214 | P25 | Hinweis | Löschen der Angabe zur vereinbarten Person | ROLLEN RO21 d; EduKSX-Registry #1074 | Im Test |
 | 215 | P25 | Hinweis | Schulen in öffentlichen Unterlagen neutral benennen | PRUEFAUFTRAG; UEBERGABE | 🟢 Erledigt |
 | 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | Offen |
+| 217 | P26 | vor dem Merge | Zugang ohne Konto: Ausnahme für die AHV-Nummer ausdrücklich festhalten | IDENT UT9 | 🟢 Erledigt |
+| 218 | P26 | vor dem Merge | Elternzugang: AHV-Nummer auf keinem Weg sichtbar | DATENSCHUTZ-ZH AH4 | 🟢 Erledigt |
+| 219 | P26 | vor dem Merge | Kontrolle der Nummer auch bei digitaler Unterschrift möglich | DATENSCHUTZ-ZH AH8 | 🟢 Erledigt |
+| 220 | P26 | vor dem Merge | Alte Regeln zum Nichtanzeigen ablösen | DB SE1, RS10, RS11 | 🟢 Erledigt |
+| 221 | P26 | vor dem Merge | Periodische Prüfung durch die Zentrale Ausgleichsstelle zulassen | DATENSCHUTZ-ZH AH5, AH6 | 🟢 Erledigt |
+| 222 | P26 | vor dem Merge | Gesperrte Nummer: Nachtrag überschreibt nicht und verrät nichts | DATENSCHUTZ-ZH AH4 | 🟢 Erledigt |
+| 223 | P26 | vor dem Merge | Listen und gespeicherte Kopien: Nummer nur für das Sekretariat | DB RS10, RS12; DATENSCHUTZ-ZH AH7 | 🟢 Erledigt |
+| 224 | P26 | vor dem Echtbetrieb | Schule legt das Vorgehen bei Missbrauch fest | DATENSCHUTZ-ZH AH10; EduKSX-Registry #1081 | Offen |
+| 225 | P26 | vor dem Echtbetrieb | Löschen von Blättern, Kopien, Exportdateien und Sicherungen | DATENSCHUTZ-ZH AH9; EduKSX-Registry #1081 | Offen |
+| 226 | P26 | Hinweis | Status der angepassten Regeln in der DB-Guideline | DB RS10, RS11 | 🟢 Erledigt |
+| 227 | P26 | Hinweis | Restrisiko in der Folgenabschätzung festhalten | DATENSCHUTZ-ZH §6b; EduKSX-Registry #1081 | Offen |
+| 228 | P26 | vor dem Echtbetrieb | AHV-Nummer beim Unterschriftsdienst nur mit Vertrag, Datenort Schweiz, Folgenabschätzung, zweitem Faktor und Löschung (nach der Prüfung ergänzt) | DATENSCHUTZ-ZH AH8; EduKSX-Registry #1081 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

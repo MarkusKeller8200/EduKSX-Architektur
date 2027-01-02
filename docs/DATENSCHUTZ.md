@@ -217,8 +217,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   und das Restrisiko im Fall C (#22). Status: OFFEN.
 - Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
-  wird nachgetragen und danach nicht mehr gezeigt. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
+  nach KONZEPT-DATENSCHUTZ-ZH §6b: Klassenlehrperson und Erziehungsberechtigte kontrollieren sie. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
   mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#544). Status: OFFEN.
+- AHV-Nummer (KONZEPT-DATENSCHUTZ-ZH §6b, DZ11): Ausnahmen zu UT9 und E44, Prüfung durch die Zentrale Ausgleichsstelle, Sperren, Papier, Kopien und
+  Unterschriftsdienst. Status: OFFEN (EduKSX-Registry #1081).
 - Klärungen aus Ident (#369): Profilangaben nur über Abweisung steuerbar, E-Mail-Adresse nach VK13 mit eigenem Vermerk
   (zweite Person, bei fester Organisation Zustimmung der Schule),
   Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
