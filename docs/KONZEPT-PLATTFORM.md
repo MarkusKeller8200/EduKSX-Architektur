@@ -106,6 +106,11 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
   beim Erfassen von Orten der Schule, nie von Wohnadressen, nur für die Schulverwaltung
   und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
   Karte lässt sich der Ort als Koordinate erfassen. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+  **Anzeigen (BESCHLOSSEN 02.01.2027, drei Kacheln, #548):** Die Karte darf auch Orte der Schule anzeigen, nie Wohnadressen, und lädt erst
+  nach einem Klick. Laden dürfen sie alle, die die Seite sehen dürfen, auch Erziehungsberechtigte und Lernende. Vor dem Klick steht, welcher
+  Dienst lädt und was er erhält (IP-Adresse und Kartenausschnitt). Ohne Karte bleibt eine Liste mit denselben Angaben nutzbar. EduKSX-Codex
+  stellt mit der Übernahme des gemeinsamen Bausteins um (EduKSX-UI #500); bis dahin lädt die Karte dort noch von selbst. Umsetzung in den
+  Modulen: Offen (Auslöser: Übernahme des Bausteins).
 - **`Permissions-Policy` (BESCHLOSSEN 28.12.2026, Kachel):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
   gibt es eine Einstellung im Core, mit der ein Modul `geolocation` für einzelne benannte Seiten auf die eigene Herkunft
   (`self`) öffnet; nie für alle Seiten, nie für fremde Herkunft, und die Systemprüfung zeigt es an. Module
