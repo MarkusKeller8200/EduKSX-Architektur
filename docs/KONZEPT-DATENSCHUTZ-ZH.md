@@ -103,6 +103,7 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 | **Cloudflare** (US-Unternehmen) | DNS, öffentliche Seiten; Tunnel und Access vor Verwaltungsoberflächen des Betriebs | **nein** (Daten der Module) | **öffentliche Inhalte** (z. B. Glossary, Codex, GitHub Pages) **und Zugangsschutz vor Verwaltungsoberflächen** des Betriebs (MarKusSX-Operation E31); Personendaten der Module laufen nie über Cloudflare – damit entfällt die Frage CLOUD Act für diese Daten |
 | GitHub (US-Unternehmen) | Quellcode, Issues | nein | keine echten Daten in Issues, Commits oder Bildschirmfotos (AGENTS.md) |
 
+- **Datenort:** echte Personendaten der Module nur in der Schweiz (API C9, BESCHLOSSEN 02.01.2027, #22).
 - Neue Anbieter nur mit Eintrag in dieser Tabelle und, wenn Personendaten betroffen sind, mit Risikoanalyse.
 - Verschlüsselung der Ablage und Schlüssel getrennt vom Anbieter nach DB C2 und dem Leitfaden «Verschlüsselung der
   Daten im Rahmen der Auslagerung» (ZU PRÜFEN #22: Abgleich im Detail).
