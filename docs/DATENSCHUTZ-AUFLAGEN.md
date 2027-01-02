@@ -41,6 +41,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P22 | 02.01.2027 | Elternzugang ohne Brief: weitere Ausnahmen ohne Bestätigung (RO21 c, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 188 bis 191 |
 | P23 | 02.01.2027 | Digitale Unterschrift und Unterschrift vor Ort der Rückseite ohne Konto (UT9 n bis q, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 192 bis 197 |
 | P24 | 02.01.2027 | Termine bei geschützten Kontaktangaben (RO21 d, EduKSX-Registry #1074) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 198 bis 200 |
+| P25 | 02.01.2027 | Antworten zum Prüfauftrag Datenschutz (#22, 38 Fragen) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 201 bis 216 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
