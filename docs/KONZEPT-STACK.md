@@ -95,6 +95,8 @@ Muster aus dem Glossary (`App\Support\Settings`, #106, #366), als Baustein in **
 - **Speicherung:** nur Abweichungen von der Vorgabe (Tabelle `settings`); Geheimnisse verschlüsselt, nie angezeigt.
 - **Rechte und Nachweis:** Ändern nur mit einem systemkritischen Recht, jede Änderung im Protokoll (DB A7).
 - **Herkunft sichtbar:** Die Administration zeigt je Wert «Umgebung», «Administration» oder «Vorgabe».
+- **Einstellungen des Core im Modul:** Fehlende Angaben eines Blocks ergänzt der Core, eigene Werte und Listen gehen vor. Die
+  Systemseite nennt gesetzte Variablen ohne Wirkung, nie ihren Wert (🟢 Erledigt, EduKSX-Core #692, 0.23.0).
 - **Feature-Schalter** sind Einstellungen vom Typ `bool`; ein Schalter ohne Wirkung wird mit dem nächsten MINOR entfernt.
 - **Umgesetzt** in `eduksx/core` 0.3.0 (26.11.2026, EduKSX-Core #31): `EduKSX\Core\Settings\Settings` mit Sperre durch
   die## 7. Stand der Module und Übergang

@@ -120,6 +120,9 @@ Erst wenn beide Module Core 0.1 nutzen, gilt ein Baustein als bewährt; Ausnahme
   `lbuchs/webauthn` (seit Juli 2024 kein Release), `laravel/passkeys` und `spatie/laravel-passkeys` (binden an ein
   eigenes Kontomodell), `laragear/webauthn` (archiviert). Vor dem Bau zu belegen: Lauf unter PHP 8.5. Status: 🟢 Erledigt (EduKSX-Core #351, 0.9.0).
 - Sicherheitslücken in Core betreffen alle Module: eigenes `SECURITY.md`, Patch-Releases ohne Wartezeit.
+- **Text aus PDF:** Der Core liest Text aus PDF (EduKSX-Core #650, 0.22.0). Die Texterkennung für eingescannte PDF ist ab Werk aus und läuft
+  nur auf dem eigenen Server; Bilder der Seiten liegen nie auf der Platte, das Protokoll nennt keine Inhalte. 🟢 Erledigt (EduKSX-Core #687,
+  0.23.0).
 
 ### 4.3a Baustein «KI-Aufrufe» (BESCHLOSSEN 29.12.2026, C12, #490)
 
