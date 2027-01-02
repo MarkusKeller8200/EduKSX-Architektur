@@ -53,7 +53,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 29 | Konten ausserhalb von Edulog: Ausschluss der Lernenden, Schlüssel-Hash nach einer Ablehnung | KONZEPT-IDENT ZK6, ZK20 | Ausschluss durch die Schule, 30 Tage | bestätigt: Ausschluss durch die Schule, wo möglich zusätzlich technisch; 30 Tage nach einer Ablehnung (Kachel 02.01.2027) | 🟢 Erledigt |
 | 30 | Selbstregistrierung: Rechtsgrundlage je Schule | KONZEPT-ANMELDUNG RG11 | wie beschrieben | jede Schule nennt zuerst Zweck und Rechtsgrundlage, ab Werk aus (Kachel 02.01.2027) | 🟢 Erledigt |
 | 31 | Passkeys: Lernende ohne Einwilligung der Eltern, Mitarbeitende ohne Zwang zum privaten Gerät | KONZEPT-ANMELDUNG PL8, PP5 | wie beschrieben | bestätigt: keine Einwilligung der Eltern nötig, kein Zwang zum privaten Gerät (Kachel 02.01.2027) | 🟢 Erledigt |
-| 32 | Connect: Fristen für abgelöste Kennungen, beendete Zuordnungen und unbestätigte Vorschläge | KONZEPT-CONNECT | Dauer noch offen | – | Offen |
+| 32 | Connect: Fristen für abgelöste Kennungen, beendete Zuordnungen und unbestätigte Vorschläge | KONZEPT-CONNECT | Dauer noch offen | 90 Tage für beendete Zuordnungen, unbestätigte Vorschläge und das Rückgängigmachen (Kachel 02.01.2027) | 🟢 Erledigt |
 | 33 | Angaben zu Herkunft, Sprache und Aufenthalt, Formular im Übertritt | DB B2a, RS7, RS10, DB-E35 bis DB-E37 | nach Zweck getrennt, Aufenthalt wie besonders schützenswert | – | Offen |
 | 34 | Bestandsabgleich: Wie verhalten sich die Sperre, das absichtlich offen gelassene Konto und eine verlangte Löschung zueinander? | KONZEPT-BESTANDSABGLEICH BA20 und Abschnitt zur Löschung | wie beschrieben | – | Offen |
 | 35 | Gesperrte und ruhende Konten: Sind die Fristen und das Öffnen angemessen? | KONZEPT-ANMELDUNG VK4, KONZEPT-ROLLEN GR8, GR11, PE8 | wie beschrieben | – | Offen |
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 31 und 36 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 32 und 36 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen

@@ -111,7 +111,7 @@ Kopie der Felder, die es braucht).
 5. Führen zwei Module dieselbe Person mit verschiedenen Kennungen, schlägt `connect` das Zusammenführen vor; eine Person der
    Schulverwaltung bestätigt es. Die Kennung der führenden Quelle bleibt, die andere wird als Verweis geführt.
    Sperren beider Einträge bleiben bestehen. Das Zusammenführen steht im Protokoll und lässt sich befristet rückgängig machen
-   (Frist **ZU PRÜFEN**, #22). Die abgelöste Kennung steht mit Datum in einer eigenen Tabelle und wird mit der Person gelöscht.
+   (90 Tage, BESCHLOSSEN 02.01.2027, Kachel, #22). Die abgelöste Kennung steht mit Datum in einer eigenen Tabelle und wird mit der Person gelöscht.
 
 ## 5b. ID-Zuordnung und Anbindungen (K5 – BESCHLOSSEN 28.12.2026 (Kachel), #43)
 
@@ -132,10 +132,10 @@ Regeln:
 - Der erste Abgleich und jede Änderung an vielen Personen laufen zuerst als Probelauf mit Anzahl; auffällig viele Löschungen halten an.
 - Jedes Fremdsystem erhält nur die Felder, die sein Zweck braucht; der Zweck steht im Verzeichnis der Bearbeitungen. Einträge
   im Protokoll nennen Kennungen und Anzahl, keine Werte.
-- Beendete Zuordnungen werden nach einer festen Frist gelöscht (**ZU PRÜFEN**, #22). Wird die Person gelöscht, meldet `connect` dies
+- Beendete Zuordnungen werden nach 90 Tagen gelöscht (BESCHLOSSEN 02.01.2027, Kachel, #22). Wird die Person gelöscht, meldet `connect` dies
   jedem belieferten Fremdsystem und hält das Ergebnis ohne Werte fest.
   Sobald diese Meldung abgeschlossen ist, löscht `connect` die Zuordnungen des Objekts; ein Test prüft auf verwaiste Einträge.
-  Abgelehnte Vorschläge werden sofort gelöscht, unbestätigte nach fester Frist (**ZU PRÜFEN**, #22).
+  Abgelehnte Vorschläge werden sofort gelöscht, unbestätigte nach 90 Tagen (gleiche Kachel).
 - Kein Abgleich mit echten Daten ohne Vertrag nach § 25 IDV, Angabe von Datenstandort, Unterauftragnehmern und Auslandzugriff sowie
   Folgenabschätzung. Sperren gelten auch hier (DB B2b SV1, SV7).
 - `connect` spricht Fremdsysteme nur über EduKSX-Connectors an (Plattform 4.2).
