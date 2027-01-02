@@ -10,6 +10,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 - KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (beschlossen, #527).
 - KONZEPT-IDENT IA17 und Schema `v2/transition-organizations`: Liste der wählbaren Schulgemeinden im Übertritt (beschlossen, #532).
+- KONZEPT-DESIGN DS44: Passkey-Ablauf im Browser und Liste der Passkeys kommen aus `@eduksx/ui`, Verweis in KONZEPT-ANMELDUNG §3a (beschlossen, #534).
 
 ### Geändert
 

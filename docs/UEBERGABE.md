@@ -23,6 +23,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | #532 Liste der Schulgemeinden | IA17 in KONZEPT-IDENT §2, Schema `v2/transition-organizations` mit Beispielen, SP29; Datenschutzprüfung P19 «mit Auflagen», eingearbeitet (169 bis 173), nicht erneut geprüft | IA17 per Kachel am 02.01.2027 beschlossen. Umsetzung in EduKSX-Ident #244 und EduKSX-Registry #1045 | 🟢 Erledigt (Issue geschlossen) |
 | Adminseiten, sieben Vorschläge | Samt zwei Folgefragen aus der Datenschutzprüfung P20 per Kachel am 02.01.2027 entschieden, eingetragen in KONZEPT-ADMINSEITEN §4.3, DB-Standard B3 und API-Standard B4 | Bau in EduKSX-Core #679 bis #681 | Im Test |
 | PP4, Hinweis zu geteilten Geräten | Gebaut in EduKSX-UI #510 | Release EduKSX-UI 0.20.0 | Im Test |
+| #534 Passkey-Ablauf im Browser | DS44 in KONZEPT-DESIGN, Verweis in KONZEPT-ANMELDUNG §3a; per Kachel am 02.01.2027 beschlossen («Ja, Ablauf und Liste») | Umsetzung in EduKSX-UI #498 (PR 517, 0.20.0) | 🟢 Erledigt (Issue geschlossen) |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0
