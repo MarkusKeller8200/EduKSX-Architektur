@@ -79,12 +79,16 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Sperrvermerke: Die Tatsache einer Einschränkung ist für Mitarbeitende mit Recht auf die Person erkennbar, Art und
   Gegenpartei nicht (DB-Standard B2b SV4, #247). Restrisiko akzeptiert am 18.12.2026 (Kachel). Status: BESCHLOSSEN.
 - Eingeschränkte Bearbeitung (DB-Standard B13, #253): Umfang, Rechtsgrundlage und Verhältnis zur Aufgabenerfüllung
-  ZU PRÜFEN (Prüfauftrag Frage 17). Status: OFFEN.
+  bestätigt 02.01.2027 (#22, Frage 17). Status: OFFEN.
 - Eingeschränkte Bearbeitung und Löschfristen (DB B13 EB6, DB-E38, entschieden am 24.12.2026, #417): Die Frist läuft weiter, die
   Löschung wartet bis zum Ende der Einschränkung, danach 30 Tage Nachfrist. Restrisiko: Daten bleiben über die Frist
   hinaus bestehen; dagegen wirken das Pflichtdatum der Überprüfung (höchstens ein Jahr, nach Fristablauf 90 Tage) und die
-  Verlängerung mit zweiter Person. Eine Höchstdauer fehlt; ob das Zurückspielen einer Sicherung den Stand der
-  Einschränkung zurücksetzt, ist ungeklärt. Rechtlich ZU PRÜFEN (Prüfauftrag Frage 17). Status: OFFEN.
+  Verlängerung mit zweiter Person. Höchstdauer: 5 Jahre nach Ablauf der Frist (beantwortet 02.01.2027 (#544)). Ob das Zurückspielen einer Sicherung den Stand der
+  Einschränkung zurücksetzt, ist ungeklärt. Status: OFFEN.
+- Antworten vom 02.01.2027 mit Restrisiko (#544): Zurücksetzen im Übertritt (ANMELDUNG PP17), Notfallzugriff auf Listen (DB RS12),
+  Dauer der eingeschränkten Bearbeitung (EB6), Rollen durch den Betrieb (ROLLEN VM22 j), Push ins Ausland (PLATTFORM) und Karte von
+  swisstopo (PLATTFORM, #548: IP-Adresse und Kartenausschnitt, erst nach einem Klick). Nachtrag der Folgenabschätzung je Modul vor dem
+  Echtbetrieb. Status: OFFEN.
 - Eingeschränkte Bearbeitung, Konto nur mit Schreibrecht (DB B13 EB7, DB-E31, EduKSX-Core #346): Es erkennt die
   Einschränkung am abgewiesenen Schreibzugriff (Restrisiko: Ablesen an gesendeten IDs; Gegenmittel Protokoll und
   Abruflimits). Entschieden am 18.12.2026 (Kachel); ZU PRÜFEN (Prüfauftrag Frage 18). Status: OFFEN.
@@ -130,7 +134,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Rechtsgrundlage der Schule, Anhörung vor einer Aussetzung, Rollen mit besonders schützenswerten Daten, Vorabkontrolle,
   Mailversand aus Ident (#22). Nachtrag der Folgenabschätzungen von Ident und je Modul. Status: OFFEN.
 - Falsche Verknüpfung (KONZEPT-ANMELDUNG VK4 d, #382): Hatte eine Person Zugriff auf ein fremdes Konto, prüft die Schule,
-  ob das ein meldepflichtiger Vorfall ist und wie die betroffene Person informiert wird (ZU PRÜFEN). Status: OFFEN.
+  ob das ein meldepflichtiger Vorfall ist und wie die betroffene Person informiert wird. Meldeweg beantwortet 02.01.2027 (#544), NK4. Status: OFFEN.
 - Wecken im Bestandsabgleich und Verknüpfen nach der Freigabe (KONZEPT-BESTANDSABGLEICH §4.2, KONZEPT-ANMELDUNG VK4 a–c,
   KONZEPT-ROLLEN GR11, #380): Zu klären sind das Vier-Augen-Prinzip bei der Bestätigung durch die Kontoverwaltung (auch
   bei nur einer berechtigten Person), der Verbleib des bisherigen Kontos bei freigegebenem neuem Konto, das Wecken in
@@ -153,8 +157,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Herkunftsabfrage für Modulzuweisungen (KONZEPT-ROLLEN VM23, #414): Zweck, Protokollierung und Verhalten bei
   einer Aussetzung in die Folgenabschätzung (VM16) aufnehmen. Status: OFFEN.
 - Zugang nach dem Lösen (KONZEPT-ANMELDUNG VK4 e bis h, #407): Zu klären sind das Entfernen eines Anmeldemittels
-  durch die Kontoverwaltung (Gründe, Wartefrist), die zweite Person aus dem Betrieb (Vertrag zur
-  Auftragsbearbeitung) und die Aufbewahrung der Angabe zur Bestätigung des Bestandsabgleichs (#22). Status: OFFEN.
+  durch die Kontoverwaltung und die zweite Person aus dem Betrieb (beide beantwortet 02.01.2027 (#544), Umsetzung Offen) sowie die Aufbewahrung der Angabe zur Bestätigung des Bestandsabgleichs (#22). Status: OFFEN.
 - Festlegungen aus dem Bau der Vergabe im Modul (KONZEPT-ROLLEN VM22, #406): Spur für die Fristen (f), Zeitpunkt der
   letzten Lieferung (k), Userinfo (l) und Aufträge an den Betrieb (j) in Verzeichnis und Folgenabschätzung von Ident
   aufnehmen; die Festlegungen sind seit dem 28.12.2026 bestätigt, rechtlich aber nicht beurteilt (#22). Restrisiko Userinfo (#410): Wer das Zugriffstoken eines Moduls
@@ -167,11 +170,11 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   (UE5, #496): Seit dem 31.12.2026 entschieden, dass dabei keine Modulzuweisung entsteht; die Übergabe ist in diesen Modulen ganz
   ausgeschlossen (UE5, #506). Offen ist nur die Umsetzung in Ident (EduKSX-Ident #246). Status: BESCHLOSSEN 31.12.2026.
 - Öffnen ohne erkennbare Funktion im Bestandsabgleich (KONZEPT-ROLLEN GR11, KONZEPT-BESTANDSABGLEICH §4.2, #388): Zu
-  klären sind die Frist von 90 Tagen und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
+  klären waren die Frist von 90 Tagen (bestätigt 02.01.2027 (#544)) und die Gesamtdauer aus Ruhen, Öffnen und Prüfung, die erneute Sperre nach Ablauf,
   die Behandlung des offenen Kontos bis zur ersten angenommenen Anmeldung sowie Protokoll, Mitteilung und Auskunft zum
   Datum am Konto (#22). Status: OFFEN.
 - Öffnen von Hand nach abgelaufener Frist (KONZEPT-ROLLEN GR11, #397): Zu klären sind die Gesamtdauer ohne
-  Obergrenze, Grund oder zweite Person ab der dritten Öffnung, das Verhältnis zu den 12 Monaten ohne Anmeldung, das
+  Obergrenze, Grund oder zweite Person ab der dritten Öffnung (beantwortet 02.01.2027 (#544), Umsetzung Offen), das Verhältnis zu den 12 Monaten ohne Anmeldung, das
   Öffnen bei gelöster Verknüpfung sowie die Aufbewahrung der Protokolleinträge (#22). Nach Ablauf der 12 Monate gibt
   es je Konto nur ein Öffnen mit 90 Tagen (#399), dazu eines nach Prüfung (#401); zu klären ist, ob eine Wartezeit des Moduls das Ende der 12 Monate
   verschieben darf. Status: OFFEN.
@@ -179,7 +182,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   und ihr Zweck, das weitere Öffnen nach Prüfung mit zweiter Person, das Öffnen nach «Behalten» bei verlangter
   Löschung sowie die Höchstdauer des Ruhens bei Ausfall von Ident, vorläufig 30 Tage (#22). Merkmal (zwei Stufen)
   und Zahl bleiben bis zur nächsten angenommenen Anmeldung oder zur Löschung des Kontos, auch nach «Behalten»
-  (#403), längstens 12 Monate nach dem Ende der Zuordnung (#422); zu klären sind die Höchstdauer bei behaltenen Konten ohne Anmeldung sowie Sicherungen (#22). Status: OFFEN.
+  (#403), längstens 12 Monate nach dem Ende der Zuordnung (#422); Höchstdauer bei behaltenen Konten beantwortet 02.01.2027 (#544); zu klären sind Sicherungen. Status: OFFEN.
 - Konto nur für den Halt, Angaben nach dem Ende der Zuordnung (KONZEPT-ROLLEN GR11, #422): Zu klären sind, ob und wie
   lange eine Person, die nur den Halt bedient, ein Konto behalten darf, und die Dauer von 12 Monaten für Zahl, Merkmal
   und Ruhetage nach dem Ende der Zuordnung, die Wirkung der Anmeldung nur für den Halt auf Frist, Zahl und Merkmal
@@ -209,12 +212,12 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Rollen vor der Bestätigung höchstens 10 Minuten vor; zu klären sind die Zulässigkeit dieses Vorhaltens, die Fristen
   der Protokolle und die Sichtbarkeit von `transition_case` (#22). Status: OFFEN.
 - Übergabe lokal geführter Rollen an Ident (KONZEPT-ROLLEN §8n, UE1 bis UE13, #428): Vorschläge ohne Namen und
-  Adressen, nur für verknüpfte Konten; zu klären sind die Aufbewahrung bestätigter Vorschläge, die Abbildung der
+  Adressen, nur für verknüpfte Konten; Aufbewahrung bestätigter Vorschläge 5 Jahre (#544); zu klären sind die Abbildung der
   Geltungsbereiche, die Zweckänderung ruhender Zuweisungen (MX6), der Merker abgelehnter Vorschläge und die
   Voraussetzungen wie VM16 (#22). Status: OFFEN.
 - Übertritt zwischen Registry und Ident (KONZEPT-IDENT §3d, UT1 bis UT13, #409): Ident erhält nur Kennungen und
   Zustand; die Kennung im Fall C ist ein Pseudonym. Zu klären sind Folgenabschätzung, Auftragsverhältnis,
-  Rechtsgrundlage der Weitergabe, Personaldaten der abgebenden Gemeinde, Aufbewahrung der Kennungen in Protokollen
+  Rechtsgrundlage der Weitergabe, Personaldaten der abgebenden Gemeinde, Aufbewahrung der Kennungen in Protokollen (12 Monate, #544)
   und das Restrisiko im Fall C (#22). Status: OFFEN.
 - Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer

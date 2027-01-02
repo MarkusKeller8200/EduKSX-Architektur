@@ -102,7 +102,9 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
   Geräts und Zeitpunkt, und das Eintreffen lässt auf Arbeit schliessen. Das steht vor dem Einschalten auf der Seite. Die
   Adresse wird beim Ausschalten, beim Trennen des Geräts und beim Austritt gelöscht. **Ausnahme vom
   Datenort Schweiz (Kachel 02.01.2027, #544):** nur für Mitarbeitende, nie für Lernende, freiwillig und jederzeit abschaltbar, ohne Nachteil für
-  Personen, die verzichten. Die Folgenabschätzung von EduKSX-Time nennt die Bekanntgabe ins Ausland (§ 19 IDG). Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+  Personen, die verzichten. Die Folgenabschätzung von EduKSX-Time nennt die Bekanntgabe ins Ausland und
+  belegt vor dem Echtbetrieb den angemessenen Schutz oder die vertraglichen Vorkehrungen nach § 19 IDG; ob die Freiwilligkeit dafür
+  genügt, ist **ZU PRÜFEN** (Auslöser: Einschalten mit echten Daten). «Ohne Inhalt» heisst: fester neutraler Text ohne Namen, Zeiten und Bezug zur Person. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
 - **Karte von swisstopo (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-19; Beurteilung hier: BESCHLOSSEN 28.12.2026, Kachel, #424):** zulässig
   beim Erfassen von Orten der Schule, nie von Wohnadressen, nur für die Schulverwaltung
   und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
@@ -110,7 +112,8 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
   **Anzeigen (BESCHLOSSEN 02.01.2027, drei Kacheln, #548):** Die Karte darf auch Orte der Schule anzeigen, nie Wohnadressen, und lädt erst
   nach einem Klick. Laden dürfen sie alle, die die Seite sehen dürfen, auch Erziehungsberechtigte und Lernende. Vor dem Klick steht, welcher
   Dienst lädt und was er erhält (IP-Adresse und Kartenausschnitt). Ohne Karte bleibt eine Liste mit denselben Angaben nutzbar. EduKSX-Codex
-  stellt mit der Übernahme des gemeinsamen Bausteins um (EduKSX-UI #500); bis dahin lädt die Karte dort noch von selbst. Umsetzung in den
+  stellt mit der Übernahme des gemeinsamen Bausteins um (EduKSX-UI #500); vor dem Einsatz mit echten Daten. Die Karte wird
+  ohne Referrer und ohne Cookies geladen, und der Ausschnitt richtet sich nach dem Standort der Schule, nie nach der angemeldeten Person. Umsetzung in den
   Modulen: Offen (Auslöser: Übernahme des Bausteins).
 - **`Permissions-Policy` (BESCHLOSSEN 28.12.2026, Kachel):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
   gibt es eine Einstellung im Core, mit der ein Modul `geolocation` für einzelne benannte Seiten auf die eigene Herkunft

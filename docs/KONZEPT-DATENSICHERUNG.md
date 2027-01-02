@@ -114,7 +114,7 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
   ohne Namen.
 - **Verletzung:** Kommt eine Datei oder ein Schlüssel abhanden, gilt der Ablauf nach DB-Standard B13; der Schlüssel wird
   sofort gewechselt und alle Organisationen der Instanz werden benachrichtigt. Ein Verlust wird gemeldet
-  (bestätigt 02.01.2027, #22, Frage 14); der Betrieb meldet der Schule sofort, spätestens innert 24 Stunden, die Schule
+  (bestätigt 02.01.2027, #22, Frage 14); der Betrieb meldet der Schule sofort, spätestens innert 24 Stunden ab Kenntnis, die Schule
   der Datenschutzbeauftragten unverzüglich (§ 12a IDG; Kachel 02.01.2027, #544).
 - **Unterlagen:** Nachtrag in der Folgenabschätzung (Risiken zu Sicherung und Export) und im ISDS-Konzept des Core
   (Verschlüsselung, Sicherung, Löschung; EduKSX-Core #279), als Entwurf vor dem Download (#280), erfüllt vor dem

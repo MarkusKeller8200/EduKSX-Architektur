@@ -1,5 +1,8 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 02.01.2027 (Nachtrag 98): Die 18 Teilfragen zum Datenschutz (#544) und die Karte von swisstopo (#548) sind beantwortet und geprüft (P28,
+> Auflagen 234 bis 253). Umsetzung in den Modulen: Folge-Issues mit `triage` (Übergabe, Nachtrag 83).
+>
 > Stand 02.01.2027 (Nachtrag 97): Release 0.13.0 «Prüfungen vor echten Daten». Die Datenschutzregeln sind geprüft (#22), die Konzepte stehen auf EduKSX-Core 0.23.0.
 > #353 und #234 liegen in 0.14.0 «Edulog und externer Sicherheitstest».
 >
