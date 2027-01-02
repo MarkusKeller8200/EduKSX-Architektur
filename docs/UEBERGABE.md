@@ -1,16 +1,28 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **02.01.2027** – 0.13.0 «Prüfungen vor echten Daten» in Arbeit (Nachtrag 81).
+Stand: **02.01.2027** – Release 0.13.0 «Prüfungen vor echten Daten»; nächste Version «0.14.0 – Edulog und externer Sicherheitstest» (Nachtrag 82).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.13.0: Issues ohne Dritte sind erledigt (Nachtrag 81); es bleiben #353 (Erprobung in EduKSX-Ident #247) und #234.
+1. 0.14.0: #544 (18 Teilfragen, `triage`) braucht Antworten von Projektverantwortliche:r; #36, #234, #285, #353 und #541 warten auf Dritte oder auf eine Erprobung (Nachtrag 82).
+   Reine Nachführungen der Konzepte an eine neue Version von EduKSX-Core starten ohne eigene Freigabe (Kachel 02.01.2027, #549); Mergen und Schliessen weiterhin je Kachel.
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
+
+## Nachtrag 02.01.2027 (82): Release 0.13.0
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| Release 0.13.0 «Prüfungen vor echten Daten» | Freigegeben per Kachel am 02.01.2027 («Ja, veröffentlichen und verschieben») | – | 🟢 Erledigt |
+| #543, #549 | Konzepte nach EduKSX-Core 0.22.0 und 0.23.0 nachgeführt (PR 546 und 550), geschlossen per Kachel | – | 🟢 Erledigt |
+| #353 Anmeldeseite von Ident | Per Kachel nach 0.14.0 verschoben | Erprobung in EduKSX-Ident #247 | Offen |
+| #234 Revidiertes IDG | Per Kachel nach 0.14.0 verschoben | Inkrafttreten, voraussichtlich Mitte 2027 | Offen |
+| #36, #285, #541, #544 | Liegen in 0.14.0 | Edulog; Offerten für den Sicherheitstest; Prüfung durch die erste Schule; Teilfragen zum Datenschutz | Offen |
+| Umsetzung der Entscheide in den Modulen | – | EduKSX-Core #709, EduKSX-Registry #1081 | In Arbeit |
 
 ## Nachtrag 02.01.2027 (81): 0.13.0, Issues ohne Dritte
 
@@ -31,7 +43,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin, auch beim Standortgespräch (drei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
 | #461 Geschützte Werte | Für EduKSX als geprüft bestätigt (Kachel 02.01.2027) | Prüfung durch die erste Schule: #541 (0.14.0) | 🟢 Erledigt (Issue geschlossen) |
-| #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 1 bis 38 beantwortet, Datenort neu nur Schweiz, auch bei einem Angriff (MarKusSX-Operation #519); Datenschutzprüfungen P25 bis P27 (Auflagen 201 bis 233); AHV-Nummer: eine Regel für alle Module (DATENSCHUTZ-ZH §6b) | Teilfragen ohne Antwort: #544 (`triage`, 0.14.0); Folge-Issues: EduKSX-Core #709, EduKSX-Registry #1081; MarKusSX-Operation #519 🟢 Erledigt | Im Test |
+| #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 1 bis 38 beantwortet, Datenort neu nur Schweiz, auch bei einem Angriff (MarKusSX-Operation #519); Datenschutzprüfungen P25 bis P27 (Auflagen 201 bis 233); AHV-Nummer: eine Regel für alle Module (DATENSCHUTZ-ZH §6b) | Teilfragen ohne Antwort: #544 (`triage`, 0.14.0); Folge-Issues: EduKSX-Core #709, EduKSX-Registry #1081; MarKusSX-Operation #519 🟢 Erledigt | 🟢 Erledigt (Issue geschlossen) |
 | #36, #285 | Nach 0.14.0 verschoben (Projektverantwortliche:r, 02.01.2027) | Edulog; Offerten und Termin für den Sicherheitstest | Offen |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
