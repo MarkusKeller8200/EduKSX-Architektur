@@ -6,6 +6,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.13.0] – 2027-01-02
+
+### In Kürze
+
+Diese Version klärt den Datenschutz, bevor echte Daten in die Plattform kommen. Echte Personendaten liegen nur noch in der Schweiz. Für die AHV-Nummer gilt eine einzige Regel in allen Modulen: Nur die Registry führt sie. Beim Übertritt erhält die neue Schule die Grunddaten und die notwendigen Fördermassnahmen. Alles andere erhält sie nur, wenn die Eltern Ja sagen. Ist eine Angabe umstritten, wird sie markiert. Ändert sich ein Name oder eine Adresse, übernimmt das Modul dies bei der nächsten Anmeldung. Die Module bauen diese Regeln nun ein.
+
 ### Hinzugefügt
 
 - KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (beschlossen, #527).

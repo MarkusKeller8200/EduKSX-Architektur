@@ -8,8 +8,8 @@ Sicherheitskorrekturen gibt es für die jeweils **neueste Version** bzw. den akt
 
 | Version | Unterstützt |
 | ------- | ----------- |
-| 0.12.x  | ✅          |
-| < 0.12  | ❌          |
+| 0.13.x  | ✅          |
+| < 0.13  | ❌          |
 
 <!-- /blueprint:versionen -->
 

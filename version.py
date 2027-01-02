@@ -1,2 +1,2 @@
 """Version des Projekts (GitHub-Blueprint: release.py set X.Y.Z)."""
-VERSION = "0.12.0"
+VERSION = "0.13.0"
