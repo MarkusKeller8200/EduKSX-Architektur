@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
-- KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (Vorschlag, #527).
+- KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (beschlossen, #527).
 
 ### Geändert
 

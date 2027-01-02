@@ -19,7 +19,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
 | #520 Papierkorb und Auskunft | Stand von B3, B8, B2b AS1 bis AS6, A7, A9 und PR6 nach EduKSX-Core 0.21.0 nachgeführt | Entscheid: Wer stellt die Frist des Papierkorbs ein (B3)? | In Arbeit |
-| #527 Geänderte Namen und Adressen | Vorschlag FA9 in KONZEPT-ANMELDUNG; Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft | Entscheid per Kachel, danach Issue in EduKSX-Core | In Arbeit |
+| #527 Geänderte Namen und Adressen | FA9 in KONZEPT-ANMELDUNG, per Kachel am 02.01.2027 beschlossen («Bei der nächsten Anmeldung»); Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft | Umsetzung in EduKSX-Core #686 (`triage`) | Im Test |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0
