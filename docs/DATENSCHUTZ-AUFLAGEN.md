@@ -34,6 +34,8 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P15 | 01.01.2027 | 0.12.0, Etappe 2 (#522): Adminseiten 2 bis 4, Passkey-Leitfaden, DATENSCHUTZ §1 bis §6, KI-Angriffswege | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 134 bis 145 |
 | P16 | 01.01.2027 | 0.12.0, Etappe 3 (#523): eingetragene Entscheide | mit Auflagen, nichts blockierend; danach eingearbeitet, nicht erneut geprüft | 146 bis 153 |
 | P17 | 01.01.2027 | 0.12.0, Etappe 4 (#524): Stand von EduKSX-Ident, Auslöser | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 154 bis 158 |
+| P18 | 02.01.2027 | 0.13.0: FA9 (#527), Stand nach EduKSX-Core 0.21.0 (#520) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 159 bis 168 |
+| P19 | 02.01.2027 | 0.13.0: IA17, Liste der wählbaren Schulgemeinden (#532), Gegenprüfung FA9 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 169 bis 173 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -202,5 +204,20 @@ die Umsetzung.
 | 156 | P17 | vor dem Echtbetrieb | Stand der Passkey-Pflicht für die Schule anzeigen | ANMELDUNG PD4, PD5 (EduKSX-Ident #262) | Offen |
 | 157 | P17 | Hinweis | Auslöser liegen vor den echten Daten bzw. vor dem ersten Vertrag | PLATTFORM CP7, ANMELDUNG PL12, DATENSCHUTZ-ZH, ROLLEN PP12, IDENT §3b | 🟢 Erledigt (Dokument, #524) |
 | 158 | P17 | Hinweis | Offene Teilfragen im Status nennen («ZU PRÜFEN») | ANMELDUNG, IDENT, ROLLEN | 🟢 Erledigt (Dokument, #524) |
+| 159 | P18 | blockierend (vor dem Bau) | Neue Adresse nur mit frischem Faktor, Wartefrist für die Wiederherstellung, Nachricht an die bisherige | ANMELDUNG FA9 | Im Test |
+| 160 | P18 | blockierend (vor dem Bau) | Herkunft je Angabe und Merkmal in die abschliessende Liste; nur Konten mit Angaben aus Ident | ANMELDUNG FA9, ROLLEN GR6 | Im Test |
+| 161 | P18 | blockierend (vor dem Bau) | Gemeinsam benutzte Geräte: fremdes Subjekt verwerfen, keine Werte zeigen | ANMELDUNG FA9 | Im Test |
+| 162 | P18 | blockierend (vor dem Bau) | Angaben in der Sitzung: Ende und Ausnahme zu VK13 | ANMELDUNG FA9, VK13 | Im Test |
+| 163 | P18 | vor dem Echtbetrieb | Merkmal endet auch ohne Adresse und nach höchstens drei Versuchen | ANMELDUNG FA9 | Im Test |
+| 164 | P18 | vor dem Echtbetrieb | Entfallene Adresse nicht mehr für die Wiederherstellung nutzen | ANMELDUNG FA9 | Im Test |
+| 165 | P18 | vor dem Echtbetrieb | Alter Name in `actor_label` und Sicherungen; GR11, Ruhen und Module ohne Adresse | ANMELDUNG FA9 | Im Test |
+| 166 | P18 | vor dem Echtbetrieb | Fehlende Meldung gedeckter Angaben erkennt der Konformitätstest nicht | DB-GUIDELINE AS2, AS6 | 🟢 Erledigt (Dokument, #520) |
+| 167 | P18 | vor dem Echtbetrieb | Protokoll des Entscheids über die Herausgabe fehlt | DB-GUIDELINE AS4 (EduKSX-Core #681) | Offen |
+| 168 | P18 | vor dem Echtbetrieb | Papierkorb: Löschlauf ab Werk aus, Löschregister im Modul, Frist durch den Betrieb | DB-GUIDELINE B3 | 🟢 Erledigt (Dokument, #520) |
+| 169 | P19 | vor dem Echtbetrieb | Zeitpunkt der Übernahme einer Adresse in die abschliessende Liste; Wiederherstellung während der Wartefrist | ANMELDUNG FA9, ROLLEN GR6 | Im Test |
+| 170 | P19 | vor dem Echtbetrieb | Austritt: auch offene Vorschläge, Übergaben und Einlösecodes beenden, `DELETE` wiederholen | IDENT IA17 | Im Test |
+| 171 | P19 | vor dem Echtbetrieb | Bindung in Fall A ohne Liste, Wirkung eines Widerrufs, gesperrte Organisationen | IDENT IA17 | Im Test |
+| 172 | P19 | vor dem Echtbetrieb | Protokoll der Abrufe: Zweck, Frist, abgewiesene Abrufe | IDENT IA17; Frist ZU PRÜFEN (#22) | Im Test |
+| 173 | P19 | Hinweis | Ausfall beim Ändern schwächt die Bindung nicht; Liste nie still kürzen | IDENT IA17 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

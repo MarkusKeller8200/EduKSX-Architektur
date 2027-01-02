@@ -30,7 +30,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 
 | Quelle | Verarbeitung | Ablage | Empfänger | Fundstelle | Status |
 | --- | --- | --- | --- | --- | --- |
-| Person selbst, Schulverwaltung, Anmeldeanbieter | Anmeldung und Konten | lokal je Modul; optional Ident mit Identität, Mitgliedschaften und Rollen, nie Fachinhalte | Module (pseudonyme Kennung, Organisation, Rollen; beim Anlegen eines Kontos zusätzlich Name und, wo nötig, bestätigte E-Mail-Adresse, FA8, GR6) | AN1; [KONZEPT-IDENT.md](KONZEPT-IDENT.md) | BESCHLOSSEN |
+| Person selbst, Schulverwaltung, Anmeldeanbieter | Anmeldung und Konten | lokal je Modul; optional Ident mit Identität, Mitgliedschaften und Rollen, nie Fachinhalte | Module (pseudonyme Kennung, Organisation, Rollen; beim Anlegen und, nach FA9, beim Nachführen eines Kontos zusätzlich Name und, wo nötig, bestätigte E-Mail-Adresse, FA8, GR6) | AN1; [KONZEPT-IDENT.md](KONZEPT-IDENT.md) | BESCHLOSSEN |
 | Edulog | Anmeldung und Rollenvorschlag | Ident | Organisations-Admin bestätigt | I6, I7 | BESCHLOSSEN; Vertrag ZU PRÜFEN |
 | Schule | Fachdaten je Zweck, Rechtsgrundlage je Tabelle | eigene Datenbank bzw. eigenes Schema je Modul | Berechtigte der Organisation | DB B5, B9 | BESCHLOSSEN |
 | Module | Austausch zwischen Modulen nur über APIs; Ereignisse nur mit Kennungen | beim führenden Modul | Module mit Scope | DB B5, API C9, Plattform S4 | BESCHLOSSEN |
@@ -229,7 +229,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung (KONZEPT-ANMELDUNG OA4 bis OA7); Name und Adresse
   erst in einer zweiten Anfrage nach bestätigtem Hinweis (FA8); Bestandsabgleich je Konto ohne Organisation
   (KONZEPT-BESTANDSABGLEICH BA17); 5 Jahre für Rolleneinträge der Notfallkonten (NK6). Datenschutz geprüft, Auflagen
-  eingearbeitet; Nachführen geänderter Profilangaben und Fristen bei verlangter Löschung ZU PRÜFEN (#22). Status: OFFEN.
+  eingearbeitet; Fristen bei verlangter Löschung ZU PRÜFEN (#22). Status: OFFEN.
+- Nachführen geänderter Namen und Adressen aus Ident (KONZEPT-ANMELDUNG FA9, beschlossen 02.01.2027, #527): Abruf nur durch die angemeldete Person, nach
+  einem Ereignis ohne Werte oder auf ihr Verlangen. Schutz der Adresse für die Wiederherstellung, Herkunft je Angabe, Wartefristen und Hinweis an
+  bestehende Konten ZU PRÜFEN (#22). Status: OFFEN.
 - Freigegebener Stand der Rechte aus Ident (KONZEPT-ROLLEN §8k, RO28, FS1 bis FS11, #359): nur Schlüssel und Fingerabdrücke,
   keine Personendaten; Notfallkonten folgen dem lokalen Stand, Übergangsrechte brauchen beide Stände, kein Rückfall auf eine
   ältere Version; Einsatz ausserhalb von test erst, wenn jedes angeschlossene Modul den Stand verlangt. Ob ein Nachtrag zur
@@ -288,6 +291,8 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Übertritt, Nachträge vom 31.12.2026 (KONZEPT-IDENT UT9, UT12, UT17; KONZEPT-ROLLEN RO21 c; DB-Standard RS12; #484 bis #486, #495):
   besonders schützenswerte Angaben ohne Konto, Elternzugang mit einem Faktor, Listen und Excel-Dateien der liefernden Stelle. Rechtsgrundlage,
   Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#22). Status: OFFEN.
+- Liste der wählbaren Schulgemeinden (KONZEPT-IDENT IA17, #532): nur Name und Kennung zustimmender Schulgemeinden, keine Personendaten.
+  Frist des Protokolls und Weitergabe zwischen den Schulen ZU PRÜFEN (#22). Status: OFFEN.
 
 - **Portal (#480, 31.12.2026):** führt vorerst Noten, Prüfungsresultate, Journal und Absenzen. Rechtsgrundlage, Fristen, Folgenabschätzung
   und Vorabkontrolle vor echten Daten. Status: OFFEN.

@@ -6,6 +6,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (beschlossen, #527).
+- KONZEPT-IDENT IA17 und Schema `v2/transition-organizations`: Liste der wählbaren Schulgemeinden im Übertritt (beschlossen, #532).
+
+### Geändert
+
+- Stand von Papierkorb, Auskunft und Ausnahmen im Protokoll nach EduKSX-Core 0.21.0 nachgeführt (#520, #518).
+- KONZEPT-DB-GUIDELINE B3: Die Frist des Papierkorbs ändert nur der Betrieb (beschlossen, #520).
+
 ## [0.12.0] – 2027-01-01
 
 ### In Kürze

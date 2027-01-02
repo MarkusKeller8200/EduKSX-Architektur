@@ -387,7 +387,7 @@ Nach Bund AP10 und dem IETF-Entwurf «Idempotency-Key» (noch kein RFC, ZU PRÜF
   | Identität durfte das Objekt nie sehen | `404` |
 
   `GET` liefert danach `404` bzw. `410`, wo das Modul es festlegt.
-- Wiederherstellen: `POST /…/{id}/restore` – nur mit Recht (Vorgabe Super-Admin, DB B3).
+- Wiederherstellen: `POST /…/{id}/restore` – nur mit Recht; welches, legt das Modul je Art fest (DB B3).
 - Endgültiges Löschen und Fristen laufen über den Dienst, nicht über die API (Ausnahme: sofortige Löschung nach
   Datenschutzrecht über einen eigenen, protokollierten Endpunkt bzw. Ident).
 - Veröffentlichte, synchronisierte Daten werden nicht still entfernt: Abnehmer erhalten im Change-Feed ein

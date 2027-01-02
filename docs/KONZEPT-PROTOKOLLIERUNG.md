@@ -134,7 +134,7 @@ Folgeprojekte) für das Repo EduKSX-Core.
 | PR3 | Fristen | nach Art / einheitlich 90 Tage / einheitlich 1 Jahr | Anwendung und Jobs 30 Tage, Zugriff 90 Tage, Sicherheit 1 Jahr, Historie nach DB-E15 | BESCHLOSSEN 25.11.2026 |
 | PR4 | Support bei Selbst-Hosting | Protokollpaket / Fernzugriff / beides | Protokollpaket, kein Fernzugriff | BESCHLOSSEN 25.11.2026 |
 | PR5 | Anzeige geschützter Werte | Fristen nach Schutzstufe (B9, E81) / einheitlich 1 Jahr | nach Schutzstufe: 12 Monate bei erhöhtem Schutz, 5 Jahre bei besonders schützenswerten Daten; Inhalt und Einsicht nach §3a | BESCHLOSSEN 28.12.2026 (Kachel, #461) |
-| PR6 | Text von Ausnahmen | nur maskieren / nur Klasse und Stelle / nur Klasse und Stelle, Text befristet im Debug | nur Klasse und Stelle; Text nur im befristeten Debug je Organisation, maskiert und gekürzt | BESCHLOSSEN 01.01.2027 (Kachel, #518); Umsetzung Im Test (EduKSX-Core #649, erscheint mit 0.21.0) |
+| PR6 | Text von Ausnahmen | nur maskieren / nur Klasse und Stelle / nur Klasse und Stelle, Text befristet im Debug | nur Klasse und Stelle; Text nur im befristeten Debug je Organisation, maskiert und gekürzt | BESCHLOSSEN 01.01.2027 (Kachel, #518); Umsetzung 🟢 Erledigt (EduKSX-Core #649, 0.21.0) |
 
 ## 12. Verlauf
 

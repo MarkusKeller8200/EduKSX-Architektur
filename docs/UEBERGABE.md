@@ -1,16 +1,27 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **01.01.2027** – Release 0.12.0 «Offene Punkte nachführen»; nächste Version «0.13.0 – Prüfungen vor echten Daten» (Nachtrag 80).
+Stand: **02.01.2027** – 0.13.0 «Prüfungen vor echten Daten» in Arbeit (Nachtrag 81).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.13.0: zuerst #520 und der Stand von #518 nach EduKSX-Core 0.21.0 nachführen, danach die Anfragen an Dritte (#22, #36, #285, #461).
+1. 0.13.0: #520, #527 und #532 (Nachtrag 81), danach die Anfragen an Dritte (#22, #36, #285, #461).
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
+
+## Nachtrag 02.01.2027 (81): 0.13.0, Issues ohne Dritte
+
+Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und ausführen, die keine Dritten brauchen.
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| #520 Papierkorb und Auskunft | Stand von B3, B8, B2b AS1 bis AS6, A7, A9 und PR6 nach EduKSX-Core 0.21.0 nachgeführt | – ; Kachel vom 02.01.2027: Die Frist des Papierkorbs ändert nur der Betrieb | Im Test |
+| #527 Geänderte Namen und Adressen | FA9 in KONZEPT-ANMELDUNG, per Kachel am 02.01.2027 beschlossen («Bei der nächsten Anmeldung»); Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft; Kachel vom 02.01.2027: In den 7 Tagen nach einer neuen Adresse hilft nur die Kontoverwaltung | Umsetzung in EduKSX-Core #686 (`triage`) | Im Test |
+| #532 Liste der Schulgemeinden | IA17 in KONZEPT-IDENT §2, Schema `v2/transition-organizations` mit Beispielen, SP29; Datenschutzprüfung P19 «mit Auflagen», eingearbeitet (169 bis 173), nicht erneut geprüft | IA17 per Kachel am 02.01.2027 beschlossen. Umsetzung in EduKSX-Ident #244 und EduKSX-Registry #1045 | Im Test |
+| Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0
 

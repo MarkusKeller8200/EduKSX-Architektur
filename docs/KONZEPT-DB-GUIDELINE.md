@@ -473,12 +473,12 @@ Auskunft an sie darf weder die Sperre noch die geschützten Angaben offenlegen.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
-| AS1 | **Eigene Sperren gehören zur Auskunft.** Sperrvermerke, die die anfragende Person schützen, sind ihre Daten und stehen in der Auskunft | Im Test |
-| AS2 | **Sperren zum Schutz Dritter nicht.** Sperrvermerke, die eine andere Person vor der anfragenden Person schützen, und die davon gedeckten Angaben stehen nicht in der automatischen Auskunft («Meine Daten», `/me/data-export`), auch nicht als Verweis, Zähler oder erkennbare Lücke. Das gilt für die Auskunft jedes Moduls, auch für Auszug, Historie, Beziehungszeilen und Protokolle; ein Modul, das nur den Ja/Nein-Hinweis kennt, lässt solche Angaben generell weg oder fragt nach SV10 ab | Im Test |
-| AS3 | **Fester Satz in jeder Auskunft.** Jede automatische Auskunft trägt denselben Hinweis, unabhängig davon, ob etwas zurückgehalten wurde: Sie enthält keine Angaben über andere Personen, deren Bekanntgabe eingeschränkt sein kann; über weitergehende Auskunft entscheidet die zuständige Stelle auf Gesuch | Im Test |
-| AS4 | **Einzelfall bei der Verwaltung.** Der Export für die Administration (B8, Anfrage per Brief) trennt zwei Teile: «zur Herausgabe» und «zurückgehalten». Den zweiten sieht nur, wer das Recht `read_protected` für Sperrvermerke hat. Jeder Verwaltungsexport trägt den Vermerk «vor Herausgabe Prüfung durch die Stelle mit dem Recht», auch wenn nichts zurückgehalten ist, damit niemand unwissentlich Vollständigkeit bestätigt. Über die Herausgabe entscheidet das öffentliche Organ im Einzelfall nach Abwägung der Interessen, nicht die Software; Entscheid und Export stehen im Sicherheitsprotokoll | Im Test |
-| AS5 | **Vertretung.** Verlangt ein Elternteil Auskunft für ein Kind und besteht eine Sperre gegenüber diesem Elternteil, gilt AS2 für die Daten des Kindes; die vollständige Auskunft läuft über die Verwaltung (AS4) | Im Test |
-| AS6 | **Test.** Der Test zu B8 legt zusätzlich eine Sperre gegenüber der anfragenden Person an und prüft, dass die automatische Auskunft weder den Vermerk noch die gedeckten Angaben enthält und sich nicht von einer Auskunft ohne Sperre unterscheiden lässt | Im Test |
+| AS1 | **Eigene Sperren gehören zur Auskunft.** Sperrvermerke, die die anfragende Person schützen, sind ihre Daten und stehen in der Auskunft | Core 🟢 Erledigt (EduKSX-Core #658, 0.21.0); eigene Sperrvermerke meldet das Modul als Abschnitt: Offen, Auslöser: ein Modul führt Sperrvermerke |
+| AS2 | **Sperren zum Schutz Dritter nicht.** Sperrvermerke, die eine andere Person vor der anfragenden Person schützen, und die davon gedeckten Angaben stehen nicht in der automatischen Auskunft («Meine Daten», `/me/data-export`), auch nicht als Verweis, Zähler oder erkennbare Lücke. Das gilt für die Auskunft jedes Moduls, auch für Auszug, Historie, Beziehungszeilen und Protokolle; ein Modul, das nur den Ja/Nein-Hinweis kennt, lässt solche Angaben generell weg oder fragt nach SV10 ab | Core 🟢 Erledigt (EduKSX-Core #658, 0.21.0); gedeckte Zeilen und Protokollschritte meldet das Modul, mit eigenem Test nach AS6: Offen, Auslöser: ein Modul führt Sperrvermerke. Der Konformitätstest erkennt eine fehlende Meldung nicht |
+| AS3 | **Fester Satz in jeder Auskunft.** Jede automatische Auskunft trägt denselben Hinweis, unabhängig davon, ob etwas zurückgehalten wurde: Sie enthält keine Angaben über andere Personen, deren Bekanntgabe eingeschränkt sein kann; über weitergehende Auskunft entscheidet die zuständige Stelle auf Gesuch | 🟢 Erledigt (EduKSX-Core #658, 0.21.0) |
+| AS4 | **Einzelfall bei der Verwaltung.** Der Export für die Administration (B8, Anfrage per Brief) trennt zwei Teile: «zur Herausgabe» und «zurückgehalten». Den zweiten sieht nur, wer das Recht `read_protected` für Sperrvermerke hat. Jeder Verwaltungsexport trägt den Vermerk «vor Herausgabe Prüfung durch die Stelle mit dem Recht», auch wenn nichts zurückgehalten ist, damit niemand unwissentlich Vollständigkeit bestätigt. Über die Herausgabe entscheidet das öffentliche Organ im Einzelfall nach Abwägung der Interessen, nicht die Software; Entscheid und Export stehen im Sicherheitsprotokoll | Core 🟢 Erledigt für Trennung, Vermerk und Protokoll des Exports (EduKSX-Core #658, 0.21.0); Protokoll des Entscheids über die Herausgabe Offen (EduKSX-Core #681) |
+| AS5 | **Vertretung.** Verlangt ein Elternteil Auskunft für ein Kind und besteht eine Sperre gegenüber diesem Elternteil, gilt AS2 für die Daten des Kindes; die vollständige Auskunft läuft über die Verwaltung (AS4) | Offen, Auslöser: ein Modul gibt Auskunft über ein Kind an Eltern (bleibt im Modul) |
+| AS6 | **Test.** Der Test zu B8 legt zusätzlich eine Sperre gegenüber der anfragenden Person an und prüft, dass die automatische Auskunft weder den Vermerk noch die gedeckten Angaben enthält und sich nicht von einer Auskunft ohne Sperre unterscheiden lässt | Core 🟢 Erledigt (EduKSX-Core #658, 0.21.0); Test im Modul Offen, Auslöser wie AS2 |
 
 Ob das Zurückhalten ohne Mitteilung im Einzelfall mit dem Auskunftsrecht und der Begründungspflicht nach IDG vereinbar
 ist, ob ein Vermerk «gegenüber X» auch Personendaten von X ist und wer bei AS5 für das Kind entscheidet, sieht die
@@ -488,8 +488,13 @@ Fachperson Datenschutz ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.m
 
 **Papierkorb (BESCHLOSSEN 12.11.2026, Geltung präzisiert in 1.1):** Hauptobjekte der Fachdaten und
 Organisationsdaten werden zuerst vorläufig gelöscht (`deleted_at`, `deleted_by_id`) und nach einer Frist endgültig.
-**Nicht** im Papierkorb: Verknüpfungs-, Hilfs- und Protokolltabellen – sie folgen ihrem Hauptobjekt. Fristen und das
-Recht zum Wiederherstellen stellen **nur Super-Admins** ein; Vorgabe [30 Tage].
+**Nicht** im Papierkorb: Verknüpfungs-, Hilfs- und Protokolltabellen – sie folgen ihrem Hauptobjekt. Die Frist
+beträgt 30 Tage; ändern kann sie nur der Betrieb in der Umgebung (BESCHLOSSEN 02.01.2027, Kachel, #520; bisher Super-Admins). Das Recht zum
+Wiederherstellen legt das Modul je Art fest.
+
+Stand im Core: 🟢 Erledigt (EduKSX-Core #657, 0.21.0) für Liste, Wiederherstellen und Löschen nach Frist (`Trash\Trash`, 30 Tage). Endgültig
+gelöscht wird erst, wenn das Modul den Löschlauf einschaltet (`eduksx.retention.enabled`); den Eintrag im Löschregister schreibt das Modul.
+Die Frist steht in `EDUKSX_TRASH_DAYS`.
 
 **Konten (BESCHLOSSEN 12.11.2026):** ebenfalls zuerst vorläufig gelöscht (Anmeldung gesperrt, Sitzungen und Tokens
 beendet), Wiederherstellung während der Frist durch Super-Admins. **Ausnahme:** Verlangt eine Person die sofortige
@@ -571,6 +576,8 @@ Dieser Standard ist keine Rechtsberatung; Fristen und Folgenabschätzungen prüf
   Aufruf steht im Sicherheitsprotokoll.
 - Berichtigung ändert die Daten mit Historie; die Historie enthält personenbezogene Werte ohnehin nicht (B2).
 - Ein Test legt Daten einer Person in jeder Tabelle an und prüft, dass der Export alles und nichts von anderen enthält.
+- Stand im Core: 🟢 Erledigt (EduKSX-Core #658, 0.21.0): `Disclosure\PersonalData` für die Person und die Administration, Konformitätstest
+  `assertPersonalDataComplete()`. Das Modul meldet seine Tabellen; weitere Datensätze und Auskünfte über ein Kind bleiben im Modul.
 - **Sperrvermerke (Entscheid 18.12.2026, ZU PRÜFEN #22; #247):** Sperrvermerke zum Schutz Dritter und die davon gedeckten Angaben
   stehen nicht in der automatischen Auskunft; über die Herausgabe entscheidet die Verwaltung im Einzelfall (B2b
   Ziffer 3, DB-E28).
@@ -963,7 +970,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E22 | Heikle Felder in Export, Suche, Schnittstellen | Felder mit Merkmal und «besonders schützenswert» standardmässig nicht enthalten; nur ausdrücklich, mit Recht und Protokoll (B2a) | Richtung BESCHLOSSEN 28.11.2026 (W5); Ausgestaltung **Im Test** (#129) |
 | DB-E26 | Wirkung von Sperrvermerken ohne Recht | Wirkung und Einsicht getrennt: gedeckte Angaben ohne Recht unterdrückt, neutraler Hinweis, Durchsetzung auf dem Server; die Tatsache einer Einschränkung ist erkennbar, Art und Gegenpartei nicht (B2b Ziffer 1) | Erkennbarkeit BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#247) |
 | DB-E27 | Schnitt der Rechte `*_protected` | verbindlich nach Zweck, ohne Umbau im Core (B2b Ziffer 2) | BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#247) |
-| DB-E28 | Auskunft an Betroffene und Sperrvermerke | EMPFOHLEN: automatische Auskunft ohne Sperren zum Schutz Dritter, fester Satz, Einzelfall bei der Verwaltung (B2b Ziffer 3) | Entschieden 18.12.2026 (Kachel): Regel gilt, bis die Fachperson geantwortet hat; **Im Test**, ZU PRÜFEN (#22; #247) |
+| DB-E28 | Auskunft an Betroffene und Sperrvermerke | EMPFOHLEN: automatische Auskunft ohne Sperren zum Schutz Dritter, fester Satz, Einzelfall bei der Verwaltung (B2b Ziffer 3) | Entschieden 18.12.2026 (Kachel): Regel gilt, bis die Fachperson geantwortet hat; Core 🟢 Erledigt (EduKSX-Core #658, 0.21.0), ZU PRÜFEN (#22; #247) |
 | DB-E29 | Anzeige bei eingeschränkter Bearbeitung | Anzeigename bleibt, eigener offener Hinweis, `meta.processing_restricted` (B13 EB1–EB8) | BESCHLOSSEN 18.12.2026 (Kachel); Ausgestaltung **Im Test** (#253) |
 | DB-E30 | Reihenfolge der Prüfung bei eingeschränkter Bearbeitung | Mandant und Leserecht auf den Eintrag zuerst, dann die Einschränkung, dann Sperre und Schreibrecht (B13 EB7); verworfen: unverändert vor jedem Recht / nur der Mandant zuerst | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #330); ZU PRÜFEN (#22, Frage 18); Umsetzung **Im Test** (EduKSX-Core #338) |
 | DB-E31 | Antwort für Konten nur mit Schreibrecht bei eingeschränkter Bearbeitung | `processing_restricted` erhält, wer den Eintrag sehen oder schreiben darf; nur wer weder noch darf, erhält die Antwort wie ohne Einschränkung (B13 EB7); verworfen: nur mit eigenem Recht / immer neutrales `403` | BESCHLOSSEN 18.12.2026 (Kachel, EduKSX-Core #346); ZU PRÜFEN (#22, Frage 18); Umsetzung **Im Test** (EduKSX-Core #338, #346) |
@@ -1031,3 +1038,5 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   swisstopo, BFS und Unicode CLDR an der Quelle geprüft (#231).
 - 31.12.2026: B2b RS12 (beschlossen per Kachel, #495) – Ausnahme von RS9 für Listen je Schulgemeinde bis zum Abschluss der Lieferung.
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
+- 02.01.2027: Stand von B3, B8 und B2b AS1 bis AS6 nach EduKSX-Core 0.21.0 nachgeführt (#520). B3: Die Frist des Papierkorbs ändert nur
+  der Betrieb, nicht mehr Super-Admins (Kachel, #520).
