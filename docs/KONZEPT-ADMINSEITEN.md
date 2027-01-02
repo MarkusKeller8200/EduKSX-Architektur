@@ -41,9 +41,9 @@ Stand der Module: Durchsicht der Hauptzweige am 31.12.2026. «Logik» heisst: Kl
 | A4 | Rollenanträge | Glossary, Registry | Logik | 2 | Offen (EduKSX-Core #679) |
 | A5 | Servicekonten | Glossary, Intranet; Registry geplant | Logik | 2 | Offen (EduKSX-Core #679) |
 | A6 | Einstellungen | alle drei | Logik | 2 | Offen (EduKSX-Core #679) |
-| A7 | Auskunft an Personen | Registry, Intranet | nur Rechte und Protokoll | 4 | Offen (EduKSX-Core #681) |
+| A7 | Auskunft an Personen | Registry, Intranet | Logik `PersonalData` (0.21.0), Seite fehlt | 4 | Offen (EduKSX-Core #681) |
 | A8 | Archiv | Intranet | Logik | 4 | Offen (EduKSX-Core #681) |
-| A9 | Papierkorb | Glossary, Intranet | fehlt | 4 | Offen (EduKSX-Core #681) |
+| A9 | Papierkorb | Glossary, Intranet | Logik `Trash` (0.21.0), Seite fehlt | 4 | Offen (EduKSX-Core #681) |
 
 ### 2.2 System
 
@@ -141,8 +141,8 @@ hat), dann die übrigen. Ein Modul löscht seine eigene Seite erst, wenn die gem
   Urteil gilt für den Plan, nicht für die Umsetzung.
 
 Regeln zu den offenen Fragen der Etappen 2 bis 4. «BESCHLOSSEN» verweist auf eine bestehende Regel oder auf den Entscheid
-vom 01.01.2027 (Kacheln, #523), alles andere ist ein Vorschlag. Die Etappen sind nicht gebaut. Datenschutzprüfung des Plans am 01.01.2027 (P15): «mit Auflagen», eingearbeitet. Für A7 und A9 sind Grundlagen im Core
-gemergt, aber nicht veröffentlicht (#520).
+vom 01.01.2027 (Kacheln, #523), alles andere ist ein Vorschlag. Die Etappen sind nicht gebaut. Datenschutzprüfung des Plans am 01.01.2027 (P15): «mit Auflagen», eingearbeitet. Für A7 und A9 sind die
+Grundlagen seit EduKSX-Core 0.21.0 vorhanden (EduKSX-Core #657, #658), die Seiten fehlen.
 
 | Nr. | Seite | Zu klären | Regel | Grundlage | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ gemergt, aber nicht veröffentlicht (#520).
 | E3-7 | S5 | «Erneut versuchen» und verwerfen | Eigenes Recht. Wiederholen nur für Auftragsarten, die das Modul als wiederholbar meldet; sonst nur verwerfen. Der Auftrag läuft unverändert; beides steht mit Art und Konto im Sicherheitsprotokoll. Vor dem Wiederholen prüft das Modul, ob Konto und Datensatz noch bestehen und nicht gesperrt sind. Lösch- und Sperraufträge lassen sich nicht verwerfen | Schutz vor doppelten Wirkungen, etwa doppeltem Versand | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
 | E3-8 | D4 | Umfang in der Produktion | Wie auf TEST: Versionen, Treiber, Schalter und Migrationen, nur lesend, ohne Werte der Umgebung; eigenes Recht, Betrieb bei mehreren Organisationen | ADS4, ADS8, ADS15; §4.3 (EMPFOHLEN) | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
 | E4-1 | A7 | Geprüfte Identität | Gesuch nur nach Prüfung persönlich oder mit Rückruf auf eine bekannte Nummer, wie bei geschützten Konten; Geschäftsnummer und frische Bestätigung vor der Ausgabe. Übergabe persönlich, per Einschreiben oder verschlüsselt, nie als gewöhnliche E-Mail. Ist die Person nicht bekannt: amtlicher Ausweis, ohne Kopie abzulegen. Vertretung nach AS5 | sinngemäss ZF11; Core `PersonalData` | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
-| E4-2 | A7 | Besondere Personendaten, Rechte Dritter | Nur gemeldete Felder, nur die eigene Organisation. Andere Personen ersetzt, Sperren zum Schutz Dritter nie erwähnt, zurückgehaltene Angaben nur mit `read_protected`; Prüfung vor der Herausgabe | DB-Standard B2b AS1 bis AS6, B8 | BESCHLOSSEN (B8; AS1 bis AS6 Im Test) |
+| E4-2 | A7 | Besondere Personendaten, Rechte Dritter | Nur gemeldete Felder, nur die eigene Organisation. Andere Personen ersetzt, Sperren zum Schutz Dritter nie erwähnt, zurückgehaltene Angaben nur mit `read_protected`; Prüfung vor der Herausgabe | DB-Standard B2b AS1 bis AS6, B8 | BESCHLOSSEN (B8; AS1 bis AS6, Stand im DB-Standard) |
 | E4-3 | A7 | Zweite Person | Eigenes Recht, frische Bestätigung und Protokoll `personal_data.disclosed` ohne Inhalt. Bei besonders schützenswerten Angaben oder Konten ab Rang 2 bestätigt eine zweite Person; nie für das eigene Konto. Jede Ausgabe meldet das Modul ohne Namen an die Funktionsadresse | Core `PersonalData` | BESCHLOSSEN 01.01.2027 (Kachel, #523) |
 | E4-4 | A7 | Ablage | Die Datei entsteht beim Abruf und bleibt nicht auf dem Server (`no-store`). Ablage des Gesuchs regelt die Schule | Core `PersonalData` | VORSCHLAG 01.01.2027 (#522) |
 | E4-5 | A7 | Folgenabschätzung, Vorabkontrolle | Folgenabschätzung des Moduls vor dem Einschalten nachführen; ob eine Vorabkontrolle nötig ist, ZU PRÜFEN (#22) | MV5 | VORSCHLAG 01.01.2027 (#522) |
@@ -200,6 +200,7 @@ gemergt, aber nicht veröffentlicht (#520).
 - 31.12.2026: Aufteilung auf Core und `@eduksx/ui` (ADE6) und Regeln ADS1 bis ADS7 mit der Freigabe des Pull Requests beschlossen.
 - 31.12.2026: Datenschutzprüfung P6 eingearbeitet: ADS8 bis ADS16, §4.3, §4.4.
 - 31.12.2026: ADS8 bis ADS16 per Kachel beschlossen.
+- 02.01.2027: Stand von A7 und A9 nach EduKSX-Core 0.21.0 nachgeführt (#520).
 - 31.12.2026: Etappe 1 im Core gebaut (EduKSX-Core PR 622), unabhängig auf Datenschutz geprüft; Befunde behoben.
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
 - 01.01.2027: Neun Regeln der Etappen 2 bis 4 per Kachel beschlossen; Testmail bleibt an jede Adresse möglich (#523).

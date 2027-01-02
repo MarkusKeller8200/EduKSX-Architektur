@@ -6,6 +6,14 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+
+- KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (Vorschlag, #527).
+
+### Geändert
+
+- Stand von Papierkorb, Auskunft und Ausnahmen im Protokoll nach EduKSX-Core 0.21.0 nachgeführt (#520, #518).
+
 ## [0.12.0] – 2027-01-01
 
 ### In Kürze
