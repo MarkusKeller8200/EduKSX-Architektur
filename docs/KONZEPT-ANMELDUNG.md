@@ -153,7 +153,7 @@ mit Freigabe), `open` (Selbstregistrierung ohne Freigabe). Einladungen sind in a
 | RG8 | **Information:** Die Registrierung lässt sich nur einschalten, wenn ein Datenschutzhinweis mit Version hinterlegt ist. Bei einer Einladung erscheint er bei der Annahme. Die Version geht ins Konto über. | 🟢 Erledigt (EduKSX-Core #354, 0.9.0) |
 | RG9 | **Mandant:** Anfragen gehören zu einer Organisation; Anfragen ohne Organisation sehen nur Plattformrollen. Ob eine Adresse schon vergeben ist, erfährt die einladende Person nur innerhalb der eigenen Organisation. | 🟢 Erledigt (EduKSX-Core #354, 0.9.0) |
 | RG10 | **Protokoll:** Einladung, Freigabe, Ablehnung, Widerruf und Verfall stehen im Sicherheitsprotokoll, ohne Adresse und ohne Hash. Freigabe und Ablehnung werden wie Rollenentscheide 5 Jahre aufbewahrt, die übrigen 1 Jahr. | 🟢 Erledigt (EduKSX-Core #354, 0.9.0) |
-| RG11 | Die Rechtsgrundlage der Selbstregistrierung je Schule ist **ZU PRÜFEN** (Fachperson, #22). | ZU PRÜFEN (#22) |
+| RG11 | **Grundlage zuerst (BESCHLOSSEN 02.01.2027, Kachel «Mit eigener Grundlage», #22):** Die Selbstregistrierung ist ab Werk aus. Eine Schule schaltet sie erst ein, wenn sie Zweck und Rechtsgrundlage benannt und ihren Datenschutzhinweis hinterlegt hat (RG8). | Offen, Auslöser: eine Schule will die Selbstregistrierung einschalten |
 
 ### 3c. Zweiten Faktor zurücksetzen (AN10, beschlossen 18.12.2026)
 
