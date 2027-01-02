@@ -4,7 +4,7 @@ Vorlage aus EduKSX-Architektur ([Modulvorlage](../KONZEPT-MODULVORLAGE.md) 4.3) 
 `docs/DATENSCHUTZ-VERZEICHNIS.md` im Modul. Grundlage: DB-Standard B7–B9, API-Standard C9. Arbeitshilfe, keine
 Rechtsberatung. Nur erfundene Beispiele, keine echten Personen- oder Organisationsnamen.
 
-Stand: JJJJ-MM-TT · Modulversion: X.Y.Z · Verantwortlich (Modul): … · Geprüft durch Fachperson: … am …
+Stand: JJJJ-MM-TT · Modulversion: X.Y.Z · Verantwortlich (Modul): … · Intern geprüft durch: … am … (nicht rechtlich begutachtet)
 
 ## 1. Angaben zum Modul
 

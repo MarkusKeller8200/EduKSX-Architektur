@@ -36,11 +36,11 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 | Module | Austausch zwischen Modulen nur über APIs; Ereignisse nur mit Kennungen | beim führenden Modul | Module mit Scope | DB B5, API C9, Plattform S4 | BESCHLOSSEN |
 | Fremdsysteme der Schule | Abgleich über Connectors und `connect` | Modul bzw. Fremdsystem | Schule | CONNECT §5b, Plattform §4.2 | BESCHLOSSEN; Rechtsgrundlage und Verträge ZU PRÜFEN |
 | Module und Ident | Mailversand | Warteschlange verschlüsselt | Empfängerin oder Empfänger | EL12, RG7 | BESCHLOSSEN; Versand aus Ident ZU PRÜFEN |
-| Betrieb | prod und test in der Schweiz; dev nur mit erfundenen oder anonymisierten Daten; keine Moduldaten bei Cloudflare und GitHub | siehe Abschnitte 4 und 5 | Betrieb im Auftrag | DZ3, DB B12 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 10) |
+| Betrieb | prod und test in der Schweiz; dev nur mit erfundenen oder anonymisierten Daten; keine Moduldaten bei Cloudflare und GitHub | siehe Abschnitte 4 und 5 | Betrieb im Auftrag | DZ3, DB B12 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Fragen 1 und 10) |
 
 ## 2. Aufbewahrung und Löschung
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Fristen und Archivzuständigkeit ZU PRÜFEN (#544).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Fristen bestätigt 02.01.2027 (#22, Frage 5); das Archiv nennt jede Schule.
 
 | Datenart | Frist | Löschung und Nachweis | Fundstelle | Status |
 | --- | --- | --- | --- | --- |
@@ -102,13 +102,11 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Konten aus Entra ID und Google (KONZEPT-IDENT §3c, I18, #242): Ausschluss Lernender nur organisatorisch
   (#22), Nachweis des Mandanten, Austritt und Befristung, Löschfrist ohne Zugehörigkeit. Status: OFFEN.
 - Anfrage über den Mandanten (KONZEPT-IDENT ZK13–ZK22, #242): Ausschluss Lernender im geteilten Mandanten, Angaben
-  unbestätigter Personen (14 Tage), Vermerk nach Ablehnung 30 Tage, Rechtsgrundlage der Anfrage (wie RG11), Nachtrag der
-  Folgenabschätzung von Ident, Vorabkontrolle ZU PRÜFEN (#544). Status: OFFEN.
+  unbestätigter Personen (14 Tage), Vermerk nach Ablehnung 30 Tage, Rechtsgrundlage der Anfrage nennt die Schule (wie RG11), Nachtrag der Folgenabschätzung von Ident; Vorabkontrolle klärt die Schule (#22, Frage 12), Teilfragen #544. Status: OFFEN.
 - Abgleich mit einer Personalgruppe und Sammeleinladung (KONZEPT-IDENT AG1–AG15, SL1–SL5, #242): Angaben aller
   Mitarbeitenden der Gruppe auch ohne Anmeldung (Vormerkung), Lieferung durch den Mandanten der Schule, falsch gepflegte
   Gruppe, Massenaustritte, Rechtsgrundlage je Schule; Frist und Umfang der Vormerkung, Information der Mitarbeitenden vor
-  dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
-  Vorabkontrolle ZU PRÜFEN (#544). Status: OFFEN.
+  dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident; Vorabkontrolle klärt die Schule (#22, Frage 12). Status: OFFEN.
 - Notfallkonto bei gestörtem Sicherheitsprotokoll (KONZEPT-ANMELDUNG NK4, #448): Notiz von Hand beim Betrieb, 1 Jahr.
   Einsicht nur zu zweit, Information der Schule innert 1 Arbeitstag, doppelter Ausfall gilt als Vorfall.
   Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); technisches Erkennen des doppelten Ausfalls OFFEN.
@@ -191,7 +189,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Zu klären: Durchsetzbarkeit von «nicht allein», Protokollierung durch den Dienst, Sperre bei gelöster Prüfung, von den
   Handelnden unabhängige Meldung, selbsttätiges Ende nach 24 Stunden, Meldepflicht (#22). Status: OFFEN.
 - Übertritt Fall B, Klärungen (KONZEPT-IDENT UT16, #443): Beenden einzelner Zuweisungen durch die Registry mit
-  Dienst-Token (nur beendend); Frist des Protokolls dazu bestätigt 02.01.2027 (#22, Frage 23). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
+  Dienst-Token (nur beendend); Frist des Protokolls dazu bestätigt 02.01.2027 (#22, Frage 4). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
 - Zuweisungen im Übertritt zu Ident (KONZEPT-IDENT UT14, IA13, #439): Ident erhält je Zuweisung Konto, Rolle,
   Geltungsbereich und Enddatum, für Personen anderer Gemeinden nur über einen Einlösecode, den sie selbst einlösen;
   keine Adresse. Bei Personen mit Konto erfährt Ident die abgebende Organisation (für Fall C ZU PRÜFEN). Die
@@ -201,7 +199,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Gemeinden mit einer Zuweisung im Übertritt; die Antwort nennt weiterhin nur den Status. Status: BESCHLOSSEN 24.12.2026, Umsetzung offen.
 - Anmeldung im Übertritt ohne Zugehörigkeit (KONZEPT-IDENT UT12, #427): Wirkung von Sperre und Austritt bei der
   abgebenden Gemeinde, Status im Bestandsabgleich, Löschung des Kontos in der Registry; die Rechtsgrundlage der
-  Bekanntgabe ist beantwortet: Grunddaten immer, alles Weitere nur mit Einwilligung (UT13, #22, Frage 23). Status: OFFEN.
+  Bekanntgabe der Personaldaten hält die Folgenabschätzung des Übertritts fest (UT13). Status: OFFEN.
 - Wiederöffnen eines abgeschlossenen Übertritts (KONZEPT-IDENT UT8, Nachtrag, #432): gilt nur für Korrekturen in der
   Registry, verlängert keine Frist; Grund aus fester Liste und selbsttätiges Schliessen nach 30 Tagen sind
   festgelegt (Dauer ZU PRÜFEN, #544).
@@ -231,7 +229,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung (KONZEPT-ANMELDUNG OA4 bis OA7); Name und Adresse
   erst in einer zweiten Anfrage nach bestätigtem Hinweis (FA8); Bestandsabgleich je Konto ohne Organisation
   (KONZEPT-BESTANDSABGLEICH BA17); 5 Jahre für Rolleneinträge der Notfallkonten (NK6). Datenschutz geprüft, Auflagen
-  eingearbeitet; Fristen bei verlangter Löschung ZU PRÜFEN (#544). Status: OFFEN.
+  eingearbeitet; verlangte Löschung geht vor (#22, Frage 34). Status: OFFEN.
 - Nachführen geänderter Namen und Adressen aus Ident (KONZEPT-ANMELDUNG FA9, beschlossen 02.01.2027, #527): Abruf nur durch die angemeldete Person, nach
   einem Ereignis ohne Werte oder auf ihr Verlangen. Schutz der Adresse für die Wiederherstellung, Herkunft je Angabe, Wartefristen und Hinweis an
   bestehende Konten ZU PRÜFEN (#544). Status: OFFEN.
@@ -294,7 +292,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   besonders schützenswerte Angaben ohne Konto, Elternzugang mit einem Faktor, Listen und Excel-Dateien der liefernden Stelle. Rechtsgrundlage,
   Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#544). Status: OFFEN.
 - Druck der Rückseite im Zugang ohne Konto (KONZEPT-IDENT UT9, Nachtrag 02.01.2027): besonders schützenswerte Angaben auf Papier. Das Sekretariat
-  der aufnehmenden Schule bearbeitet das Blatt. Dieser Kreis, die Sicht unter Lehrpersonen derselben Klasse, Zweck der Unterschrift, Archivpflicht: bestätigt 02.01.2027 (#22, Frage 37, EduKSX-Registry #1044), Restrisiko angenommen. Folgenabschätzung zum Papierweg vor echten Daten. Status: OFFEN.
+  der aufnehmenden Schule bearbeitet das Blatt. Dieser Kreis und die Sicht unter Lehrpersonen derselben Klasse: bestätigt 02.01.2027 (#22, Frage 37, EduKSX-Registry #1044), Restrisiko angenommen. Zweck und Rechtsgrundlage der Unterschrift offen (Auflage 185), eine Archivpflicht klärt die Schule. Folgenabschätzung zum Papierweg vor echten Daten. Status: OFFEN.
 - Unterschrift der Rückseite im Zugang ohne Konto, digital und vor Ort (KONZEPT-IDENT UT9 n bis q, #538): besonders schützenswerte Angaben bei einem
   externen Dienst. Vertrag, Datenort Schweiz, Rechtswirkung und Folgenabschätzung sind nachzuweisen, bis dahin gesperrt (bestätigt 02.01.2027, #22, Frage 38). Status: OFFEN.
 - Liste der wählbaren Schulgemeinden (KONZEPT-IDENT IA17, #532): nur Name und Kennung zustimmender Schulgemeinden, keine Personendaten.
@@ -345,15 +343,15 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 
 ## 6. Rechte der betroffenen Personen
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Auskunft bei Sperrvermerken, Fristen und Texte der Information ZU PRÜFEN (#544).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Auskunft bei Sperrvermerken bestätigt 02.01.2027 (#22, Frage 16). Offen: Texte der Information ZU PRÜFEN (#544).
 
 | Recht | Ablauf | Zuständig | Fundstelle | Status |
 | --- | --- | --- | --- | --- |
 | Auskunft und Herausgabe | «alle Daten einer Person», selbst oder auf Anfrage über die Administration; jeder Aufruf protokolliert | öffentliches Organ; das Modul liefert den Export | DB B8, API C9 | BESCHLOSSEN |
-| Sperren zum Schutz Dritter | nicht in der automatischen Auskunft, Einzelfall durch die Verwaltung | Verwaltung der Schule | DB B2b Ziffer 3 (AS1 bis AS6) | BESCHLOSSEN; ZU PRÜFEN |
+| Sperren zum Schutz Dritter | nicht in der automatischen Auskunft, Einzelfall durch die Verwaltung | Verwaltung der Schule | DB B2b Ziffer 3 (AS1 bis AS6) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 16) |
 | Berichtigung | Änderung mit Historie | berechtigte Rolle im Modul | DB B8 | BESCHLOSSEN |
-| Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; Fristen ZU PRÜFEN |
-| Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 17) |
+| Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 5) |
+| Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8; einzelne strittige Angaben bleiben sichtbar und werden markiert, BV1 bis BV7) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 17), Teilfragen #544 |
 | Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | BESCHLOSSEN 01.01.2027 (Kachel, #523), alle Module; Inhalt ZU PRÜFEN (#544) |
 
 ## Entscheide

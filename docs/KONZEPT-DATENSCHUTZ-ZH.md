@@ -62,7 +62,7 @@ braucht es dafür einen **schriftlichen Vertrag**.
 (DB-Standard A7a Regel 8, DB-E25; KONZEPT-ROLLEN §8a). Nach der Recherche vom 18.12.2026 regeln IDG, IDV und IVSV einen
 solchen Halt nicht ausdrücklich.
 Die Schule bleibt verantwortlich, die Plattform bearbeitet im Auftrag. Der Halt auf dem Protokoll der Plattform (Ident)
-liegt beim Betrieb (HI11); ohne Regel im Vertrag fehlt dafür nach heutiger Einschätzung die Weisung der Schule (ZU PRÜFEN).
+liegt beim Betrieb (HI11); ohne Regel im Vertrag fehlt dafür nach heutiger Einschätzung die Weisung der Schule; das prüft jede Schule mit dem Vertrag.
 
 Geprüft durch den `privacy-reviewer` am 18.12.2026: «unbedenklich mit Auflagen» (als Vorschlag, keine Rechtsauskunft);
 die Auflagen 1–10 sind eingearbeitet.
@@ -86,7 +86,7 @@ möglichen Grundlagen. Die Klausel ändert weder Technik noch Fristen der Standa
 | Rechte der Person, Nachweis, Vertragsende | Über ein Löschgesuch während eines Halts entscheidet die Schule; Liste der Halte für die Schule ohne Namen; beim Ende Übergabe der Einträge der eigenen Organisation, dann Löschung | HV12, HV14, HV15 | Beschlossen 02.01.2027; Im Test bis zum ersten Vertrag |
 
 - Die Klausel ist intern geprüft, nicht rechtlich begutachtet (§7). Jede Schule prüft die Grundlage der längeren Aufbewahrung, bevor sie
-  den Vertrag unterschreibt; das gilt für die Spalte «Fachperson» in Teil E. Status: Im Test.
+  den Vertrag unterschreibt; das gilt für die Spalte «Prüfen» in Teil E. Status: Im Test.
 - Verweise aus den Modulen: Folgenabschätzung und `docs/DATENSCHUTZ.md` von Ident (EduKSX-Ident #96, I7 und I8) und der
   Module mit dem Baustein des Core verweisen auf Teil E; die längere Aufbewahrung gehört in die Folgenabschätzung je Modul.
   Status: Ident 🟢 Erledigt (EduKSX-Ident #96, 0.4.0); Module Offen, Auslöser: Folgenabschätzung je Modul vor echten Daten.
