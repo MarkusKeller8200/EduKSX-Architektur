@@ -58,8 +58,8 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 34 | Bestandsabgleich: Wie verhalten sich die Sperre, das absichtlich offen gelassene Konto und eine verlangte Löschung zueinander? | KONZEPT-BESTANDSABGLEICH BA20 und Abschnitt zur Löschung | wie beschrieben | ein Löschgesuch der Person geht der Wartezeit vor; nur das letzte Konto der Verwaltung bleibt, bis jemand übernimmt (Kachel 02.01.2027) | 🟢 Erledigt |
 | 35 | Gesperrte und ruhende Konten: Sind die Fristen und das Öffnen angemessen? | KONZEPT-ANMELDUNG VK4, KONZEPT-ROLLEN GR8, GR11, PE8 | wie beschrieben | bestätigt: Zugang endet sofort, 30 Tage ruhen, dann löschen (Kachel 02.01.2027) | 🟢 Erledigt |
 | 36 | Mailprotokoll: Sind 90 Tage für die maskierte Adresse, den Zeitpunkt und den Status angemessen? | KONZEPT-ADMINSEITEN E3-3 | 90 Tage | bestätigt: 90 Tage (Kachel zu E3-3 vom 02.01.2027) | 🟢 Erledigt |
-| 37 | Rückseite mit Fördermassnahmen ohne Konto: Zweck und Rechtsgrundlage der Unterschrift, Druck durch die abgebende Lehrperson, Sicht unter Lehrpersonen derselben Klasse, Bearbeitung des Papiers durch das Sekretariat, Archivpflicht | KONZEPT-IDENT UT9, Nachtrag vom 02.01.2027 | unter Bedingungen zulässig | – | Offen |
-| 38 | Rückseite ohne Konto: digitale Unterschrift über einen externen Dienst und Unterschrift vor Ort; Vertrag, Datenstandort, Kopien bei den Unterzeichnenden, Laufzeit, Rechtswirkung, Folgenabschätzung | KONZEPT-IDENT UT9 n bis q, Kachel vom 02.01.2027 | unter Bedingungen zulässig, bis dahin gesperrt | – | Offen |
+| 37 | Rückseite mit Fördermassnahmen ohne Konto: Zweck und Rechtsgrundlage der Unterschrift, Druck durch die abgebende Lehrperson, Sicht unter Lehrpersonen derselben Klasse, Bearbeitung des Papiers durch das Sekretariat, Archivpflicht | KONZEPT-IDENT UT9, Nachtrag vom 02.01.2027 | unter Bedingungen zulässig | bestätigt: Es bleibt bei den Regeln in UT9, auch mit dem Sekretariat und der gegenseitigen Sicht der Lehrpersonen derselben Klasse; Restrisiko angenommen (Kachel 02.01.2027) | 🟢 Erledigt |
+| 38 | Rückseite ohne Konto: digitale Unterschrift über einen externen Dienst und Unterschrift vor Ort; Vertrag, Datenstandort, Kopien bei den Unterzeichnenden, Laufzeit, Rechtswirkung, Folgenabschätzung | KONZEPT-IDENT UT9 n bis q, Kachel vom 02.01.2027 | unter Bedingungen zulässig, bis dahin gesperrt | erst nach den Nachweisen: Vertrag mit dem Dienst, Datenort Schweiz, Klärung der Rechtswirkung und Folgenabschätzung; bis dahin gesperrt (Kachel 02.01.2027) | 🟢 Erledigt |
 
 ## 3. Ablauf
 
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 36 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 38 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
