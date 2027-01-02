@@ -56,7 +56,7 @@ API-01 und SEC-01 (externe Clients) im WebApplicationProgrammingGuide.
    erkennbar, woher eine API, ein Scope, ein Ereignis oder ein Fehler stammt, und Namen kollidieren nie.
    BESCHLOSSEN 13.11.2026 (API-E19)
 9. **DSGVO und IDG** – Datenschutz ist eingebaut, nicht nachgerüstet: Datenklassen und Zweck je Operation, Auskunft,
-   Fristen, Datenort Schweiz/EU (C9). BESCHLOSSEN 13.11.2026 (API-E26–API-E29)
+   Fristen, Datenort Schweiz (C9). BESCHLOSSEN 13.11.2026 (API-E26–API-E29), Datenort 02.01.2027
 10. **Sicherheit nachweisbar** – Prüfziel OWASP ASVS Level 2, automatischer Scan und Penetrationstest vor dem ersten
     produktiven Release; ein Pentest darf keine offenen Befunde ergeben (C10). BESCHLOSSEN 13.11.2026 (API-E30)
 
@@ -649,7 +649,7 @@ befristetes Debug, Maskierung in Core, `traceparent`, Alarme, Support (#76).
 ### C9 Datenschutz nach DSGVO und IDG (BESCHLOSSEN 13.11.2026, API-E26–API-E29)
 
 Die API ist so gebaut, dass ein Modul die Pflichten nach DSGVO und IDG (Kanton Zürich) erfüllen kann, ohne sie nachzurüsten.
-Vor dem ersten produktiven Release liest die bzw. der Datenschutzverantwortliche diese Regeln gegen (ZU PRÜFEN, #22;
+Vor dem ersten produktiven Release liest die bzw. der Datenschutzverantwortliche diese Regeln gegen (erledigt am 02.01.2027, #22, Frage 1;
 Fragen in [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md)).
 
 | Pflicht | Regel |
@@ -659,7 +659,7 @@ Fragen in [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md)).
 | Auskunft und Datenübertragbarkeit (Art. 15, 20 DSGVO; Auskunftsrecht nach IDG) | Jedes Modul mit Personendaten bietet `GET /api/v1/me/data-export`: alle Daten zur angemeldeten Person, maschinenlesbar (JSON), als Auftrag (`202`), Download höchstens 7 Tage. Die Auskunft durch die Administration wird nie abgelegt (KONZEPT-ADMINSEITEN E4-4) |
 | Löschung (Art. 17 DSGVO) | über Ident: Ereignis `ident.user.deleted` → Modul pseudonymisiert bzw. löscht nach DB B3 inkl. Löschregister; Bestätigung im Sicherheitsprotokoll |
 | Fristen | API-Protokolle 90 Tage, Idempotenz-Speicher 24 Stunden, Datenexporte 7 Tage, Cursor 30 Tage (enthalten keine Personendaten) |
-| Datenort | Betrieb, Sicherungen, Protokolle und Unterauftragnehmer nur in der Schweiz oder der EU; externe KI nur nach C4 |
+| Datenort | Echte Personendaten der Module: Betrieb, Sicherungen, Protokolle und Unterauftragnehmer **nur in der Schweiz** (BESCHLOSSEN 02.01.2027, Kachel, #22; vorher Schweiz oder EU). Ausserhalb nur erfundene oder anonymisierte Daten (dev). Dienste, die eine Schule selbst unter Vertrag hat und anbindet (z. B. Microsoft, Google), verantwortet die Schule (KONZEPT-ANMELDUNG FA7). Externe KI nur nach C4 und mit Datenort Schweiz, sobald Personendaten vorkommen |
 | Datenschutz durch Technik | Positivlisten (C4), Maskierung im Protokoll (C7), keine Personendaten in Ereignissen (B7), Mandantentrennung (C3) |
 | Folgenabschätzung | Für Operationen mit `sensitive` hält das Modul eine Datenschutz-Folgenabschätzung bzw. Vorabkontrolle (IDG) fest, bevor sie produktiv geht |
 
@@ -904,7 +904,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E26 | Datenklassen und MCP (W3) | `x-eduksx-data-classes` je Operation; extern nur `public`/`internal`, `personal` mit AVV und Freigabe | C4, C9 |
 | API-E27 | Verzeichnis | aus OpenAPI erzeugt | C9 |
 | API-E28 | Auskunft | `GET /api/v1/me/data-export` je Modul mit Personendaten | C9 |
-| API-E29 | Fristen, Datenort, Sparsamkeit | Protokolle 90 Tage; CH/EU; `?fields=` | C9, A2 |
+| API-E29 | Fristen, Datenort, Sparsamkeit | Protokolle 90 Tage; nur Schweiz (seit 02.01.2027, #22); `?fields=` | C9, A2 |
 | API-E30 | Sicherheitsnachweis | ASVS 5.0 L2, ZAP-Scan in der CI, externer Pentest vor erstem Release | C10 |
 | API-E31 | Stufen-Einteilung | wie Tabelle G1 | G1 |
 | API-E32 | Kleine Korrekturen | Mandantenkontext, `null`/Aufzählungen, `Vary`, `301`/`308`, Dezimalzahlen, Betrieb | A2, A4, A7, B5, C3, D6 |
@@ -917,7 +917,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E40 | Sperrvermerke in Antworten | gedeckte Felder ohne Recht nicht geliefert, neutral gekennzeichnet in `meta.withheld`; in Export, Ereignis, Abgleich und MCP immer ohne (Im Test, #247) | C4 |
 | API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle, nicht mit einer Ausnahme im Linter für `x-eduksx-internal`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703). BESCHLOSSEN 20.12.2026, **Im Test**. Ältere Dokumente (STACK-GLOSSARY, Lückenanalyse 0.4.0) nennen noch `/api/sync` | G4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
-| – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
+| – | Datenschutzregeln C9 rechtlich gegenlesen | intern geprüft am 02.01.2027 (#22, Frage 1) | C9 – 🟢 Erledigt |
 | – | DPoP/mTLS für Dienst-zu-Dienst | kurze JWT mit `private_key_jwt` ab Stufe 1; DPoP Pflicht, sobald Ident es anbietet; mTLS nur als Option für S6 ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md) §3a) | C1 – BESCHLOSSEN 28.12.2026 (Kachel), #35 |
 
 ## Abweichungen heute (Ist-Stand 13.11.2026)
@@ -995,4 +995,5 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 - 20.12.2026: G4 – interne APIs liegen unter `/api/v<n>`, Beispiel angepasst (API-E41, BESCHLOSSEN, #230).
 - 28.12.2026: C1 – beschlossen: DPoP, mTLS und `private_key_jwt` (#35); Überprüfungsdatum der Ausnahmen `ai` und `time` (#471).
 - 29.12.2026: G3 – Verweis auf den Zusatz «KI-Aufrufe» in Core (#490).
+- 02.01.2027: C9, API-E29 – Datenort nur noch Schweiz statt Schweiz oder EU (BESCHLOSSEN, Kachel, #22).
 - 31.12.2026: D4, API-E16 – Swagger UI neben Scalar Pflicht, aus dem Core (BESCHLOSSEN, #499).

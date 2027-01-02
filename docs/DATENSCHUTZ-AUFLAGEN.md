@@ -41,6 +41,9 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P22 | 02.01.2027 | Elternzugang ohne Brief: weitere Ausnahmen ohne Bestätigung (RO21 c, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 188 bis 191 |
 | P23 | 02.01.2027 | Digitale Unterschrift und Unterschrift vor Ort der Rückseite ohne Konto (UT9 n bis q, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 192 bis 197 |
 | P24 | 02.01.2027 | Termine bei geschützten Kontaktangaben (RO21 d, EduKSX-Registry #1074) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 198 bis 200 |
+| P25 | 02.01.2027 | Antworten zum Prüfauftrag Datenschutz (#22, 38 Fragen) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 201 bis 216 |
+| P26 | 02.01.2027 | AHV-Nummer: eine Regel für alle Module (KONZEPT-DATENSCHUTZ-ZH §6b) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 217 bis 228 |
+| P27 | 02.01.2027 | Übertritt: notwendige Fördermassnahmen ohne Einwilligung (UT13) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 229 bis 233 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -64,8 +67,8 @@ die Umsetzung.
 | 11 | P1 | vor dem Echtbetrieb | Dienste mit besonders schützenswerten Rechten | ROLLEN MX15 | Im Test |
 | 12 | P1 | vor dem Echtbetrieb | Frische der Anmeldung am Server, Abgleich | ROLLEN SB1, SB4 | Im Test |
 | 13 | P1 | vor dem Echtbetrieb | Verweis im Token, beendete Zuweisungen | IDENT IA14, IA16 | Im Test |
-| 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; ZU PRÜFEN (#22) | Offen |
-| 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; Höchstdauer ZU PRÜFEN (#22) | Offen |
+| 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; ZU PRÜFEN (#544) | Offen |
+| 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; Höchstdauer ZU PRÜFEN (#544) | Offen |
 | 16 | P1 | vor dem Echtbetrieb | Link und Code immer aus zwei Händen | IDENT VS12 (beschlossen 28.12.2026) | Im Test |
 | 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19 (Höchstdauer 12 Monate entschieden am 28.12.2026); PLATTFORM 4.2 (KI-Anbieter offen) | Offen |
 | 18 | P1 | vor dem Echtbetrieb | `time`: Ankunft, Push, Karte | PLATTFORM 4.2 | Im Test |
@@ -86,12 +89,12 @@ die Umsetzung.
 | 33 | P3 | vor dem Echtbetrieb | Plattformrollen von Servicekonten | ROLLEN §8p PE6 | Im Test |
 | 34 | P3 | vor dem Echtbetrieb | Kein Umschalten am Befehl vorbei | ROLLEN §8p PE2 | Im Test |
 | 35 | P3 | vor dem Echtbetrieb | Nachweis der Bestätigungen | ROLLEN §8p PE8 | Im Test |
-| 36 | P3 | vor dem Echtbetrieb | Dauer von Ruhen, Karenz und Aufbewahrung | ROLLEN §8p PE8; ZU PRÜFEN (#22) | Offen |
+| 36 | P3 | vor dem Echtbetrieb | Dauer von Ruhen, Karenz und Aufbewahrung | ROLLEN §8p PE8; bestätigt 02.01.2027 (#22, Frage 35) | Offen |
 | 37 | P4 | blockierend | Abweichungen in `time`: zweiter Weg, zwei Personen, Ausnahme ZF5 | ANMELDUNG §6a | 🟢 Erledigt |
 | 38 | P4 | vor dem Echtbetrieb | Zugänge mit `BYPASSRLS` je Zweck getrennt | DB B5, PRUEFAUFTRAG-RLS §3.1 | 🟢 Erledigt |
-| 39 | P4 | vor dem Echtbetrieb | Frist und Löschung der ID-Zuordnung | CONNECT §5b; Frist ZU PRÜFEN (#22) | Offen |
+| 39 | P4 | vor dem Echtbetrieb | Frist und Löschung der ID-Zuordnung | CONNECT §5b; Frist bestätigt 02.01.2027 (#22, Frage 32) | Offen |
 | 40 | P4 | vor dem Echtbetrieb | Fremdsysteme nur mit Vertrag und Folgenabschätzung | CONNECT §5b, DATENSCHUTZ §3 | 🟢 Erledigt |
-| 41 | P4 | vor dem Echtbetrieb | Zusammenführen von Personen umkehrbar, Sperren bleiben | CONNECT §5a; Frist ZU PRÜFEN (#22) | Offen |
+| 41 | P4 | vor dem Echtbetrieb | Zusammenführen von Personen umkehrbar, Sperren bleiben | CONNECT §5a; Frist bestätigt 02.01.2027 (#22, Frage 32) | Offen |
 | 42 | P4 | vor dem Echtbetrieb | Altbestand in `registry` nach der Übernahme löschen | CONNECT §5c | 🟢 Erledigt |
 | 43 | P4 | vor dem Echtbetrieb | Fehlablage in Escola melden und prüfen | Profil «escola-dossier», `checks` | 🟢 Erledigt |
 | 44 | P4 | vor dem Echtbetrieb | Liste ohne Klasse begrenzen | Profil «escola-dossier», `checks` | 🟢 Erledigt |
@@ -189,7 +192,7 @@ die Umsetzung.
 | 136 | P15 | vor dem Echtbetrieb | Wiederholen nur nach Prüfung, Löschaufträge nie verwerfen | ADMINSEITEN E3-7 | Im Test |
 | 137 | P15 | vor dem Echtbetrieb | Verfallene Anträge löschen | ADMINSEITEN E2-3 | Im Test |
 | 138 | P15 | Hinweis | Kleine Zahlen nicht aus Summen berechenbar | ADMINSEITEN E4-10 | Im Test |
-| 139 | P15 | Hinweis | Frist des Mailprotokolls (90 Tage, Kachel 02.01.2027; ZU PRÜFEN, #22) | ADMINSEITEN E3-3 | Im Test |
+| 139 | P15 | Hinweis | Frist des Mailprotokolls (90 Tage, bestätigt 02.01.2027, #22, Frage 36) | ADMINSEITEN E3-3 | Im Test |
 | 140 | P15 | vor dem Echtbetrieb | Folgenabschätzung vor dem Einschalten | LEITFADEN-PASSKEY §7 | Im Test |
 | 141 | P15 | Hinweis | Einrichtung Lernender mit Passwort | LEITFADEN-PASSKEY §4 | Im Test |
 | 142 | P15 | vor dem Echtbetrieb | Offene Rechtsfragen in den Tabellen nennen | DATENSCHUTZ §1, §2, §4, §5 | Im Test |
@@ -222,7 +225,7 @@ die Umsetzung.
 | 169 | P19 | vor dem Echtbetrieb | Zeitpunkt der Übernahme einer Adresse in die abschliessende Liste; Wiederherstellung während der Wartefrist | ANMELDUNG FA9, ROLLEN GR6 | Im Test |
 | 170 | P19 | vor dem Echtbetrieb | Austritt: auch offene Vorschläge, Übergaben und Einlösecodes beenden, `DELETE` wiederholen | IDENT IA17 | Im Test |
 | 171 | P19 | vor dem Echtbetrieb | Bindung in Fall A ohne Liste, Wirkung eines Widerrufs, gesperrte Organisationen | IDENT IA17 | Im Test |
-| 172 | P19 | vor dem Echtbetrieb | Protokoll der Abrufe: Zweck, Frist, abgewiesene Abrufe | IDENT IA17; Frist ZU PRÜFEN (#22) | Im Test |
+| 172 | P19 | vor dem Echtbetrieb | Protokoll der Abrufe: Zweck, Frist, abgewiesene Abrufe | IDENT IA17; Frist bestätigt 02.01.2027 (#22, Frage 4) | Im Test |
 | 173 | P19 | Hinweis | Ausfall beim Ändern schwächt die Bindung nicht; Liste nie still kürzen | IDENT IA17 | Im Test |
 | 174 | P20 | vor dem Merge | Wiederherstellen nur durch die Administration und nur, was sie ansehen darf | ADMINSEITEN E4-8, DB B3, API B4 | Im Test |
 | 175 | P20 | vor dem Merge | Auskunft durch die Administration nie ablegen, Abgrenzung zur Selbstauskunft | ADMINSEITEN E4-4, API C9 | Im Test |
@@ -231,10 +234,10 @@ die Umsetzung.
 | 178 | P20 | vor dem Echtbetrieb | Sperre ohne Nachweis gilt auch für Route und API | ADMINSEITEN E4-5 | Im Test |
 | 179 | P20 | Hinweis | Mailprotokoll in Fristenliste und Prüfauftrag | DATENSCHUTZ §2, PRUEFAUFTRAG Frage 36 | 🟢 Erledigt (Dokument) |
 | 180 | P21 | vor dem Merge | Druck: Form und Ablage entsprechen dem Gebauten | IDENT UT9 l | Im Test |
-| 181 | P21 | vor dem Merge | Druck: Kreis der Personen, die das Blatt bearbeiten; mit Sekretariat entschieden (Kachel 02.01.2027), Restrisiko, ZU PRÜFEN (#22) | IDENT UT9; EduKSX-Registry #1044 | Im Test |
-| 182 | P21 | vor dem Echtbetrieb | Druck: Frist für das Papier, Fehldrucke | IDENT UT9; Archivpflicht ZU PRÜFEN (#22) | Im Test |
+| 181 | P21 | vor dem Merge | Druck: Kreis der Personen, die das Blatt bearbeiten; mit Sekretariat entschieden (Kachel 02.01.2027), Restrisiko, bestätigt 02.01.2027 (#22, Frage 37) | IDENT UT9; EduKSX-Registry #1044 | Im Test |
+| 182 | P21 | vor dem Echtbetrieb | Druck: Frist für das Papier, Fehldrucke | IDENT UT9; Regel bestätigt 02.01.2027 (#22, Frage 37); die Archivpflicht klärt die Schule (Frage 5) | Im Test |
 | 183 | P21 | vor dem Echtbetrieb | Druck gesperrt, bis (d), (g) und (j) umgesetzt sind | IDENT UT9; EduKSX-Registry #1044 | Offen |
-| 184 | P21 | vor dem Echtbetrieb | Druck und Sicht: Angaben anderer Lehrpersonen derselben Klasse erlaubt (Kachel 02.01.2027), sonst nicht; ZU PRÜFEN (#22) | IDENT UT9 e, j; EduKSX-Registry #1044 | Im Test |
+| 184 | P21 | vor dem Echtbetrieb | Druck und Sicht: Angaben anderer Lehrpersonen derselben Klasse erlaubt (Kachel 02.01.2027), sonst nicht; bestätigt 02.01.2027 (#22, Frage 37) | IDENT UT9 e, j; EduKSX-Registry #1044 | Im Test |
 | 185 | P21 | vor dem Echtbetrieb | Zweck und Rechtsgrundlage der Unterschrift | IDENT UT9 (#22) | Offen |
 | 186 | P21 | vor dem Echtbetrieb | Unbestätigtes Ja zu Bildern getrennt führen, Dauer des Nein | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
 | 187 | P21 | vor dem Echtbetrieb | Erneuern im Portal: Prüfungen wie UT14, Nachweis der Rückfrage, Prüfkennzeichen, Austritt geht vor | IDENT UT17; EduKSX-Ident #244, EduKSX-Registry #1045 | Offen |
@@ -251,5 +254,38 @@ die Umsetzung.
 | 198 | P24 | vor dem Echtbetrieb | Termin nur für die buchende Person, in jeder Ausgabe an Eltern, auch nach Änderung durch die Klassenlehrperson | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
 | 199 | P24 | vor dem Echtbetrieb | Kein Rückschluss über Verzicht, Meldungen oder Doppelbuchung; Restrisiko in die Folgenabschätzung | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
 | 200 | P24 | vor dem Echtbetrieb | Angabe «gebucht durch» und «verzichtet durch» mit Zweck und Löschung, Warnung bei der Auskunft | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
+| 201 | P25 | vor dem Merge | Digitaler Weg: Vertrag, Datenort Schweiz, Rechtswirkung und Folgenabschätzung als Bedingung | IDENT UT9; EduKSX-Registry #1044 | 🟢 Erledigt |
+| 202 | P25 | vor dem Merge | Löschgesuch: Einschränkung zuerst aufheben, Wartezeit entfällt, Halt geht vor | BESTANDSABGLEICH | 🟢 Erledigt |
+| 203 | P25 | vor dem Merge | Offen gelassenes Konto nur beim letzten Konto der Verwaltung | BESTANDSABGLEICH BA20 | 🟢 Erledigt |
+| 204 | P25 | vor dem Merge | Strittige Angabe markieren statt ausblenden überall gleich beschrieben | DB B13 BV1 bis BV7; DATENSCHUTZ §6 | 🟢 Erledigt |
+| 205 | P25 | vor dem Merge | Übertritt: Sperren gehen auch den Grunddaten vor | IDENT UT13 | 🟢 Erledigt |
+| 206 | P25 | vor dem Merge | «Bestätigt» nur, wo die Antwort die Frage deckt | PRUEFAUFTRAG §5; #544 | 🟢 Erledigt |
+| 207 | P25 | vor dem Merge | Eingeschränkte Bearbeitung: offene Teilfragen gesammelt | PRUEFAUFTRAG §5 T16; #544 | 🟢 Erledigt |
+| 208 | P25 | vor dem Merge | Verweise auf die Fragen richtiggestellt | DATENSCHUTZ; ROLLEN §8p | 🟢 Erledigt |
+| 209 | P25 | vor dem Merge | Beantwortetes nicht mehr als offen geführt | DATENSCHUTZ §2, §3, §6 | 🟢 Erledigt |
+| 210 | P25 | vor dem Merge | Unterlagen an Schulen nennen die interne Prüfung, nicht eine Fachperson | Vorlagen; DATENSCHUTZ-ZH §7 | 🟢 Erledigt |
+| 211 | P25 | vor dem Echtbetrieb | Angaben vor der Einwilligung gesperrt, Löschung bei Nein oder Widerruf, Nachweis | IDENT UT13; EduKSX-Registry #1081 | Offen |
+| 212 | P25 | vor dem Echtbetrieb | Datenort im Vertrag: Sicherungen, Protokolle, Unterauftragnehmer, Fernzugriff | Vorlage Teil A | Im Test |
+| 213 | P25 | vor dem Echtbetrieb | Paragrafen gegen die geltende Fassung des IDG prüfen | PRUEFAUFTRAG §5 T17; #544 | Offen |
+| 214 | P25 | Hinweis | Löschen der Angabe zur vereinbarten Person | ROLLEN RO21 d; EduKSX-Registry #1074 | Im Test |
+| 215 | P25 | Hinweis | Schulen in öffentlichen Unterlagen neutral benennen | PRUEFAUFTRAG; UEBERGABE | 🟢 Erledigt |
+| 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | Offen |
+| 217 | P26 | vor dem Merge | Zugang ohne Konto: Ausnahme für die AHV-Nummer ausdrücklich festhalten | IDENT UT9 | 🟢 Erledigt |
+| 218 | P26 | vor dem Merge | Elternzugang: AHV-Nummer auf keinem Weg sichtbar | DATENSCHUTZ-ZH AH4 | 🟢 Erledigt |
+| 219 | P26 | vor dem Merge | Kontrolle der Nummer auch bei digitaler Unterschrift möglich | DATENSCHUTZ-ZH AH8 | 🟢 Erledigt |
+| 220 | P26 | vor dem Merge | Alte Regeln zum Nichtanzeigen ablösen | DB SE1, RS10, RS11 | 🟢 Erledigt |
+| 221 | P26 | vor dem Merge | Periodische Prüfung durch die Zentrale Ausgleichsstelle zulassen | DATENSCHUTZ-ZH AH5, AH6 | 🟢 Erledigt |
+| 222 | P26 | vor dem Merge | Gesperrte Nummer: Nachtrag überschreibt nicht und verrät nichts | DATENSCHUTZ-ZH AH4 | 🟢 Erledigt |
+| 223 | P26 | vor dem Merge | Listen und gespeicherte Kopien: Nummer nur für das Sekretariat | DB RS10, RS12; DATENSCHUTZ-ZH AH7 | 🟢 Erledigt |
+| 224 | P26 | vor dem Echtbetrieb | Schule legt das Vorgehen bei Missbrauch fest | DATENSCHUTZ-ZH AH10; EduKSX-Registry #1081 | Offen |
+| 225 | P26 | vor dem Echtbetrieb | Löschen von Blättern, Kopien, Exportdateien und Sicherungen | DATENSCHUTZ-ZH AH9; EduKSX-Registry #1081 | Offen |
+| 226 | P26 | Hinweis | Status der angepassten Regeln in der DB-Guideline | DB RS10, RS11 | 🟢 Erledigt |
+| 227 | P26 | Hinweis | Restrisiko in der Folgenabschätzung festhalten | DATENSCHUTZ-ZH §6b; EduKSX-Registry #1081 | Offen |
+| 228 | P26 | vor dem Echtbetrieb | AHV-Nummer beim Unterschriftsdienst nur mit Vertrag, Datenort Schweiz, Folgenabschätzung, zweitem Faktor und Löschung (nach der Prüfung ergänzt) | DATENSCHUTZ-ZH AH8; EduKSX-Registry #1081 | Offen |
+| 229 | P27 | vor dem Merge | Weitere Angaben auf getrenntem Blatt, Notwendiges auch ohne Unterschrift | IDENT UT13 | 🟢 Erledigt |
+| 230 | P27 | vor dem Merge | Vorbehalt der Sperre auch für Fördermassnahmen | IDENT UT13 | 🟢 Erledigt |
+| 231 | P27 | vor dem Merge | «Notwendig» als genehmigte Liste ohne Diagnosen | IDENT UT13 | 🟢 Erledigt |
+| 232 | P27 | vor dem Merge | Kreis, Zeitpunkt und Löschen bei «nicht eintretend» | IDENT UT13 | 🟢 Erledigt |
+| 233 | P27 | vor dem Echtbetrieb | Rückseite als eigenes Dokument; Rechte in der Registry danach prüfen | DB RS10; EduKSX-Registry #1081 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

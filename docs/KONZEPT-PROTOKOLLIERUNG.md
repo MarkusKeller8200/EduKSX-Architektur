@@ -43,7 +43,7 @@ Fristen gelten im Protokollspeicher des Betriebs und bei Selbst-Hosting in der I
 (BESCHLOSSEN 25.11.2026): Ein Modul darf kürzer aufbewahren, wenn sein Löschkonzept es verlangt (z. B. Glossary:
 Protokolle mit IP-Adressen höchstens 14 Tage, MarKusSX-Operation #19); länger nur mit Eintrag im Ausnahmeregister. Ausgenommen
 ist der Eintrag nach KONZEPT-ANMELDUNG VK4 (h): Er bleibt mindestens bis zum Ende der Sperre und höchstens 5 Jahre ab dem Lösen (#449;
-**ZU PRÜFEN**, #22). Für die Einsicht in Anzeigen geschützter Werte geht §3a vor.
+**ZU PRÜFEN**, #544). Für die Einsicht in Anzeigen geschützter Werte geht §3a vor.
 
 ### 3a. Anzeige geschützter Werte (PR5, BESCHLOSSEN 28.12.2026, Kachel, #461)
 
@@ -53,8 +53,8 @@ Gilt für jede Anzeige eines geschützten Werts nach [KONZEPT-ROLLEN §5](KONZEP
 | --- | --- | --- |
 | Inhalt | Konto, Zeitpunkt, Organisation, Verweis auf den Datensatz, Name des Felds, verwendetes Recht, Ergebnis; bei besonders schützenswerten Feldern der Zweck. Nie der Wert, auch nicht gekürzt oder als Hash, und nicht, ob das Feld leer ist | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0) |
 | Menge | ein Eintrag je Anzeige; auch der abgewiesene Versuch. Listen und Exporte folgen DB B11. Weil der Baustein jeden Wert einzeln lädt, ist jede Anzeige eine Anfrage und nennt ihr Feld; das ergänzt B11 | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0) |
-| Frist | erhöhter Schutz **12 Monate**; besonders schützenswert **5 Jahre** (DB B9, Core-Konzept E81). Die «1 Jahr» in §3 sind die Grundfrist; für diese Kategorie geht B9 vor. Beide Fristen **ZU PRÜFEN** (#22) | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0); Teilfrage ZU PRÜFEN (#22) |
-| Einsicht | wer an der Schule `access.audit.read` hat, dazu die betroffene Person über die Auskunft. Wer den Wert anzeigen darf, sieht das Protokoll nicht von selbst. Die Kopie im Protokollspeicher des Betriebs (§3) enthält für diese Einträge nur Zeitpunkt, Art und Anzahl, nie Datensatz, Feld oder Zweck. Auch das Zugriffsprotokoll enthält für diese Anfragen nur die Vorlage des Pfads, nie Kennung oder Feld; dasselbe gilt für Anwendungsprotokoll und Traces. Einträge zu besonders schützenswerten Feldern gelten selbst als besonders schützenswert, und ihre Einsicht wird protokolliert. Ob die Auskunft Mitarbeitende mit Namen nennt, ist **ZU PRÜFEN** (#22) | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0); Teilfrage ZU PRÜFEN (#22) |
+| Frist | erhöhter Schutz **12 Monate**; besonders schützenswert **5 Jahre** (DB B9, Core-Konzept E81). Die «1 Jahr» in §3 sind die Grundfrist; für diese Kategorie geht B9 vor. Beide Fristen bestätigt 02.01.2027 (#22, Frage 22) | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0); Teilfrage bestätigt 02.01.2027 (#22, Frage 22) |
+| Einsicht | wer an der Schule `access.audit.read` hat, dazu die betroffene Person über die Auskunft. Wer den Wert anzeigen darf, sieht das Protokoll nicht von selbst. Die Kopie im Protokollspeicher des Betriebs (§3) enthält für diese Einträge nur Zeitpunkt, Art und Anzahl, nie Datensatz, Feld oder Zweck. Auch das Zugriffsprotokoll enthält für diese Anfragen nur die Vorlage des Pfads, nie Kennung oder Feld; dasselbe gilt für Anwendungsprotokoll und Traces. Einträge zu besonders schützenswerten Feldern gelten selbst als besonders schützenswert, und ihre Einsicht wird protokolliert. Ob die Auskunft Mitarbeitende mit Namen nennt, ist **ZU PRÜFEN** (#544) | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0); Teilfrage ZU PRÜFEN (#544) |
 | Zweck | Nachweis und Aufklärung von Missbrauch; keine Auswertung von Verhalten oder Leistung der Mitarbeitenden | BESCHLOSSEN 28.12.2026 (Kachel, #461); Umsetzung 🟢 Erledigt (EduKSX-Core #556, 0.16.0) |
 
 ## 4. Stufen (EMPFOHLEN)

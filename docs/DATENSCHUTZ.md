@@ -26,7 +26,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 
 ## 1. Datenfluss
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Rechtsgrundlage je Schule, Vertrag mit Edulog, Fremdsysteme und Mailweg ZU PRÜFEN (#22).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Rechtsgrundlage je Schule, Vertrag mit Edulog, Fremdsysteme und Mailweg ZU PRÜFEN (#544).
 
 | Quelle | Verarbeitung | Ablage | Empfänger | Fundstelle | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -36,34 +36,34 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 | Module | Austausch zwischen Modulen nur über APIs; Ereignisse nur mit Kennungen | beim führenden Modul | Module mit Scope | DB B5, API C9, Plattform S4 | BESCHLOSSEN |
 | Fremdsysteme der Schule | Abgleich über Connectors und `connect` | Modul bzw. Fremdsystem | Schule | CONNECT §5b, Plattform §4.2 | BESCHLOSSEN; Rechtsgrundlage und Verträge ZU PRÜFEN |
 | Module und Ident | Mailversand | Warteschlange verschlüsselt | Empfängerin oder Empfänger | EL12, RG7 | BESCHLOSSEN; Versand aus Ident ZU PRÜFEN |
-| Betrieb | prod und test in der Schweiz; dev nur mit erfundenen oder anonymisierten Daten; keine Moduldaten bei Cloudflare und GitHub | siehe Abschnitte 4 und 5 | Betrieb im Auftrag | DZ3, DB B12 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Betrieb | prod und test in der Schweiz; dev nur mit erfundenen oder anonymisierten Daten; keine Moduldaten bei Cloudflare und GitHub | siehe Abschnitte 4 und 5 | Betrieb im Auftrag | DZ3, DB B12 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Fragen 1 und 10) |
 
 ## 2. Aufbewahrung und Löschung
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Fristen und Archivzuständigkeit ZU PRÜFEN (#22).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Fristen bestätigt 02.01.2027 (#22, Frage 5); das Archiv nennt jede Schule.
 
 | Datenart | Frist | Löschung und Nachweis | Fundstelle | Status |
 | --- | --- | --- | --- | --- |
-| Fachdaten | je Tabelle im Modul festgelegt; Papierkorb ab Werk 30 Tage, auf Verlangen sofort | Löschregister ausserhalb der Datenbank | DB B3, B9 | BESCHLOSSEN; Fristen ZU PRÜFEN |
-| Unterlagen mit Archivpflicht | nach Fristablauf zuerst Archivangebot | erst nach Antwort der Schule löschen | DZ4 | BESCHLOSSEN; Fristen ZU PRÜFEN |
-| Fachliche Historie | solange das Objekt besteht | mit der endgültigen Löschung | DB B9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
-| Sicherheitsprotokoll | 1 Jahr, Rechteverwaltung und besonders schützenswerte Daten bis 5 Jahre; Halt verlängert | leere Hülle, Eintrag je Löschlauf | DB A7a, B9 | BESCHLOSSEN; Werte ZU PRÜFEN |
-| Anzeige geschützter Werte | 12 Monate bzw. 5 Jahre | wie Sicherheitsprotokoll | [PROTOKOLLIERUNG §3a](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; Werte ZU PRÜFEN |
-| Anwendungs-, Job- und Zugriffsprotokoll | höchstens 30 bzw. 90 Tage | Protokollspeicher des Betriebs | [PROTOKOLLIERUNG §3](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
-| Datenexporte der Auskunft | Download höchstens 7 Tage | selbsttätig | API C9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Fachdaten | je Tabelle im Modul festgelegt; Papierkorb ab Werk 30 Tage, auf Verlangen sofort | Löschregister ausserhalb der Datenbank | DB B3, B9 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 5) |
+| Unterlagen mit Archivpflicht | nach Fristablauf zuerst Archivangebot | erst nach Antwort der Schule löschen | DZ4 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 5) |
+| Fachliche Historie | solange das Objekt besteht | mit der endgültigen Löschung | DB B9 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 4) |
+| Sicherheitsprotokoll | 1 Jahr, Rechteverwaltung und besonders schützenswerte Daten bis 5 Jahre; Halt verlängert | leere Hülle, Eintrag je Löschlauf | DB A7a, B9 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 4) |
+| Anzeige geschützter Werte | 12 Monate bzw. 5 Jahre | wie Sicherheitsprotokoll | [PROTOKOLLIERUNG §3a](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 22) |
+| Anwendungs-, Job- und Zugriffsprotokoll | höchstens 30 bzw. 90 Tage | Protokollspeicher des Betriebs | [PROTOKOLLIERUNG §3](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 2) |
+| Datenexporte der Auskunft | Download höchstens 7 Tage | selbsttätig | API C9 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 3) |
 | Auskunft durch die Administration | keine Ablage auf dem Server | Übertragung beim Abruf | [ADMINSEITEN](KONZEPT-ADMINSEITEN.md) E4-4 | BESCHLOSSEN |
-| Mailprotokoll | 90 Tage ab Versand | täglicher Löschlauf; maskierte Adresse, ohne Inhalt und Betreff | [ADMINSEITEN](KONZEPT-ADMINSEITEN.md) E3-3 | BESCHLOSSEN; Frist ZU PRÜFEN (#22) |
-| Ausgetretene und gelöschte Konten | Sperre oder Löschung nach Ereignis aus Ident bzw. Bestandsabgleich | Bestätigung im Sicherheitsprotokoll | API C9, [BESTANDSABGLEICH](KONZEPT-BESTANDSABGLEICH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Mailprotokoll | 90 Tage ab Versand | täglicher Löschlauf; maskierte Adresse, ohne Inhalt und Betreff | [ADMINSEITEN](KONZEPT-ADMINSEITEN.md) E3-3 | BESCHLOSSEN; Frist bestätigt 02.01.2027 (#22, Frage 36) |
+| Ausgetretene und gelöschte Konten | Sperre oder Löschung nach Ereignis aus Ident bzw. Bestandsabgleich | Bestätigung im Sicherheitsprotokoll | API C9, [BESTANDSABGLEICH](KONZEPT-BESTANDSABGLEICH.md) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 34) |
 | Testdaten | nur erfunden oder anonymisiert | Dump ohne Anonymisierung wird auf dev und test abgewiesen | DB B12 | BESCHLOSSEN |
 
 - Bestandsabgleich (#245, [KONZEPT-BESTANDSABGLEICH.md](KONZEPT-BESTANDSABGLEICH.md)): Höchstfrist für angehaltene
   Läufe (7 Tage), Zuständigkeit für Freigabe und Verwerfen (Betrieb nach Rücksprache, BA16) und das Restrisiko der
   Abfrage mit dem Dienst-Token (getragen) sind am 18.12.2026 entschieden. Nachtrag der Folgenabschätzung je Modul und
-  Fragen an die Fachperson: OFFEN.
+  Teilfragen (#544): OFFEN.
 
 ## 3. Zugriffskonzept
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: die Einzelpunkte unter der Tabelle, Rechtsfragen ZU PRÜFEN (#22).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: die Einzelpunkte unter der Tabelle, Rechtsfragen ZU PRÜFEN (#544).
 
 | Bereich | Regel | Fundstelle | Status |
 | --- | --- | --- | --- |
@@ -102,13 +102,11 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Konten aus Entra ID und Google (KONZEPT-IDENT §3c, I18, #242): Ausschluss Lernender nur organisatorisch
   (#22), Nachweis des Mandanten, Austritt und Befristung, Löschfrist ohne Zugehörigkeit. Status: OFFEN.
 - Anfrage über den Mandanten (KONZEPT-IDENT ZK13–ZK22, #242): Ausschluss Lernender im geteilten Mandanten, Angaben
-  unbestätigter Personen (14 Tage), Vermerk nach Ablehnung 30 Tage, Rechtsgrundlage der Anfrage (wie RG11), Nachtrag der
-  Folgenabschätzung von Ident, Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
+  unbestätigter Personen (14 Tage), Vermerk nach Ablehnung 30 Tage, Rechtsgrundlage der Anfrage nennt die Schule (wie RG11), Nachtrag der Folgenabschätzung von Ident; Vorabkontrolle klärt die Schule (#22, Frage 12), Teilfragen #544. Status: OFFEN.
 - Abgleich mit einer Personalgruppe und Sammeleinladung (KONZEPT-IDENT AG1–AG15, SL1–SL5, #242): Angaben aller
   Mitarbeitenden der Gruppe auch ohne Anmeldung (Vormerkung), Lieferung durch den Mandanten der Schule, falsch gepflegte
   Gruppe, Massenaustritte, Rechtsgrundlage je Schule; Frist und Umfang der Vormerkung, Information der Mitarbeitenden vor
-  dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident,
-  Vorabkontrolle ZU PRÜFEN (#22). Status: OFFEN.
+  dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident; Vorabkontrolle klärt die Schule (#22, Frage 12). Status: OFFEN.
 - Notfallkonto bei gestörtem Sicherheitsprotokoll (KONZEPT-ANMELDUNG NK4, #448): Notiz von Hand beim Betrieb, 1 Jahr.
   Einsicht nur zu zweit, Information der Schule innert 1 Arbeitstag, doppelter Ausfall gilt als Vorfall.
   Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); technisches Erkennen des doppelten Ausfalls OFFEN.
@@ -119,12 +117,12 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   sonst über den Browser (dann Restrisiko Endgerät); Sitzungsdaten in der Datensicherung ZU PRÜFEN. Status: OFFEN.
 - `access.overview_roles` (#386) liegt ausserhalb des freigegebenen Stands der Rechte; Restrisiko: Anzeige neuer
   Rollenbezeichnungen nach einem Update. Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
-  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
+  Organ in der Folgenabschätzung, bestätigt 02.01.2027 (#22, Frage 12).
 - Rechteübersicht der Person (KONZEPT-ROLLEN §8l, RO29, #384): eigene Rollen samt ruhenden als Auskunft, ausgegraut nur
   gekennzeichnete Rollen und nur für Mitarbeitende, abschliessende Gründe ohne Sperre und Halt, Abruf nur aus der
   Sitzung, Kontaktangabe der Stelle als neuer Datenbestand. Restrisiko Kontoübernahme in die Folgenabschätzung je Modul.
   Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
-  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
+  Organ in der Folgenabschätzung, bestätigt 02.01.2027 (#22, Frage 12).
 - Rollen im Modul vergeben, in Ident gespeichert (KONZEPT-ROLLEN §8m, RO30, #389): neuer Bestand Modulzuweisung und
   Aussetzung in Ident; Abruf der Rollen anderer Konten durch das Modul nur im Durchlauf; Bestätigung bei Ident; zweite
   Person und Sichtung durch eine unabhängige Stelle; Grenzen, Dauer und neutrale Gründe des Aussetzens. Zu klären:
@@ -191,7 +189,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Zu klären: Durchsetzbarkeit von «nicht allein», Protokollierung durch den Dienst, Sperre bei gelöster Prüfung, von den
   Handelnden unabhängige Meldung, selbsttätiges Ende nach 24 Stunden, Meldepflicht (#22). Status: OFFEN.
 - Übertritt Fall B, Klärungen (KONZEPT-IDENT UT16, #443): Beenden einzelner Zuweisungen durch die Registry mit
-  Dienst-Token (nur beendend); Frist des Protokolls dazu ZU PRÜFEN (#22). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
+  Dienst-Token (nur beendend); Frist des Protokolls dazu bestätigt 02.01.2027 (#22, Frage 4). Status: BESCHLOSSEN 25.12.2026, Umsetzung offen.
 - Zuweisungen im Übertritt zu Ident (KONZEPT-IDENT UT14, IA13, #439): Ident erhält je Zuweisung Konto, Rolle,
   Geltungsbereich und Enddatum, für Personen anderer Gemeinden nur über einen Einlösecode, den sie selbst einlösen;
   keine Adresse. Bei Personen mit Konto erfährt Ident die abgebende Organisation (für Fall C ZU PRÜFEN). Die
@@ -201,10 +199,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Gemeinden mit einer Zuweisung im Übertritt; die Antwort nennt weiterhin nur den Status. Status: BESCHLOSSEN 24.12.2026, Umsetzung offen.
 - Anmeldung im Übertritt ohne Zugehörigkeit (KONZEPT-IDENT UT12, #427): Wirkung von Sperre und Austritt bei der
   abgebenden Gemeinde, Status im Bestandsabgleich, Löschung des Kontos in der Registry; die Rechtsgrundlage der
-  Bekanntgabe bleibt ZU PRÜFEN (UT13, #22). Status: OFFEN.
+  Bekanntgabe der Personaldaten hält die Folgenabschätzung des Übertritts fest (UT13). Status: OFFEN.
 - Wiederöffnen eines abgeschlossenen Übertritts (KONZEPT-IDENT UT8, Nachtrag, #432): gilt nur für Korrekturen in der
   Registry, verlängert keine Frist; Grund aus fester Liste und selbsttätiges Schliessen nach 30 Tagen sind
-  festgelegt (Dauer ZU PRÜFEN, #22).
+  festgelegt (Dauer ZU PRÜFEN, #544).
   Status: OFFEN.
 - Schemas zur Übergabe und zum Übertritt (KONZEPT-IDENT IA11, IA12, #427, #430): Ident hält übergebene Subjekte und
   Rollen vor der Bestätigung höchstens 10 Minuten vor; zu klären sind die Zulässigkeit dieses Vorhaltens, die Fristen
@@ -219,8 +217,12 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   und das Restrisiko im Fall C (#22). Status: OFFEN.
 - Übertrittsformular und AHV-Nummer (DB-Standard B2b RS10, RS11, DB-E37, #368): Nationalität nur im Dokument, eigener
   Kreis der Lesenden mit Protokoll je Kind, externer Unterschriftsdienst nur für Unterschreibende mit Löschung; AHV-Nummer
-  wird nachgetragen und danach nicht mehr gezeigt. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
-  mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#22). Status: OFFEN.
+  nach KONZEPT-DATENSCHUTZ-ZH §6b: Klassenlehrperson und Erziehungsberechtigte kontrollieren sie. Erforderlichkeit der Nationalität, Vorbelegung aus dem Bestand und Vertrag
+  mit dem Unterschriftsdienst (Anbieter, Standort) ZU PRÜFEN (#544). Status: OFFEN.
+- Übertritt, notwendige Fördermassnahmen ohne Einwilligung (KONZEPT-IDENT UT13): Feldliste genehmigen; Folgenabschätzung und
+  Prüfung der Vorabkontrolle decken die Weitergabe ab. Status: OFFEN (EduKSX-Registry #1081).
+- AHV-Nummer (KONZEPT-DATENSCHUTZ-ZH §6b, DZ11): Ausnahmen zu UT9 und E44, Prüfung durch die Zentrale Ausgleichsstelle, Sperren, Papier, Kopien und
+  Unterschriftsdienst. Status: OFFEN (EduKSX-Registry #1081).
 - Klärungen aus Ident (#369): Profilangaben nur über Abweisung steuerbar, E-Mail-Adresse nach VK13 mit eigenem Vermerk
   (zweite Person, bei fester Organisation Zustimmung der Schule),
   Token «nur Anmeldung» ohne Organisation, neue Plattformrechte mit zweiter Person. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
@@ -231,26 +233,26 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Ausnahme «nur Anmeldung», Prüfung der Organisation bei jeder Erneuerung (KONZEPT-ANMELDUNG OA4 bis OA7); Name und Adresse
   erst in einer zweiten Anfrage nach bestätigtem Hinweis (FA8); Bestandsabgleich je Konto ohne Organisation
   (KONZEPT-BESTANDSABGLEICH BA17); 5 Jahre für Rolleneinträge der Notfallkonten (NK6). Datenschutz geprüft, Auflagen
-  eingearbeitet; Fristen bei verlangter Löschung ZU PRÜFEN (#22). Status: OFFEN.
+  eingearbeitet; verlangte Löschung geht vor (#22, Frage 34). Status: OFFEN.
 - Nachführen geänderter Namen und Adressen aus Ident (KONZEPT-ANMELDUNG FA9, beschlossen 02.01.2027, #527): Abruf nur durch die angemeldete Person, nach
   einem Ereignis ohne Werte oder auf ihr Verlangen. Schutz der Adresse für die Wiederherstellung, Herkunft je Angabe, Wartefristen und Hinweis an
-  bestehende Konten ZU PRÜFEN (#22). Status: OFFEN.
+  bestehende Konten ZU PRÜFEN (#544). Status: OFFEN.
 - Freigegebener Stand der Rechte aus Ident (KONZEPT-ROLLEN §8k, RO28, FS1 bis FS11, #359): nur Schlüssel und Fingerabdrücke,
   keine Personendaten; Notfallkonten folgen dem lokalen Stand, Übergangsrechte brauchen beide Stände, kein Rückfall auf eine
   ältere Version; Einsatz ausserhalb von test erst, wenn jedes angeschlossene Modul den Stand verlangt. Ob ein Nachtrag zur
-  Folgenabschätzung von Ident nötig ist: ZU PRÜFEN (#22). Status: OFFEN.
+  Folgenabschätzung von Ident nötig ist: ZU PRÜFEN (#544). Status: OFFEN.
 - Nachträge zu verknüpften Konten (KONZEPT-ROLLEN AI10, MX21, MX22; KONZEPT-ANMELDUNG VK14; #356, #357): Organisation im
   Protokoll nur, wo eindeutig; keine Meldungen und Sitzungen über Ident ohne eingetragene Adresse; `valid_from` im Token nur
   für die Wartefrist, auf 30 Tage begrenzt, ohne Speicherung; Lösen als Folge nur mit Absicherung nach VK6. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Angaben zu Herkunft und Sprache von Lernenden (DB-Standard B2b RS7 bis RS9, DB-E36, #355): Schnitt nach Zweck, Import mit
   Schreibrecht je Feldgruppe, Erfassung der liefernden Stelle als befristete Sicht. Aufenthaltsbewilligung: Aufgabe und
-  gesetzliche Grundlage je Schule, Einstufung durch die Fachperson (#22), Folgenabschätzung. Status: OFFEN.
+  gesetzliche Grundlage je Schule, Einstufung wie besonders schützenswert (bestätigt 02.01.2027, #22, Frage 33), Folgenabschätzung. Status: OFFEN.
 - Bezeichnung des Ident-Kontos beim Verknüpfen (KONZEPT-ANMELDUNG §4a, VK13, EduKSX-Core #455): bestätigte E-Mail-Adresse,
   nur für diesen Vorgang, höchstens 10 Minuten in der Sitzung, nie gespeichert oder protokolliert; ab Werk aus. Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Zugangsrolle eines Moduls (KONZEPT-ROLLEN §8j, RO27, EduKSX-Glossary #185, #186): Konto im Modul für Mitarbeitende bei der
   ersten Anmeldung über Ident, abschliessende Feldliste, Hinweis vor dem Anlegen, Freigabe und Information durch die
   Schule, Sperre und Löschung nach dem Bestandsabgleich. Ausschluss Lernender bei mehreren Personengruppen, Berufslernende
-  und Fristen ZU PRÜFEN (#22). Status: OFFEN.
+  und Fristen ZU PRÜFEN (#544). Status: OFFEN.
 - Aktive Organisation in Ident (KONZEPT-ANMELDUNG §4b, AN17, OA3, OA7, OA9, #335): Wahl der Person je Installation, nur von
   ihr änderbar, protokolliert, gelöscht mit Zuweisung, Konto, Austritt der Schule oder Ende der Installation; Anzeige der
   Organisation im Modul. `eduksx_orgs` nennt seit dem 23.12.2026 nur die Organisation des Tokens (#352). Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
@@ -268,7 +270,7 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   (PP7, möglicher Bezug zur Gesundheit); deshalb kein Grund im Token, kein Speichern, kein Protokoll, keine Auswertung.
   Restrisiken: Modul ohne eingeschaltete Durchsetzung (PM6), Rückschluss auf eine Ausnahme. Zweiter Faktor bei Ausnahme (PM4):
   OFFEN (EduKSX-Ident #118); Vorabkontrolle ZU PRÜFEN. Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
-  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
+  Organ in der Folgenabschätzung, bestätigt 02.01.2027 (#22, Frage 12).
 - Stand der Durchsetzung im Steckbrief (KONZEPT-ANMELDUNG §3d, PD1 bis PD12, #311): Angabe über das Modul,
   keine Personendaten. Ident liefert das Merkmal danach nur noch an Module, die es verlangen (PD6, Datenminimierung),
   und zeigt der Schule, wo die Pflicht nicht wirkt (PD5). Restrisiken für die Folgenabschätzung: öffentliche Liste von
@@ -281,37 +283,39 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Prüfweg beim Zurücksetzen geschützter Konten (KONZEPT-ANMELDUNG ZF11, #287, beschlossen 31.12.2026): im Protokoll nur «persönlich» oder «Rückruf», keine Nummer; Rückruf
   nur auf eine schon bekannte Nummer. Restrisiko: Bei gewöhnlichen Konten (Rang 1) genügt der Link an die bisherige Adresse.
   Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
-  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22).
+  Organ in der Folgenabschätzung, bestätigt 02.01.2027 (#22, Frage 12).
 - Ausfall von Ident (KONZEPT-ANMELDUNG §2a, #281): kein Rückfall mit gespeicherten Rollen, damit Sperren wirksam bleiben.
   Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung).
 - Anmeldungen über Ident im Protokoll der Schule (KONZEPT-ROLLEN §8g, RO24, #322): Verhaltenskontrolle, Information
-  der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#22).
+  der Personen mit Konto, Auskunft aus zwei Protokollen, Einträge einer gelöschten Organisation. ZU PRÜFEN (#544).
   Status: OFFEN.
 
 - Passkey-Pflicht für Lernende (KONZEPT-ANMELDUNG §3e, #300, Vorschlag): Zurücksetzen durch die Lehrperson,
   Anbieter der Geräte, Stellung der Eltern. Folgenabschätzung je Modul; Vorabkontrolle ZU PRÜFEN. Status: Offen.
 - Übertritt, Nachträge vom 31.12.2026 (KONZEPT-IDENT UT9, UT12, UT17; KONZEPT-ROLLEN RO21 c; DB-Standard RS12; #484 bis #486, #495):
   besonders schützenswerte Angaben ohne Konto, Elternzugang mit einem Faktor, Listen und Excel-Dateien der liefernden Stelle. Rechtsgrundlage,
-  Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#22). Status: OFFEN.
+  Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#544). Status: OFFEN.
 - Druck der Rückseite im Zugang ohne Konto (KONZEPT-IDENT UT9, Nachtrag 02.01.2027): besonders schützenswerte Angaben auf Papier. Das Sekretariat
-  der aufnehmenden Schule bearbeitet das Blatt. Dieser Kreis, die Sicht unter Lehrpersonen derselben Klasse, Zweck der Unterschrift, Archivpflicht und Folgenabschätzung zum Papierweg ZU PRÜFEN (#22, EduKSX-Registry #1044). Status: OFFEN.
+  der aufnehmenden Schule bearbeitet das Blatt. Dieser Kreis und die Sicht unter Lehrpersonen derselben Klasse: bestätigt 02.01.2027 (#22, Frage 37, EduKSX-Registry #1044), Restrisiko angenommen. Zweck und Rechtsgrundlage der Unterschrift offen (Auflage 185), eine Archivpflicht klärt die Schule. Folgenabschätzung zum Papierweg vor echten Daten. Status: OFFEN.
 - Unterschrift der Rückseite im Zugang ohne Konto, digital und vor Ort (KONZEPT-IDENT UT9 n bis q, #538): besonders schützenswerte Angaben bei einem
-  externen Dienst. Vertrag, Datenstandort, Rechtswirkung und Folgenabschätzung ZU PRÜFEN (#22, Frage 38). Status: OFFEN.
+  externen Dienst. Vertrag, Datenort Schweiz, Rechtswirkung und Folgenabschätzung sind nachzuweisen, bis dahin gesperrt (bestätigt 02.01.2027, #22, Frage 38). Status: OFFEN.
 - Liste der wählbaren Schulgemeinden (KONZEPT-IDENT IA17, #532): nur Name und Kennung zustimmender Schulgemeinden, keine Personendaten.
-  Frist des Protokolls und Weitergabe zwischen den Schulen ZU PRÜFEN (#22). Status: OFFEN.
+  Frist des Protokolls und Weitergabe zwischen den Schulen bestätigt 02.01.2027 (#22, Fragen 4 und 23). Status: OFFEN.
 
+- Übertritt, Einwilligung (KONZEPT-IDENT UT9, UT13, #22): Sperre der weiteren Angaben bis zur Einwilligung, Löschung bei Nein oder Widerruf,
+  Nachweis, Verhältnis zur Unterschrift (EduKSX-Registry #1081). Status: OFFEN.
 - **Portal (#480, 31.12.2026):** führt vorerst Noten, Prüfungsresultate, Journal und Absenzen. Rechtsgrundlage, Fristen, Folgenabschätzung
   und Vorabkontrolle vor echten Daten. Status: OFFEN.
 - **Anmeldung ohne Ident (#513) und Rückschlüsse auf Konten (#353):** Restrisiko in die Folgenabschätzung aufnehmen. Status: OFFEN.
 
 ## 4. Drittanbieter und KI-Dienste
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Verträge und Angaben je Anbieter ZU PRÜFEN (#22).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Verträge und Angaben je Anbieter ZU PRÜFEN (#544).
 
 | Dienst | Personendaten | Bedingung | Fundstelle | Status |
 | --- | --- | --- | --- | --- |
 | Hosting, DNS, Code-Plattform | nur beim Hosting von prod und test | Anbietertabelle; neue Anbieter nur mit Eintrag und Risikoanalyse | [DATENSCHUTZ-ZH §4](KONZEPT-DATENSCHUTZ-ZH.md) (DZ3) | BESCHLOSSEN |
-| Bearbeiten im Auftrag | ja | schriftlicher Vertrag mit AGB des Kantons und Vorlage; Ablage beim Vertrag je Schule | DZ2, [Vorlage](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Bearbeiten im Auftrag | ja | schriftlicher Vertrag mit AGB des Kantons und Vorlage; Ablage beim Vertrag je Schule | DZ2, [Vorlage](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 8) |
 | KI-Werkzeuge der Entwicklung | keine echten Daten und keine Geheimnisse | Vertrag, Standort, Trainingsausschluss, Löschung festhalten | KW16, KW17 | BESCHLOSSEN; Angaben je Anbieter Offen |
 | KI-Aufrufe der Module | Treffer im Filter verhindert den Aufruf; kein Nachweis der Vollständigkeit | Anbieter nur mit Angaben nach KW17, Entscheid je Modul | CORE 4.3a, KW11 | Technik BESCHLOSSEN; Anbieter und Vertrag je Modul Offen (KW17) |
 | Anmeldung über Entra ID und Google | Kennung, Mandant, Name, E-Mail, Sprache | eigene Datenschutzprüfung vor Etappe 3 | ZK5, ZK11 | Offen |
@@ -320,18 +324,18 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   Trainings und Aufbewahrung der Agenten-Sitzungen sind festzuhalten. Status: Offen (ZU PRÜFEN).
 - Baustein «KI-Aufrufe» (KONZEPT-CORE C12, #490): Restrisiko unerkannter Personenangaben.
   Status: Restrisiko für das Konzept angenommen 01.01.2027 (Kachel, #523); je Einsatz entscheidet das öffentliche
-  Organ in der Folgenabschätzung, rechtlich ZU PRÜFEN (#22); Anbieter je Modul OFFEN.
+  Organ in der Folgenabschätzung, bestätigt 02.01.2027 (#22, Frage 12); Anbieter je Modul OFFEN.
 - Mailversand aus Ident (KONZEPT-IDENT EL12) sowie Entra ID und Google als Anmeldewege (ZK5, ZK11): Vertrag, Standort,
   gelieferte Angaben. Status: OFFEN.
 
 ## 5. Backups und Wiederherstellung
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Meldepflicht und Vorabkontrolle ZU PRÜFEN (#22). Nachweis der Wiederherstellungstests beim Betrieb.
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Meldepflicht und Vorabkontrolle ZU PRÜFEN (#544). Nachweis der Wiederherstellungstests beim Betrieb.
 
 | Punkt | Regel | Fundstelle | Status |
 | --- | --- | --- | --- |
 | Laufende Sicherung | Wiederherstellung auf einen wählbaren Zeitpunkt; Ziele für RPO und RTO je Dienstart | DB C2 | BESCHLOSSEN |
-| Einzelsnapshot | vor Update, Migration und grossem Import; auf dem Server höchstens 30 Tage | DB C2, SI14 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Einzelsnapshot | vor Update, Migration und grossem Import; auf dem Server höchstens 30 Tage | DB C2, SI14 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 14) |
 | Verschlüsselung | immer; Schlüssel getrennt vom System und von der Sicherung | DB C2, SI3, SI4 | BESCHLOSSEN |
 | Prüfung | Wiederherstellung monatlich auf einer Kopie, mit Prüfprotokoll | DB C2 | BESCHLOSSEN |
 | Zurückspielen | Löschregister und Fristen vor der ersten Anfrage; Sicherheitsprotokoll, Halte und Sperrstand gehen nie zurück | DB B3, C2, SI15 | BESCHLOSSEN |
@@ -340,21 +344,21 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Baustein «Datensicherung» im Core (#246, [KONZEPT-DATENSICHERUNG.md](KONZEPT-DATENSICHERUNG.md)): Zweck des
   Downloads, Schlüsselhalter, Fristen und Regel für heruntergeladene Kopien sind am 18.12.2026 entschieden (SI4, SI10,
   SI14, SI20).
-  Nachtrag der Folgenabschätzung je Modul vor dem Produktivbetrieb; Frage zur Vorabkontrolle an die Fachperson
-  ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 14). Status: OFFEN.
+  Nachtrag der Folgenabschätzung je Modul vor dem Produktivbetrieb; Vorabkontrolle reicht die Schule ein
+  ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Fragen 12 und 14). Status: OFFEN.
 
 ## 6. Rechte der betroffenen Personen
 
-**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Offen: Auskunft bei Sperrvermerken, Fristen und Texte der Information ZU PRÜFEN (#22).
+**Status: In Arbeit** (Übersicht aus den Konzepten, 01.01.2027, #522). Auskunft bei Sperrvermerken bestätigt 02.01.2027 (#22, Frage 16). Offen: Texte der Information ZU PRÜFEN (#544).
 
 | Recht | Ablauf | Zuständig | Fundstelle | Status |
 | --- | --- | --- | --- | --- |
 | Auskunft und Herausgabe | «alle Daten einer Person», selbst oder auf Anfrage über die Administration; jeder Aufruf protokolliert | öffentliches Organ; das Modul liefert den Export | DB B8, API C9 | BESCHLOSSEN |
-| Sperren zum Schutz Dritter | nicht in der automatischen Auskunft, Einzelfall durch die Verwaltung | Verwaltung der Schule | DB B2b Ziffer 3 (AS1 bis AS6) | BESCHLOSSEN; ZU PRÜFEN |
+| Sperren zum Schutz Dritter | nicht in der automatischen Auskunft, Einzelfall durch die Verwaltung | Verwaltung der Schule | DB B2b Ziffer 3 (AS1 bis AS6) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 16) |
 | Berichtigung | Änderung mit Historie | berechtigte Rolle im Modul | DB B8 | BESCHLOSSEN |
-| Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; Fristen ZU PRÜFEN |
-| Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8) | BESCHLOSSEN; ZU PRÜFEN |
-| Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | BESCHLOSSEN 01.01.2027 (Kachel, #523), alle Module; Inhalt ZU PRÜFEN (#22) |
+| Löschung | sofort, wo das Datenschutzrecht es verlangt; Löschregister | öffentliches Organ | DB B3 | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 5) |
+| Einschränkung der Bearbeitung | Angaben bleiben gespeichert, werden nicht angezeigt oder geändert | Stelle mit dem Recht dazu | DB B13 (EB1 bis EB8; einzelne strittige Angaben bleiben sichtbar und werden markiert, BV1 bis BV7) | BESCHLOSSEN; bestätigt 02.01.2027 (#22, Frage 17), Teilfragen #544 |
+| Information | Datenschutzerklärung bzw. Hinweis je Modul vor dem Echtbetrieb | öffentliches Organ mit Angaben des Moduls | MV6, DZ10 | BESCHLOSSEN 01.01.2027 (Kachel, #523), alle Module; Inhalt ZU PRÜFEN (#544) |
 
 ## Entscheide
 
@@ -371,8 +375,7 @@ tritt (#234). Die Pflicht je Modul bleibt: Kein Modul geht ohne eigene Folgenabs
 
 ### DSFA bzw. Vorabkontrolle (#169)
 
-Einschätzung als Arbeitshilfe, keine Rechtsberatung; die Fachperson sieht sie mit dem
-[Prüfauftrag Datenschutz](PRUEFAUFTRAG-DATENSCHUTZ.md) (Punkt 12, #22).
+Einschätzung als Arbeitshilfe, keine Rechtsberatung; geprüft mit dem [Prüfauftrag Datenschutz](PRUEFAUFTRAG-DATENSCHUTZ.md) (Frage 12, #22).
 
 | Punkt | Inhalt | Status |
 | --- | --- | --- |

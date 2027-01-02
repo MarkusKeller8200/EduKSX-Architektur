@@ -14,11 +14,23 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-API-GUIDELINE C9: Echte Personendaten der Module liegen nur noch in der Schweiz, nicht mehr wahlweise in der EU (beschlossen, #22).
+- KONZEPT-DATENSCHUTZ-ZH §4 und Vorlage Auftragsbearbeitung: Zugriff mit dem Schlüssel nur mit Einwilligung der Schule, Risikobeurteilung durch die Schule, Daten unter Berufsgeheimnis ausgeschlossen; Umleitung über Cloudflare bei einem Angriff nur für Seiten ohne Personendaten (beschlossen, #22).
+- KONZEPT-ROLLEN §7: Der Zugriff der Eltern endet mit 18; vorher kann die Schule einzelne Angaben sperren (beschlossen, #22).
+- KONZEPT-DB-GUIDELINE B13: Strittige Angaben werden nur noch markiert; ausgeblendet wird, wenn eine Person die Verwendung ihrer Daten insgesamt bestreitet (beschlossen, #22).
+- KONZEPT-DATENSCHUTZ-ZH §3a und Vorlage Teil E: Klausel zum Halt auf Sicherheitsprotokollen beschlossen; Lesen des Plattformprotokolls im Vertrag geregelt (#22).
+- KONZEPT-IDENT UT13: Beim Übertritt erhält die neue Schule ohne Einwilligung der Eltern nur die Grunddaten samt Nationalität und Erstsprache sowie die notwendigen Fördermassnahmen (beschlossen, #22).
+- KONZEPT-DATENSCHUTZ-ZH §6b: eine Regel zur AHV-Nummer für alle Module; DB-GUIDELINE, CONNECT und IDENT verweisen darauf (beschlossen, #22).
+- KONZEPT-CONNECT: 90 Tage für beendete Zuordnungen, unbestätigte Vorschläge und das Rückgängigmachen (beschlossen, #22).
+- KONZEPT-ANMELDUNG RG11: Selbstregistrierung erst mit benannter Grundlage der Schule (beschlossen, #22).
+- Vermerke «ZU PRÜFEN (#22)» in allen Konzepten aufgelöst; Teilfragen ohne Antwort stehen im Prüfauftrag §5 (#544).
+- KONZEPT-DATENSCHUTZ-ZH §7: Die Datenschutzregeln prüft Projektverantwortliche:r abschliessend, eine externe Fachperson ist keine Voraussetzung mehr; Restrisiko festgehalten (beschlossen, #22).
 - KONZEPT-DESIGN DS44 und KONZEPT-ANMELDUNG §3a: Stand nach EduKSX-UI 0.20.0, Übernahme in den Modulen offen (#534).
 - KONZEPT-IDENT UT17: Zugänge ohne Bindung erneuert die Schule im Portal von Ident, die Registry erinnert (beschlossen, #536).
 - KONZEPT-ROLLEN RO21 c: Ein Nein zu Bildern gilt ohne Brief sofort, ein Ja erst nach Bestätigung (beschlossen, EduKSX-Registry #1046).
 - KONZEPT-ROLLEN RO21 c: Was ohne Brief sofort gilt, ergänzt um Ende der Kontaktfreigabe und Gesprächstermine; Sperre der Online-Buchung bei geschützten Kontaktangaben (beschlossen, #538).
 - KONZEPT-ROLLEN RO21 d: Bei geschützten Kontaktangaben erfährt nur die buchende Person vom online gebuchten Termin (beschlossen, EduKSX-Registry #1074).
+- KONZEPT-ROLLEN RO21 d: Dieselbe Regel gilt für das Datum des Standortgesprächs (beschlossen).
 - KONZEPT-IDENT UT9 n bis q: Digitale Unterschrift und Unterschrift vor Ort der Rückseite im Zugang ohne Konto, unter Bedingungen (beschlossen, #538).
 - KONZEPT-IDENT UT9: Abgebende Lehrpersonen ohne Konto dürfen die Rückseite drucken und sehen die Angaben der Lehrpersonen derselben Klasse, unter
   Bedingungen (beschlossen, EduKSX-Registry #1044).

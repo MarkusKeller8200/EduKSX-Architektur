@@ -7,7 +7,7 @@ danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.13.0: Issues ohne Dritte sind erledigt (Nachtrag 81); es bleiben die Anfragen an Dritte (#22, #36, #285, #461).
+1. 0.13.0: Issues ohne Dritte sind erledigt (Nachtrag 81); es bleiben #353 (Erprobung in EduKSX-Ident #247) und #234.
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
@@ -22,14 +22,17 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | #527 Geänderte Namen und Adressen | FA9 in KONZEPT-ANMELDUNG, per Kachel am 02.01.2027 beschlossen («Bei der nächsten Anmeldung»); Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft; Kachel vom 02.01.2027: In den 7 Tagen nach einer neuen Adresse hilft nur die Kontoverwaltung | Umsetzung in EduKSX-Core #686 | 🟢 Erledigt (Issue geschlossen) |
 | #532 Liste der Schulgemeinden | IA17 in KONZEPT-IDENT §2, Schema `v2/transition-organizations` mit Beispielen, SP29; Datenschutzprüfung P19 «mit Auflagen», eingearbeitet (169 bis 173), nicht erneut geprüft | IA17 per Kachel am 02.01.2027 beschlossen. Umsetzung in EduKSX-Ident #244 und EduKSX-Registry #1045 | 🟢 Erledigt (Issue geschlossen) |
 | Adminseiten, sieben Vorschläge | Samt zwei Folgefragen aus der Datenschutzprüfung P20 per Kachel am 02.01.2027 entschieden, eingetragen in KONZEPT-ADMINSEITEN §4.3, DB-Standard B3 und API-Standard B4 | Bau in EduKSX-Core #679 bis #681 | Im Test |
-| PP4, Hinweis zu geteilten Geräten | Gebaut in EduKSX-UI #510 | Release EduKSX-UI 0.20.0 | Im Test |
+| PP4, Hinweis zu geteilten Geräten | Gebaut in EduKSX-UI #510 | Veröffentlicht mit EduKSX-UI 0.20.0; Übernahme in den Modulen | 🟢 Erledigt |
 | #534 Passkey-Ablauf im Browser | DS44 in KONZEPT-DESIGN, Verweis in KONZEPT-ANMELDUNG §3a; per Kachel am 02.01.2027 beschlossen («Ja, Ablauf und Liste») | In EduKSX-UI gebaut und mit 0.20.0 auf GitHub veröffentlicht (#498); auf npm am 02.01.2027 noch nicht freigegeben. Übernahme in den Modulen Offen (Auslöser in DS44) | 🟢 Erledigt (Issue geschlossen) |
 | #536 Zugang ohne Bindung erneuern | UT17 und IA13: im Portal von Ident (Kachel 02.01.2027) | Bau in EduKSX-Ident #244 und EduKSX-Registry #1045 | Im Test |
 | Nein zu Bildern ohne Brief | KONZEPT-ROLLEN RO21 c (Kachel 02.01.2027) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Ohne Brief: was sofort gilt | RO21 c, weitere Ausnahmen per Kacheln am 02.01.2027 beschlossen; Datenschutzprüfung P22 (Auflagen 188 bis 191) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Unterschrift der Rückseite ohne Konto | UT9 n bis q: beides erlaubt (Kachel 02.01.2027, abweichend von der Empfehlung); Datenschutzprüfung P23 (Auflagen 192 bis 197) | Bau in EduKSX-Registry #1044; bis dahin gesperrt, echte Daten erst nach #22 | Im Test |
-| Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin (zwei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
+| Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin, auch beim Standortgespräch (drei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
+| #461 Geschützte Werte | Für EduKSX als geprüft bestätigt (Kachel 02.01.2027) | Prüfung durch die erste Schule: #541 (0.14.0) | 🟢 Erledigt (Issue geschlossen) |
+| #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 1 bis 38 beantwortet, Datenort neu nur Schweiz, auch bei einem Angriff (MarKusSX-Operation #519); Datenschutzprüfungen P25 bis P27 (Auflagen 201 bis 233); AHV-Nummer: eine Regel für alle Module (DATENSCHUTZ-ZH §6b) | Teilfragen ohne Antwort: #544 (`triage`, 0.14.0); Folge-Issues mit `triage`: MarKusSX-Operation #519, EduKSX-Core #709, EduKSX-Registry #1081 | Im Test |
+| #36, #285 | Nach 0.14.0 verschoben (Projektverantwortliche:r, 02.01.2027) | Edulog; Offerten und Termin für den Sicherheitstest | Offen |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0

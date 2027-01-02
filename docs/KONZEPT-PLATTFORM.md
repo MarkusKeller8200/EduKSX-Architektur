@@ -85,7 +85,7 @@ Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über K
 **Ausnahme `ai` (BESCHLOSSEN 24.12.2026, Kachel, EduKSX-AI AI5; nachgeführt mit #421):** EduKSX-AI spricht Schweizer
 KI-Anbieter über ein eigenes Gateway an statt über EduKSX-Connectors (#134), weil Antworten laufend übertragen werden und
 die Schutzstufe je Anfrage geprüft wird. Bedingungen: nur Anbieter in der Schweiz mit Vertrag zur Auftragsbearbeitung
-(**ZU PRÜFEN**, #22) und bestandener Datenschutzprüfung, die auch Eigentümer, Unterauftragnehmer, Zugriff aus dem
+(**ZU PRÜFEN**, #544) und bestandener Datenschutzprüfung, die auch Eigentümer, Unterauftragnehmer, Zugriff aus dem
 Ausland und das Verbot des Trainings mit den Daten umfasst; Personendaten erst danach; «besonders schützenswert» nur auf dem internen Server.
 Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leitet daraus etwas ab. Status: In Arbeit.
 
@@ -101,7 +101,7 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
   Text ohne Namen und Zeiten. Der Inhalt ist verschlüsselt; Apple, Google und Mozilla erfahren trotzdem Adresse des
   Geräts und Zeitpunkt, und das Eintreffen lässt auf Arbeit schliessen. Das steht vor dem Einschalten auf der Seite. Die
   Adresse wird beim Ausschalten, beim Trennen des Geräts und beim Austritt gelöscht. Bekanntgabe ins Ausland und
-  Freiwilligkeit im Arbeitsverhältnis sind **ZU PRÜFEN** (#22); bis dahin nur auf dev und test. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+  Freiwilligkeit im Arbeitsverhältnis sind **ZU PRÜFEN** (#544); bis dahin nur auf dev und test. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
 - **Karte von swisstopo (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-19; Beurteilung hier: BESCHLOSSEN 28.12.2026, Kachel, #424):** zulässig
   beim Erfassen von Orten der Schule, nie von Wohnadressen, nur für die Schulverwaltung
   und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
@@ -148,7 +148,7 @@ Person liest (EduKSX-Connectors #383).
 - **CP5 Protokoll:** Festgehalten werden Zeitpunkt, Modul, Fremdsystem, Art des Abrufs und die pseudonyme Kennung der
   Person, nie Passwort, Sitzungsschlüssel oder gelesene Inhalte. Zweck sind nur Sicherheit und Nachweis, keine
   Leistungskontrolle. Die Einträge gelten als Protokollart «Zugriff» ([KONZEPT-PROTOKOLLIERUNG](KONZEPT-PROTOKOLLIERUNG.md) §3):
-  90 Tage, Einsicht nur Betrieb (beschlossen 01.01.2027, Kachel, #523; Frist rechtlich ZU PRÜFEN, #22). Status: Offen.
+  90 Tage, Einsicht nur Betrieb (beschlossen 01.01.2027, Kachel, #523; Frist bestätigt 02.01.2027, #22, Frage 2). Status: Offen.
 - **CP6 Pflichten des Moduls beim Speichern:** Sobald ein Modul gelesene Daten speichert, gelten die Rechte des Fremdsystems
   dafür nicht mehr. Das Modul braucht darum eigene Rechte je Feldgruppe (KONZEPT-ROLLEN §5), Zweck und Löschfrist je
   Tabelle (DB B9) und übernimmt nur die nötigen Felder. Besonders schützenswerte Angaben sind ab Werk nicht dabei; sie
@@ -156,7 +156,7 @@ Person liest (EduKSX-Connectors #383).
 
 - **CP7 Ab Werk aus:** Mit echten Personendaten wird die Sitzung einer Person je Schule und Fremdsystem erst eingeschaltet,
   wenn Rechtsgrundlage, Nutzungsbedingungen bzw. Vertrag und die Folgenabschätzungen von Connectors und Modul vorliegen.
-  Vorabkontrolle **ZU PRÜFEN** (#22). Status: Offen, Auslöser: eine Schule will eine Sitzung einschalten; Abschluss vor echten Daten.
+  Ob eine Vorabkontrolle nötig ist, klärt die Schule mit der Folgenabschätzung (#22, Frage 12). Status: Offen, Auslöser: eine Schule will eine Sitzung einschalten; Abschluss vor echten Daten.
 
 Entschieden am 28.12.2026 sind die zwei Zugänge, der Umgang mit dem Passwort, die Sitzung im Arbeitsspeicher mit Ablauf und die
 Pflichten beim Speichern. Alles Weitere in CP1 bis CP7 ist Ausgestaltung (VORSCHLAG, mit dem Merge bestätigt). Ob die

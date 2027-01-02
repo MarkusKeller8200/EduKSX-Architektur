@@ -66,8 +66,9 @@ Massgebend für Tabellen und Felder ist die DBML-Datei; sie bleibt **Entwurf**, 
 ## 4. Datenklassen (K2)
 
 - `connect` enthält kein Feld der Klasse «besonders schützenswert».
-- Felder mit dem Merkmal **«erhöhter Schutz»** (DB B2a): AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht mit
+- Felder mit dem Merkmal **«erhöhter Schutz»** (DB B2a): Sperrvermerke, Sorge- und Auskunftsrecht mit
   «wohnt bei» und «abholberechtigt», Nationalität und Heimatort, Sprachen und Dolmetschbedarf.
+- Die AHV-Nummer führt `connect` nicht (KONZEPT-DATENSCHUTZ-ZH §6b AH1), auch nicht als Zusatzfeld.
 - Zusatzfelder der Schule tragen ihre Datenklasse und das Merkmal an der Definition.
 - Referenzlisten (Länder, Kantone, Gemeinden, Ortschaften, Sprachen) folgen DB E4a.
 
@@ -111,7 +112,7 @@ Kopie der Felder, die es braucht).
 5. Führen zwei Module dieselbe Person mit verschiedenen Kennungen, schlägt `connect` das Zusammenführen vor; eine Person der
    Schulverwaltung bestätigt es. Die Kennung der führenden Quelle bleibt, die andere wird als Verweis geführt.
    Sperren beider Einträge bleiben bestehen. Das Zusammenführen steht im Protokoll und lässt sich befristet rückgängig machen
-   (Frist **ZU PRÜFEN**, #22). Die abgelöste Kennung steht mit Datum in einer eigenen Tabelle und wird mit der Person gelöscht.
+   (90 Tage, BESCHLOSSEN 02.01.2027, Kachel, #22). Die abgelöste Kennung steht mit Datum in einer eigenen Tabelle und wird mit der Person gelöscht.
 
 ## 5b. ID-Zuordnung und Anbindungen (K5 – BESCHLOSSEN 28.12.2026 (Kachel), #43)
 
@@ -128,14 +129,14 @@ Regeln:
 
 - Je Feld ist genau ein System führend; der Abgleich schreibt nie in beide Richtungen auf dasselbe Feld.
 - Zugeordnet wird über eine Kennung. Ein Treffer nur über Name und Geburtsdatum ist ein Vorschlag, den eine Person bestätigt.
-- Die AHV-Nummer dient nie als Schlüssel der Zuordnung.
+- Die AHV-Nummer dient nie als Schlüssel der Zuordnung (KONZEPT-DATENSCHUTZ-ZH §6b AH5).
 - Der erste Abgleich und jede Änderung an vielen Personen laufen zuerst als Probelauf mit Anzahl; auffällig viele Löschungen halten an.
 - Jedes Fremdsystem erhält nur die Felder, die sein Zweck braucht; der Zweck steht im Verzeichnis der Bearbeitungen. Einträge
   im Protokoll nennen Kennungen und Anzahl, keine Werte.
-- Beendete Zuordnungen werden nach einer festen Frist gelöscht (**ZU PRÜFEN**, #22). Wird die Person gelöscht, meldet `connect` dies
+- Beendete Zuordnungen werden nach 90 Tagen gelöscht (BESCHLOSSEN 02.01.2027, Kachel, #22). Wird die Person gelöscht, meldet `connect` dies
   jedem belieferten Fremdsystem und hält das Ergebnis ohne Werte fest.
   Sobald diese Meldung abgeschlossen ist, löscht `connect` die Zuordnungen des Objekts; ein Test prüft auf verwaiste Einträge.
-  Abgelehnte Vorschläge werden sofort gelöscht, unbestätigte nach fester Frist (**ZU PRÜFEN**, #22).
+  Abgelehnte Vorschläge werden sofort gelöscht, unbestätigte nach 90 Tagen (gleiche Kachel).
 - Kein Abgleich mit echten Daten ohne Vertrag nach § 25 IDV, Angabe von Datenstandort, Unterauftragnehmern und Auslandzugriff sowie
   Folgenabschätzung. Sperren gelten auch hier (DB B2b SV1, SV7).
 - `connect` spricht Fremdsysteme nur über EduKSX-Connectors an (Plattform 4.2).
@@ -183,9 +184,9 @@ Regeln:
 | UUID-Hoheit, ID-Zuordnung, Abgleich mit Fremdsystemen, Abgrenzung zu `licence` | K4 bis K6 (§5a bis §5c) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Übernahme der Stammdaten aus `registry` | K7 (§5c) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
-| Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), Fachperson (#22) | Im Test |
+| Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), bestätigt 02.01.2027 (#22, Frage 7) | Im Test |
 | Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
-| Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | ZU PRÜFEN (#22) |
+| Einstufung der Grenzfälle «erhöhter Schutz» | personenbezogen mit Merkmal | bestätigt 02.01.2027 (#22, Frage 7) |
 | Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | mit dem Bau von `connect`; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege (SV2) | Offen, Auslöser: Bau von `connect` |
 | Wo die Zulassung der Personengruppen gepflegt wird (KONZEPT-ROLLEN §2) | mit dem Bau von `connect` | Offen, Auslöser: Bau von `connect` |
 | Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nachgeführt am 28.12.2026: Zuordnung nach K5, Tabelle für Notizen entfernt | 🟢 Erledigt (#43, Architektur 0.9.0) |
