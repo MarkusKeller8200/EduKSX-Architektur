@@ -31,7 +31,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin, auch beim Standortgespräch (drei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
 | #461 Geschützte Werte | Für EduKSX als geprüft bestätigt (Kachel 02.01.2027) | Prüfung durch die erste Schule: #541 (0.14.0) | 🟢 Erledigt (Issue geschlossen) |
-| #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 1 bis 38 beantwortet, Datenort neu nur Schweiz, auch bei einem Angriff (MarKusSX-Operation #519) | Teilfragen ohne Antwort: #544 (`triage`, 0.14.0); Folge-Issues mit `triage`: MarKusSX-Operation #519, EduKSX-Core #709, EduKSX-Registry #1081 | Im Test |
+| #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 1 bis 38 beantwortet, Datenort neu nur Schweiz, auch bei einem Angriff (MarKusSX-Operation #519); Datenschutzprüfung P25 (Auflagen 201 bis 216) | Teilfragen ohne Antwort: #544 (`triage`, 0.14.0); Folge-Issues mit `triage`: MarKusSX-Operation #519, EduKSX-Core #709, EduKSX-Registry #1081 | Im Test |
 | #36, #285 | Nach 0.14.0 verschoben (Projektverantwortliche:r, 02.01.2027) | Edulog; Offerten und Termin für den Sicherheitstest | Offen |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 

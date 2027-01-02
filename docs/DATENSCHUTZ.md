@@ -298,6 +298,8 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Liste der wählbaren Schulgemeinden (KONZEPT-IDENT IA17, #532): nur Name und Kennung zustimmender Schulgemeinden, keine Personendaten.
   Frist des Protokolls und Weitergabe zwischen den Schulen bestätigt 02.01.2027 (#22, Fragen 4 und 23). Status: OFFEN.
 
+- Übertritt, Einwilligung (KONZEPT-IDENT UT9, UT13, #22): Sperre der weiteren Angaben bis zur Einwilligung, Löschung bei Nein oder Widerruf,
+  Nachweis, Verhältnis zur Unterschrift (EduKSX-Registry #1081). Status: OFFEN.
 - **Portal (#480, 31.12.2026):** führt vorerst Noten, Prüfungsresultate, Journal und Absenzen. Rechtsgrundlage, Fristen, Folgenabschätzung
   und Vorabkontrolle vor echten Daten. Status: OFFEN.
 - **Anmeldung ohne Ident (#513) und Rückschlüsse auf Konten (#353):** Restrisiko in die Folgenabschätzung aufnehmen. Status: OFFEN.

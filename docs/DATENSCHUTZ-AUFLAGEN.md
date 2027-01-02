@@ -251,5 +251,21 @@ die Umsetzung.
 | 198 | P24 | vor dem Echtbetrieb | Termin nur für die buchende Person, in jeder Ausgabe an Eltern, auch nach Änderung durch die Klassenlehrperson | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
 | 199 | P24 | vor dem Echtbetrieb | Kein Rückschluss über Verzicht, Meldungen oder Doppelbuchung; Restrisiko in die Folgenabschätzung | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
 | 200 | P24 | vor dem Echtbetrieb | Angabe «gebucht durch» und «verzichtet durch» mit Zweck und Löschung, Warnung bei der Auskunft | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
+| 201 | P25 | vor dem Merge | Digitaler Weg: Vertrag, Datenort Schweiz, Rechtswirkung und Folgenabschätzung als Bedingung | IDENT UT9; EduKSX-Registry #1044 | 🟢 Erledigt |
+| 202 | P25 | vor dem Merge | Löschgesuch: Einschränkung zuerst aufheben, Wartezeit entfällt, Halt geht vor | BESTANDSABGLEICH | 🟢 Erledigt |
+| 203 | P25 | vor dem Merge | Offen gelassenes Konto nur beim letzten Konto der Verwaltung | BESTANDSABGLEICH BA20 | 🟢 Erledigt |
+| 204 | P25 | vor dem Merge | Strittige Angabe markieren statt ausblenden überall gleich beschrieben | DB B13 BV1 bis BV7; DATENSCHUTZ §6 | 🟢 Erledigt |
+| 205 | P25 | vor dem Merge | Übertritt: Sperren gehen auch den Grunddaten vor | IDENT UT13 | 🟢 Erledigt |
+| 206 | P25 | vor dem Merge | «Bestätigt» nur, wo die Antwort die Frage deckt | PRUEFAUFTRAG §5; #544 | 🟢 Erledigt |
+| 207 | P25 | vor dem Merge | Eingeschränkte Bearbeitung: offene Teilfragen gesammelt | PRUEFAUFTRAG §5 T16; #544 | 🟢 Erledigt |
+| 208 | P25 | vor dem Merge | Verweise auf die Fragen richtiggestellt | DATENSCHUTZ; ROLLEN §8p | 🟢 Erledigt |
+| 209 | P25 | vor dem Merge | Beantwortetes nicht mehr als offen geführt | DATENSCHUTZ §2, §3, §6 | 🟢 Erledigt |
+| 210 | P25 | vor dem Merge | Unterlagen an Schulen nennen die interne Prüfung, nicht eine Fachperson | Vorlagen; DATENSCHUTZ-ZH §7 | 🟢 Erledigt |
+| 211 | P25 | vor dem Echtbetrieb | Angaben vor der Einwilligung gesperrt, Löschung bei Nein oder Widerruf, Nachweis | IDENT UT13; EduKSX-Registry #1081 | Offen |
+| 212 | P25 | vor dem Echtbetrieb | Datenort im Vertrag: Sicherungen, Protokolle, Unterauftragnehmer, Fernzugriff | Vorlage Teil A | Im Test |
+| 213 | P25 | vor dem Echtbetrieb | Paragrafen gegen die geltende Fassung des IDG prüfen | PRUEFAUFTRAG §5 T17; #544 | Offen |
+| 214 | P25 | Hinweis | Löschen der Angabe zur vereinbarten Person | ROLLEN RO21 d; EduKSX-Registry #1074 | Im Test |
+| 215 | P25 | Hinweis | Schulen in öffentlichen Unterlagen neutral benennen | PRUEFAUFTRAG; UEBERGABE | 🟢 Erledigt |
+| 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
