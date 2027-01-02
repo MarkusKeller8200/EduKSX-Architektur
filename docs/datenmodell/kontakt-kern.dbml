@@ -284,7 +284,6 @@ Table person_details {
   nationality_country_id bigint [ref: > countries.id, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
   correspondence_language_id bigint [ref: > languages.id, note: 'Datenklasse: personenbezogen']
   has_interpreter_need boolean [note: 'Datenklasse: personenbezogen, erhöhter Schutz']
-  ahv_number text [unique, note: 'Datenklasse: personenbezogen, erhöhter Schutz']
   occupation text [note: 'Datenklasse: personenbezogen. Beruf, freiwillig']
   civil_status civil_status [note: 'Datenklasse: personenbezogen']
   civil_status_on date [note: 'Datenklasse: personenbezogen']

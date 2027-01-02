@@ -60,7 +60,7 @@ Massgebend sind die Datenklassen nach [KONZEPT-DB-GUIDELINE.md](KONZEPT-DB-GUIDE
 
 - Der Kontakt-Kern und People enthalten **kein** Feld der Klasse «besonders schützenswert».
 - Grenzfälle sind in der DBML-Datei als «personenbezogen, erhöhter Schutz» markiert: Sperrvermerke, Sorge-
-  und Auskunftsrecht, Nationalität, Sprachen, Dolmetschbedarf, AHV-Nummer, Freitext der Notizen. Das Merkmal steht seit
+  und Auskunftsrecht, Nationalität, Sprachen, Dolmetschbedarf, Freitext der Notizen (die AHV-Nummer führt `connect` nicht, DZ11). Das Merkmal steht seit
   18.12.2026 im DB-Standard B2a (W4, #129); die Einstufung ist bestätigt 02.01.2027 (#22, Frage 7).
 - Zusatzfelder tragen ihre Datenklasse an der Definition (`data_class`).
 
