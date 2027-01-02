@@ -49,7 +49,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 25 | Elternzugang ohne Brief mit voller Sicht: Genügt der Einmalcode an die bestätigte Adresse, und was muss die Folgenabschätzung dazu sagen? | KONZEPT-ROLLEN RO21 c (#484) | nur auf Wunsch, Vorgabe aus, Auflagen 89 bis 96 | bestätigt: nur auf Wunsch, ab Werk aus, Auflagen 89 bis 96 (Kachel 02.01.2027) | 🟢 Erledigt |
 | 26 | Portal: Rechtsgrundlage, Fristen je Datenart, Folgenabschätzung und Vorabkontrolle für Noten, Prüfungsresultate, Journal und Absenzen | MODULE-UEBERSICHT §3 (#480), Auflagen 104 und 105 | keine echten Daten vor der Klärung | Folgenabschätzung, Fristen je Datenart und Vorabkontrolle durch die Datenschutzbeauftragte zuerst, vorher keine echten Daten (Kachel 02.01.2027) | 🟢 Erledigt |
 | 27 | Modulzuweisungen und Übergabe lokaler Rollen: Aufgabe und Rechtsgrundlage der Schule, Befristung und Merker | KONZEPT-ROLLEN VM6, VM16, UE7, UE12, UE13 | höchstens 12 Monate | bestätigt: höchstens 12 Monate, Aufgabe und Rechtsgrundlage nennt die Schule vor dem Einschalten (Kachel 02.01.2027) | 🟢 Erledigt |
-| 28 | Wechsel zwischen lokaler Anmeldung und Ident: Genügen die Fristen für ruhende Rollen? | KONZEPT-ROLLEN §8h (MX) | 30 Tage, 12 Monate, 7 Tage | – | Offen |
+| 28 | Wechsel zwischen lokaler Anmeldung und Ident: Genügen die Fristen für ruhende Rollen? | KONZEPT-ROLLEN §8h (MX) | 30 Tage, 12 Monate, 7 Tage | bestätigt: 30 Tage, 12 Monate, 7 Tage (Kachel 02.01.2027) | 🟢 Erledigt |
 | 29 | Konten ausserhalb von Edulog: Ausschluss der Lernenden, Schlüssel-Hash nach einer Ablehnung | KONZEPT-IDENT ZK6, ZK20 | Ausschluss durch die Schule, 30 Tage | – | Offen |
 | 30 | Selbstregistrierung: Rechtsgrundlage je Schule | KONZEPT-ANMELDUNG RG11 | wie beschrieben | – | Offen |
 | 31 | Passkeys: Lernende ohne Einwilligung der Eltern, Mitarbeitende ohne Zwang zum privaten Gerät | KONZEPT-ANMELDUNG PL8, PP5 | wie beschrieben | – | Offen |
@@ -57,7 +57,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 33 | Angaben zu Herkunft, Sprache und Aufenthalt, Formular im Übertritt | DB B2a, RS7, RS10, DB-E35 bis DB-E37 | nach Zweck getrennt, Aufenthalt wie besonders schützenswert | – | Offen |
 | 34 | Bestandsabgleich: Wie verhalten sich die Sperre, das absichtlich offen gelassene Konto und eine verlangte Löschung zueinander? | KONZEPT-BESTANDSABGLEICH BA20 und Abschnitt zur Löschung | wie beschrieben | – | Offen |
 | 35 | Gesperrte und ruhende Konten: Sind die Fristen und das Öffnen angemessen? | KONZEPT-ANMELDUNG VK4, KONZEPT-ROLLEN GR8, GR11, PE8 | wie beschrieben | – | Offen |
-| 36 | Mailprotokoll: Sind 90 Tage für die maskierte Adresse, den Zeitpunkt und den Status angemessen? | KONZEPT-ADMINSEITEN E3-3 | 90 Tage | – | Offen |
+| 36 | Mailprotokoll: Sind 90 Tage für die maskierte Adresse, den Zeitpunkt und den Status angemessen? | KONZEPT-ADMINSEITEN E3-3 | 90 Tage | bestätigt: 90 Tage (Kachel zu E3-3 vom 02.01.2027) | 🟢 Erledigt |
 | 37 | Rückseite mit Fördermassnahmen ohne Konto: Zweck und Rechtsgrundlage der Unterschrift, Druck durch die abgebende Lehrperson, Sicht unter Lehrpersonen derselben Klasse, Bearbeitung des Papiers durch das Sekretariat, Archivpflicht | KONZEPT-IDENT UT9, Nachtrag vom 02.01.2027 | unter Bedingungen zulässig | – | Offen |
 | 38 | Rückseite ohne Konto: digitale Unterschrift über einen externen Dienst und Unterschrift vor Ort; Vertrag, Datenstandort, Kopien bei den Unterzeichnenden, Laufzeit, Rechtswirkung, Folgenabschätzung | KONZEPT-IDENT UT9 n bis q, Kachel vom 02.01.2027 | unter Bedingungen zulässig, bis dahin gesperrt | – | Offen |
 
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 27 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 28 und 36 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
