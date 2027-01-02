@@ -231,7 +231,7 @@ die Umsetzung.
 | 181 | P21 | vor dem Merge | Druck: Kreis der Personen, die das Blatt bearbeiten; mit Sekretariat entschieden (Kachel 02.01.2027), Restrisiko, ZU PRÜFEN (#22) | IDENT UT9; EduKSX-Registry #1044 | Im Test |
 | 182 | P21 | vor dem Echtbetrieb | Druck: Frist für das Papier, Fehldrucke | IDENT UT9; Archivpflicht ZU PRÜFEN (#22) | Im Test |
 | 183 | P21 | vor dem Echtbetrieb | Druck gesperrt, bis (d), (g) und (j) umgesetzt sind | IDENT UT9; EduKSX-Registry #1044 | Offen |
-| 184 | P21 | vor dem Echtbetrieb | Druck: Blatt mit Angaben anderer Personen | IDENT UT9 j | Offen |
+| 184 | P21 | vor dem Echtbetrieb | Druck und Sicht: Angaben anderer Lehrpersonen derselben Klasse erlaubt (Kachel 02.01.2027), sonst nicht; ZU PRÜFEN (#22) | IDENT UT9 e, j; EduKSX-Registry #1044 | Im Test |
 | 185 | P21 | vor dem Echtbetrieb | Zweck und Rechtsgrundlage der Unterschrift | IDENT UT9 (#22) | Offen |
 | 186 | P21 | vor dem Echtbetrieb | Unbestätigtes Ja zu Bildern getrennt führen, Dauer des Nein | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
 | 187 | P21 | vor dem Echtbetrieb | Erneuern im Portal: Prüfungen wie UT14, Nachweis der Rückfrage, Prüfkennzeichen, Austritt geht vor | IDENT UT17; EduKSX-Ident #244, EduKSX-Registry #1045 | Offen |

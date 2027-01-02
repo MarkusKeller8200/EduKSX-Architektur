@@ -58,6 +58,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 34 | Bestandsabgleich: Wie verhalten sich die Sperre, das absichtlich offen gelassene Konto und eine verlangte Löschung zueinander? | KONZEPT-BESTANDSABGLEICH BA20 und Abschnitt zur Löschung | wie beschrieben | – | Offen |
 | 35 | Gesperrte und ruhende Konten: Sind die Fristen und das Öffnen angemessen? | KONZEPT-ANMELDUNG VK4, KONZEPT-ROLLEN GR8, GR11, PE8 | wie beschrieben | – | Offen |
 | 36 | Mailprotokoll: Sind 90 Tage für die maskierte Adresse, den Zeitpunkt und den Status angemessen? | KONZEPT-ADMINSEITEN E3-3 | 90 Tage | – | Offen |
+| 37 | Rückseite mit Fördermassnahmen ohne Konto: Zweck und Rechtsgrundlage der Unterschrift, Druck durch die abgebende Lehrperson, Sicht unter Lehrpersonen derselben Klasse, Bearbeitung des Papiers durch das Sekretariat, Archivpflicht | KONZEPT-IDENT UT9, Nachtrag vom 02.01.2027 | unter Bedingungen zulässig | – | Offen |
 
 ## 3. Ablauf
 
@@ -85,7 +86,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Frage 36 zum Mailprotokoll ergänzt.
+- 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
   (DB-E32), Protokoll des abgewiesenen Schreibversuchs (DB-E33); EduKSX-Core #346.
