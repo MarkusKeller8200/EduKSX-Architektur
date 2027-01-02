@@ -1,13 +1,13 @@
 # Prüfauftrag: Datenschutzregeln rechtlich gegenlesen (#22)
 
-Stand: 02.01.2027 · Verantwortlich: Markus Keller · Status: **ZU PRÜFEN** – die Fragen liegen vor; die Fachperson ist
-noch nicht bestimmt ([KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §7). Keine Rechtsberatung.
+Stand: 02.01.2027 · Status: **In Arbeit** – Projektverantwortliche:r prüft die Fragen seit dem 02.01.2027 selbst und abschliessend
+([KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §7). «Bestätigt» heisst intern geprüft, nicht rechtlich begutachtet.
 
-Dieses Dokument ist die Unterlage für die Fachperson Datenschutz. Es sammelt alle Punkte, die in den Konzepten mit
+Dieses Dokument ist die Unterlage für die Prüfung der Datenschutzregeln. Es sammelt alle Punkte, die in den Konzepten mit
 «ZU PRÜFEN (#22)» markiert sind, damit sie in einem Durchgang gelesen werden können. Geprüft wird vor dem ersten
 produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfristen im Glossary (EduKSX-Glossary #278).
 
-## 1. Was die Fachperson erhält
+## 1. Unterlagen
 
 - [API-Standard C9](KONZEPT-API-GUIDELINE.md) (Datenschutz nach DSGVO und IDG) und C4 (Datenklassen)
 - [DB-Standard](KONZEPT-DB-GUIDELINE.md) B2, B2a, B2b, B3, B7 bis B14 (B13 mit EB1–EB8)
@@ -22,8 +22,8 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | Nr. | Frage | Fundstelle | Vorschlag im Konzept | Rückmeldung | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Setzen die Regeln zu Zweck, Datenklassen, Verzeichnis, Auskunft (`/me/data-export`), Löschung, Datenort und Folgenabschätzung IDG (Kanton Zürich), DSG und DSGVO richtig um? | API C9 | wie beschrieben | – | Offen |
-| 2 | Frist der API-Protokolle | API C9 | 90 Tage | – | Offen |
-| 3 | Frist der Datenexporte (Download der Auskunft) | API C9 | 7 Tage | – | Offen |
+| 2 | Frist der API-Protokolle | API C9 | 90 Tage | bestätigt (Kachel 02.01.2027) | 🟢 Erledigt |
+| 3 | Frist der Datenexporte (Download der Auskunft) | API C9 | 7 Tage | bestätigt (Kachel 02.01.2027) | 🟢 Erledigt |
 | 4 | Aufbewahrung der Historie, des Sicherheitsprotokolls und der Prüfpunkte | DB B9, DB-E15 | solange das Objekt besteht, 1 Jahr, 10 Jahre | – | Offen |
 | 5 | Löschen, Wiederherstellungsfrist und «anbieten, dann löschen»: Fristen und zuständiges Archiv je Unterlagenart | DB B3, DATENSCHUTZ-ZH §5 | Erinnerung nach 90 Tagen, nie stillschweigend löschen | – | Offen |
 | 6 | Zuordnung der Datenklassen zu den Stufen des Kantons | DATENSCHUTZ-ZH §2 (DZ1) | personenbezogen = intern, besonders schützenswert = vertraulich | – | Offen |
@@ -65,28 +65,17 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 
 | Schritt | Wer | Status |
 | --- | --- | --- |
-| Fachperson bestimmen (Datenschutzberatung der Schulgemeinde oder extern) und Termin festlegen | Projektverantwortliche:r | Offen |
-| Unterlagen nach §1 übergeben | Projektverantwortliche:r | Offen |
+| Prüfende Stelle bestimmen | Projektverantwortliche:r, entschieden am 02.01.2027 | 🟢 Erledigt |
+| Fragen einzeln vorlegen und beantworten | Agent und Projektverantwortliche:r | In Arbeit |
 | Rückmeldungen in der Spalte «Rückmeldung» festhalten, ohne Namen und ohne Personendaten | Projektverantwortliche:r bzw. Agent | Offen |
 | Standards nachführen (je Änderung ein Issue `konzept-anpassung`) | Agent nach Freigabe | Offen |
 | Vermerk «ZU PRÜFEN (#22)» in den Konzepten entfernen | Agent nach Freigabe | Offen |
-
-Text für die Anfrage:
-
-> Guten Tag
->
-> Wir entwickeln eine quelloffene Plattform für Schulen im Kanton Zürich und suchen eine Fachperson, die unsere Datenschutzregeln vor dem
-> ersten Einsatz mit echten Daten gegenliest (IDG, IDV, Informationssicherheit). Die Regeln und rund 35 konkrete Fragen mit unserem
-> Vorschlag liegen schriftlich vor. Wir brauchen zu jeder Frage ein kurzes Urteil: bestätigt, anzupassen oder vertieft zu klären.
->
-> Bitte nennen Sie uns Aufwand, Preis und frühesten Termin, auch für einen ersten Teil mit den dringendsten Fragen.
->
-> Freundliche Grüsse
 
 Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 22 bis 25 und 31; mit Selbstregistrierung auch 30.
 
 ## 4. Verlauf
 
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 2 und 3 bestätigt.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen

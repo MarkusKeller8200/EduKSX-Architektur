@@ -7,7 +7,7 @@ danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.13.0: Issues ohne Dritte sind erledigt (Nachtrag 81); es bleiben die Anfragen an Dritte (#22, #36, #285, #461).
+1. 0.13.0: Issues ohne Dritte sind erledigt (Nachtrag 81); es bleiben #22 (Fragen per Kachel), #353 (Erprobung in EduKSX-Ident #247) und #234.
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
@@ -30,6 +30,9 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | #538 Unterschrift der Rückseite ohne Konto | UT9 n bis q: beides erlaubt (Kachel 02.01.2027, abweichend von der Empfehlung); Datenschutzprüfung P23 (Auflagen 192 bis 197) | Bau in EduKSX-Registry #1044; bis dahin gesperrt, echte Daten erst nach #22 | Im Test |
 | Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin (zwei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
+| #461 Geschützte Werte | Für EduKSX als geprüft bestätigt (Kachel 02.01.2027) | Prüfung durch die Sekundarschule Bülach: #541 (0.14.0) | 🟢 Erledigt (Issue geschlossen) |
+| #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 2 und 3 bestätigt | Übrige Fragen im Prüfauftrag, einzeln per Kachel | In Arbeit |
+| #36, #285 | Nach 0.14.0 verschoben (Projektverantwortliche:r, 02.01.2027) | Edulog; Offerten und Termin für den Sicherheitstest | Offen |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0

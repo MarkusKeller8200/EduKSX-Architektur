@@ -149,10 +149,18 @@ mit den Auslegungen vom 20.12.2026 (#232). Die rechtliche Beurteilung bleibt bei
 | DZ9 | **Administration und Protokolle:** Übersicht nur mit Zahlen, keine Rohprotokolle, Personendaten in aufbereiteten Protokollen nur mit eigenem Recht, Sicherungen nur als Liste (KONZEPT-MODULVORLAGE MV2–MV4). | Im Test |
 | DZ10 | **Glossary-Einbindung in Produktion** erst, wenn die Betreiberin genannt und die Datenschutzerklärung des Moduls nachgeführt ist (KONZEPT-MODULVORLAGE MV6). | Im Test |
 
-## 7. Fachperson (#22)
+## 7. Prüfung der Regeln (#22)
 
-Die Prüfung durch eine Fachperson bleibt Voraussetzung vor dem ersten Kunden. Sie prüft API C9, DB B3, diese Zuordnung
-und die Vorlage. ZU PRÜFEN: wer (z. B. Datenschutzberatung der Schulgemeinde oder externe Fachperson) und bis wann.
+**BESCHLOSSEN 02.01.2027 (Kachel «Ich prüfe abschliessend», abweichend von der Empfehlung):** Die Regeln zum Datenschutz
+(API C9, DB B3, diese Zuordnung, die Vorlage und die Fragen im [Prüfauftrag](PRUEFAUFTRAG-DATENSCHUTZ.md)) prüft
+Projektverantwortliche:r als Datenschutzverantwortliche:r von EduKSX abschliessend. Eine externe Fachperson ist keine
+Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen, ist seither diese Prüfung gemeint; «ZU PRÜFEN (#22)»
+gilt je Punkt, bis die zugehörige Frage beantwortet ist.
+
+- **Restrisiko, angenommen:** Wer die Regeln beschlossen hat, prüft sie auch. Ein unabhängiges rechtliches Urteil liegt nicht vor, und
+  das steht so in jeder Unterlage an eine Schule.
+- **Unverändert:** Jede Schule bleibt für ihre Bearbeitungen verantwortlich und prüft selbst (KONZEPT-ROLLEN GW6). Folgenabschätzung
+  und Vorabkontrolle durch die Datenschutzbeauftragte des Kantons (§ 10 IDG, § 24 IDV) entfallen nicht.
 
 ## 8. Entscheide
 
