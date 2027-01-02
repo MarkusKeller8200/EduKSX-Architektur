@@ -105,8 +105,13 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 
 - **Datenort:** echte Personendaten der Module nur in der Schweiz (API C9, BESCHLOSSEN 02.01.2027, #22).
 - Neue Anbieter nur mit Eintrag in dieser Tabelle und, wenn Personendaten betroffen sind, mit Risikoanalyse.
-- Verschlüsselung der Ablage und Schlüssel getrennt vom Anbieter nach DB C2 und dem Leitfaden «Verschlüsselung der
-  Daten im Rahmen der Auslagerung» (ZU PRÜFEN #22: Abgleich im Detail).
+- **Verschlüsselung:** besonders schützenswerte Daten und alle Sicherungen verschlüsselt, Schlüssel getrennt vom Hoster (DB B6, C2).
+  Abgeglichen am 02.01.2027 mit dem Merkblatt «Verschlüsselung der Daten im Rahmen der Auslagerung» der DSB (V 2.3, #22). BESCHLOSSEN
+  02.01.2027 (Kachel «Ja, beides ergänzen»): Die Schlüssel liegen bei EduKSX, nicht bei der Schule; darum beurteilt die Schule das
+  Risiko (Vorlage Teil C), und EduKSX greift mit dem Schlüssel ausserhalb des laufenden Betriebs nur auf Anfrage und mit
+  Einwilligung der Schule auf Daten zu (Vorlage Teil A). Status: Im Test
+- **Berufsgeheimnis:** Daten unter einem Berufsgeheimnis (Art. 321 StGB, z. B. Schulärztin, Schulpsychologie) kommen in kein Modul, bis
+  ein eigener Entscheid vorliegt (BESCHLOSSEN 02.01.2027, gleiche Kachel). Auslöser: eine Schule will solche Daten führen. Status: Im Test
 - Prüfliste Plattform §6: Modul nennt seine Anbieter; ein Modul mit Personendaten hinter Cloudflare besteht nicht (Proxy, Tunnel
   oder Access; reines DNS ohne Proxy ist erlaubt). **Auch bei einem Angriff gibt es keine Ausnahme** (BESCHLOSSEN 02.01.2027,
   Kachel «Nur für Seiten ohne Daten», #22): Umgeleitet werden dürfen nur Seiten ohne Anmeldung und ohne Personendaten. Der

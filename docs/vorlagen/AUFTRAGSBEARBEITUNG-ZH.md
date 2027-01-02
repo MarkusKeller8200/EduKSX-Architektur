@@ -21,6 +21,8 @@ Diese Vereinbarung ergänzt sie; bei Widerspruch gehen die AGB vor.
 | Zweck und Rechtsgrundlage | aus dem Verzeichnis der Bearbeitungen je Modul ([DATENSCHUTZ-VERZEICHNIS.md](DATENSCHUTZ-VERZEICHNIS.md)) |
 | Datenort | Schweiz (Infomaniak); keine Personendaten über Cloudflare oder in dev (KONZEPT-DATENSCHUTZ-ZH §4) |
 | Unterauftragnehmer | [Infomaniak … – nur mit Zustimmung der Auftraggeberin ändern] |
+| Schlüssel der Verschlüsselung | Die Schlüssel liegen bei der Auftragnehmerin, getrennt vom Hoster. Der laufende Betrieb (Anwendung, Sicherung) nutzt sie im Rahmen dieses Auftrags. **Darüber hinaus setzt die Auftragnehmerin einen Schlüssel nur auf ausdrückliche Anfrage und mit ausdrücklicher Einwilligung der Auftraggeberin ein, um auf Daten zuzugreifen**, und nur soweit es für die Aufgabe unabdingbar ist; jeder solche Zugriff wird festgehalten. Die Auftraggeberin beurteilt das Risiko in Teil C |
+| Berufsgeheimnis | Daten unter einem Berufsgeheimnis (Art. 321 StGB, z. B. Schulärztin, Schulpsychologie) sind **ausgeschlossen**, bis ein eigener Entscheid vorliegt |
 | Sicherung und Wiederherstellung | RPO/RTO nach DB-Standard C2; monatlicher Restore-Test mit Protokoll |
 | Fristen, Löschung, Archiv | Fristen je Tabelle (DB B9); «anbieten, dann löschen» mit Export PDF/A + CSV (DB B3) |
 | Meldung von Verletzungen | [Frist, Kontakt] nach DB B13 |
@@ -45,6 +47,20 @@ Fassung des Leitfadens übernommen (nicht hier abgeschrieben, damit die Vorlage 
 | Anbieter | Daten | Risiken | Massnahmen | Restrisiko akzeptiert von |
 | --- | --- | --- | --- | --- |
 | Infomaniak | Fachdaten, Sicherungen | [z. B. Zugriff des Anbieters, Ausfall] | [Verschlüsselung, Schlüssel getrennt, Sicherung an zweitem Ort] | [Stelle, Datum] |
+
+**Schlüssel bei der Auftragnehmerin** (Merkblatt «Verschlüsselung der Daten im Rahmen der Auslagerung» der DSB, V 2.3): Die Auftraggeberin
+beurteilt, ob sie die Schlüssel selbst verwalten muss. Kriterien:
+
+| Kriterium | Beurteilung der Auftraggeberin |
+| --- | --- |
+| Anzahl betroffener Personen | [ ] |
+| Komplexität der Infrastruktur | [ ] |
+| Risiko einer Persönlichkeitsverletzung nach Art der Informationen | [ ] |
+| Ort der Datenbearbeitung | Schweiz; [ ] |
+| Umfang der Kontrollen durch die Auftraggeberin | [ ] |
+| Umfang der Sicherheitsmassnahmen der Auftragnehmerin | [ ] |
+| Aktuelle Risikolage | [ ] |
+| **Ergebnis** | [Schlüssel bei der Auftragnehmerin mit Klausel nach Teil A genügt / genügt nicht: kein Einsatz ohne eigene Lösung] |
 
 ## Teil D · Nachweis ISMS je Modul
 
