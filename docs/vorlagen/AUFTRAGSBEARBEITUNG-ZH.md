@@ -22,6 +22,7 @@ Diese Vereinbarung ergänzt sie; bei Widerspruch gehen die AGB vor.
 | Datenort | Schweiz (Infomaniak); keine Personendaten über Cloudflare oder in dev (KONZEPT-DATENSCHUTZ-ZH §4) |
 | Unterauftragnehmer | [Infomaniak … – nur mit Zustimmung der Auftraggeberin ändern] |
 | Schlüssel der Verschlüsselung | Die Schlüssel liegen bei der Auftragnehmerin, getrennt vom Hoster. Der laufende Betrieb (Anwendung, Sicherung) nutzt sie im Rahmen dieses Auftrags. **Darüber hinaus setzt die Auftragnehmerin einen Schlüssel nur auf ausdrückliche Anfrage und mit ausdrücklicher Einwilligung der Auftraggeberin ein, um auf Daten zuzugreifen**, und nur soweit es für die Aufgabe unabdingbar ist; jeder solche Zugriff wird festgehalten. Die Auftraggeberin beurteilt das Risiko in Teil C |
+| Sicherheitsprotokoll der Plattform | Einträge ohne Zuordnung zu einer Schule liest nur eine eigene Rolle der Auftragnehmerin, nie wer den Betrieb führt oder in den letzten 12 Monaten führte, und nur für Vorfälle, Auskunft und Nachweis (KONZEPT-ROLLEN §8d). Werden nach einem Vorfall Einträge zu Konten der Auftraggeberin gesichtet, wird sie informiert, ohne Namen |
 | Berufsgeheimnis | Daten unter einem Berufsgeheimnis (Art. 321 StGB, z. B. Schulärztin, Schulpsychologie) sind **ausgeschlossen**, bis ein eigener Entscheid vorliegt |
 | Sicherung und Wiederherstellung | RPO/RTO nach DB-Standard C2; monatlicher Restore-Test mit Protokoll |
 | Fristen, Löschung, Archiv | Fristen je Tabelle (DB B9); «anbieten, dann löschen» mit Export PDF/A + CSV (DB B3) |
