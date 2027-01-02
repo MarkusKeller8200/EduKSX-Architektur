@@ -18,7 +18,7 @@ ihnen sind so bezeichnet. Laufende Instanzen wurden nicht geprüft.
 | Repo | Version | Bemerkung | Status |
 | --- | --- | --- | --- |
 | EduKSX-Core (`eduksx/core`) | 0.20.0 | weitere Bausteine sind gemergt, noch ohne Version | 🟢 Erledigt |
-| EduKSX-UI (`@eduksx/ui`) | 0.19.0 | Registry und Glossary binden `^0.18.0` ein | 🟢 Erledigt |
+| EduKSX-UI (`@eduksx/ui`) | 0.20.0 | auf GitHub veröffentlicht, auf npm am 02.01.2027 noch 0.19.0; Registry und Glossary binden `^0.18.0` ein | 🟢 Erledigt |
 | EduKSX-Ident | 0.4.0 | Brücke zu Zitadel; 0.5.0-beta.2 für test. Ausrollen erst nach den Belegen in EduKSX-Ident #218 | 🟢 Erledigt |
 | EduKSX-Glossary | 0.25.0 | `eduksx/core` 0.13.0, `@eduksx/ui` `^0.18.0` | 🟢 Erledigt |
 | EduKSX-Registry | 0.10.0 | `eduksx/core` 0.13.0, `@eduksx/ui` `^0.18.0` | 🟢 Erledigt |
@@ -66,7 +66,7 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 | [DB-Standard](KONZEPT-DB-GUIDELINE.md) | Core, Registry und Glossary prüfen in der CI gegen PostgreSQL 18. Row-Level Security im Core (0.15.0), in den Modulen offen | In Arbeit |
 | [Datensicherung](KONZEPT-DATENSICHERUNG.md) | Baustein im Core (0.9.0), in Registry und Glossary eingebunden. Wiederherstellungstests: Betrieb | Im Test |
 | [API-Standard](KONZEPT-API-GUIDELINE.md) | OpenAPI-Vertrag in Registry und Glossary; Regelsatz und Konformitätstest im Core. Externer Penetrationstest offen (#285) | In Arbeit |
-| [Design](KONZEPT-DESIGN.md) | `@eduksx/ui` 0.19.0 veröffentlicht, Module auf `^0.18.0` | In Arbeit |
+| [Design](KONZEPT-DESIGN.md) | `@eduksx/ui` 0.20.0 veröffentlicht (npm am 02.01.2027 noch 0.19.0), Module auf `^0.18.0` | In Arbeit |
 | [Stack](KONZEPT-STACK.md) | Core, Registry und Glossary: PHP 8.5 und Laravel 13; Registry und Glossary: Node 26, PostgreSQL 18 in der CI. Connectors: Python 3.12 und 3.13. Ident: PHP 8.5 und Laravel 13 | In Arbeit |
 | [Qualität](KONZEPT-QUALITAET.md) | `composer ci:check` in Core, Registry und Glossary. Endtest in Glossary und Registry gebaut. Testmatrix je Route (Core 0.17.0) in den Modulen offen | In Arbeit |
 | [Modulvorlage](KONZEPT-MODULVORLAGE.md) | Grundgerüst als Befehl `eduksx:module-init` im Core; Probe-Modul abgeschlossen (#37) | 🟢 Erledigt |
