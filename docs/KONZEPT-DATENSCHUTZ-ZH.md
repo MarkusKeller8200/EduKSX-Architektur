@@ -1,7 +1,7 @@
 # Konzept: Datenschutz nach Vorgaben des Kantons Zürich (0.4.0, #78)
 
-Stand: 20.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5); DZ6 **BESCHLOSSEN** 18.12.2026 (#265), ZU PRÜFEN (#22); DZ7–DZ10 **BESCHLOSSEN** 18.12.2026, Einarbeitung im Test (#229);
-Punkte mit **ZU PRÜFEN** klärt die Fachperson (#22). Keine Rechtsberatung.
+Stand: 20.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5); DZ6 **BESCHLOSSEN** 18.12.2026 (#265), bestätigt 02.01.2027 (#22, Frage 21b); DZ7–DZ10 **BESCHLOSSEN** 18.12.2026, Einarbeitung im Test (#229);
+offene Teilfragen mit **ZU PRÜFEN** klärt #544. Keine Rechtsberatung.
 
 Ergänzt den [DB-Standard](KONZEPT-DB-GUIDELINE.md) (B2, B3, B7–B14), den [API-Standard](KONZEPT-API-GUIDELINE.md)
 (C9) und die Vorlagen in [docs/vorlagen/](vorlagen/). Grundlage: [Lückenanalyse](LUECKENANALYSE-0.4.0.md) 2.9 und
@@ -54,7 +54,7 @@ braucht es dafür einen **schriftlichen Vertrag**.
 - Sie enthält den **Abgleich mit den Checklisten** des DSB-Leitfadens «Bearbeiten im Auftrag» (Anhang 2
   «Informationssicherheitsmassnahmen», Anhang 3 «Kriterien für die Vertragsprüfung»), damit die Schule ihn nicht selbst
   erarbeiten muss.
-- ZU PRÜFEN (#22): ob die AGB für Gemeinden und Schulgemeinden unverändert gelten oder eine Gemeindefassung nötig ist.
+- bestätigt 02.01.2027 (#22, Frage 8): Die AGB gelten für Gemeinden und Schulgemeinden unverändert.
 
 ### 3a. Halt auf Sicherheitsprotokollen im Vertrag (DZ6, BESCHLOSSEN 18.12.2026 – #265)
 
@@ -69,7 +69,7 @@ die Auflagen 1–10 sind eingearbeitet.
 
 **Entscheid der Projektverantwortung vom 18.12.2026:** Die Plattform darf einen Halt aus eigenem Anlass nur bei einem
 Sicherheitsvorfall der Plattform und bei verbindlicher Anordnung einer Behörde setzen, mit Meldung an die Schule (HV6–HV8).
-Die rechtliche Beurteilung durch die Fachperson bleibt offen.
+Jede Schule prüft die Grundlage mit dem Vertrag.
 
 **Klausel (BESCHLOSSEN 02.01.2027, Kachel «Ja, Klausel im Vertrag», #22, Frage 21b):** Die Vorlage erhält den [Teil E](vorlagen/AUFTRAGSBEARBEITUNG-ZH.md) mit der Klausel HV1–HV15 und den
 möglichen Grundlagen. Die Klausel ändert weder Technik noch Fristen der Standards; sie übernimmt sie in den Vertrag.
@@ -117,8 +117,7 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
   befristete Einzelfallentscheid für prod in MarKusSX-Operation (E40) entfällt für alle anderen Module; Nachführung in
   MarKusSX-Operation #519. Status: Offen
 - **Cloudflare, Stand 17.12.2026 (#185):** Cloudflare gilt als datenschutzkonform (Entscheid Projektverantwortliche:r); die
-  Klärung dazu wird nicht mehr als offener Punkt geführt und später erneut geprüft, spätestens mit der Prüfung durch eine
-  Fachperson (#22). DZ3 ist an den Betrieb angeglichen: zusätzlich zu öffentlichen Inhalten sind Tunnel und Access vor
+  Klärung dazu wird nicht mehr als offener Punkt geführt und später erneut geprüft, geprüft am 02.01.2027 (#22, Frage 10). DZ3 ist an den Betrieb angeglichen: zusätzlich zu öffentlichen Inhalten sind Tunnel und Access vor
   Verwaltungsoberflächen erlaubt (MarKusSX-Operation E31); Daten der Module bleiben ausgeschlossen. **Status: Erledigt** 🟢
 
 ## 5. Archivierung (BESCHLOSSEN, DZ4)
@@ -132,7 +131,7 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 3. Die Schule bestätigt «übernommen» oder «nicht archivwürdig»; erst dann wird gelöscht (Eintrag im Löschregister).
    Ohne Antwort nach einer Frist [90 Tage] erinnert das Modul; es löscht nie stillschweigend.
 4. Ein Format nach eCH-0160 (Ablieferungspaket) folgt, wenn ein Archiv es verlangt.
-- ZU PRÜFEN (#22): Fristen und Zuständigkeit (Gemeindearchiv bzw. Staatsarchiv) je Unterlagenart.
+- bestätigt 02.01.2027 (#22, Frage 5): Das zuständige Archiv (Gemeindearchiv bzw. Staatsarchiv) nennt jede Schule.
 
 Öffentliche Sitemap (Modulvorlage §4.5, S5, BESCHLOSSEN 18.12.2026, #177): `sitemap.xml` enthält nur Seiten, die ohne
 Anmeldung und ohne Token lesbar sind; Adressen angemeldeter Bereiche oder Zugänge mit Code werden nie veröffentlicht.
@@ -148,12 +147,12 @@ die Schule selbst erfüllen muss. Vorlage: Abschnitt «Nachweis ISMS» in
 ## 6a. Regeln für jedes Modul (DZ7–DZ10, BESCHLOSSEN 18.12.2026 – #133, #136, #137, #138)
 
 Entscheide aus den Prüfpunkten der Registry ([ENTSCHEIDE-PRUEFPUNKTE-2026-12.md](ENTSCHEIDE-PRUEFPUNKTE-2026-12.md)),
-mit den Auslegungen vom 20.12.2026 (#232). Die rechtliche Beurteilung bleibt bei der Fachperson (#22).
+mit den Auslegungen vom 20.12.2026 (#232). Geprüft nach §7 (#22).
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
 | DZ7 | **Datenschutzprüfung, gestuft:** In allen Modulen wird nach IDG ZH geprüft, sobald eine Änderung Personendaten, Anmeldung, Rechte, Exporte, Schnittstellen oder externe Dienste berührt. Ab Personendaten führt das Modul ein Auflagen-Register. Ab der Datenklasse «besonders schützenswert» gilt die Beta-Regel: Einwände aus der Prüfung werden vor dem Echtbetrieb erneut aufgenommen. Rolle und Vorlage des Registers kommen aus dem Blueprint. | Im Test |
-| DZ8 | **Folgenabschätzung als fester Schritt:** Zwei Auslöser gelten nebeneinander: das Modul bearbeitet Felder der Klasse «besonders schützenswert» (technische Geheimnisse allein zählen nicht), oder das Modul macht Personendaten online für viele Personen zugänglich (DB B10). Die höchste Stufe steht als Pflichtfeld im Steckbrief (KONZEPT-MODULVORLAGE MV5). Ohne Auslöser entfällt der Schritt im Ablauf des Moduls; das Modul hält die Einschätzung in seiner `docs/DATENSCHUTZ.md` fest. Die Pflichten der Schule nach § 10 IDG (z. B. bei Cloud, KI oder einer neuen Bekanntgabe) bleiben davon unberührt; ZU PRÜFEN (#22). | Im Test |
+| DZ8 | **Folgenabschätzung als fester Schritt:** Zwei Auslöser gelten nebeneinander: das Modul bearbeitet Felder der Klasse «besonders schützenswert» (technische Geheimnisse allein zählen nicht), oder das Modul macht Personendaten online für viele Personen zugänglich (DB B10). Die höchste Stufe steht als Pflichtfeld im Steckbrief (KONZEPT-MODULVORLAGE MV5). Ohne Auslöser entfällt der Schritt im Ablauf des Moduls; das Modul hält die Einschätzung in seiner `docs/DATENSCHUTZ.md` fest. Die Pflichten der Schule nach § 10 IDG (z. B. bei Cloud, KI oder einer neuen Bekanntgabe) bleiben davon unberührt; bestätigt 02.01.2027 (#22, Frage 12). | Im Test |
 | DZ9 | **Administration und Protokolle:** Übersicht nur mit Zahlen, keine Rohprotokolle, Personendaten in aufbereiteten Protokollen nur mit eigenem Recht, Sicherungen nur als Liste (KONZEPT-MODULVORLAGE MV2–MV4). | Im Test |
 | DZ10 | **Glossary-Einbindung in Produktion** erst, wenn die Betreiberin genannt und die Datenschutzerklärung des Moduls nachgeführt ist (KONZEPT-MODULVORLAGE MV6). | Im Test |
 
@@ -162,8 +161,7 @@ mit den Auslegungen vom 20.12.2026 (#232). Die rechtliche Beurteilung bleibt bei
 **BESCHLOSSEN 02.01.2027 (Kachel «Ich prüfe abschliessend», abweichend von der Empfehlung):** Die Regeln zum Datenschutz
 (API C9, DB B3, diese Zuordnung, die Vorlage und die Fragen im [Prüfauftrag](PRUEFAUFTRAG-DATENSCHUTZ.md)) prüft
 Projektverantwortliche:r als Datenschutzverantwortliche:r von EduKSX abschliessend. Eine externe Fachperson ist keine
-Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen, ist seither diese Prüfung gemeint; «ZU PRÜFEN (#22)»
-gilt je Punkt, bis die zugehörige Frage beantwortet ist.
+Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen, ist seither diese Prüfung gemeint; Teilfragen, die keine Antwort deckt, tragen «ZU PRÜFEN (#544)» und stehen im Prüfauftrag §5.
 
 - **Restrisiko, angenommen:** Wer die Regeln beschlossen hat, prüft sie auch. Ein unabhängiges rechtliches Urteil liegt nicht vor, und
   das steht so in jeder Unterlage an eine Schule.
@@ -179,7 +177,7 @@ gilt je Punkt, bis die zugehörige Frage beantwortet ist.
 | DZ3 | Cloudflare | nur öffentliche Inhalte / mit Risikoanalyse / gar nicht | öffentliche Inhalte und Zugangsschutz (Tunnel, Access) vor Verwaltungsoberflächen des Betriebs; keine Personendaten der Module | BESCHLOSSEN 25.11.2026, angeglichen an Operation E31 am 17.12.2026 (#185) |
 | DZ4 | Format Archivexport | eCH-0160 / PDF/A + CSV / offen | PDF/A + CSV; eCH-0160 bei Bedarf | BESCHLOSSEN 25.11.2026 |
 | DZ5 | Nachweis für das ISMS | je Modul | `docs/NACHWEIS-ISMS.md` je Modul nach Vorlage | BESCHLOSSEN 25.11.2026 |
-| DZ6 | Halt auf Sicherheitsprotokollen: Grundlage im Vertrag | Klausel im Vertrag (Teil E) / eigenes Nutzungsreglement / keine Regel | Vorschlag: Klausel HV1–HV15 in Teil E der Vorlage (§3a); Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung an die Schule | BESCHLOSSEN 18.12.2026 (#265); ZU PRÜFEN (#22) |
+| DZ6 | Halt auf Sicherheitsprotokollen: Grundlage im Vertrag | Klausel im Vertrag (Teil E) / eigenes Nutzungsreglement / keine Regel | Vorschlag: Klausel HV1–HV15 in Teil E der Vorlage (§3a); Halt aus eigenem Anlass der Plattform nur bei Sicherheitsvorfall und behördlicher Anordnung, mit Meldung an die Schule | BESCHLOSSEN 18.12.2026 (#265); bestätigt 02.01.2027 (#22, Frage 21b) |
 | DZ7 | Datenschutzprüfung in den Modulen | immer voll / gestuft / je Modul | gestuft: Prüfung in allen Modulen, Auflagen-Register ab Personendaten, Beta-Regel ab «besonders schützenswert» (§6a) | BESCHLOSSEN 18.12.2026 (#137); Einarbeitung **Im Test** (#229) |
 | DZ8 | Auslöser der Folgenabschätzung | nur die Datenklasse / nur DB B10 / beide | beide Auslöser nebeneinander; Datenklasse als Pflichtfeld im Steckbrief (§6a) | BESCHLOSSEN 18.12.2026 (#136) und 20.12.2026 (#232 Punkt 6); **Im Test** |
 | DZ9 | Protokolle auf Admin-Seiten | alles mit Personenbezug weg / nur ungefilterte Logs weg / zusätzlich Recht für Personendaten | nur ungefilterte Logs sind Rohprotokolle; Felder mit Personendaten nur mit eigenem Recht (§6a) | BESCHLOSSEN 18.12.2026 (#133) und 20.12.2026 (#232 Punkt 5); **Im Test** |

@@ -1,10 +1,10 @@
 # Prüfauftrag: Datenschutzregeln rechtlich gegenlesen (#22)
 
-Stand: 02.01.2027 · Status: **In Arbeit** – Projektverantwortliche:r prüft die Fragen seit dem 02.01.2027 selbst und abschliessend
+Stand: 02.01.2027 · Status: **Im Test** – Projektverantwortliche:r hat die Fragen 1 bis 38 am 02.01.2027 selbst und abschliessend beantwortet
 ([KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §7). «Bestätigt» heisst intern geprüft, nicht rechtlich begutachtet.
 
 Dieses Dokument ist die Unterlage für die Prüfung der Datenschutzregeln. Es sammelt alle Punkte, die in den Konzepten mit
-«ZU PRÜFEN (#22)» markiert sind, damit sie in einem Durchgang gelesen werden können. Geprüft wird vor dem ersten
+«ZU PRÜFEN (#22)» markiert waren, damit sie in einem Durchgang gelesen werden konnten. Teilfragen ohne Antwort stehen in §5 (#544). Geprüft wird vor dem ersten
 produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfristen im Glossary (EduKSX-Glossary #278).
 
 ## 1. Unterlagen
@@ -66,15 +66,15 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | Schritt | Wer | Status |
 | --- | --- | --- |
 | Prüfende Stelle bestimmen | Projektverantwortliche:r, entschieden am 02.01.2027 | 🟢 Erledigt |
-| Fragen einzeln vorlegen und beantworten | Agent und Projektverantwortliche:r | In Arbeit |
-| Rückmeldungen in der Spalte «Rückmeldung» festhalten, ohne Namen und ohne Personendaten | Projektverantwortliche:r bzw. Agent | Offen |
-| Standards nachführen (je Änderung ein Issue `konzept-anpassung`) | Agent nach Freigabe | Offen |
-| Vermerk «ZU PRÜFEN (#22)» in den Konzepten entfernen | Agent nach Freigabe | Offen |
+| Fragen einzeln vorlegen und beantworten | Agent und Projektverantwortliche:r | 🟢 Erledigt |
+| Rückmeldungen in der Spalte «Rückmeldung» festhalten, ohne Namen und ohne Personendaten | Projektverantwortliche:r bzw. Agent | 🟢 Erledigt |
+| Standards nachführen | Agent, mit #22 | Im Test |
+| Vermerk «ZU PRÜFEN (#22)» in den Konzepten auflösen; Teilfragen nach §5 | Agent, mit #22 | Im Test |
 
-Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 22 bis 25 und 31; mit Selbstregistrierung auch 30.
 
 ## 4. Verlauf
 
+- 02.01.2027: Vermerke in den Konzepten aufgelöst; Teilfragen ohne Antwort in §5 gesammelt (#544).
 - 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 38 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
@@ -85,3 +85,26 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 - 18.12.2026: Fragen 18 bis 20 zur eingeschränkten Bearbeitung ergänzt (EduKSX-Core #330).
 - 18.12.2026: Frage 14 zum Baustein «Datensicherung» ergänzt (#246).
 - 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.
+
+## 5. Teilfragen ohne Antwort (#544)
+
+Diese Teilfragen deckt keine Antwort aus §2. Bis zur Antwort gilt die vorsichtige Regel im Konzept. Auslöser: vor dem ersten Einsatz eines
+betroffenen Moduls mit echten Daten.
+
+| Nr. | Teilfrage | Fundstelle | Status |
+| --- | --- | --- | --- |
+| T1 | Gelöste Verknüpfung: Obergrenze von 5 Jahren für den Eintrag, Gründe und Wartefrist beim Entfernen, Ausweg ohne zweite Person | ANMELDUNG VK4; PROTOKOLLIERUNG §3; Auflage 14 | Offen |
+| T2 | Öffnen gesperrter Konten: 90 Tage ab dem Öffnen, zweite Person, Zahl der Öffnungen, Höchstdauer des Datums für den Halt | ROLLEN GR11; Auflage 15 | Offen |
+| T3 | Geänderte Namen und Adressen: Abstand von 7 Tagen und höchstens drei Nachfragen, Wartefrist für die Wiederherstellung | ANMELDUNG FA9 | Offen |
+| T4 | Meldepflicht bei einem Vorfall: wer meldet wem und bis wann | ANMELDUNG NK4; DATENSCHUTZ §5 | Offen |
+| T5 | Übertritt: Erkennen der Person beim Zurücksetzen, Dauer der Kennungen in Protokollen (Fall C), Wiederöffnen für 30 Tage, Ablage der Dateien der liefernden Stelle | ANMELDUNG §3c; IDENT UT8, UT11 | Offen |
+| T6 | Übertrittsformular: Nationalität nötig, Vorbelegen und Zurückschreiben aus dem Bestand, Vertrag mit dem Unterschriftsdienst | DB RS10, DB-E37 | Offen |
+| T7 | Lernende: eigene Geräte auf der Sekundarstufe II, Urteilsfähigkeit, Biometrie, Kosten, eigener Zugang ohne Konto | ANMELDUNG PL7, PL-O3; ROLLEN RO22 | Offen |
+| T8 | Protokolle: Information und Personalrecht, Aufbewahrung nach Ende des Auftrags, Auskunft aus zwei Protokollen, Namen von Mitarbeitenden in der Auskunft, Verzicht auf das Protokollieren von Ansichten | ROLLEN §8g; PROTOKOLLIERUNG §3a; IDENT VS11 | Offen |
+| T9 | Konten ausserhalb von Edulog: Begrenzung je Konto nach einer Ablehnung, Minderjährige unter den Berufslernenden | IDENT ZK20; ROLLEN §8j | Offen |
+| T10 | Rollen im Modul: Aussetzen für höchstens 30 Tage, Frist für den Grund, Vergabe durch den Betrieb, ruhende Zuweisungen 90 Tage, Beleg bestätigter Vorschläge | ROLLEN §8m, §8n | Offen |
+| T11 | Offener Antrag, wenn das Konto aus seiner Auswahl gelöscht wird | ROLLEN §8a | Offen |
+| T12 | Verkürzte Antwort auf abgelaufene Zuweisungen: Frist | IDENT IA16 | Offen |
+| T13 | Anbieter: Verträge je Dienst, Mailversand, KI-Anbieter; Push-Mitteilungen ins Ausland trotz Datenort Schweiz | PLATTFORM §4; DATENSCHUTZ §1 und §4 | Offen |
+| T14 | Angaben je Schule: Rechtsgrundlage, Datenschutzerklärung und Hinweise, Nachträge der Folgenabschätzung | DATENSCHUTZ §1, §3, §6; IDENT §3 | Offen |
+| T15 | Datenschutzprüfungen vor dem Echtbetrieb: lange Anmeldung in EduKSX-Time, Abgleich je Konto | ANMELDUNG AN20; BESTANDSABGLEICH §4.5 | Offen |

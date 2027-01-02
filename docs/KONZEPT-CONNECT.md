@@ -183,9 +183,9 @@ Regeln:
 | UUID-Hoheit, ID-Zuordnung, Abgleich mit Fremdsystemen, Abgrenzung zu `licence` | K4 bis K6 (§5a bis §5c) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Übernahme der Stammdaten aus `registry` | K7 (§5c) | 🟢 Erledigt (#43, Architektur 0.9.0) |
 | Geburtsdatum | bei den Stammdaten der Person (`person_details`), nie am Kontakt und nie im Auszug ohne eigenen Zweck; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
-| Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), Fachperson (#22) | Im Test |
+| Notizen am Kontakt | keine freien Notizen in `connect`; Fachliches gehört ins Fachmodul mit dessen Rechten; BESCHLOSSEN 28.12.2026 (Kachel, #43), bestätigt 02.01.2027 (#22, Frage 7) | Im Test |
 | Heimatort ohne zuordenbare Gemeinde | kein Freitext: Die Referenzliste führt auch aufgehobene Gemeinden (historisiertes Verzeichnis, DB E4a); für Personen ohne Schweizer Bürgerrecht bleibt das Feld leer; BESCHLOSSEN 28.12.2026 (Kachel, #43) | 🟢 Erledigt (#43, Architektur 0.9.0) |
-| Einstufung der Grenzfälle «erhöhter Schutz» | Fachperson (#22) | ZU PRÜFEN (#22) |
+| Einstufung der Grenzfälle «erhöhter Schutz» | personenbezogen mit Merkmal | bestätigt 02.01.2027 (#22, Frage 7) |
 | Katalog der Sperrarten mit Deckung je Art; Operation für die Einzelabfrage und Frist des Abgleichs (DB B2b SV2, SV10) | mit dem Bau von `connect`; bis dahin deckt jede Sperre alle Adressen und Kommunikationswege (SV2) | Offen, Auslöser: Bau von `connect` |
 | Wo die Zulassung der Personengruppen gepflegt wird (KONZEPT-ROLLEN §2) | mit dem Bau von `connect` | Offen, Auslöser: Bau von `connect` |
 | Datenmodell-Entwurf an K4, K5 und den Entscheid zu Notizen anpassen | nachgeführt am 28.12.2026: Zuordnung nach K5, Tabelle für Notizen entfernt | 🟢 Erledigt (#43, Architektur 0.9.0) |

@@ -1,7 +1,7 @@
 # Vorlage: Bearbeiten im Auftrag für Schulen im Kanton Zürich
 
 Vorlage nach [KONZEPT-DATENSCHUTZ-ZH.md](../KONZEPT-DATENSCHUTZ-ZH.md) §3 und §6 (#78). Arbeitshilfe, keine
-Rechtsberatung; vor dem ersten Einsatz durch eine Fachperson geprüft (#22). Felder in `[eckigen Klammern]` je Kunde
+Rechtsberatung; intern geprüft am 02.01.2027 (#22), nicht rechtlich begutachtet. Felder in `[eckigen Klammern]` je Kunde
 ausfüllen.
 
 ## Teil A · Vereinbarung

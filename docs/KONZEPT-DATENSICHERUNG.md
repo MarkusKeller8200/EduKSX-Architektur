@@ -1,7 +1,7 @@
 # Konzept: Datensicherung als Baustein von `eduksx/core` (#246)
 
 Stand: 18.12.2026 (Meilenstein 0.6.0) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – abgenommen am
-18.12.2026 (Umfang, Entscheide SI1–SI21). Mit **ZU PRÜFEN** bleibt offen, was die Fachperson beurteilt (§4.3).
+18.12.2026 (Umfang, Entscheide SI1–SI21). Rechtsfragen nach §4.3 beantwortet am 02.01.2027 (#22, Frage 14).
 
 Ergänzt [DB-Standard B3, B9 und C2](KONZEPT-DB-GUIDELINE.md), [KONZEPT-CORE.md](KONZEPT-CORE.md),
 [KONZEPT-NOTFALL.md](KONZEPT-NOTFALL.md), [KONZEPT-SELBSTHOSTING.md](KONZEPT-SELBSTHOSTING.md) und
@@ -113,14 +113,14 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
   fehlgeschlagene Versuche stehen im Sicherheitsprotokoll (DB A7, KONZEPT-PROTOKOLLIERUNG §3 und §8), ohne Pfad und
   ohne Namen.
 - **Verletzung:** Kommt eine Datei oder ein Schlüssel abhanden, gilt der Ablauf nach DB-Standard B13; der Schlüssel wird
-  sofort gewechselt und alle Organisationen der Instanz werden benachrichtigt. Die Meldepflicht nach IDG ist
-  **ZU PRÜFEN**.
+  sofort gewechselt und alle Organisationen der Instanz werden benachrichtigt. Ein Verlust wird gemeldet
+  (bestätigt 02.01.2027, #22, Frage 14); wer wem bis wann meldet, ist **ZU PRÜFEN** (#544).
 - **Unterlagen:** Nachtrag in der Folgenabschätzung (Risiken zu Sicherung und Export) und im ISDS-Konzept des Core
   (Verschlüsselung, Sicherung, Löschung; EduKSX-Core #279), als Entwurf vor dem Download (#280), erfüllt vor dem
   Produktivbetrieb; dazu der Nachtrag der Folgenabschätzung je Modul, Eintrag im
   Verzeichnis der Bearbeitungen, Hinweis in der Information der Organisationen und im Vertrag über das Bearbeiten im
-  Auftrag. Ob der Baustein die Vorabkontrolle erweitert und ob 30 Tage Verbleib gelöschter Daten in Snapshots genügen,
-  beurteilt die Fachperson (**ZU PRÜFEN**, [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 14).
+  Auftrag. 30 Tage Verbleib gelöschter Daten in Snapshots und der Nachtrag je Modul sind bestätigt (02.01.2027, #22,
+  [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 14).
 - **Module:** Registry erlaubt nur die Liste (dort AD13 und die Auflagen 90 und 188); eine Änderung braucht einen
   eigenen Entscheid in Registry. Glossary beurteilt seine Auflage Nr. 17 mit der Umstellung neu.
 - **Prüfung:** Der `privacy-reviewer` hat den Plan und diesen Entwurf am 18.12.2026 als «unbedenklich mit Auflagen» beurteilt; der Download
@@ -157,7 +157,7 @@ Nicht im Manifest: Akteur, Grund, Namen von Organisationen oder Personen. Der Ak
 
 - 18.12.2026: Abgenommen; alle Entscheide SI1–SI21 beschlossen.
 - 18.12.2026: SI8, SI13, SI14, SI19, SI20 und SI21 beschlossen (Fristen 24 Stunden, 30 Tage, 1 Jahr; übrige nach
-  Empfehlung). Offen bleibt nur, was die Fachperson prüft (§4.3).
+  Empfehlung). §4.3 seit 02.01.2027 beantwortet (#22, Frage 14).
 - 18.12.2026: SI10 beschlossen – Download auf `produktion` nur für den Umzug einer Instanz, ab Werk aus.
 - 18.12.2026: SI4 beschlossen – den privaten Schlüssel hält im Plattformbetrieb der Betrieb, getrennt von der Person, die
   herunterlädt.

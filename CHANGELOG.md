@@ -22,6 +22,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-IDENT UT13: Beim Übertritt erhält die neue Schule ohne Einwilligung der Eltern nur die Grunddaten (beschlossen, #22).
 - KONZEPT-CONNECT: 90 Tage für beendete Zuordnungen, unbestätigte Vorschläge und das Rückgängigmachen (beschlossen, #22).
 - KONZEPT-ANMELDUNG RG11: Selbstregistrierung erst mit benannter Grundlage der Schule (beschlossen, #22).
+- Vermerke «ZU PRÜFEN (#22)» in allen Konzepten aufgelöst; Teilfragen ohne Antwort stehen im Prüfauftrag §5 (#544).
 - KONZEPT-DATENSCHUTZ-ZH §7: Die Datenschutzregeln prüft Projektverantwortliche:r abschliessend, eine externe Fachperson ist keine Voraussetzung mehr; Restrisiko festgehalten (beschlossen, #22).
 - KONZEPT-IDENT UT17: Zugänge ohne Bindung erneuert die Schule im Portal von Ident, die Registry erinnert (beschlossen, #536).
 - KONZEPT-ROLLEN RO21 c: Ein Nein zu Bildern gilt ohne Brief sofort, ein Ja erst nach Bestätigung (beschlossen, EduKSX-Registry #1046).

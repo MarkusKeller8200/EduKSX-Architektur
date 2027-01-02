@@ -649,7 +649,7 @@ befristetes Debug, Maskierung in Core, `traceparent`, Alarme, Support (#76).
 ### C9 Datenschutz nach DSGVO und IDG (BESCHLOSSEN 13.11.2026, API-E26–API-E29)
 
 Die API ist so gebaut, dass ein Modul die Pflichten nach DSGVO und IDG (Kanton Zürich) erfüllen kann, ohne sie nachzurüsten.
-Vor dem ersten produktiven Release liest die bzw. der Datenschutzverantwortliche diese Regeln gegen (ZU PRÜFEN, #22;
+Vor dem ersten produktiven Release liest die bzw. der Datenschutzverantwortliche diese Regeln gegen (erledigt am 02.01.2027, #22, Frage 1;
 Fragen in [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md)).
 
 | Pflicht | Regel |
@@ -917,7 +917,7 @@ API-E1–API-E17 entschieden am 12.11.2026, API-E18–API-E35 am 13.11.2026 nach
 | API-E40 | Sperrvermerke in Antworten | gedeckte Felder ohne Recht nicht geliefert, neutral gekennzeichnet in `meta.withheld`; in Export, Ereignis, Abgleich und MCP immer ohne (Im Test, #247) | C4 |
 | API-E41 | Pfad interner APIs | unter `/api/v<n>` wie alle, nicht mit einer Ausnahme im Linter für `x-eduksx-internal`; das Beispiel in G4 heisst `/api/v1/sync`. Standard und Linter im Core sagen damit dasselbe, ohne Änderung im Core (#230, Befund aus EduKSX-Glossary #703). BESCHLOSSEN 20.12.2026, **Im Test**. Ältere Dokumente (STACK-GLOSSARY, Lückenanalyse 0.4.0) nennen noch `/api/sync` | G4 |
 | API-E36 | Ein Register für DB und API | [REGISTER-MODULE.md](REGISTER-MODULE.md); Schlüssel englisch, Marketingnamen frei; `timetable`, `ops` neu vergeben | G2 |
-| – | Datenschutzregeln C9 rechtlich gegenlesen | vor dem ersten produktiven Release (#22) | C9 – ZU PRÜFEN |
+| – | Datenschutzregeln C9 rechtlich gegenlesen | intern geprüft am 02.01.2027 (#22, Frage 1) | C9 – 🟢 Erledigt |
 | – | DPoP/mTLS für Dienst-zu-Dienst | kurze JWT mit `private_key_jwt` ab Stufe 1; DPoP Pflicht, sobald Ident es anbietet; mTLS nur als Option für S6 ([Prüfauftrag](PRUEFAUFTRAG-DPOP-MTLS.md) §3a) | C1 – BESCHLOSSEN 28.12.2026 (Kachel), #35 |
 
 ## Abweichungen heute (Ist-Stand 13.11.2026)

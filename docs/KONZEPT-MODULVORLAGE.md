@@ -93,7 +93,7 @@ bestehenden (wiederholbar). Er ist im Core gebaut (EduKSX-Core #63). Was er heut
   «besonders schützenswert» oder Online-Zugang für viele Personen; bei Kunden im Kanton Zürich gilt zusätzlich die
   Vorlage des Kantons
 
-Die Vorlagen sind Arbeitshilfen, keine Rechtsberatung; die Prüfung durch eine Fachperson bleibt (#22).
+Die Vorlagen sind Arbeitshilfen, keine Rechtsberatung; geprüft wird nach KONZEPT-DATENSCHUTZ-ZH §7.
 
 ### 4.4 Tests der Vorlage
 

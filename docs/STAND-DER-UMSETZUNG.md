@@ -62,7 +62,7 @@ Konzept: [KONZEPT-PLATTFORM.md](KONZEPT-PLATTFORM.md).
 | [Bestandsabgleich](KONZEPT-BESTANDSABGLEICH.md) | Core (0.11.0) und Registry gebaut; Gegenseite in Ident gebaut (0.4.0) | Im Test |
 | [Administrationsseiten](KONZEPT-ADMINSEITEN.md) | Core (0.16.0) und UI (0.19.0) gebaut; Übernahme in den Modulen offen | In Arbeit |
 | [Protokollierung](KONZEPT-PROTOKOLLIERUNG.md) | Core: Protokolle, Maskierung, befristetes Debug, Sicherheits- und Mail-Protokoll; Anzeige geschützter Werte (0.16.0), in den Modulen offen | In Arbeit |
-| [Datenschutz Kanton Zürich](KONZEPT-DATENSCHUTZ-ZH.md) | Core: Codelisten, Pflichtspalten, Archivangebot. Prüfung durch eine Fachperson offen (#22) | In Arbeit |
+| [Datenschutz Kanton Zürich](KONZEPT-DATENSCHUTZ-ZH.md) | Core: Codelisten, Pflichtspalten, Archivangebot. Regeln intern geprüft (#22), Teilfragen offen (#544) | In Arbeit |
 | [DB-Standard](KONZEPT-DB-GUIDELINE.md) | Core, Registry und Glossary prüfen in der CI gegen PostgreSQL 18. Row-Level Security im Core (0.15.0), in den Modulen offen | In Arbeit |
 | [Datensicherung](KONZEPT-DATENSICHERUNG.md) | Baustein im Core (0.9.0), in Registry und Glossary eingebunden. Wiederherstellungstests: Betrieb | Im Test |
 | [API-Standard](KONZEPT-API-GUIDELINE.md) | OpenAPI-Vertrag in Registry und Glossary; Regelsatz und Konformitätstest im Core. Externer Penetrationstest offen (#285) | In Arbeit |
