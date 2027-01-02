@@ -109,7 +109,8 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
   dem Einschalten, Vertrag zwischen Schule und Betrieb für die Lieferung; Nachtrag der Folgenabschätzung von Ident; Vorabkontrolle klärt die Schule (#22, Frage 12). Status: OFFEN.
 - Notfallkonto bei gestörtem Sicherheitsprotokoll (KONZEPT-ANMELDUNG NK4, #448): Notiz von Hand beim Betrieb, 1 Jahr.
   Einsicht nur zu zweit, Information der Schule innert 1 Arbeitstag, doppelter Ausfall gilt als Vorfall.
-  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); technisches Erkennen des doppelten Ausfalls OFFEN.
+  Status: BESCHLOSSEN 01.01.2027 (Kachel, #523, ohne rechtliche Beurteilung); technisches Erkennen des doppelten Ausfalls
+  🟢 Erledigt (EduKSX-Core #549, 0.15.0).
 - Gestaltung der Anmeldeseite je Schule (KONZEPT-IDENT §3a, I16, #343): Zugehörigkeit nicht ableitbar (GS3), Logo ohne
   Metadaten, Protokoll der Einstellungen; Erprobung ZU PRÜFEN. Status: OFFEN.
 - ID-Token für das Abmelden (KONZEPT-ANMELDUNG §4c, AN18, #340): Rohtoken mit Angaben zu Person, Organisation und Rollen,

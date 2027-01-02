@@ -371,6 +371,8 @@ Nach Bund AP10 und dem IETF-Entwurf «Idempotency-Key» (noch kein RFC, ZU PRÜF
   ist er Pflicht.
 - Abnehmer wiederholen nur bei `429`, `503` und Netzfehlern – mit `Retry-After` bzw. exponentiellem Abstand und Zufall,
   höchstens fünfmal.
+- **Baustein im Core:** Middleware `eduksx.idempotency`; die Antwort liegt 24 Stunden verschlüsselt, bei besonders schützenswertem
+  Scope nie (🟢 Erledigt, EduKSX-Core #655, 0.22.0). Das Modul reiht sie nach Anmeldung und Rechten ein.
 
 ### B4 Löschen (EMPFOHLEN, Grundlage DB B3)
 
@@ -781,6 +783,9 @@ Stabilität».
 - Historie mit `source = mcp` und Client-Name.
 - Werkzeugnamen tragen den Modulschlüssel (`glossary_list_terms`), damit mehrere EduKSX-Server in einem KI-Client
   nebeneinander laufen. Externe KI nur nach den Datenklassen (C4).
+- **Baustein im Core:** Grundgerüst für MCP-Server, nur lesend, ab Werk aus; Personendaten nur mit Scope und Freigabe je
+  Werkzeug, besonders schützenswerte nie (🟢 Erledigt, EduKSX-Core #651, 0.22.0). Anmeldung von Personen und schreibende Werkzeuge
+  fehlen noch; Auslöser: ein Modul braucht sie (eigener Entscheid je Phase).
 
 ### D6 Betrieb (BESCHLOSSEN, Plattform S5/§6)
 
