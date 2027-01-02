@@ -9,7 +9,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Hinzugefügt
 
 - KONZEPT-ANMELDUNG FA9: geänderte Namen und Adressen aus Ident nachführen (beschlossen, #527).
-- KONZEPT-IDENT IA17 und Schema `v2/transition-organizations`: Liste der wählbaren Schulgemeinden im Übertritt (Vorschlag, #532).
+- KONZEPT-IDENT IA17 und Schema `v2/transition-organizations`: Liste der wählbaren Schulgemeinden im Übertritt (beschlossen, #532).
 
 ### Geändert
 
