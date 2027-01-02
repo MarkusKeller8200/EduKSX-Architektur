@@ -50,7 +50,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 26 | Portal: Rechtsgrundlage, Fristen je Datenart, Folgenabschätzung und Vorabkontrolle für Noten, Prüfungsresultate, Journal und Absenzen | MODULE-UEBERSICHT §3 (#480), Auflagen 104 und 105 | keine echten Daten vor der Klärung | Folgenabschätzung, Fristen je Datenart und Vorabkontrolle durch die Datenschutzbeauftragte zuerst, vorher keine echten Daten (Kachel 02.01.2027) | 🟢 Erledigt |
 | 27 | Modulzuweisungen und Übergabe lokaler Rollen: Aufgabe und Rechtsgrundlage der Schule, Befristung und Merker | KONZEPT-ROLLEN VM6, VM16, UE7, UE12, UE13 | höchstens 12 Monate | bestätigt: höchstens 12 Monate, Aufgabe und Rechtsgrundlage nennt die Schule vor dem Einschalten (Kachel 02.01.2027) | 🟢 Erledigt |
 | 28 | Wechsel zwischen lokaler Anmeldung und Ident: Genügen die Fristen für ruhende Rollen? | KONZEPT-ROLLEN §8h (MX) | 30 Tage, 12 Monate, 7 Tage | bestätigt: 30 Tage, 12 Monate, 7 Tage (Kachel 02.01.2027) | 🟢 Erledigt |
-| 29 | Konten ausserhalb von Edulog: Ausschluss der Lernenden, Schlüssel-Hash nach einer Ablehnung | KONZEPT-IDENT ZK6, ZK20 | Ausschluss durch die Schule, 30 Tage | – | Offen |
+| 29 | Konten ausserhalb von Edulog: Ausschluss der Lernenden, Schlüssel-Hash nach einer Ablehnung | KONZEPT-IDENT ZK6, ZK20 | Ausschluss durch die Schule, 30 Tage | bestätigt: Ausschluss durch die Schule, wo möglich zusätzlich technisch; 30 Tage nach einer Ablehnung (Kachel 02.01.2027) | 🟢 Erledigt |
 | 30 | Selbstregistrierung: Rechtsgrundlage je Schule | KONZEPT-ANMELDUNG RG11 | wie beschrieben | – | Offen |
 | 31 | Passkeys: Lernende ohne Einwilligung der Eltern, Mitarbeitende ohne Zwang zum privaten Gerät | KONZEPT-ANMELDUNG PL8, PP5 | wie beschrieben | – | Offen |
 | 32 | Connect: Fristen für abgelöste Kennungen, beendete Zuordnungen und unbestätigte Vorschläge | KONZEPT-CONNECT | Dauer noch offen | – | Offen |
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 28 und 36 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 29 und 36 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
