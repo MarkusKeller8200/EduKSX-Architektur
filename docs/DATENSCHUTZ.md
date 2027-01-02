@@ -302,7 +302,10 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Druck der Rückseite im Zugang ohne Konto (KONZEPT-IDENT UT9, Nachtrag 02.01.2027): besonders schützenswerte Angaben auf Papier. Das Sekretariat
   der aufnehmenden Schule bearbeitet das Blatt. Dieser Kreis und die Sicht unter Lehrpersonen derselben Klasse: bestätigt 02.01.2027 (#22, Frage 37, EduKSX-Registry #1044), Restrisiko angenommen. Zweck und Rechtsgrundlage der Unterschrift offen (Auflage 185), eine Archivpflicht klärt die Schule. Folgenabschätzung zum Papierweg vor echten Daten. Status: OFFEN.
 - Unterschrift der Rückseite im Zugang ohne Konto, digital und vor Ort (KONZEPT-IDENT UT9 n bis q, #538): besonders schützenswerte Angaben bei einem
-  externen Dienst. Vertrag, Datenort Schweiz, Rechtswirkung und Folgenabschätzung sind nachzuweisen, bis dahin gesperrt (bestätigt 02.01.2027, #22, Frage 38). Status: OFFEN.
+  externen Dienst. Vertrag, Datenort Schweiz, Rechtswirkung und Folgenabschätzung sind nachzuweisen, bis dahin gesperrt (bestätigt 02.01.2027, #22, Frage 38). Nachtrag 02.01.2027
+  (EduKSX-Registry #1044): Vor Ort dürfen höchstens zwei bezeichnete Lehrpersonen je Klasse unterschreiben lassen, je mit eigenem Zugang und
+  eigener Freigabe; bei Kontaktschutz, Zustellsperre oder «kein Elternzugang» bleibt nur das Papier. Die Folgenabschätzung umfasst beides,
+  auch den möglichen Rückschluss auf einen Schutz. Digitaler Weg im Team-Teaching offen (EduKSX-Registry #1099). Status: OFFEN.
 - Liste der wählbaren Schulgemeinden (KONZEPT-IDENT IA17, #532): nur Name und Kennung zustimmender Schulgemeinden, keine Personendaten.
   Frist des Protokolls und Weitergabe zwischen den Schulen bestätigt 02.01.2027 (#22, Fragen 4 und 23). Status: OFFEN.
 

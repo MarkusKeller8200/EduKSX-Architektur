@@ -45,6 +45,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P26 | 02.01.2027 | AHV-Nummer: eine Regel für alle Module (KONZEPT-DATENSCHUTZ-ZH §6b) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 217 bis 228 |
 | P27 | 02.01.2027 | Übertritt: notwendige Fördermassnahmen ohne Einwilligung (UT13) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 229 bis 233 |
 | P28 | 02.01.2027 | Antworten zu den Teilfragen T1 bis T18 (#544), Karte von swisstopo (#548), Nachtrag zu UT13 | unbedenklich mit Auflagen; danach eingearbeitet, drei Punkte per Kachel entschieden, nicht erneut geprüft | 234 bis 253 |
+| P29 | 02.01.2027 | Beilage vor Ort unterschreiben: Team-Teaching, nur Papier bei geschützten Kontakten (UT9) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 254 bis 258 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -308,5 +309,10 @@ die Umsetzung.
 | 251 | P28 | Hinweis | Name der handelnden Person nur auf Gesuch, Ablehnung begründet | ROLLEN VM14; PROTOKOLLIERUNG §3a | 🟢 Erledigt |
 | 252 | P28 | Hinweis | Aussage zum Alter auf Ident und Core begrenzt | ROLLEN GR2 | 🟢 Erledigt |
 | 253 | P28 | Hinweis | Restrisiko ohne Einzelheiten beschrieben | ANMELDUNG PP17 | 🟢 Erledigt |
+| 254 | P29 | vor dem Merge | Unterschrift einer Lehrperson genügt: erst nach der Antwort als entschieden führen | IDENT UT9 | 🟢 Erledigt |
+| 255 | P29 | vor dem Merge | Bezeichnung gilt nur für die Unterschrift vor Ort | IDENT UT9; EduKSX-Registry #1099 | 🟢 Erledigt |
+| 256 | P29 | vor dem Merge | Papierweg ohne Hinweis auf den Schutz | IDENT UT9 q | 🟢 Erledigt |
+| 257 | P29 | vor dem Echtbetrieb | Änderungen während des Ablaufs: Prüfung beim Öffnen und Übernehmen, Wechsel, eine Unterschrift je Kind | IDENT UT9; EduKSX-Registry #1044 | Offen |
+| 258 | P29 | vor dem Merge | Eintrag in DATENSCHUTZ.md nachgeführt | DATENSCHUTZ | 🟢 Erledigt |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
