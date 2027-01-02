@@ -1,5 +1,7 @@
 # EduKSX-Architektur – Projektstand
 
+> Stand 02.01.2027 (Nachtrag 99): Unterschrift der Beilage vor Ort in KONZEPT-IDENT UT9 nachgetragen (P29, Auflagen 254 bis 258).
+>
 > Stand 02.01.2027 (Nachtrag 98): Die 18 Teilfragen zum Datenschutz (#544) und die Karte von swisstopo (#548) sind beantwortet und geprüft (P28,
 > Auflagen 234 bis 253). Umsetzung in den Modulen: Folge-Issues mit `triage` (Übergabe, Nachtrag 83).
 >

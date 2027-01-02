@@ -1,6 +1,6 @@
 # Übergabe an einen neuen Chat – EduKSX-Architektur
 
-Stand: **02.01.2027** – Release 0.13.0 «Prüfungen vor echten Daten»; nächste Version «0.14.0 – Edulog und externer Sicherheitstest» (Nachtrag 83).
+Stand: **02.01.2027** – Release 0.13.0 «Prüfungen vor echten Daten»; nächste Version «0.14.0 – Edulog und externer Sicherheitstest» (Nachtrag 84).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen, spätestens wenn in einem Chat oder Thread alles erledigt ist –
 danach wird er geschlossen.
@@ -12,6 +12,12 @@ danach wird er geschlossen.
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
+
+## Nachtrag 02.01.2027 (84): Beilage vor Ort unterschreiben
+
+| Punkt | Was gemacht ist | Was offen ist | Status |
+| --- | --- | --- | --- |
+| KONZEPT-IDENT UT9, Unterschrift vor Ort | Drei Entscheide von Projektverantwortliche:r nachgetragen: Im Team-Teaching dürfen beide Lehrpersonen unterschreiben lassen; die Unterschrift einer der beiden genügt; bei geschützten Kontakten nur Papier. Datenschutzprüfung P29 (Auflagen 254 bis 258), eingearbeitet, nicht erneut geprüft | Bau in EduKSX-Registry #1044; digitaler Weg in EduKSX-Registry #1099 (`triage`) | Im Test |
 
 ## Nachtrag 02.01.2027 (83): Teilfragen zum Datenschutz und Karte
 
