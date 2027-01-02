@@ -76,8 +76,8 @@ Für das ISMS der Schule (Leitfaden Informationssicherheit in Volksschulen). Je 
 
 ## Teil E · Halt auf Sicherheitsprotokollen
 
-Vorschlag nach [KONZEPT-DATENSCHUTZ-ZH.md](../KONZEPT-DATENSCHUTZ-ZH.md) §3a (DZ6, entschieden am 18.12.2026, #265). **Status: Offen**, bis die
-Fachperson Datenschutz die Grundlage beurteilt hat (#22, [Prüfauftrag](../PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 21). Keine
+Vorschlag nach [KONZEPT-DATENSCHUTZ-ZH.md](../KONZEPT-DATENSCHUTZ-ZH.md) §3a (DZ6, entschieden am 18.12.2026, #265). Als Klausel beschlossen am 02.01.2027 (#22,
+[Prüfauftrag](../PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 21b). **Status: Im Test**, bis der erste Vertrag geschlossen ist. Keine
 Rechtsberatung.
 
 Ein **Halt** nimmt eine benannte Auswahl von Einträgen eines Sicherheitsprotokolls von der fristgerechten Löschung aus,
@@ -92,7 +92,7 @@ wer wen benachrichtigt. Es gibt zwei Protokolle:
 
 ### E.1 Klausel
 
-Die Spalte «Fachperson» nennt, was die Fachperson Datenschutz an diesem Punkt prüft. Werte in `[eckigen Klammern]`
+Die Spalte «Fachperson» nennt, was die Schule vor der Unterschrift prüft oder prüfen lässt. Werte in `[eckigen Klammern]`
 legen die Parteien fest.
 
 | Nr. | Gegenstand | Regelung | Fachperson | Status |
