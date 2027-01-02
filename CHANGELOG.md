@@ -8,7 +8,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
-- KONZEPT-IDENT UT13: Nachricht der Klassenlehrperson zum Zweitgespräch nur fürs Verfahren sichtbar, danach gelöscht; Ja nur von Personen mit elterlicher Sorge (beschlossen, EduKSX-Registry #1081).
+- KONZEPT-IDENT UT13: Nachricht der Klassenlehrperson zum Zweitgespräch nur fürs Verfahren sichtbar, danach gelöscht (beschlossen); Ja nur von Personen mit elterlicher Sorge (Präzisierung aus dem Bau, EduKSX-Registry #1081).
 
 ## [0.13.0] – 2027-01-02
 
