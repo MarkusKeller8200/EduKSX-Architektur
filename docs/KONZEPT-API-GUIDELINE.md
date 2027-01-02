@@ -387,7 +387,7 @@ Nach Bund AP10 und dem IETF-Entwurf «Idempotency-Key» (noch kein RFC, ZU PRÜF
   | Identität durfte das Objekt nie sehen | `404` |
 
   `GET` liefert danach `404` bzw. `410`, wo das Modul es festlegt.
-- Wiederherstellen: `POST /…/{id}/restore` – nur mit Recht; welches, legt das Modul je Art fest (DB B3).
+- Wiederherstellen: `POST /…/{id}/restore` – nur die Administration mit dem eigenen Recht dafür und nur, was sie auch ansehen darf (DB B3).
 - Endgültiges Löschen und Fristen laufen über den Dienst, nicht über die API (Ausnahme: sofortige Löschung nach
   Datenschutzrecht über einen eigenen, protokollierten Endpunkt bzw. Ident).
 - Veröffentlichte, synchronisierte Daten werden nicht still entfernt: Abnehmer erhalten im Change-Feed ein
@@ -656,7 +656,7 @@ Fragen in [PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md)).
 | --- | --- |
 | Zweckbindung, Datensparsamkeit | Jede Operation nennt ihren Zweck (`x-eduksx-purpose`, ein Satz) und ihre Datenklassen (C4); Antworten nur mit nötigen Feldern, mehr mit `?fields=` und Recht (A2) |
 | Verzeichnis der Bearbeitungen (Art. 30 DSGVO; Verzeichnis nach IDG) | Ein Werkzeug in `eduksx/core` erzeugt aus der Beschreibung je Modul eine Übersicht: Operationen, Zweck, Datenklassen, Empfänger (Scopes, MCP). Sie ist Teil der Release-Unterlagen |
-| Auskunft und Datenübertragbarkeit (Art. 15, 20 DSGVO; Auskunftsrecht nach IDG) | Jedes Modul mit Personendaten bietet `GET /api/v1/me/data-export`: alle Daten zur angemeldeten Person, maschinenlesbar (JSON), als Auftrag (`202`), Download höchstens 7 Tage |
+| Auskunft und Datenübertragbarkeit (Art. 15, 20 DSGVO; Auskunftsrecht nach IDG) | Jedes Modul mit Personendaten bietet `GET /api/v1/me/data-export`: alle Daten zur angemeldeten Person, maschinenlesbar (JSON), als Auftrag (`202`), Download höchstens 7 Tage. Die Auskunft durch die Administration wird nie abgelegt (KONZEPT-ADMINSEITEN E4-4) |
 | Löschung (Art. 17 DSGVO) | über Ident: Ereignis `ident.user.deleted` → Modul pseudonymisiert bzw. löscht nach DB B3 inkl. Löschregister; Bestätigung im Sicherheitsprotokoll |
 | Fristen | API-Protokolle 90 Tage, Idempotenz-Speicher 24 Stunden, Datenexporte 7 Tage, Cursor 30 Tage (enthalten keine Personendaten) |
 | Datenort | Betrieb, Sicherungen, Protokolle und Unterauftragnehmer nur in der Schweiz oder der EU; externe KI nur nach C4 |

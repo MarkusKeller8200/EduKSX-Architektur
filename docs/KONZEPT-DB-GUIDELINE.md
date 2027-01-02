@@ -489,12 +489,13 @@ Fachperson Datenschutz ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.m
 **Papierkorb (BESCHLOSSEN 12.11.2026, Geltung präzisiert in 1.1):** Hauptobjekte der Fachdaten und
 Organisationsdaten werden zuerst vorläufig gelöscht (`deleted_at`, `deleted_by_id`) und nach einer Frist endgültig.
 **Nicht** im Papierkorb: Verknüpfungs-, Hilfs- und Protokolltabellen – sie folgen ihrem Hauptobjekt. Die Frist
-beträgt 30 Tage; ändern kann sie nur der Betrieb in der Umgebung (BESCHLOSSEN 02.01.2027, Kachel, #520; bisher Super-Admins). Das Recht zum
-Wiederherstellen legt das Modul je Art fest.
+beträgt 30 Tage; ändern kann sie nur der Betrieb in der Umgebung (BESCHLOSSEN 02.01.2027, Kachel, #520; bisher Super-Admins). Gelöschtes
+sieht, wer das Recht für die Art hat; Wiederherstellen darf nur die Administration, mit eigenem Recht und nur, was sie auch ansehen darf (BESCHLOSSEN
+02.01.2027, Kachel, KONZEPT-ADMINSEITEN E4-8).
 
 Stand im Core: 🟢 Erledigt (EduKSX-Core #657, 0.21.0) für Liste, Wiederherstellen und Löschen nach Frist (`Trash\Trash`, 30 Tage). Endgültig
 gelöscht wird erst, wenn das Modul den Löschlauf einschaltet (`eduksx.retention.enabled`); den Eintrag im Löschregister schreibt das Modul.
-Die Frist steht in `EDUKSX_TRASH_DAYS`.
+Die Frist steht in `EDUKSX_TRASH_DAYS`. Getrennte Rechte für Ansehen und Wiederherstellen: Offen (EduKSX-Core #681).
 
 **Konten (BESCHLOSSEN 12.11.2026):** ebenfalls zuerst vorläufig gelöscht (Anmeldung gesperrt, Sitzungen und Tokens
 beendet), Wiederherstellung während der Frist durch Super-Admins. **Ausnahme:** Verlangt eine Person die sofortige

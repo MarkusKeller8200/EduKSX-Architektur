@@ -7,7 +7,7 @@ danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.13.0: #520, #527 und #532 (Nachtrag 81), danach die Anfragen an Dritte (#22, #36, #285, #461).
+1. 0.13.0: Issues ohne Dritte sind erledigt (Nachtrag 81); es bleiben die Anfragen an Dritte (#22, #36, #285, #461).
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
@@ -18,9 +18,11 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| #520 Papierkorb und Auskunft | Stand von B3, B8, B2b AS1 bis AS6, A7, A9 und PR6 nach EduKSX-Core 0.21.0 nachgeführt | – ; Kachel vom 02.01.2027: Die Frist des Papierkorbs ändert nur der Betrieb | Im Test |
-| #527 Geänderte Namen und Adressen | FA9 in KONZEPT-ANMELDUNG, per Kachel am 02.01.2027 beschlossen («Bei der nächsten Anmeldung»); Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft; Kachel vom 02.01.2027: In den 7 Tagen nach einer neuen Adresse hilft nur die Kontoverwaltung | Umsetzung in EduKSX-Core #686 (`triage`) | Im Test |
-| #532 Liste der Schulgemeinden | IA17 in KONZEPT-IDENT §2, Schema `v2/transition-organizations` mit Beispielen, SP29; Datenschutzprüfung P19 «mit Auflagen», eingearbeitet (169 bis 173), nicht erneut geprüft | IA17 per Kachel am 02.01.2027 beschlossen. Umsetzung in EduKSX-Ident #244 und EduKSX-Registry #1045 | Im Test |
+| #520 Papierkorb und Auskunft | Stand von B3, B8, B2b AS1 bis AS6, A7, A9 und PR6 nach EduKSX-Core 0.21.0 nachgeführt | – ; Kachel vom 02.01.2027: Die Frist des Papierkorbs ändert nur der Betrieb | 🟢 Erledigt (Issue geschlossen) |
+| #527 Geänderte Namen und Adressen | FA9 in KONZEPT-ANMELDUNG, per Kachel am 02.01.2027 beschlossen («Bei der nächsten Anmeldung»); Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft; Kachel vom 02.01.2027: In den 7 Tagen nach einer neuen Adresse hilft nur die Kontoverwaltung | Umsetzung in EduKSX-Core #686 | 🟢 Erledigt (Issue geschlossen) |
+| #532 Liste der Schulgemeinden | IA17 in KONZEPT-IDENT §2, Schema `v2/transition-organizations` mit Beispielen, SP29; Datenschutzprüfung P19 «mit Auflagen», eingearbeitet (169 bis 173), nicht erneut geprüft | IA17 per Kachel am 02.01.2027 beschlossen. Umsetzung in EduKSX-Ident #244 und EduKSX-Registry #1045 | 🟢 Erledigt (Issue geschlossen) |
+| Adminseiten, sieben Vorschläge | Samt zwei Folgefragen aus der Datenschutzprüfung P20 per Kachel am 02.01.2027 entschieden, eingetragen in KONZEPT-ADMINSEITEN §4.3, DB-Standard B3 und API-Standard B4 | Bau in EduKSX-Core #679 bis #681 | Im Test |
+| PP4, Hinweis zu geteilten Geräten | Gebaut in EduKSX-UI #510 | Release EduKSX-UI 0.20.0 | Im Test |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0
@@ -30,7 +32,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | Release 0.12.0 «Offene Punkte nachführen» | Freigegeben per Kachel am 01.01.2027; PR 525, 526 und 528 gemergt | – | 🟢 Erledigt |
 | #513, #518, #519, #521 bis #524 | Einzeln per Kachel geschlossen | #518: Umsetzung EduKSX-Core #649 erscheint mit 0.21.0 | 🟢 Erledigt |
 | #520, #234 | Per Kachel nach 0.13.0 verschoben | #520: EduKSX-Core 0.21.0; #234: Inkrafttreten des revidierten IDG, voraussichtlich Mitte 2027 | Offen |
-| Adminseiten, sieben Vorschläge | E2-2, E3-3, E4-4, E4-5, E4-7 bis E4-9 stehen als VORSCHLAG in KONZEPT-ADMINSEITEN §4.3 | Entscheid vor dem Bau (EduKSX-Core #679 bis #681) | Offen |
+| Adminseiten, sieben Vorschläge | E2-2, E3-3, E4-4, E4-5, E4-7 bis E4-9 standen als VORSCHLAG in KONZEPT-ADMINSEITEN §4.3 | Entschieden am 02.01.2027 (Nachtrag 81) | 🟢 Erledigt |
 
 ## Nachtrag 01.01.2027 (79): 0.12.0 geplant, Etappen 1 bis 4 umgesetzt
 

@@ -1,6 +1,6 @@
 # EduKSX-Architektur – Projektstand
 
-> Stand 02.01.2027 (Nachtrag 96): 0.13.0 in Arbeit: #520 nach EduKSX-Core 0.21.0 nachgeführt, FA9 zu #527 beschlossen, IA17 zu #532 beschlossen, Datenschutzprüfungen P18 und P19.
+> Stand 02.01.2027 (Nachtrag 96): 0.13.0 in Arbeit: #520 nach EduKSX-Core 0.21.0 nachgeführt, FA9 zu #527 beschlossen, IA17 zu #532 beschlossen, Datenschutzprüfungen P18 bis P20. Sieben Vorschläge zu den Adminseiten beschlossen.
 >
 > Stand 01.01.2027 (Nachtrag 95): Release 0.12.0 «Offene Punkte nachführen». #520 und #234 liegen in 0.13.0 «Prüfungen vor echten Daten».
 >
