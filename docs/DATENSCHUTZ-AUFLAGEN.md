@@ -39,6 +39,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P20 | 02.01.2027 | Entscheide zu den Adminseiten (EduKSX-Core #679 bis #681) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 174 bis 179 |
 | P21 | 02.01.2027 | Druck der Rückseite ohne Konto (UT9), Nein zu Bildern (RO21 c), Erneuern in Ident (UT17, #536) | mit Auflagen; nachgeprüft am 02.01.2027, letzte Punkte eingearbeitet | 180 bis 187 |
 | P22 | 02.01.2027 | Elternzugang ohne Brief: weitere Ausnahmen ohne Bestätigung (RO21 c, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 188 bis 191 |
+| P23 | 02.01.2027 | Digitale Unterschrift und Unterschrift vor Ort der Rückseite ohne Konto (UT9 n bis q, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 192 bis 197 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -240,5 +241,11 @@ die Umsetzung.
 | 189 | P22 | vor dem Echtbetrieb | Termine und Verzicht: sofort geltende Handlungen abschliessend genannt, Meldung nur an zustellbare Personen, Aufhebung sichtbar | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
 | 190 | P22 | vor dem Echtbetrieb | Verhalten der Online-Buchung bei geschützten Kontaktangaben | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
 | 191 | P22 | vor dem Echtbetrieb | Protokoll mit Zugang, Anmeldeweg und Auslöser; Buchung und Aufhebung nur zusammen | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
+| 192 | P23 | vor dem Echtbetrieb | Digital: Sicht der Lehrperson beim Dienst, keine Kopie, Rückzug beim Ende des Zugangs | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
+| 193 | P23 | vor dem Echtbetrieb | Digital: zweiter Faktor vor dem ersten Anzeigen, Abgleich der Person, am Testkonto belegt | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
+| 194 | P23 | vor dem Echtbetrieb | Schutzvermerke schliessen den digitalen Weg aus, keine Kontaktangaben anderer sichtbar | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
+| 195 | P23 | vor dem Echtbetrieb | Digital: Prüfung der Adressen nachweisbar | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
+| 196 | P23 | vor dem Echtbetrieb | Digital: Löschen beim Dienst nach jedem Ende, Laufzeit, Vertrag (#22) | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
+| 197 | P23 | vor dem Echtbetrieb | Vor Ort: eigene Ansicht ohne Navigation, Ablauf der Freigabe | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

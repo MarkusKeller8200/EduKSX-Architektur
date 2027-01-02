@@ -17,7 +17,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-IDENT UT17: Zugänge ohne Bindung erneuert die Schule im Portal von Ident, die Registry erinnert (beschlossen, #536).
 - KONZEPT-ROLLEN RO21 c: Ein Nein zu Bildern gilt ohne Brief sofort, ein Ja erst nach Bestätigung (beschlossen, EduKSX-Registry #1046).
 - KONZEPT-ROLLEN RO21 c: Was ohne Brief sofort gilt, ergänzt um Ende der Kontaktfreigabe und Gesprächstermine; Sperre der Online-Buchung bei geschützten Kontaktangaben (beschlossen, #538).
-- KONZEPT-IDENT UT9 (n): Digitale Unterschrift und Unterschrift vor Ort der Rückseite im Zugang ohne Konto gesperrt (Vorschlag, #538).
+- KONZEPT-IDENT UT9 n bis q: Digitale Unterschrift und Unterschrift vor Ort der Rückseite im Zugang ohne Konto, unter Bedingungen (beschlossen, #538).
 - KONZEPT-IDENT UT9: Abgebende Lehrpersonen ohne Konto dürfen die Rückseite drucken und sehen die Angaben der Lehrpersonen derselben Klasse, unter
   Bedingungen (beschlossen, EduKSX-Registry #1044).
 - Stand von Papierkorb, Auskunft und Ausnahmen im Protokoll nach EduKSX-Core 0.21.0 nachgeführt (#520, #518).
