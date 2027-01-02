@@ -172,8 +172,10 @@ Einheiten und Gruppen kommen aus `connect` (Stammdaten, DB E4). Die Prüfung mac
   **Portal**, nie über das Intranet.
 - Die Edulog-Rollen `pupil` und `legal_guardian` bleiben gesperrt, bis ein Modul sie im Steckbrief freigibt
   (`audiences` ZU PRÜFEN bei der Umsetzung von Portal bzw. Timetable).
-- ZU PRÜFEN (#22): Altersgrenzen (z. B. ab wann Jugendliche selbst entscheiden, was Eltern sehen) und das Ende des
-  Zugriffs der Eltern mit der Volljährigkeit.
+- **Ende der Einsicht der Eltern (BESCHLOSSEN 02.01.2027, Kachel «Bis 18, Schule darf sperren», #22):** Mit dem 18. Geburtstag endet der
+  Zugriff der Eltern automatisch. Vorher kann die Schule auf Wunsch der jugendlichen Person einzelne Angaben für die Eltern sperren;
+  die Schule entscheidet im Einzelfall. Eine feste Altersgrenze dafür gibt es nicht, massgebend ist die Urteilsfähigkeit. Das Portal
+  zeigt den Eltern eine gesperrte Angabe wie nicht erfasst, ohne Hinweis (DB B2b SV8). Status: Offen, Auslöser: Bau des Portals
 
 ## 8. Nachweis und Rezertifizierung (EMPFOHLEN)
 
@@ -918,5 +920,6 @@ Vorschläge; ob der bisherige Moderator zu `moderator` + `editor` wird, ist ZU P
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
 - 01.01.2027: RO21 an Core 0.20.0 angeglichen (#519): Stand der Umsetzung; zu RO21 b Zugangscode mit 13 Zeichen samt Prüfzeichen (Core F145 f) und Zählregel der Sperre (Core F145 d).
 - 02.01.2027: RO21 c, weitere Ausnahmen ohne Bestätigung (beschlossen, #538): Ende der Kontaktfreigabe, Gesprächstermine, Sperre bei geschützten Kontaktangaben.
+- 02.01.2027: §7 – Zugriff der Eltern endet mit 18, Schule kann vorher einzelne Angaben sperren (beschlossen per Kachel, #22).
 - 02.01.2027: RO21 d ergänzt (beschlossen per Kachel in der Registry): Das Datum des Standortgesprächs sieht bei geschützten Kontaktangaben nur die vereinbarte Person, ohne Angabe niemand.
 - 02.01.2027: RO21 d (beschlossen per Kachel, EduKSX-Registry #1074): Bei geschützten Kontaktangaben erfährt nur die buchende Person vom online gebuchten Termin, einen Termin der Klassenlehrperson sieht nur, wer ihn vereinbart hat.
