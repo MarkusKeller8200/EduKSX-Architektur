@@ -140,7 +140,7 @@ die Umsetzung.
 | 89 | P10 | blockierend | Wunsch und Adresse nie über dasselbe Postfach | ROLLEN RO21 c | Im Test |
 | 90 | P10 | blockierend | Keine besonders schützenswerten Angaben im Elternzugang | ROLLEN RO21 c | Im Test |
 | 91 | P10 | blockierend | Geteiltes Postfach und Schutzvermerke schliessen den Weg aus | ROLLEN RO21 c | Im Test |
-| 92 | P10 | vor dem Echtbetrieb | Gesuche gelten erst nach Bestätigung durch die Schule (Ausnahmen: Nein zu Bildern, 186; Vorschlag #538: 188 und 189) | ROLLEN RO21 c | Im Test |
+| 92 | P10 | vor dem Echtbetrieb | Gesuche gelten erst nach Bestätigung durch die Schule (Ausnahmen: Nein zu Bildern, 186; Kontaktfreigabe und Termine, 188 und 189) | ROLLEN RO21 c | Im Test |
 | 93 | P10 | vor dem Echtbetrieb | Zuteilung nur im Zeitfenster, E-Mails ohne Angaben | ROLLEN RO21 c | Im Test |
 | 94 | P10 | vor dem Echtbetrieb | Information vor dem Umstellen | ROLLEN RO21 c | Im Test |
 | 95 | P10 | vor dem Echtbetrieb | Volle Sicht erst nach Anpassung der Registry | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
