@@ -14,6 +14,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Konzepte nach EduKSX-Core 0.22.0 nachgeführt: API-GUIDELINE B3 und D5, ROLLEN PP11, ANMELDUNG NK4 und ZF8 (#543).
 - KONZEPT-API-GUIDELINE C9: Echte Personendaten der Module liegen nur noch in der Schweiz, nicht mehr wahlweise in der EU (beschlossen, #22).
 - KONZEPT-DATENSCHUTZ-ZH §4 und Vorlage Auftragsbearbeitung: Zugriff mit dem Schlüssel nur mit Einwilligung der Schule, Risikobeurteilung durch die Schule, Daten unter Berufsgeheimnis ausgeschlossen; Umleitung über Cloudflare bei einem Angriff nur für Seiten ohne Personendaten (beschlossen, #22).
 - KONZEPT-ROLLEN §7: Der Zugriff der Eltern endet mit 18; vorher kann die Schule einzelne Angaben sperren (beschlossen, #22).
