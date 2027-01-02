@@ -14,6 +14,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-DESIGN DS44 und KONZEPT-ANMELDUNG §3a: Stand nach EduKSX-UI 0.20.0, Übernahme in den Modulen offen (#534).
 - KONZEPT-IDENT UT17: Zugänge ohne Bindung erneuert die Schule im Portal von Ident, die Registry erinnert (beschlossen, #536).
 - KONZEPT-ROLLEN RO21 c: Ein Nein zu Bildern gilt ohne Brief sofort, ein Ja erst nach Bestätigung (beschlossen, EduKSX-Registry #1046).
 - KONZEPT-ROLLEN RO21 c: Was ohne Brief sofort gilt, ergänzt um Ende der Kontaktfreigabe und Gesprächstermine; Sperre der Online-Buchung bei geschützten Kontaktangaben (beschlossen, #538).

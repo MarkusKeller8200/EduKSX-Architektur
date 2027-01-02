@@ -122,8 +122,9 @@ Zuzuordnen ist nur, was als «privilegiert» und was als «heikle Aktion» gilt:
 ### 3a. Passkeys (AN7, beschlossen 18.12.2026)
 
 Den Ablauf im Browser (Aufgabe holen, Gerät fragen, Antwort zurückgeben) und die Liste der eigenen Passkeys liefert `@eduksx/ui` für alle
-Module ([KONZEPT-DESIGN](KONZEPT-DESIGN.md) DS44, beschlossen 02.01.2027; Umsetzung In Arbeit, EduKSX-UI #498). Prüfung, Aufgabe (Challenge),
-Begrenzung der Versuche und Rechte bleiben bei Core und Modul; PK1 bis PK8 gelten unverändert.
+Module ([KONZEPT-DESIGN](KONZEPT-DESIGN.md) DS44, beschlossen 02.01.2027). Status: in EduKSX-UI 🟢 Erledigt (EduKSX-UI #498, 0.20.0), Übernahme
+in den Modulen Offen (Auslöser in DS44). Prüfung, Aufgabe (Challenge), Begrenzung der Versuche und Rechte bleiben
+bei Core und Modul; PK1 bis PK8 gelten unverändert.
 
 | Nr. | Regel | Status |
 | --- | --- | --- |
