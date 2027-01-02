@@ -14,6 +14,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- KONZEPT-IDENT UT13: Nein während eines Rekurses sperrt sofort und löscht danach; nur die Erziehungsberechtigten entscheiden (beschlossen, EduKSX-Registry #1081).
+- KONZEPT-DATENSCHUTZ-ZH §4: Information der Schulen bei einer längeren Störung durch einen Angriff (beschlossen, MarKusSX-Operation #519).
 - KONZEPT-IDENT UT13: Umfang der Grunddaten ergänzt, Einwilligung in einem eigenen Feld «Ja oder Nein» (beschlossen, EduKSX-Registry #1081).
 - Konzepte nach EduKSX-Core 0.22.0 nachgeführt: API-GUIDELINE B3 und D5, ROLLEN PP11, ANMELDUNG NK4 und ZF8 (#543).
 - KONZEPT-API-GUIDELINE C9: Echte Personendaten der Module liegen nur noch in der Schweiz, nicht mehr wahlweise in der EU (beschlossen, #22).
