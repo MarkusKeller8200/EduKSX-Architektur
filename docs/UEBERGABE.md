@@ -17,7 +17,7 @@ danach wird er geschlossen.
 
 | Punkt | Was gemacht ist | Was offen ist | Status |
 | --- | --- | --- | --- |
-| KONZEPT-IDENT UT9, Unterschrift vor Ort | Zwei Entscheide von Projektverantwortliche:r nachgetragen: Im Team-Teaching dürfen beide Lehrpersonen unterschreiben lassen; bei geschützten Kontakten nur Papier. Datenschutzprüfung P29 (Auflagen 254 bis 258), eingearbeitet, nicht erneut geprüft | Bau in EduKSX-Registry #1044; digitaler Weg in EduKSX-Registry #1099 (`triage`) | Im Test |
+| KONZEPT-IDENT UT9, Unterschrift vor Ort | Drei Entscheide von Projektverantwortliche:r nachgetragen: Im Team-Teaching dürfen beide Lehrpersonen unterschreiben lassen; die Unterschrift einer der beiden genügt; bei geschützten Kontakten nur Papier. Datenschutzprüfung P29 (Auflagen 254 bis 258), eingearbeitet, nicht erneut geprüft | Bau in EduKSX-Registry #1044; digitaler Weg in EduKSX-Registry #1099 (`triage`) | Im Test |
 
 ## Nachtrag 02.01.2027 (83): Teilfragen zum Datenschutz und Karte
 
