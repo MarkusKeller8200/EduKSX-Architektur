@@ -27,6 +27,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | #536 Zugang ohne Bindung erneuern | UT17 und IA13: im Portal von Ident (Kachel 02.01.2027) | Bau in EduKSX-Ident #244 und EduKSX-Registry #1045 | Im Test |
 | Nein zu Bildern ohne Brief | KONZEPT-ROLLEN RO21 c (Kachel 02.01.2027) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Ohne Brief: was sofort gilt | RO21 c, weitere Ausnahmen als VORSCHLAG; Datenschutzprüfung P22 (Auflagen 188 bis 191) | Entscheid von Projektverantwortliche:r; Bau in EduKSX-Registry #1046 | Offen |
+| #538 Unterschrift der Rückseite ohne Konto | UT9 (n) als VORSCHLAG: digital und vor Ort gesperrt | Entscheid von Projektverantwortliche:r; Bau in EduKSX-Registry #1044 | Offen |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
