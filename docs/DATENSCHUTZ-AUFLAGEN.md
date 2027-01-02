@@ -44,6 +44,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P25 | 02.01.2027 | Antworten zum Prüfauftrag Datenschutz (#22, 38 Fragen) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 201 bis 216 |
 | P26 | 02.01.2027 | AHV-Nummer: eine Regel für alle Module (KONZEPT-DATENSCHUTZ-ZH §6b) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 217 bis 228 |
 | P27 | 02.01.2027 | Übertritt: notwendige Fördermassnahmen ohne Einwilligung (UT13) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 229 bis 233 |
+| P28 | 02.01.2027 | Antworten zu den Teilfragen T1 bis T18 (#544), Karte von swisstopo (#548), Nachtrag zu UT13 | unbedenklich mit Auflagen; danach eingearbeitet, drei Punkte per Kachel entschieden, nicht erneut geprüft | 234 bis 253 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -67,8 +68,8 @@ die Umsetzung.
 | 11 | P1 | vor dem Echtbetrieb | Dienste mit besonders schützenswerten Rechten | ROLLEN MX15 | Im Test |
 | 12 | P1 | vor dem Echtbetrieb | Frische der Anmeldung am Server, Abgleich | ROLLEN SB1, SB4 | Im Test |
 | 13 | P1 | vor dem Echtbetrieb | Verweis im Token, beendete Zuweisungen | IDENT IA14, IA16 | Im Test |
-| 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; ZU PRÜFEN (#544) | Offen |
-| 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; Höchstdauer ZU PRÜFEN (#544) | Offen |
+| 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; bestätigt 02.01.2027 (#544), Core baut noch 10 Jahre | Offen |
+| 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; solange die Aufgabe besteht, jährliche Prüfung (#544) | Offen |
 | 16 | P1 | vor dem Echtbetrieb | Link und Code immer aus zwei Händen | IDENT VS12 (beschlossen 28.12.2026) | Im Test |
 | 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19 (Höchstdauer 12 Monate entschieden am 28.12.2026); PLATTFORM 4.2 (KI-Anbieter offen) | Offen |
 | 18 | P1 | vor dem Echtbetrieb | `time`: Ankunft, Push, Karte | PLATTFORM 4.2 | Im Test |
@@ -266,10 +267,10 @@ die Umsetzung.
 | 210 | P25 | vor dem Merge | Unterlagen an Schulen nennen die interne Prüfung, nicht eine Fachperson | Vorlagen; DATENSCHUTZ-ZH §7 | 🟢 Erledigt |
 | 211 | P25 | vor dem Echtbetrieb | Angaben vor der Einwilligung gesperrt, Löschung bei Nein oder Widerruf, Nachweis | IDENT UT13; EduKSX-Registry #1081 | Offen |
 | 212 | P25 | vor dem Echtbetrieb | Datenort im Vertrag: Sicherungen, Protokolle, Unterauftragnehmer, Fernzugriff | Vorlage Teil A | Im Test |
-| 213 | P25 | vor dem Echtbetrieb | Paragrafen gegen die geltende Fassung des IDG prüfen | PRUEFAUFTRAG §5 T17; #544 | Offen |
+| 213 | P25 | vor dem Echtbetrieb | Paragrafen gegen die geltende Fassung des IDG prüfen | PRUEFAUFTRAG §5 T17; IDG gelesen, Wortlaut der IDV offen (#234) | In Arbeit |
 | 214 | P25 | Hinweis | Löschen der Angabe zur vereinbarten Person | ROLLEN RO21 d; EduKSX-Registry #1074 | Im Test |
 | 215 | P25 | Hinweis | Schulen in öffentlichen Unterlagen neutral benennen | PRUEFAUFTRAG; UEBERGABE | 🟢 Erledigt |
-| 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | Offen |
+| 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | 🟢 Erledigt |
 | 217 | P26 | vor dem Merge | Zugang ohne Konto: Ausnahme für die AHV-Nummer ausdrücklich festhalten | IDENT UT9 | 🟢 Erledigt |
 | 218 | P26 | vor dem Merge | Elternzugang: AHV-Nummer auf keinem Weg sichtbar | DATENSCHUTZ-ZH AH4 | 🟢 Erledigt |
 | 219 | P26 | vor dem Merge | Kontrolle der Nummer auch bei digitaler Unterschrift möglich | DATENSCHUTZ-ZH AH8 | 🟢 Erledigt |
@@ -287,5 +288,25 @@ die Umsetzung.
 | 231 | P27 | vor dem Merge | «Notwendig» als genehmigte Liste ohne Diagnosen | IDENT UT13 | 🟢 Erledigt |
 | 232 | P27 | vor dem Merge | Kreis, Zeitpunkt und Löschen bei «nicht eintretend» | IDENT UT13 | 🟢 Erledigt |
 | 233 | P27 | vor dem Echtbetrieb | Rückseite als eigenes Dokument; Rechte in der Registry danach prüfen | DB RS10; EduKSX-Registry #1081 | Offen |
+| 234 | P28 | vor dem Merge | Höchstdauer der Einschränkung: hängiges Verfahren, Archiv, Information | DB B13 EB6 | 🟢 Erledigt |
+| 235 | P28 | vor dem Merge | Zurücksetzen im Übertritt: Absender, Link, Code, Prüfung durch den Betrieb | ANMELDUNG PP17 | 🟢 Erledigt |
+| 236 | P28 | vor dem Merge | Leseprotokoll bei Zuweisungen zu einem einzelnen Kind | IDENT VS11; EduKSX-Ident #273 | 🟢 Erledigt |
+| 237 | P28 | vor dem Merge | Notfallzugriff auf Listen: nur Anzeige, ohne AHV-Nummer und Gesperrtes | DB RS12; EduKSX-Core #735 | 🟢 Erledigt |
+| 238 | P28 | vor dem Merge | Eigene Geräte und synchronisierte Passkeys auf der Sekundarstufe II | ANMELDUNG PL3, PL5, PL7 | 🟢 Erledigt |
+| 239 | P28 | vor dem Merge | Push-Mitteilungen auf EduKSX-Time begrenzt, «ohne Inhalt» erklärt | PLATTFORM; API C9 | 🟢 Erledigt |
+| 240 | P28 | vor dem Merge | Nachricht zum Zweitgespräch: Rekurs, keine Gesundheitsangaben, Information | IDENT UT13 | 🟢 Erledigt |
+| 241 | P28 | vor dem Merge | Meldefrist an allen Stellen gleich | ANMELDUNG NK4, PP16; DB B13; Vorlage Teil A | 🟢 Erledigt |
+| 242 | P28 | vor dem Merge | Status nennt, was noch zu bauen ist | ROLLEN GR11; ANMELDUNG VK4 | 🟢 Erledigt |
+| 243 | P28 | vor dem Merge | Abgeleitetes als solches bezeichnet | PRUEFAUFTRAG §5 | 🟢 Erledigt |
+| 244 | P28 | vor dem Merge | Alter Stand in weiteren Dokumenten nachgeführt | DATENSCHUTZ; Leitfaden; UEBERGABE | 🟢 Erledigt |
+| 245 | P28 | vor dem Merge | Status der Prüfung der Paragrafen richtig angegeben | PRUEFAUFTRAG §5 T17; Auflage 213 | 🟢 Erledigt |
+| 246 | P28 | vor dem Echtbetrieb | Auftrag an den Betrieb: berechtigte Personen, Echtheit, Ausführung zu zweit | ROLLEN VM22 j; EduKSX-Ident #272 | Offen |
+| 247 | P28 | vor dem Echtbetrieb | Vertrag regelt Handlungen des Betriebs und eigene Dienste der Schule | Vorlage Teil A | Im Test |
+| 248 | P28 | vor dem Echtbetrieb | Leerbare Angaben vor dem ersten echten Eintrag gebaut | DB A7a Regel 10; EduKSX-Ident #272 | Offen |
+| 249 | P28 | vor dem Echtbetrieb | Antrag auf einen Halt ohne Konto: Referenz, Benachrichtigung, Frist | ROLLEN HI8; EduKSX-Core #734 | Offen |
+| 250 | P28 | vor dem Echtbetrieb | Karte von swisstopo ohne Referrer und Cookies, in Codex erst nach einem Klick | PLATTFORM; EduKSX-UI #500 | Offen |
+| 251 | P28 | Hinweis | Name der handelnden Person nur auf Gesuch, Ablehnung begründet | ROLLEN VM14; PROTOKOLLIERUNG §3a | 🟢 Erledigt |
+| 252 | P28 | Hinweis | Aussage zum Alter auf Ident und Core begrenzt | ROLLEN GR2 | 🟢 Erledigt |
+| 253 | P28 | Hinweis | Restrisiko ohne Einzelheiten beschrieben | ANMELDUNG PP17 | 🟢 Erledigt |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.

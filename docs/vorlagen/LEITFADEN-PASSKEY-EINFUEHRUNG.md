@@ -1,8 +1,8 @@
 # Leitfaden für Schulen: Anmeldung mit Passkey einführen
 
 Entwurf vom 01.01.2027 (#522), Vorlage aus EduKSX-Architektur. Die Schule ergänzt die Angaben in `<…>`. Massgebend ist
-[KONZEPT-ANMELDUNG](../KONZEPT-ANMELDUNG.md) §3d (Erwachsene) und §3e (Lernende). Status: In Arbeit. Rechtliches ist
-**ZU PRÜFEN** (#544).
+[KONZEPT-ANMELDUNG](../KONZEPT-ANMELDUNG.md) §3d (Erwachsene) und §3e (Lernende). Status: In Arbeit. Die
+rechtlichen Fragen sind beantwortet (#22, #544); die Rechtsgrundlage nennt die Schule.
 
 **Vor dem Start:** Der Leitfaden gilt, sobald das Modul die Pflicht anbietet. Meldet sich die Schule über EduKSX-Ident an, liegt der
 Passkey beim Anmeldedienst. Dort lässt sich die Pflicht erst einschalten, wenn die Erprobung bestanden ist (PM7). Für Lernende gibt
@@ -40,7 +40,8 @@ Ein Passkey ersetzt das Passwort bei der Anmeldung; das Gerät prüft die Person
 - Von Lernenden wird nie ein privates Gerät verlangt. Auf geteilten Geräten wird kein Passkey gespeichert. Gibt es nur geteilte
   Geräte, bleibt die Pflicht aus, oder die Schule gibt Schlüssel ab und trägt die Kosten, auch bei Verlust (PL3).
 - Die PIN des Geräts genügt. Fingerabdruck oder Gesichtserkennung verlangt die Schule nie. Die PIN steht auf keiner Liste (PL4).
-- Synchronisierte Passkeys für Lernende (PL5) und eigene Geräte auf der Sekundarstufe II (PL7): ZU PRÜFEN.
+- Auf der Sekundarstufe II dürfen Lernende freiwillig ihr eigenes Gerät nutzen, auch mit synchronisiertem Passkey. Ein Hinweis nennt die Ablage
+  beim Anbieter des Geräts; die Schule bietet immer kostenlos einen Schlüssel an (PL7). Sonst nur Passkeys, die auf dem Gerät bleiben (PL5).
 - Lernende ohne Pflicht melden sich wie bisher an (PL2). Ihr Passwort hat mindestens 15 Zeichen, am besten aus
   mehreren Wörtern. Vergisst ein Kind es, gibt die Lehrperson das Zurücksetzen am Gerät frei und das Kind setzt selbst ein
   neues. Die Schule führt keine Passwortlisten (PL-O4; Umsetzung offen).
@@ -88,6 +89,6 @@ Die Lernenden erhalten die Information in altersgerechter Sprache (PL12).
 | 3 | Notfallkonten eingerichtet | Betrieb, Verwaltung | Offen |
 | 4 | Mitarbeitende und Eltern informiert, Anleitung je Gerätetyp abgegeben | Verwaltung | Offen |
 | 5 | Erprobung an einem Schulgerät und, für Lernende, an einer Klasse | IT der Schule, Lehrperson | Offen |
-| 6 | Rechtliche Fragen geklärt (Rechtsgrundlage, Kosten, Anbieter der Geräte), ZU PRÜFEN (#544) | Fachperson | Offen |
+| 6 | Rechtsgrundlage der Schule genannt; private Geräte freiwillig, sonst stellt die Schule kostenlos Gerät oder Schlüssel (#544) | Schulleitung | Offen |
 | 7 | Folgenabschätzung nachgeführt (PIN, Zurücksetzen durch die Lehrperson), Vorabkontrolle geklärt. Elternbrief und Einschalten erst nach Punkt 6 | Schulleitung, Fachperson | Offen |
 | 8 | Pflicht eingeschaltet | Admin der Organisation | Offen |

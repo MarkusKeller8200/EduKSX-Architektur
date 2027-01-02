@@ -85,7 +85,7 @@ Gleicher Quellcode und gleiches Image für alle Kunden; Unterschiede nur über K
 **Ausnahme `ai` (BESCHLOSSEN 24.12.2026, Kachel, EduKSX-AI AI5; nachgeführt mit #421):** EduKSX-AI spricht Schweizer
 KI-Anbieter über ein eigenes Gateway an statt über EduKSX-Connectors (#134), weil Antworten laufend übertragen werden und
 die Schutzstufe je Anfrage geprüft wird. Bedingungen: nur Anbieter in der Schweiz mit Vertrag zur Auftragsbearbeitung
-(**ZU PRÜFEN**, #544) und bestandener Datenschutzprüfung, die auch Eigentümer, Unterauftragnehmer, Zugriff aus dem
+und bestandener Datenschutzprüfung, die auch Eigentümer, Unterauftragnehmer, Zugriff aus dem
 Ausland und das Verbot des Trainings mit den Daten umfasst; Personendaten erst danach; «besonders schützenswert» nur auf dem internen Server.
 Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leitet daraus etwas ab. Status: In Arbeit.
 
@@ -100,12 +100,21 @@ Eintrag im Ausnahmeregister (KONZEPT-API-GUIDELINE D8). Kein anderes Modul leite
 - **Web Push (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-18; Beurteilung hier: BESCHLOSSEN 28.12.2026, Kachel, #424):** zulässig für Mittagshinweise, nur wenn die Person sie einschaltet, mit neutralem
   Text ohne Namen und Zeiten. Der Inhalt ist verschlüsselt; Apple, Google und Mozilla erfahren trotzdem Adresse des
   Geräts und Zeitpunkt, und das Eintreffen lässt auf Arbeit schliessen. Das steht vor dem Einschalten auf der Seite. Die
-  Adresse wird beim Ausschalten, beim Trennen des Geräts und beim Austritt gelöscht. Bekanntgabe ins Ausland und
-  Freiwilligkeit im Arbeitsverhältnis sind **ZU PRÜFEN** (#544); bis dahin nur auf dev und test. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+  Adresse wird beim Ausschalten, beim Trennen des Geräts und beim Austritt gelöscht. **Ausnahme vom
+  Datenort Schweiz (Kachel 02.01.2027, #544):** nur für Mitarbeitende, nie für Lernende, freiwillig und jederzeit abschaltbar, ohne Nachteil für
+  Personen, die verzichten. Die Folgenabschätzung von EduKSX-Time nennt die Bekanntgabe ins Ausland und
+  belegt vor dem Echtbetrieb den angemessenen Schutz oder die vertraglichen Vorkehrungen nach § 19 IDG; ob die Freiwilligkeit dafür
+  genügt, ist **ZU PRÜFEN** (Auslöser: Einschalten mit echten Daten). «Ohne Inhalt» heisst: fester neutraler Text ohne Namen, Zeiten und Bezug zur Person. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
 - **Karte von swisstopo (in EduKSX-Time beschlossen am 24.12.2026, TIM-F-19; Beurteilung hier: BESCHLOSSEN 28.12.2026, Kachel, #424):** zulässig
   beim Erfassen von Orten der Schule, nie von Wohnadressen, nur für die Schulverwaltung
   und erst nach einem Klick. Übertragen werden IP-Adresse und Kartenausschnitt, nie eine Person oder ihr Standort. Ohne
   Karte lässt sich der Ort als Koordinate erfassen. Status: BESCHLOSSEN 28.12.2026 (Kachel, #424); Umsetzung Offen.
+  **Anzeigen (BESCHLOSSEN 02.01.2027, drei Kacheln, #548):** Die Karte darf auch Orte der Schule anzeigen, nie Wohnadressen, und lädt erst
+  nach einem Klick. Laden dürfen sie alle, die die Seite sehen dürfen, auch Erziehungsberechtigte und Lernende. Vor dem Klick steht, welcher
+  Dienst lädt und was er erhält (IP-Adresse und Kartenausschnitt). Ohne Karte bleibt eine Liste mit denselben Angaben nutzbar. EduKSX-Codex
+  stellt mit der Übernahme des gemeinsamen Bausteins um (EduKSX-UI #500); vor dem Einsatz mit echten Daten. Die Karte wird
+  ohne Referrer und ohne Cookies geladen, und der Ausschnitt richtet sich nach dem Standort der Schule, nie nach der angemeldeten Person. Umsetzung in den
+  Modulen: Offen (Auslöser: Übernahme des Bausteins).
 - **`Permissions-Policy` (BESCHLOSSEN 28.12.2026, Kachel):** `eduksx/core` sperrt den Standort weiterhin in allen Modulen. Neu
   gibt es eine Einstellung im Core, mit der ein Modul `geolocation` für einzelne benannte Seiten auf die eigene Herkunft
   (`self`) öffnet; nie für alle Seiten, nie für fremde Herkunft, und die Systemprüfung zeigt es an. Module

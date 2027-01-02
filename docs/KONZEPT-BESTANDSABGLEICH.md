@@ -2,7 +2,7 @@
 
 Stand: 18.12.2026 (Meilenstein 0.7.0) · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** – abgenommen am
 18.12.2026 (Entscheide BA1–BA16, Kachel «Mergen, alles wie empfohlen»). Mit **ZU PRÜFEN** bleiben offene
-Teilfragen markiert (§4.5, #544). Umgesetzt wird erst nach Freigabe der Folge-Issues (§5).
+Teilfragen markiert (§4.5). Umgesetzt wird erst nach Freigabe der Folge-Issues (§5).
 
 Konkretisiert [Plattform S3 und S4](KONZEPT-PLATTFORM.md) und den Fall F7 aus
 [PLAN-S3-S6-S7-2026-12.md](PLAN-S3-S6-S7-2026-12.md) §1.1 (Entscheid K3 vom 18.12.2026). Ergänzt
@@ -283,7 +283,8 @@ Rechtsauskunft und keine Freigabe der Umsetzung; die Umsetzungspläne in Ident u
 **Hinweise an die projektverantwortliche Person (ZU PRÜFEN, nicht entschieden):** Aufgabe und Rechtsgrundlage der
 Abfrage, Zweckbindung der Anfragedaten bei Ident, Nachtrag in der Folgenabschätzung je Modul und die Frage der
 Vorabkontrolle. Nicht prüfbar waren der Code von Ident und Core, Proxy- und Protokolleinstellungen im Betrieb, die
-Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel (EduKSX-Ident #261). Status: ZU PRÜFEN (#544).
+Verwaltung der Tokens und die Stabilität der Subjekte in Zitadel (EduKSX-Ident #261). Status: Offen (Auslöser: Datenschutzprüfung je Modul
+vor dem Echtbetrieb).
 
 ## 5. Issues
 

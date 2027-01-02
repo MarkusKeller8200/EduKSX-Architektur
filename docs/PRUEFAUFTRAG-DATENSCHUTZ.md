@@ -4,7 +4,7 @@ Stand: 02.01.2027 · Status: **Im Test** – Projektverantwortliche:r hat die Fr
 ([KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §7). «Bestätigt» heisst intern geprüft, nicht rechtlich begutachtet.
 
 Dieses Dokument ist die Unterlage für die Prüfung der Datenschutzregeln. Es sammelt alle Punkte, die in den Konzepten mit
-«ZU PRÜFEN (#22)» markiert waren, damit sie in einem Durchgang gelesen werden konnten. Teilfragen ohne Antwort stehen in §5 (#544). Geprüft wird vor dem ersten
+«ZU PRÜFEN (#22)» markiert waren, damit sie in einem Durchgang gelesen werden konnten. Die Teilfragen dazu stehen in §5 (#544). Geprüft wird vor dem ersten
 produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfristen im Glossary (EduKSX-Glossary #278).
 
 ## 1. Unterlagen
@@ -86,28 +86,28 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 - 18.12.2026: Frage 14 zum Baustein «Datensicherung» ergänzt (#246).
 - 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.
 
-## 5. Teilfragen ohne Antwort (#544)
+## 5. Teilfragen mit Antworten (#544)
 
-Diese Teilfragen deckt keine Antwort aus §2. Bis zur Antwort gilt die vorsichtige Regel im Konzept. Auslöser: vor dem ersten Einsatz eines
+Diese Teilfragen deckte keine Antwort aus §2. Sie sind am 02.01.2027 beantwortet; massgebend ist das Konzept. Umsetzung: vor dem ersten Einsatz eines
 betroffenen Moduls mit echten Daten.
 
-| Nr. | Teilfrage | Fundstelle | Status |
-| --- | --- | --- | --- |
-| T1 | Gelöste Verknüpfung: Obergrenze von 5 Jahren für den Eintrag, Gründe und Wartefrist beim Entfernen, Ausweg ohne zweite Person | ANMELDUNG VK4; PROTOKOLLIERUNG §3; Auflage 14 | Offen |
-| T2 | Öffnen gesperrter Konten: 90 Tage ab dem Öffnen, zweite Person, Zahl der Öffnungen, Höchstdauer des Datums für den Halt | ROLLEN GR11; Auflage 15 | Offen |
-| T3 | Geänderte Namen und Adressen: Abstand von 7 Tagen und höchstens drei Nachfragen, Wartefrist für die Wiederherstellung | ANMELDUNG FA9 | Offen |
-| T4 | Meldepflicht bei einem Vorfall: wer meldet wem und bis wann | ANMELDUNG NK4; DATENSCHUTZ §5 | Offen |
-| T5 | Übertritt: Erkennen der Person beim Zurücksetzen, Dauer der Kennungen in Protokollen (Fall C), Wiederöffnen für 30 Tage, Ablage der Dateien der liefernden Stelle | ANMELDUNG §3c; IDENT UT8, UT11 | Offen |
-| T6 | Übertrittsformular: Nationalität nötig, Vorbelegen und Zurückschreiben aus dem Bestand, Vertrag mit dem Unterschriftsdienst | DB RS10, DB-E37 | Offen |
-| T7 | Lernende: eigene Geräte auf der Sekundarstufe II, Urteilsfähigkeit, Biometrie, Kosten, eigener Zugang ohne Konto | ANMELDUNG PL7, PL-O3; ROLLEN RO22 | Offen |
-| T8 | Protokolle: Information und Personalrecht, Aufbewahrung nach Ende des Auftrags, Auskunft aus zwei Protokollen, Namen von Mitarbeitenden in der Auskunft, Verzicht auf das Protokollieren von Ansichten | ROLLEN §8g; PROTOKOLLIERUNG §3a; IDENT VS11 | Offen |
-| T9 | Konten ausserhalb von Edulog: Begrenzung je Konto nach einer Ablehnung, Minderjährige unter den Berufslernenden | IDENT ZK20; ROLLEN §8j | Offen |
-| T10 | Rollen im Modul: Aussetzen für höchstens 30 Tage, Frist für den Grund, Vergabe durch den Betrieb, ruhende Zuweisungen 90 Tage, Beleg bestätigter Vorschläge | ROLLEN §8m, §8n | Offen |
-| T11 | Offener Antrag, wenn das Konto aus seiner Auswahl gelöscht wird | ROLLEN §8a | Offen |
-| T12 | Verkürzte Antwort auf abgelaufene Zuweisungen: Frist | IDENT IA16 | Offen |
-| T13 | Anbieter: Verträge je Dienst, Mailversand, KI-Anbieter; Push-Mitteilungen ins Ausland trotz Datenort Schweiz; Auslegung, dass die Schule eigene Dienste (Microsoft, Google) selbst verantwortet | PLATTFORM §4; DATENSCHUTZ §1 und §4 | Offen |
-| T14 | Angaben je Schule: Rechtsgrundlage, Datenschutzerklärung und Hinweise, Nachträge der Folgenabschätzung | DATENSCHUTZ §1, §3, §6; IDENT §3 | Offen |
-| T15 | Datenschutzprüfungen vor dem Echtbetrieb: lange Anmeldung in EduKSX-Time, Abgleich je Konto | ANMELDUNG AN20; BESTANDSABGLEICH §4.5 | Offen |
-| T16 | Eingeschränkte Bearbeitung: Nachfrist, Höchstdauer, kleine Organisationen, Mitteilung an die Person, Archiv, Halt für Fachdaten | DB B13 EB6 | Offen |
-| T17 | Paragrafen in Vorlagen und Konzepten gegen die geltende Fassung des IDG prüfen (Vorlage: Stand 1.7.2020) | Vorlage Teil E; IDENT UT13 | Offen, Auslöser: vor dem ersten Vertrag |
-| T18 | Darf der Notfallzugriff die Angaben der liefernden Schulgemeinde öffnen? | DB RS12; EduKSX-Core #698 | Offen |
+| Nr. | Teilfrage | Fundstelle | Antwort | Status |
+| --- | --- | --- | --- | --- |
+| T1 | Gelöste Verknüpfung: Obergrenze von 5 Jahren für den Eintrag, Gründe und Wartefrist beim Entfernen, Ausweg ohne zweite Person | ANMELDUNG VK4; PROTOKOLLIERUNG §3; Auflage 14 | Eintrag höchstens 5 Jahre; 7 Tage Einspruch nach dem Entfernen, Grund aus fester Liste; die zweite Person stellt das Schulpräsidium oder der Betrieb auf schriftlichen Auftrag, die Schule wählt (drei Kacheln bzw. Antwort 02.01.2027) | In Arbeit |
+| T2 | Öffnen gesperrter Konten: 90 Tage ab dem Öffnen, zweite Person, Zahl der Öffnungen, Höchstdauer des Datums für den Halt | ROLLEN GR11; Auflage 15 | 90 Tage ab dem Öffnen; ab dem dritten Öffnen ohne Anmeldung bestätigt eine zweite Person, an kleinen Schulen das Schulpräsidium; ein Konto nur für den Halt bleibt, solange die Aufgabe besteht, mit jährlicher Prüfung (drei Kacheln 02.01.2027). Abgeleitet, ohne eigene Kachel: Wartezeit eines Moduls verschiebt die 12 Monate nicht, nur die angenommene Anmeldung zählt, Ruhen höchstens 30 Tage, Zahl und Merkmal nach 12 Monaten gelöscht | In Arbeit |
+| T3 | Geänderte Namen und Adressen: Abstand von 7 Tagen und höchstens drei Nachfragen, Wartefrist für die Wiederherstellung | ANMELDUNG FA9 | höchstens dreimal, alle 7 Tage (Kachel 02.01.2027); Wiederherstellung: 7 Tage nach einer neuen Adresse hilft nur die Kontoverwaltung (Kachel 02.01.2027, #527) | In Arbeit |
+| T4 | Meldepflicht bei einem Vorfall: wer meldet wem und bis wann | ANMELDUNG NK4; DATENSCHUTZ §5 | Der Betrieb informiert die Schule sofort, spätestens innert 24 Stunden, auch bei Verdacht; die Schule meldet der Datenschutzbeauftragten unverzüglich (§ 12a IDG; Kachel 02.01.2027) | In Arbeit |
+| T5 | Übertritt: Erkennen der Person beim Zurücksetzen, Dauer der Kennungen in Protokollen (Fall C), Wiederöffnen für 30 Tage, Ablage der Dateien der liefernden Stelle | ANMELDUNG §3c; IDENT UT8, UT11 | E-Mail der anderen Schule genügt, bei Unsicherheit Rückruf (Antwort 02.01.2027, abweichend von der Empfehlung; Restrisiko angenommen); Kennungen im Protokoll 12 Monate nach dem Abschluss; Dateien nur auf der Schulablage, nie privat, nach dem Abschluss löschen (Kacheln 02.01.2027); Wiederöffnen 30 Tage (Kachel 24.12.2026, #432). Abgeleitet: Die 12 Monate gelten für alle Übertritte; ein unbekannter Absender gilt als unsicher | In Arbeit |
+| T6 | Übertrittsformular: Nationalität nötig, Vorbelegen und Zurückschreiben aus dem Bestand, Vertrag mit dem Unterschriftsdienst | DB RS10, DB-E37 | Nationalität nötig (#22, Fragen 23 und 33); vorausfüllen ja, in den Bestand übernimmt nur das Sekretariat (Kachel 02.01.2027); Unterschriftsdienst nach DATENSCHUTZ-ZH §6b AH8 | In Arbeit |
+| T7 | Lernende: eigene Geräte auf der Sekundarstufe II, Urteilsfähigkeit, Biometrie, Kosten, eigener Zugang ohne Konto | ANMELDUNG PL7, PL-O3; ROLLEN RO22 | Sekundarstufe II: eigenes Gerät freiwillig, sonst stellt die Schule kostenlos ein Gerät oder einen Schlüssel; synchronisierte Passkeys dort mit Hinweis zulässig; kein eigener Zugang ohne Konto, urteilsfähige Lernende wenden sich auch ohne die Eltern an die Schule (Kacheln 02.01.2027); Passkey ohne Einwilligung der Eltern (#22, Frage 31) | In Arbeit |
+| T8 | Protokolle: Information und Personalrecht, Aufbewahrung nach Ende des Auftrags, Auskunft aus zwei Protokollen, Namen von Mitarbeitenden in der Auskunft, Verzicht auf das Protokollieren von Ansichten | ROLLEN §8g; PROTOKOLLIERUNG §3a; IDENT VS11 | Austritt ohne Weisung: gesperrt bis zum Ende der Frist, dann gelöscht; Auskunft nennt nur die Funktion, den Namen auf Gesuch nach Entscheid der Schule; Ansichten durch die Schule werden in Ident nicht festgehalten, ausser bei Zuweisungen zu einem einzelnen Kind (vier Kacheln 02.01.2027) | In Arbeit |
+| T9 | Konten ausserhalb von Edulog: Begrenzung je Konto nach einer Ablehnung, Minderjährige unter den Berufslernenden | IDENT ZK20; ROLLEN §8j | Neue Anfrage nach einer Ablehnung erst nach 30 Tagen, mit Vermerk ohne Namen; minderjährige Berufslernende gelten als Mitarbeitende (zwei Kacheln 02.01.2027) | In Arbeit |
+| T10 | Rollen im Modul: Aussetzen für höchstens 30 Tage, Frist für den Grund, Vergabe durch den Betrieb, ruhende Zuweisungen 90 Tage, Beleg bestätigter Vorschläge | ROLLEN §8m, §8n | Allein höchstens 30 Tage aussetzen; Grund 1 Jahr; ruhende Rollen 90 Tage; der Betrieb trägt Rollen für eine echte Schule nur auf schriftlichen Auftrag von zwei Personen der Schule ein (Kacheln 02.01.2027, letztere abweichend von der Empfehlung). Abgeleitet: Beleg bestätigter Vorschläge 5 Jahre wie andere Entscheide (VS11) | In Arbeit |
+| T11 | Offener Antrag, wenn das Konto aus seiner Auswahl gelöscht wird | ROLLEN §8a | Der Antrag bleibt ohne Namen offen, die zuständige Stelle entscheidet (Kachel 02.01.2027). Abgeleitet: gilt nur für den Halt, auch wenn das Konto der antragstellenden Person gelöscht wird | In Arbeit |
+| T12 | Verkürzte Antwort auf abgelaufene Zuweisungen: Frist | IDENT IA16 | 30 Tage (Kachel 28.12.2026, #318) | In Arbeit |
+| T13 | Anbieter: Verträge je Dienst, Mailversand, KI-Anbieter; Push-Mitteilungen ins Ausland trotz Datenort Schweiz; Auslegung, dass die Schule eigene Dienste (Microsoft, Google) selbst verantwortet | PLATTFORM §4; DATENSCHUTZ §1 und §4 | Push-Mitteilungen nur für Mitarbeitende, freiwillig und ohne Inhalt, nie für Lernende; eigene Dienste verantwortet die Schule und bestätigt dem Betrieb vor dem Einschalten schriftlich, dass Vertrag und Risiko geprüft sind (Kacheln 02.01.2027); Verträge mit Mailversand und KI-Anbieter vor dem Einschalten | In Arbeit |
+| T14 | Angaben je Schule: Rechtsgrundlage, Datenschutzerklärung und Hinweise, Nachträge der Folgenabschätzung | DATENSCHUTZ §1, §3, §6; IDENT §3 | EduKSX liefert Vorlagen, jede Schule ergänzt Rechtsgrundlage und Datenschutzerklärung und gibt sie frei; ohne Freigabe keine echten Daten (Kachel 02.01.2027) | In Arbeit |
+| T15 | Datenschutzprüfungen vor dem Echtbetrieb: lange Anmeldung in EduKSX-Time, Abgleich je Konto | ANMELDUNG AN20; BESTANDSABGLEICH §4.5 | Kein Entscheid nötig: Datenschutzprüfung je Modul vor dem Echtbetrieb | In Arbeit |
+| T16 | Eingeschränkte Bearbeitung: Nachfrist, Höchstdauer, kleine Organisationen, Mitteilung an die Person, Archiv, Halt für Fachdaten | DB B13 EB6 | Kleine Organisationen: das Schulpräsidium bestätigt, ohne die Daten zu sehen; höchstens 5 Jahre nach Ablauf der Löschfrist, Überprüfung alle 90 Tage zu zweit; bei einem hängigen Verfahren wird nicht gelöscht, die Stelle entscheidet alle 90 Tage neu (Kacheln 02.01.2027); Nachfrist 30 Tage bleibt. Abgeleitet: Information 60 Tage vorher, Archivangebot vor der Löschung. Ein Halt für Fachdaten bleibt offen | In Arbeit |
+| T17 | Paragrafen in Vorlagen und Konzepten gegen die geltende Fassung des IDG prüfen (Vorlage: Stand 1.7.2020) | Vorlage Teil E; IDENT UT13 | IDG geprüft am 02.01.2027 gegen die geltende Fassung (Nachtrag 125, 1.7.2024): §§ 3, 5 bis 10, 12a, 16, 17, 19, 20 f. und 23 passen; §§ 24 und 25 IDV bestätigen die Merkblätter der Datenschutzbeauftragten, der Wortlaut der IDV ist noch zu lesen. Nach dem Inkrafttreten des revidierten IDG neu prüfen (#234) | In Arbeit |
+| T18 | Darf der Notfallzugriff die Angaben der liefernden Schulgemeinde öffnen? | DB RS12; EduKSX-Core #698 | Ja, nur zu zweit, mit Begründung, Befristung und Eintrag im Protokoll (Kachel 02.01.2027, abweichend von der Empfehlung) | In Arbeit |

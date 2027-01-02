@@ -26,7 +26,9 @@ Diese Vereinbarung ergänzt sie; bei Widerspruch gehen die AGB vor.
 | Berufsgeheimnis | Daten unter einem Berufsgeheimnis (Art. 321 StGB, z. B. Schulärztin, Schulpsychologie) sind **ausgeschlossen**, bis ein eigener Entscheid vorliegt |
 | Sicherung und Wiederherstellung | RPO/RTO nach DB-Standard C2; monatlicher Restore-Test mit Protokoll |
 | Fristen, Löschung, Archiv | Fristen je Tabelle (DB B9); «anbieten, dann löschen» mit Export PDF/A + CSV (DB B3) |
-| Meldung von Verletzungen | [Frist, Kontakt] nach DB B13 |
+| Meldung von Verletzungen | Die Auftragnehmerin meldet sofort, spätestens innert 24 Stunden ab Kenntnis, auch bei Verdacht und am Wochenende, an [Funktion, Kontakt]. Die Auftraggeberin meldet der Datenschutzbeauftragten (§ 12a IDG) und prüft die Information der betroffenen Personen (DB B13) |
+| Handlungen auf Auftrag der Auftraggeberin | Zweite Person beim Verknüpfen eines Kontos (KONZEPT-ANMELDUNG VK4 g) und Eintragen von Rollen (KONZEPT-ROLLEN VM22 j), nur auf schriftlichen Auftrag; berechtigte Personen: [Funktionen] |
+| Eigene Dienste der Auftraggeberin | [Dienst, z. B. Microsoft oder Google]: Die Auftraggeberin bestätigt vor dem Einschalten, dass sie Vertrag und Risiko geprüft hat, am [Datum] |
 | Auskunft und Export | Export «alle Daten einer Person» (DB B8, API C9) |
 | Halt auf Sicherheitsprotokollen | nach Teil E; Kontaktstelle der Auftraggeberin für Verlangen und Meldungen: [Funktion, Adresse] |
 | Ende der Zusammenarbeit | vollständiger Export, danach Löschung mit Bestätigung |
@@ -115,8 +117,9 @@ legen die Parteien fest.
 
 ### E.2 Mögliche Grundlagen (Recherche vom 18.12.2026, keine Rechtsauskunft)
 
-Die Fundstellen sind Hinweise für die Prüfung durch die Schule. Sie beziehen sich auf das IDG in der Fassung mit Stand 1.7.2020; ob die
-Totalrevision des IDG Paragrafen oder Inhalt ändert, wird vor dem ersten Vertrag geprüft (#544).
+Die Fundstellen sind Hinweise für die Prüfung durch die Schule. Sie beziehen sich auf das IDG in der geltenden Fassung
+(Nachtrag 125, Stand 1.7.2024; Paragrafen abgeglichen am 02.01.2027, #544). Ob die Totalrevision des IDG Paragrafen oder Inhalt ändert, wird nach
+ihrem Inkrafttreten geprüft (#234).
 
 | Grundlage | Hinweis | Status |
 | --- | --- | --- |
