@@ -109,5 +109,5 @@ betroffenen Moduls mit echten Daten.
 | T14 | Angaben je Schule: Rechtsgrundlage, Datenschutzerklärung und Hinweise, Nachträge der Folgenabschätzung | DATENSCHUTZ §1, §3, §6; IDENT §3 | – | Offen |
 | T15 | Datenschutzprüfungen vor dem Echtbetrieb: lange Anmeldung in EduKSX-Time, Abgleich je Konto | ANMELDUNG AN20; BESTANDSABGLEICH §4.5 | – | Offen |
 | T16 | Eingeschränkte Bearbeitung: Nachfrist, Höchstdauer, kleine Organisationen, Mitteilung an die Person, Archiv, Halt für Fachdaten | DB B13 EB6 | – | Offen |
-| T17 | Paragrafen in Vorlagen und Konzepten gegen die geltende Fassung des IDG prüfen (Vorlage: Stand 1.7.2020) | Vorlage Teil E; IDENT UT13 | – | Offen, Auslöser: vor dem ersten Vertrag |
+| T17 | Paragrafen in Vorlagen und Konzepten gegen die geltende Fassung des IDG prüfen (Vorlage: Stand 1.7.2020) | Vorlage Teil E; IDENT UT13 | IDG geprüft am 02.01.2027 gegen die geltende Fassung (Nachtrag 125, 1.7.2024): §§ 3, 5 bis 10, 12a, 16, 17, 20 f. und 23 passen; §§ 24 und 25 IDV bestätigen die Merkblätter der Datenschutzbeauftragten. Nach dem Inkrafttreten des revidierten IDG neu prüfen (#234) | In Arbeit |
 | T18 | Darf der Notfallzugriff die Angaben der liefernden Schulgemeinde öffnen? | DB RS12; EduKSX-Core #698 | Ja, nur zu zweit und mit Eintrag im Protokoll (Kachel 02.01.2027, abweichend von der Empfehlung) | In Arbeit |

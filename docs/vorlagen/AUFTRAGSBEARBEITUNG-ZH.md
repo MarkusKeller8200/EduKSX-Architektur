@@ -115,8 +115,9 @@ legen die Parteien fest.
 
 ### E.2 Mögliche Grundlagen (Recherche vom 18.12.2026, keine Rechtsauskunft)
 
-Die Fundstellen sind Hinweise für die Prüfung durch die Schule. Sie beziehen sich auf das IDG in der Fassung mit Stand 1.7.2020; ob die
-Totalrevision des IDG Paragrafen oder Inhalt ändert, wird vor dem ersten Vertrag geprüft (#544).
+Die Fundstellen sind Hinweise für die Prüfung durch die Schule. Sie beziehen sich auf das IDG in der geltenden Fassung
+(Nachtrag 125, Stand 1.7.2024; Paragrafen abgeglichen am 02.01.2027, #544). Ob die Totalrevision des IDG Paragrafen oder Inhalt ändert, wird nach
+ihrem Inkrafttreten geprüft (#234).
 
 | Grundlage | Hinweis | Status |
 | --- | --- | --- |
