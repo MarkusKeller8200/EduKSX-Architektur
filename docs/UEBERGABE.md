@@ -26,6 +26,8 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | #534 Passkey-Ablauf im Browser | DS44 in KONZEPT-DESIGN, Verweis in KONZEPT-ANMELDUNG §3a; per Kachel am 02.01.2027 beschlossen («Ja, Ablauf und Liste») | Umsetzung in EduKSX-UI #498 (PR 517, 0.20.0) | 🟢 Erledigt (Issue geschlossen) |
 | #536 Zugang ohne Bindung erneuern | UT17 und IA13: im Portal von Ident (Kachel 02.01.2027) | Bau in EduKSX-Ident #244 und EduKSX-Registry #1045 | Im Test |
 | Nein zu Bildern ohne Brief | KONZEPT-ROLLEN RO21 c (Kachel 02.01.2027) | Bau in EduKSX-Registry #1046 | Im Test |
+| #538 Ohne Brief: was sofort gilt | RO21 c, weitere Ausnahmen per Kacheln am 02.01.2027 beschlossen; Datenschutzprüfung P22 (Auflagen 188 bis 191) | Bau in EduKSX-Registry #1046 | Im Test |
+| #538 Unterschrift der Rückseite ohne Konto | UT9 n bis q: beides erlaubt (Kachel 02.01.2027, abweichend von der Empfehlung); Datenschutzprüfung P23 (Auflagen 192 bis 197) | Bau in EduKSX-Registry #1044; bis dahin gesperrt, echte Daten erst nach #22 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 

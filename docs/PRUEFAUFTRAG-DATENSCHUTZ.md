@@ -59,6 +59,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 35 | Gesperrte und ruhende Konten: Sind die Fristen und das Öffnen angemessen? | KONZEPT-ANMELDUNG VK4, KONZEPT-ROLLEN GR8, GR11, PE8 | wie beschrieben | – | Offen |
 | 36 | Mailprotokoll: Sind 90 Tage für die maskierte Adresse, den Zeitpunkt und den Status angemessen? | KONZEPT-ADMINSEITEN E3-3 | 90 Tage | – | Offen |
 | 37 | Rückseite mit Fördermassnahmen ohne Konto: Zweck und Rechtsgrundlage der Unterschrift, Druck durch die abgebende Lehrperson, Sicht unter Lehrpersonen derselben Klasse, Bearbeitung des Papiers durch das Sekretariat, Archivpflicht | KONZEPT-IDENT UT9, Nachtrag vom 02.01.2027 | unter Bedingungen zulässig | – | Offen |
+| 38 | Rückseite ohne Konto: digitale Unterschrift über einen externen Dienst und Unterschrift vor Ort; Vertrag, Datenstandort, Kopien bei den Unterzeichnenden, Laufzeit, Rechtswirkung, Folgenabschätzung | KONZEPT-IDENT UT9 n bis q, Kachel vom 02.01.2027 | unter Bedingungen zulässig, bis dahin gesperrt | – | Offen |
 
 ## 3. Ablauf
 
