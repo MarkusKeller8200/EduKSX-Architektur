@@ -14,6 +14,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- Konzepte nach EduKSX-Core 0.23.0 nachgeführt: ANMELDUNG §3 und ZF8, STACK §6, CORE §4.3, DB-GUIDELINE RS12 (#549).
 - KONZEPT-IDENT UT13: Nein während eines Rekurses sperrt sofort und löscht danach; nur die Erziehungsberechtigten entscheiden (beschlossen, EduKSX-Registry #1081).
 - KONZEPT-DATENSCHUTZ-ZH §4: Information der Schulen bei einer längeren Störung durch einen Angriff (beschlossen, MarKusSX-Operation #519).
 - KONZEPT-IDENT UT13: Umfang der Grunddaten ergänzt, Einwilligung in einem eigenen Feld «Ja oder Nein» (beschlossen, EduKSX-Registry #1081).

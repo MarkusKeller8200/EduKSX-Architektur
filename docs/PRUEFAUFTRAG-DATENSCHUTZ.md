@@ -110,3 +110,4 @@ betroffenen Moduls mit echten Daten.
 | T15 | Datenschutzprüfungen vor dem Echtbetrieb: lange Anmeldung in EduKSX-Time, Abgleich je Konto | ANMELDUNG AN20; BESTANDSABGLEICH §4.5 | Offen |
 | T16 | Eingeschränkte Bearbeitung: Nachfrist, Höchstdauer, kleine Organisationen, Mitteilung an die Person, Archiv, Halt für Fachdaten | DB B13 EB6 | Offen |
 | T17 | Paragrafen in Vorlagen und Konzepten gegen die geltende Fassung des IDG prüfen (Vorlage: Stand 1.7.2020) | Vorlage Teil E; IDENT UT13 | Offen, Auslöser: vor dem ersten Vertrag |
+| T18 | Darf der Notfallzugriff die Angaben der liefernden Schulgemeinde öffnen? | DB RS12; EduKSX-Core #698 | Offen |
