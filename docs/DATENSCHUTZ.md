@@ -293,6 +293,8 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 - Übertritt, Nachträge vom 31.12.2026 (KONZEPT-IDENT UT9, UT12, UT17; KONZEPT-ROLLEN RO21 c; DB-Standard RS12; #484 bis #486, #495):
   besonders schützenswerte Angaben ohne Konto, Elternzugang mit einem Faktor, Listen und Excel-Dateien der liefernden Stelle. Rechtsgrundlage,
   Folgenabschätzung, Information und Ablage der Dateien ZU PRÜFEN (#22). Status: OFFEN.
+- Druck der Rückseite im Zugang ohne Konto (KONZEPT-IDENT UT9, Nachtrag 02.01.2027): besonders schützenswerte Angaben auf Papier. Das Sekretariat
+  der aufnehmenden Schule bearbeitet das Blatt. Dieser Kreis, die Sicht unter Lehrpersonen derselben Klasse, Zweck der Unterschrift, Archivpflicht und Folgenabschätzung zum Papierweg ZU PRÜFEN (#22, EduKSX-Registry #1044). Status: OFFEN.
 - Liste der wählbaren Schulgemeinden (KONZEPT-IDENT IA17, #532): nur Name und Kennung zustimmender Schulgemeinden, keine Personendaten.
   Frist des Protokolls und Weitergabe zwischen den Schulen ZU PRÜFEN (#22). Status: OFFEN.
 

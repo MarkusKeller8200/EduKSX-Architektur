@@ -37,6 +37,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P18 | 02.01.2027 | 0.13.0: FA9 (#527), Stand nach EduKSX-Core 0.21.0 (#520) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 159 bis 168 |
 | P19 | 02.01.2027 | 0.13.0: IA17, Liste der wählbaren Schulgemeinden (#532), Gegenprüfung FA9 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 169 bis 173 |
 | P20 | 02.01.2027 | Entscheide zu den Adminseiten (EduKSX-Core #679 bis #681) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 174 bis 179 |
+| P21 | 02.01.2027 | Druck der Rückseite ohne Konto (UT9), Nein zu Bildern (RO21 c), Erneuern in Ident (UT17, #536) | mit Auflagen; nachgeprüft am 02.01.2027, letzte Punkte eingearbeitet | 180 bis 187 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -138,7 +139,7 @@ die Umsetzung.
 | 89 | P10 | blockierend | Wunsch und Adresse nie über dasselbe Postfach | ROLLEN RO21 c | Im Test |
 | 90 | P10 | blockierend | Keine besonders schützenswerten Angaben im Elternzugang | ROLLEN RO21 c | Im Test |
 | 91 | P10 | blockierend | Geteiltes Postfach und Schutzvermerke schliessen den Weg aus | ROLLEN RO21 c | Im Test |
-| 92 | P10 | vor dem Echtbetrieb | Gesuche gelten erst nach Bestätigung durch die Schule | ROLLEN RO21 c | Im Test |
+| 92 | P10 | vor dem Echtbetrieb | Gesuche gelten erst nach Bestätigung durch die Schule (Ausnahme: Nein zu Bildern, 186) | ROLLEN RO21 c | Im Test |
 | 93 | P10 | vor dem Echtbetrieb | Zuteilung nur im Zeitfenster, E-Mails ohne Angaben | ROLLEN RO21 c | Im Test |
 | 94 | P10 | vor dem Echtbetrieb | Information vor dem Umstellen | ROLLEN RO21 c | Im Test |
 | 95 | P10 | vor dem Echtbetrieb | Volle Sicht erst nach Anpassung der Registry | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
@@ -226,5 +227,13 @@ die Umsetzung.
 | 177 | P20 | vor dem Echtbetrieb | Ältestes Datum in der Löschvorschau darf auf keine Person weisen | ADMINSEITEN E4-9 | Im Test |
 | 178 | P20 | vor dem Echtbetrieb | Sperre ohne Nachweis gilt auch für Route und API | ADMINSEITEN E4-5 | Im Test |
 | 179 | P20 | Hinweis | Mailprotokoll in Fristenliste und Prüfauftrag | DATENSCHUTZ §2, PRUEFAUFTRAG Frage 36 | 🟢 Erledigt (Dokument) |
+| 180 | P21 | vor dem Merge | Druck: Form und Ablage entsprechen dem Gebauten | IDENT UT9 l | Im Test |
+| 181 | P21 | vor dem Merge | Druck: Kreis der Personen, die das Blatt bearbeiten; mit Sekretariat entschieden (Kachel 02.01.2027), Restrisiko, ZU PRÜFEN (#22) | IDENT UT9; EduKSX-Registry #1044 | Im Test |
+| 182 | P21 | vor dem Echtbetrieb | Druck: Frist für das Papier, Fehldrucke | IDENT UT9; Archivpflicht ZU PRÜFEN (#22) | Im Test |
+| 183 | P21 | vor dem Echtbetrieb | Druck gesperrt, bis (d), (g) und (j) umgesetzt sind | IDENT UT9; EduKSX-Registry #1044 | Offen |
+| 184 | P21 | vor dem Echtbetrieb | Druck und Sicht: Angaben anderer Lehrpersonen derselben Klasse erlaubt (Kachel 02.01.2027), sonst nicht; ZU PRÜFEN (#22) | IDENT UT9 e, j; EduKSX-Registry #1044 | Im Test |
+| 185 | P21 | vor dem Echtbetrieb | Zweck und Rechtsgrundlage der Unterschrift | IDENT UT9 (#22) | Offen |
+| 186 | P21 | vor dem Echtbetrieb | Unbestätigtes Ja zu Bildern getrennt führen, Dauer des Nein | ROLLEN RO21 c; EduKSX-Registry #1046 | Offen |
+| 187 | P21 | vor dem Echtbetrieb | Erneuern im Portal: Prüfungen wie UT14, Nachweis der Rückfrage, Prüfkennzeichen, Austritt geht vor | IDENT UT17; EduKSX-Ident #244, EduKSX-Registry #1045 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
