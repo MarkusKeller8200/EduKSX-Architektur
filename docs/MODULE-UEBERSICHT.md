@@ -220,9 +220,10 @@ APIs und Ereignisse (Plattform §5, DB E2) – kein Modul greift auf die Datenba
   Absenzen, Erfassung und Gesuche.
 - **Vorerst auch:** Noten, Prüfungsresultate, Journal und Absenzen, bis ein Fachmodul sie übernimmt. Lehrpersonen erfassen dort
   (abschaltbar), andere Module liefern über die Schnittstelle (Entscheide vom 28.12.2026, #480). Nach der Übernahme löscht das
-  Portal den Altbestand (wie Auflage 42); bis dahin gilt eine Frist je Datenart (**ZU PRÜFEN**, #22).
+  Portal den Altbestand (wie Auflage 42); bis dahin gilt eine Frist je Datenart. Status: Offen, Auslöser: Folgenabschätzung des Portals.
 - **Klassifizierung:** vertraulich; Absenzgründe und Journal besonders schützenswert. Echte Daten erst mit benannter Rechtsgrundlage,
-  Folgenabschätzung, geklärter Vorabkontrolle und Rechten je Klasse und Kind.
+  Folgenabschätzung, Fristen je Datenart, **Rückmeldung der Datenschutzbeauftragten aus der Vorabkontrolle** (BESCHLOSSEN 02.01.2027,
+  Kachel, #22, Frage 26) und Rechten je Klasse und Kind.
 - **Nicht:** übrige Arbeit der Mitarbeitenden (→ `intranet` und Fachmodule); keine eigenen Stammdaten (Personen aus `connect`); keine
   Bearbeitung eingegangener Formulare (→ Ablauf in `flow`, `portal` zeigt den Status).
 

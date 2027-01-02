@@ -47,7 +47,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 23 | Übertritt: Rechtsgrundlage der Weitergabe zwischen abgebender und aufnehmender Schule, Auftragsverhältnis, Bekanntgabe von Personaldaten an Ident, Frist von 12 Monaten in Ident | KONZEPT-IDENT UT11, UT13 | wie beschrieben | – | Offen |
 | 24 | Zugang ohne Konto für abgebende Lehrpersonen mit besonders schützenswerten Angaben: Ist die enge Ausnahme verhältnismässig? | KONZEPT-IDENT UT9 (#486) | zweiter Kanal für den Code, zweite Person, höchstens 90 Tage | bestätigt: enge Ausnahme mit den Auflagen nach UT9, ab Werk aus (Kachel 02.01.2027) | 🟢 Erledigt |
 | 25 | Elternzugang ohne Brief mit voller Sicht: Genügt der Einmalcode an die bestätigte Adresse, und was muss die Folgenabschätzung dazu sagen? | KONZEPT-ROLLEN RO21 c (#484) | nur auf Wunsch, Vorgabe aus, Auflagen 89 bis 96 | bestätigt: nur auf Wunsch, ab Werk aus, Auflagen 89 bis 96 (Kachel 02.01.2027) | 🟢 Erledigt |
-| 26 | Portal: Rechtsgrundlage, Fristen je Datenart, Folgenabschätzung und Vorabkontrolle für Noten, Prüfungsresultate, Journal und Absenzen | MODULE-UEBERSICHT §3 (#480), Auflagen 104 und 105 | keine echten Daten vor der Klärung | – | Offen |
+| 26 | Portal: Rechtsgrundlage, Fristen je Datenart, Folgenabschätzung und Vorabkontrolle für Noten, Prüfungsresultate, Journal und Absenzen | MODULE-UEBERSICHT §3 (#480), Auflagen 104 und 105 | keine echten Daten vor der Klärung | Folgenabschätzung, Fristen je Datenart und Vorabkontrolle durch die Datenschutzbeauftragte zuerst, vorher keine echten Daten (Kachel 02.01.2027) | 🟢 Erledigt |
 | 27 | Modulzuweisungen und Übergabe lokaler Rollen: Aufgabe und Rechtsgrundlage der Schule, Befristung und Merker | KONZEPT-ROLLEN VM6, VM16, UE7, UE12, UE13 | höchstens 12 Monate | – | Offen |
 | 28 | Wechsel zwischen lokaler Anmeldung und Ident: Genügen die Fristen für ruhende Rollen? | KONZEPT-ROLLEN §8h (MX) | 30 Tage, 12 Monate, 7 Tage | – | Offen |
 | 29 | Konten ausserhalb von Edulog: Ausschluss der Lernenden, Schlüssel-Hash nach einer Ablehnung | KONZEPT-IDENT ZK6, ZK20 | Ausschluss durch die Schule, 30 Tage | – | Offen |
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 22 und 24 bis 25 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 22 und 24 bis 26 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
