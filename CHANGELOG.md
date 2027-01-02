@@ -25,6 +25,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-ANMELDUNG RG11: Selbstregistrierung erst mit benannter Grundlage der Schule (beschlossen, #22).
 - Vermerke «ZU PRÜFEN (#22)» in allen Konzepten aufgelöst; Teilfragen ohne Antwort stehen im Prüfauftrag §5 (#544).
 - KONZEPT-DATENSCHUTZ-ZH §7: Die Datenschutzregeln prüft Projektverantwortliche:r abschliessend, eine externe Fachperson ist keine Voraussetzung mehr; Restrisiko festgehalten (beschlossen, #22).
+- KONZEPT-DESIGN DS44 und KONZEPT-ANMELDUNG §3a: Stand nach EduKSX-UI 0.20.0, Übernahme in den Modulen offen (#534).
 - KONZEPT-IDENT UT17: Zugänge ohne Bindung erneuert die Schule im Portal von Ident, die Registry erinnert (beschlossen, #536).
 - KONZEPT-ROLLEN RO21 c: Ein Nein zu Bildern gilt ohne Brief sofort, ein Ja erst nach Bestätigung (beschlossen, EduKSX-Registry #1046).
 - KONZEPT-ROLLEN RO21 c: Was ohne Brief sofort gilt, ergänzt um Ende der Kontaktfreigabe und Gesprächstermine; Sperre der Online-Buchung bei geschützten Kontaktangaben (beschlossen, #538).
