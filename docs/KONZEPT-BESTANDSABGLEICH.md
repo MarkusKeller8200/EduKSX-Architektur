@@ -180,8 +180,9 @@ Regeln:
   lässt das Konto ruhen, gelöscht wird frühestens nach den 30 Tagen, und die Übernahme nach GR8 bleibt bis dahin
   möglich. Ein Konto, das schon vor der Verknüpfung bestand, ruht nicht und verliert nur die Verknüpfung (GR8, MX6; im Lauf ohne Organisation BA17, #375).
   `unknown` folgt BA6. Solange die Installation als «nur Anmeldung» geführt ist (KONZEPT-ANMELDUNG OA4 c), wirkt nur
-  `unknown`, weil dort niemand eine Zuweisung hat. Wie die 30 Tage aus GR8 und die 24 Stunden aus BA6 für eine
-  verlangte Löschung zusammengehen, bleibt **ZU PRÜFEN** (#22). Zwei Schritte, Notbremse und Stand-Kennung gelten unverändert. Der Vermerk steht am Konto und nennt keine
+  `unknown`, weil dort niemand eine Zuweisung hat. **Löschung auf Verlangen (BESCHLOSSEN
+  02.01.2027, Kachel «Sofort löschen», #22):** Verlangt die Person die Löschung, geht das den 30 Tagen aus GR8 und den 24 Stunden aus BA6 vor. Nur das
+  letzte Konto der Verwaltung (BA20) bleibt, bis jemand anderes übernimmt; ein Halt und eine laufende Einschränkung (DB B13) gehen vor. Zwei Schritte, Notbremse und Stand-Kennung gelten unverändert. Der Vermerk steht am Konto und nennt keine
   Organisation. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
 - Der Lauf arbeitet in Blöcken von höchstens 500 Paaren, sammelt alle Antworten, prüft Aussteller und Stand-Kennung
   und wendet erst danach an. Status: 🟢 Erledigt (EduKSX-Core #310, 0.9.0).
