@@ -671,9 +671,25 @@ sind immer erfunden.
   Zustand verbergen, Mitarbeitende wüssten aber nicht, warum sie nichts ändern können, und eine Sperre bliebe trotzdem am
   Muster der fehlenden Felder erkennbar. Deshalb verworfen.
 
-  Ob das IDG ein vollständiges Ausblenden verlangt oder ein Bestreitungsvermerk an der strittigen Angabe genügt, und ob
-  das Ausblenden mit der Aufgabe der Schule vereinbar ist (Unterricht, Notfallkontakt), sieht die Fachperson
-  ([PRUEFAUFTRAG-DATENSCHUTZ.md](PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 17). Offen bleibt auch, ob Anmeldung und «Meine
+- **Zwei Stufen (BESCHLOSSEN 02.01.2027, Kacheln «Nur Strittiges markieren» und «Dann alles ausblenden»; #22, DB-E39):** EB1 bis EB8 gelten
+  nur noch, wenn die Person die Verwendung ihrer Daten insgesamt bestreitet. Ist nur eine einzelne Angabe strittig, bleibt alles
+  sichtbar und die Angabe trägt einen Bestreitungsvermerk. Beschlossen ist die Aufteilung; die Einzelheiten BV2 bis BV7 sind ein
+  Vorschlag und gelten mit dem Merge:
+
+  | Nr. | Regel | Status |
+  | --- | --- | --- |
+  | BV1 | **Wann welche Stufe.** Richtigkeit einer Angabe bestritten: Vermerk. Verwendung insgesamt bestritten: Ausblenden nach EB1 bis EB8. Die zuständige Stelle (EB5) setzt beides, mit Geschäftsnummer | Offen (EduKSX-Core #709) |
+  | BV2 | **Anzeige.** Die Angabe bleibt für alle mit Recht darauf sichtbar, mit dem Hinweis «Bestritten – wird geklärt». Grund und Anlass nennt er nicht | Offen (EduKSX-Core #709) |
+  | BV3 | **Ändern.** Die bestrittene Angabe ändert bis zum Entscheid nur die zuständige Stelle; alle anderen Felder bleiben änderbar | Offen (EduKSX-Core #709) |
+  | BV4 | **Weitergabe.** Der Vermerk geht in API, Export, Abgleich und Druck mit (`meta.disputed`, Liste der Feldnamen). Kann eine Ausgabe ihn nicht zeigen, fehlt die Angabe dort; der Empfänger wertet sie nicht als gelöscht | Offen (EduKSX-Core #709) |
+  | BV5 | **Dauer und Löschen.** Datum der Überprüfung, wartende Löschung und Nachfrist wie EB6 | Offen (EduKSX-Core #709) |
+  | BV6 | **Sperre und Protokoll.** Eine Sperre (B2b) geht vor: Wer die Angabe nicht sehen darf, sieht auch den Vermerk nicht. Setzen, Aufheben und Wechsel der Stufe stehen im Protokoll wie EB8 | Offen (EduKSX-Core #709) |
+  | BV7 | **Test.** Der Konformitätstest prüft beide Stufen, den Wechsel und eine Ausgabe ohne Platz für den Vermerk | Offen (EduKSX-Core #709) |
+
+  Restrisiko: Die strittige Angabe bleibt bis zum Entscheid in Gebrauch. Bis zum Umbau blendet der Core bei jeder Einschränkung aus;
+  das ist strenger und zulässig.
+
+  Offen bleibt auch, ob Anmeldung und «Meine
   Daten» für die betroffene Person während der Einschränkung weiter funktionieren.
 - Bei einer **Datenschutzverletzung** muss sich rasch bestimmen lassen, wer betroffen ist: über Datenklassen, Zweck je
   Tabelle (B9) und Protokolle. Meldung nach Recht (DSG: bei voraussichtlich hohem Risiko; DSGVO: innerhalb von 72
@@ -982,6 +998,7 @@ selbst bleiben bei `connect`; ein Abgleich der Zuteilungen über `connect` ist m
 | DB-E36 | Angaben zu Herkunft und Sprache von Lernenden: Schnitt, Import, Erfassung | **Nach Zweck aufteilen** (verworfen: wie heute ein Paket «erweiterte Personalien»): Verständigung für Klassenlehrperson und Schulverwaltung, Herkunft nur für die Schulverwaltung, Aufenthalt streng; der Import prüft die Schreibrechte je Feldgruppe; die liefernde Stelle sieht in der Erfassung nur selbst Erfasstes, bis die Lieferung abgeschlossen ist (B2b RS7 bis RS9) | BESCHLOSSEN 23.12.2026 (Kachel, #355, Anlass EduKSX-Registry #322); Aufenthaltsbewilligung ZU PRÜFEN (#22); Ausgestaltung **Im Test** |
 | DB-E37 | Formular mit Angaben der Gruppe «Herkunft»; Nachtragen der AHV-Nummer | Nationalität aus dem Formular nehmen / **begründete Ausnahme für das Formular als Dokument** | Die Nationalität bleibt im Übertrittsformular (Entscheid gegen die Empfehlung, Kachel zu EduKSX-Registry #322); die Ausnahme gilt nur für das Dokument, mit eigenem Kreis der Lesenden und Protokoll je Kind (B2b RS10). Die Klassenlehrperson trägt eine fehlende AHV-Nummer nach und sieht sie nach dem Speichern nicht mehr (RS11) | BESCHLOSSEN 23.12.2026 (Kachel, #368); Erforderlichkeit der Nationalität ZU PRÜFEN (#22); Ausgestaltung **Im Test** |
 | DB-E38 | Löschfristen bei eingeschränkter Bearbeitung (B13 EB6) | **Weg A: Frist läuft weiter, Löschung wartet, Nachfrist 30 Tage, Datum der Überprüfung Pflicht** / Weg B: wie bisher im Text, gelöscht wird auch bei Einschränkung, behalten nur mit Halt | Weg A schützt vor einer Löschung, die sich nicht rückgängig machen lässt, solange etwas strittig ist; die Pflicht zum Datum und die Bestätigung bei jeder Verlängerung verhindern, dass Daten unbefristet bleiben. Weg B ist einfacher und kürzer in der Aufbewahrung, nimmt der Person aber das Mittel der Einschränkung genau dann, wenn die Frist endet | BESCHLOSSEN 24.12.2026 (Kachel «Weg A, mergen», #417); rechtlich ZU PRÜFEN (#22, Frage 17); Umsetzung **Im Test** (EduKSX-Core #523) |
+| DB-E39 | Zwei Stufen der Einschränkung (B13 BV1–BV7) | **einzelne Angabe strittig: nur markieren; Verwendung insgesamt bestritten: ausblenden** / immer ausblenden / immer nur markieren / freie Wahl der Schule | Die Schule kann weiterarbeiten, schwere Fälle bleiben geschützt | BESCHLOSSEN 02.01.2027 (Kacheln, #22); Umsetzung Offen (EduKSX-Core #709) |
 
 Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–E6 und den Entscheiden des API-Standards
 (`API-E<n>`) verwechselt werden.
@@ -1039,5 +1056,6 @@ Entscheide heissen ab 1.2.1 `DB-E<n>`, damit sie nicht mit den Abschnitten E1–
   swisstopo, BFS und Unicode CLDR an der Quelle geprüft (#231).
 - 31.12.2026: B2b RS12 (beschlossen per Kachel, #495) – Ausnahme von RS9 für Listen je Schulgemeinde bis zum Abschluss der Lieferung.
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
+- 02.01.2027: B13 – zwei Stufen der Einschränkung: strittige Angabe nur markieren, sonst ausblenden (BV1–BV7, DB-E39, beschlossen per Kachel, #22).
 - 02.01.2027: Stand von B3, B8 und B2b AS1 bis AS6 nach EduKSX-Core 0.21.0 nachgeführt (#520). B3: Die Frist des Papierkorbs ändert nur
   der Betrieb, nicht mehr Super-Admins (Kachel, #520).
