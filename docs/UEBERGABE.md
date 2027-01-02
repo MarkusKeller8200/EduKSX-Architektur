@@ -28,7 +28,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | Nein zu Bildern ohne Brief | KONZEPT-ROLLEN RO21 c (Kachel 02.01.2027) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Ohne Brief: was sofort gilt | RO21 c, weitere Ausnahmen per Kacheln am 02.01.2027 beschlossen; Datenschutzprüfung P22 (Auflagen 188 bis 191) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Unterschrift der Rückseite ohne Konto | UT9 n bis q: beides erlaubt (Kachel 02.01.2027, abweichend von der Empfehlung); Datenschutzprüfung P23 (Auflagen 192 bis 197) | Bau in EduKSX-Registry #1044; bis dahin gesperrt, echte Daten erst nach #22 | Im Test |
-| Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin (zwei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
+| Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin, auch beim Standortgespräch (drei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
 | #461 Geschützte Werte | Für EduKSX als geprüft bestätigt (Kachel 02.01.2027) | Prüfung durch die Sekundarschule Bülach: #541 (0.14.0) | 🟢 Erledigt (Issue geschlossen) |
 | #22 Datenschutzregeln | Projektverantwortliche:r prüft abschliessend (Kachel 02.01.2027, DATENSCHUTZ-ZH §7); Fragen 1 bis 6 beantwortet, Datenort neu nur Schweiz | Übrige Fragen im Prüfauftrag, einzeln per Kachel | In Arbeit |
