@@ -30,7 +30,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 7 | Grenzfälle mit Merkmal «erhöhter Schutz»: Sind AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht, Nationalität und Heimatort, Sprachen und Dolmetschbedarf, Freitext-Notizen richtig als «personenbezogen» eingestuft, oder sind einzelne besondere Personendaten nach § 3 Abs. 4 IDG? | DB B2a (#129) | personenbezogen mit Merkmal | – | Offen |
 | 8 | Gelten die AGB «Datenbearbeitung durch Dritte» für Gemeinden und Schulgemeinden unverändert? | DATENSCHUTZ-ZH §3 (DZ2) | unverändert übernehmen | – | Offen |
 | 9 | Verschlüsselung der Ablage und Trennung der Schlüssel vom Anbieter: Abgleich mit dem Leitfaden der DSB | DATENSCHUTZ-ZH §4, DB C2 | nach DB C2 | – | Offen |
-| 10 | Cloudflare vor Verwaltungsoberflächen des Betriebs | DATENSCHUTZ-ZH §4 (DZ3) | zulässig, keine Daten der Module | – | Offen |
+| 10 | Cloudflare vor Verwaltungsoberflächen des Betriebs | DATENSCHUTZ-ZH §4 (DZ3) | zulässig, keine Daten der Module | bestätigt; die Ausnahme bei einem Angriff gilt nur noch für Seiten ohne Anmeldung und ohne Personendaten (Kacheln 02.01.2027; MarKusSX-Operation #519) | 🟢 Erledigt |
 | 11 | Minderjährige: Altersgrenzen und Ende der Einsicht der Eltern | KONZEPT-ROLLEN §7 (RO4) | wie beschrieben | – | Offen |
 | 12 | Datenschutz-Folgenabschätzung und Vorabkontrolle: Reicht die Einschätzung je Modul, und wer reicht ein? | DB B10, [DATENSCHUTZ.md](DATENSCHUTZ.md) (#169) | DSFA je Modul, Einreichen durch das öffentliche Organ | – | Offen |
 | 13 | Löschfristen im Glossary | EduKSX-Glossary #278 | siehe dort | – | Offen |
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 6 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 6 und 10 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen

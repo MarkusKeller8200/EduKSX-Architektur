@@ -108,7 +108,10 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
 - Verschlüsselung der Ablage und Schlüssel getrennt vom Anbieter nach DB C2 und dem Leitfaden «Verschlüsselung der
   Daten im Rahmen der Auslagerung» (ZU PRÜFEN #22: Abgleich im Detail).
 - Prüfliste Plattform §6: Modul nennt seine Anbieter; ein Modul mit Personendaten hinter Cloudflare besteht nicht (Proxy, Tunnel
-  oder Access; reines DNS ohne Proxy ist erlaubt).
+  oder Access; reines DNS ohne Proxy ist erlaubt). **Auch bei einem Angriff gibt es keine Ausnahme** (BESCHLOSSEN 02.01.2027,
+  Kachel «Nur für Seiten ohne Daten», #22): Umgeleitet werden dürfen nur Seiten ohne Anmeldung und ohne Personendaten. Der
+  befristete Einzelfallentscheid für prod in MarKusSX-Operation (E40) entfällt für alle anderen Module; Nachführung in
+  MarKusSX-Operation #519. Status: Offen
 - **Cloudflare, Stand 17.12.2026 (#185):** Cloudflare gilt als datenschutzkonform (Entscheid Projektverantwortliche:r); die
   Klärung dazu wird nicht mehr als offener Punkt geführt und später erneut geprüft, spätestens mit der Prüfung durch eine
   Fachperson (#22). DZ3 ist an den Betrieb angeglichen: zusätzlich zu öffentlichen Inhalten sind Tunnel und Access vor
