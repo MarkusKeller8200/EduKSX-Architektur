@@ -121,6 +121,10 @@ Zuzuordnen ist nur, was als «privilegiert» und was als «heikle Aktion» gilt:
 
 ### 3a. Passkeys (AN7, beschlossen 18.12.2026)
 
+Den Ablauf im Browser (Aufgabe holen, Gerät fragen, Antwort zurückgeben) und die Liste der eigenen Passkeys liefert `@eduksx/ui` für alle
+Module ([KONZEPT-DESIGN](KONZEPT-DESIGN.md) DS44, beschlossen 02.01.2027; Umsetzung In Arbeit, EduKSX-UI #498). Prüfung, Aufgabe (Challenge),
+Begrenzung der Versuche und Rechte bleiben bei Core und Modul; PK1 bis PK8 gelten unverändert.
+
 | Nr. | Regel | Status |
 | --- | --- | --- |
 | PK1 | Ein Passkey dient als Anmeldung oder als zweiter Faktor. Eine Anmeldung mit Passkey **und Benutzerverifikation** (PIN oder Biometrie am Gerät) gilt als beide Faktoren; ohne Benutzerverifikation zählt er nicht als zweiter Faktor. | 🟢 Erledigt (EduKSX-Core #351, 0.9.0) |
@@ -592,6 +596,7 @@ gepflegt von der Schulverwaltung.
 - 01.01.2027: NK4 (Einsicht zu zweit, Schule innert 1 Arbeitstag), PP16 (Auftrag, 24 Stunden, Information) und PL-O4 per Kachel beschlossen (#523).
 - 01.01.2027: Entwurf des Leitfadens zur Passkey-Einführung als Vorlage, Status der abgedeckten Zeilen angepasst (#522).
 - 01.01.2027: Status an den gebauten Stand angeglichen (#521), Inhalt unverändert.
+- 02.01.2027: §3a verweist auf den gemeinsamen Ablauf im Browser aus `@eduksx/ui` (KONZEPT-DESIGN DS44, #534).
 - 31.12.2026: ZF11 und AN22 (Anfragen zu geschützten Konten über einen zweiten Kanal prüfen, #287) sowie §2a und AN23 (Ausfall von Ident, #281) beschlossen per Kachel.
 - 28.12.2026: AN19 mit Höchstdauer von 12 Monaten (Kachel, EduKSX-Time #32); §6a Abweichungen in EduKSX-Time (#474).
 - 27.12.2026: Vorschläge zu Version 0.8.0: ZF8 bis ZF10 und AN20 (#459), PP17 und AN21 (#440), Nachträge zu PP1, PP10 und PM4 (#320), PM7 (#317) und VK4 (#449, #349). Status von ZF1 bis ZF7, PP1 bis PP15 und PL1 bis PL13 nachgeführt (#320). AN19 aus dem Entscheid vom 24.12.2026 eingetragen (#421).
