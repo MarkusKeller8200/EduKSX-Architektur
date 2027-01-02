@@ -1,6 +1,6 @@
 # Prüfauftrag: Datenschutzregeln rechtlich gegenlesen (#22)
 
-Stand: 01.01.2027 · Verantwortlich: Markus Keller · Status: **ZU PRÜFEN** – die Fragen liegen vor; die Fachperson ist
+Stand: 02.01.2027 · Verantwortlich: Markus Keller · Status: **ZU PRÜFEN** – die Fragen liegen vor; die Fachperson ist
 noch nicht bestimmt ([KONZEPT-DATENSCHUTZ-ZH.md](KONZEPT-DATENSCHUTZ-ZH.md) §7). Keine Rechtsberatung.
 
 Dieses Dokument ist die Unterlage für die Fachperson Datenschutz. Es sammelt alle Punkte, die in den Konzepten mit
@@ -57,6 +57,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 33 | Angaben zu Herkunft, Sprache und Aufenthalt, Formular im Übertritt | DB B2a, RS7, RS10, DB-E35 bis DB-E37 | nach Zweck getrennt, Aufenthalt wie besonders schützenswert | – | Offen |
 | 34 | Bestandsabgleich: Wie verhalten sich die Sperre, das absichtlich offen gelassene Konto und eine verlangte Löschung zueinander? | KONZEPT-BESTANDSABGLEICH BA20 und Abschnitt zur Löschung | wie beschrieben | – | Offen |
 | 35 | Gesperrte und ruhende Konten: Sind die Fristen und das Öffnen angemessen? | KONZEPT-ANMELDUNG VK4, KONZEPT-ROLLEN GR8, GR11, PE8 | wie beschrieben | – | Offen |
+| 36 | Mailprotokoll: Sind 90 Tage für die maskierte Adresse, den Zeitpunkt und den Status angemessen? | KONZEPT-ADMINSEITEN E3-3 | 90 Tage | – | Offen |
 
 ## 3. Ablauf
 
@@ -84,6 +85,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
+- 02.01.2027: Frage 36 zum Mailprotokoll ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
   (DB-E32), Protokoll des abgewiesenen Schreibversuchs (DB-E33); EduKSX-Core #346.

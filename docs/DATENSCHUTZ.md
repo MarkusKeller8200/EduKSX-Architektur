@@ -51,6 +51,8 @@ Einsatz ist das öffentliche Organ, der Betrieb bearbeitet im Auftrag (DZ2, DB B
 | Anzeige geschützter Werte | 12 Monate bzw. 5 Jahre | wie Sicherheitsprotokoll | [PROTOKOLLIERUNG §3a](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; Werte ZU PRÜFEN |
 | Anwendungs-, Job- und Zugriffsprotokoll | höchstens 30 bzw. 90 Tage | Protokollspeicher des Betriebs | [PROTOKOLLIERUNG §3](KONZEPT-PROTOKOLLIERUNG.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
 | Datenexporte der Auskunft | Download höchstens 7 Tage | selbsttätig | API C9 | BESCHLOSSEN; ZU PRÜFEN (#22) |
+| Auskunft durch die Administration | keine Ablage auf dem Server | Übertragung beim Abruf | [ADMINSEITEN](KONZEPT-ADMINSEITEN.md) E4-4 | BESCHLOSSEN |
+| Mailprotokoll | 90 Tage ab Versand | täglicher Löschlauf; maskierte Adresse, ohne Inhalt und Betreff | [ADMINSEITEN](KONZEPT-ADMINSEITEN.md) E3-3 | BESCHLOSSEN; Frist ZU PRÜFEN (#22) |
 | Ausgetretene und gelöschte Konten | Sperre oder Löschung nach Ereignis aus Ident bzw. Bestandsabgleich | Bestätigung im Sicherheitsprotokoll | API C9, [BESTANDSABGLEICH](KONZEPT-BESTANDSABGLEICH.md) | BESCHLOSSEN; ZU PRÜFEN (#22) |
 | Testdaten | nur erfunden oder anonymisiert | Dump ohne Anonymisierung wird auf dev und test abgewiesen | DB B12 | BESCHLOSSEN |
 

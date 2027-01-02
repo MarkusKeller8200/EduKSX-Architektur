@@ -14,6 +14,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - Stand von Papierkorb, Auskunft und Ausnahmen im Protokoll nach EduKSX-Core 0.21.0 nachgeführt (#520, #518).
+- KONZEPT-ADMINSEITEN §4.3: sieben Regeln zu Rollenanträgen, Mailprotokoll, Auskunft, Archiv, Papierkorb und Löschvorschau beschlossen. Wiederherstellen
+  aus dem Papierkorb darf nur die Administration.
 - KONZEPT-DB-GUIDELINE B3: Die Frist des Papierkorbs ändert nur der Betrieb (beschlossen, #520).
 
 ## [0.12.0] – 2027-01-01
