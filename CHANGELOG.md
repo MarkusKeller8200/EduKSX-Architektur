@@ -19,6 +19,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - KONZEPT-ROLLEN §7: Der Zugriff der Eltern endet mit 18; vorher kann die Schule einzelne Angaben sperren (beschlossen, #22).
 - KONZEPT-DB-GUIDELINE B13: Strittige Angaben werden nur noch markiert; ausgeblendet wird, wenn eine Person die Verwendung ihrer Daten insgesamt bestreitet (beschlossen, #22).
 - KONZEPT-DATENSCHUTZ-ZH §3a und Vorlage Teil E: Klausel zum Halt auf Sicherheitsprotokollen beschlossen; Lesen des Plattformprotokolls im Vertrag geregelt (#22).
+- KONZEPT-IDENT UT13: Beim Übertritt erhält die neue Schule ohne Einwilligung der Eltern nur die Grunddaten (beschlossen, #22).
 - KONZEPT-DATENSCHUTZ-ZH §7: Die Datenschutzregeln prüft Projektverantwortliche:r abschliessend, eine externe Fachperson ist keine Voraussetzung mehr; Restrisiko festgehalten (beschlossen, #22).
 - KONZEPT-IDENT UT17: Zugänge ohne Bindung erneuert die Schule im Portal von Ident, die Registry erinnert (beschlossen, #536).
 - KONZEPT-ROLLEN RO21 c: Ein Nein zu Bildern gilt ohne Brief sofort, ein Ja erst nach Bestätigung (beschlossen, EduKSX-Registry #1046).
