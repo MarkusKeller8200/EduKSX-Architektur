@@ -26,7 +26,7 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 | 3 | Frist der Datenexporte (Download der Auskunft) | API C9 | 7 Tage | bestätigt (Kachel 02.01.2027) | 🟢 Erledigt |
 | 4 | Aufbewahrung der Historie, des Sicherheitsprotokolls und der Prüfpunkte | DB B9, DB-E15 | solange das Objekt besteht, 1 Jahr, 10 Jahre | bestätigt (Kachel 02.01.2027) | 🟢 Erledigt |
 | 5 | Löschen, Wiederherstellungsfrist und «anbieten, dann löschen»: Fristen und zuständiges Archiv je Unterlagenart | DB B3, DATENSCHUTZ-ZH §5 | Erinnerung nach 90 Tagen, nie stillschweigend löschen | bestätigt (Kachel 02.01.2027); das zuständige Archiv nennt jede Schule | 🟢 Erledigt |
-| 6 | Zuordnung der Datenklassen zu den Stufen des Kantons | DATENSCHUTZ-ZH §2 (DZ1) | personenbezogen = intern, besonders schützenswert = vertraulich | – | Offen |
+| 6 | Zuordnung der Datenklassen zu den Stufen des Kantons | DATENSCHUTZ-ZH §2 (DZ1) | personenbezogen = intern, besonders schützenswert = vertraulich | bestätigt (Kachel 02.01.2027) | 🟢 Erledigt |
 | 7 | Grenzfälle mit Merkmal «erhöhter Schutz»: Sind AHV-Nummer, Sperrvermerke, Sorge- und Auskunftsrecht, Nationalität und Heimatort, Sprachen und Dolmetschbedarf, Freitext-Notizen richtig als «personenbezogen» eingestuft, oder sind einzelne besondere Personendaten nach § 3 Abs. 4 IDG? | DB B2a (#129) | personenbezogen mit Merkmal | – | Offen |
 | 8 | Gelten die AGB «Datenbearbeitung durch Dritte» für Gemeinden und Schulgemeinden unverändert? | DATENSCHUTZ-ZH §3 (DZ2) | unverändert übernehmen | – | Offen |
 | 9 | Verschlüsselung der Ablage und Trennung der Schlüssel vom Anbieter: Abgleich mit dem Leitfaden der DSB | DATENSCHUTZ-ZH §4, DB C2 | nach DB C2 | – | Offen |
@@ -75,7 +75,7 @@ Dringend vor der ersten echten Schule sind die Fragen 1, 5, 7, 8, 12, 21, 21b, 2
 
 ## 4. Verlauf
 
-- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 5 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
+- 02.01.2027: Prüfung durch Projektverantwortliche:r statt durch eine Fachperson (Kachel, #22); Text für die Anfrage entfernt. Fragen 1 bis 6 beantwortet; Frage 1 mit Änderung: Datenort nur Schweiz.
 - 02.01.2027: Fragen 36 (Mailprotokoll) und 37 (Rückseite ohne Konto) ergänzt.
 - 01.01.2027: Fragen 22 bis 35 aus den Konzepten seit dem 18.12.2026 ergänzt, Text für die Anfrage.
 - 18.12.2026: Fragen 18 und 19 ergänzt: Konto nur mit Schreibrecht (DB-E31), Datensatz-Referenz nach dem Löschen
