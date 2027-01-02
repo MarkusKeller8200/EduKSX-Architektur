@@ -115,7 +115,9 @@ Nach dem Merkblatt Cloud Computing der DSB ist auch die Nutzung von Cloud-Dienst
   oder Access; reines DNS ohne Proxy ist erlaubt). **Auch bei einem Angriff gibt es keine Ausnahme** (BESCHLOSSEN 02.01.2027,
   Kachel «Nur für Seiten ohne Daten», #22): Umgeleitet werden dürfen nur Seiten ohne Anmeldung und ohne Personendaten. Der
   befristete Einzelfallentscheid für prod in MarKusSX-Operation (E40) entfällt für alle anderen Module; Nachführung in
-  MarKusSX-Operation #519. Status: Offen
+  MarKusSX-Operation #519. Dauert eine Störung durch einen Angriff länger, informiert der Betrieb die Schulen innert
+  1 Stunde nach dem Erkennen, danach mindestens einmal je Arbeitstag und am Ende (beschlossen 02.01.2027).
+  Status: 🟢 Erledigt (MarKusSX-Operation #519)
 - **Cloudflare, Stand 17.12.2026 (#185):** Cloudflare gilt als datenschutzkonform (Entscheid Projektverantwortliche:r); die
   Klärung dazu wird nicht mehr als offener Punkt geführt und später erneut geprüft, geprüft am 02.01.2027 (#22, Frage 10). DZ3 ist an den Betrieb angeglichen: zusätzlich zu öffentlichen Inhalten sind Tunnel und Access vor
   Verwaltungsoberflächen erlaubt (MarKusSX-Operation E31); Daten der Module bleiben ausgeschlossen. **Status: Erledigt** 🟢
