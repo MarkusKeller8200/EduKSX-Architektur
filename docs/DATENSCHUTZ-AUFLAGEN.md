@@ -40,6 +40,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P21 | 02.01.2027 | Druck der Rückseite ohne Konto (UT9), Nein zu Bildern (RO21 c), Erneuern in Ident (UT17, #536) | mit Auflagen; nachgeprüft am 02.01.2027, letzte Punkte eingearbeitet | 180 bis 187 |
 | P22 | 02.01.2027 | Elternzugang ohne Brief: weitere Ausnahmen ohne Bestätigung (RO21 c, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 188 bis 191 |
 | P23 | 02.01.2027 | Digitale Unterschrift und Unterschrift vor Ort der Rückseite ohne Konto (UT9 n bis q, #538) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 192 bis 197 |
+| P24 | 02.01.2027 | Termine bei geschützten Kontaktangaben (RO21 d, EduKSX-Registry #1074) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 198 bis 200 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -247,5 +248,8 @@ die Umsetzung.
 | 195 | P23 | vor dem Echtbetrieb | Digital: Prüfung der Adressen nachweisbar | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
 | 196 | P23 | vor dem Echtbetrieb | Digital: Löschen beim Dienst nach jedem Ende, Laufzeit, Vertrag (#22) | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
 | 197 | P23 | vor dem Echtbetrieb | Vor Ort: eigene Ansicht ohne Navigation, Ablauf der Freigabe | IDENT UT9 n bis q; EduKSX-Registry #1044 | Offen |
+| 198 | P24 | vor dem Echtbetrieb | Termin nur für die buchende Person, in jeder Ausgabe an Eltern, auch nach Änderung durch die Klassenlehrperson | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
+| 199 | P24 | vor dem Echtbetrieb | Kein Rückschluss über Verzicht, Meldungen oder Doppelbuchung; Restrisiko in die Folgenabschätzung | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
+| 200 | P24 | vor dem Echtbetrieb | Angabe «gebucht durch» und «verzichtet durch» mit Zweck und Löschung, Warnung bei der Auskunft | ROLLEN RO21 d; EduKSX-Registry #1074 | Offen |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
