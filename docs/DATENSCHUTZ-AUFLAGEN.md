@@ -222,7 +222,7 @@ die Umsetzung.
 | 173 | P19 | Hinweis | Ausfall beim Ändern schwächt die Bindung nicht; Liste nie still kürzen | IDENT IA17 | Im Test |
 | 174 | P20 | vor dem Merge | Wiederherstellen nur durch die Administration und nur, was sie ansehen darf | ADMINSEITEN E4-8, DB B3, API B4 | Im Test |
 | 175 | P20 | vor dem Merge | Auskunft durch die Administration nie ablegen, Abgrenzung zur Selbstauskunft | ADMINSEITEN E4-4, API C9 | Im Test |
-| 176 | P20 | vor dem Echtbetrieb | Rollenanträge: Löschung des Grunds und entschiedener Anträge | ADMINSEITEN E2-2 | Offen |
+| 176 | P20 | vor dem Echtbetrieb | Rollenanträge: Löschung des Grunds und entschiedener Anträge | ADMINSEITEN E2-2 | Im Test |
 | 177 | P20 | vor dem Echtbetrieb | Ältestes Datum in der Löschvorschau darf auf keine Person weisen | ADMINSEITEN E4-9 | Im Test |
 | 178 | P20 | vor dem Echtbetrieb | Sperre ohne Nachweis gilt auch für Route und API | ADMINSEITEN E4-5 | Im Test |
 | 179 | P20 | Hinweis | Mailprotokoll in Fristenliste und Prüfauftrag | DATENSCHUTZ §2, PRUEFAUFTRAG Frage 36 | 🟢 Erledigt (Dokument) |
