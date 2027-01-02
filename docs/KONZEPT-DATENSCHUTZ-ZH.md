@@ -1,7 +1,7 @@
 # Konzept: Datenschutz nach Vorgaben des Kantons Zürich (0.4.0, #78)
 
 Stand: 20.12.2026 · Verantwortlich: Markus Keller · Status: **BESCHLOSSEN** 25.11.2026 (Chat, Entscheide DZ1–DZ5); DZ6 **BESCHLOSSEN** 18.12.2026 (#265), bestätigt 02.01.2027 (#22, Frage 21b); DZ7–DZ10 **BESCHLOSSEN** 18.12.2026, Einarbeitung im Test (#229);
-offene Teilfragen mit **ZU PRÜFEN** klärt #544. Keine Rechtsberatung.
+die Teilfragen dazu sind am 02.01.2027 beantwortet (#544). Keine Rechtsberatung.
 
 Ergänzt den [DB-Standard](KONZEPT-DB-GUIDELINE.md) (B2, B3, B7–B14), den [API-Standard](KONZEPT-API-GUIDELINE.md)
 (C9) und die Vorlagen in [docs/vorlagen/](vorlagen/). Grundlage: [Lückenanalyse](LUECKENANALYSE-0.4.0.md) 2.9 und
@@ -188,7 +188,7 @@ AHV-Nummer an Schulen ist nicht bekannt; das kantonale Recht nennt ausdrücklich
 **BESCHLOSSEN 02.01.2027 (Kachel «Ich prüfe abschliessend», abweichend von der Empfehlung):** Die Regeln zum Datenschutz
 (API C9, DB B3, diese Zuordnung, die Vorlage und die Fragen im [Prüfauftrag](PRUEFAUFTRAG-DATENSCHUTZ.md)) prüft
 Projektverantwortliche:r als Datenschutzverantwortliche:r von EduKSX abschliessend. Eine externe Fachperson ist keine
-Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen, ist seither diese Prüfung gemeint; Teilfragen, die keine Antwort deckt, tragen «ZU PRÜFEN (#544)» und stehen im Prüfauftrag §5.
+Voraussetzung mehr. Wo Konzepte und Vorlagen für #22 eine «Fachperson» nennen, ist seither diese Prüfung gemeint; die Teilfragen dazu stehen mit den Antworten im Prüfauftrag §5 (#544). **Angaben je Schule (Kachel 02.01.2027, #544):** EduKSX liefert Vorlagen für Rechtsgrundlage, Datenschutzerklärung und Hinweise; jede Schule ergänzt sie und gibt sie frei. Ohne diese Freigabe gibt es keine echten Daten.
 
 - **Restrisiko, angenommen:** Wer die Regeln beschlossen hat, prüft sie auch. Ein unabhängiges rechtliches Urteil liegt nicht vor, und
   das steht so in jeder Unterlage an eine Schule.

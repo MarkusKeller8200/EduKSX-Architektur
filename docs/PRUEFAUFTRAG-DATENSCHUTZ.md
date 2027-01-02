@@ -86,9 +86,9 @@ produktiven Release eines Moduls mit Personendaten, zusammen mit den Löschfrist
 - 18.12.2026: Frage 14 zum Baustein «Datensicherung» ergänzt (#246).
 - 18.12.2026: Angelegt (#22); Fragen aus den Konzepten zusammengetragen, Grenzfälle aus #129 ergänzt.
 
-## 5. Teilfragen ohne Antwort (#544)
+## 5. Teilfragen mit Antworten (#544)
 
-Diese Teilfragen deckt keine Antwort aus §2. Bis zur Antwort gilt die vorsichtige Regel im Konzept. Auslöser: vor dem ersten Einsatz eines
+Diese Teilfragen deckte keine Antwort aus §2. Sie sind am 02.01.2027 beantwortet; massgebend ist das Konzept. Umsetzung: vor dem ersten Einsatz eines
 betroffenen Moduls mit echten Daten.
 
 | Nr. | Teilfrage | Fundstelle | Antwort | Status |

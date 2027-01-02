@@ -128,7 +128,7 @@ Nummer 4a hält die Verweise auf § 5 bis § 8 stabil.
 - «Im Test» bleibt ein Punkt, wenn sein Beleg auf test noch fehlt (Liste: EduKSX-Core #585).
 - Auflagen der Datenschutzprüfung bleiben «Im Test», bis das Modul den Core übernommen hat. Ausgenommen sind
   Auflagen, die nur ein Dokument betreffen.
-- Ist ein Teil offen, steht er eigens: «Core 🟢 Erledigt (…); Registry Offen». Rechtliche Fragen behalten «ZU PRÜFEN», bis sie nach KONZEPT-DATENSCHUTZ-ZH §7 beantwortet sind (#544).
+- Ist ein Teil offen, steht er eigens: «Core 🟢 Erledigt (…); Registry Offen». Rechtliche Fragen behalten «ZU PRÜFEN», bis sie nach KONZEPT-DATENSCHUTZ-ZH §7 beantwortet sind.
 - Jeder offene Punkt nennt entweder das Issue zur Umsetzung oder ein Ereignis, das ihn startet: «Offen, Auslöser: erste Schule
   betreibt selbst» (#524). Tritt das Ereignis ein, entsteht ein Issue mit `triage`.
 

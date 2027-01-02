@@ -9,6 +9,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Geändert
 
 - KONZEPT-PLATTFORM: Karte von swisstopo auch zum Anzeigen von Orten der Schule, für alle und erst nach einem Klick (beschlossen, #548).
+- Datenschutz: 18 Teilfragen T1 bis T18 beantwortet und in ANMELDUNG, ROLLEN, IDENT, DB-GUIDELINE, PROTOKOLLIERUNG, PLATTFORM, DATENSICHERUNG, API-GUIDELINE und DATENSCHUTZ-ZH eingetragen (beschlossen, #544).
 - KONZEPT-IDENT UT13: Nachricht der Klassenlehrperson zum Zweitgespräch nur fürs Verfahren sichtbar, danach gelöscht (beschlossen); Ja nur von Personen mit elterlicher Sorge (Präzisierung aus dem Bau, EduKSX-Registry #1081).
 
 ## [0.13.0] – 2027-01-02

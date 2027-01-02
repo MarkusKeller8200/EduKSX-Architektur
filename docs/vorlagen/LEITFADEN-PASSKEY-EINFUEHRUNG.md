@@ -1,8 +1,8 @@
 # Leitfaden für Schulen: Anmeldung mit Passkey einführen
 
 Entwurf vom 01.01.2027 (#522), Vorlage aus EduKSX-Architektur. Die Schule ergänzt die Angaben in `<…>`. Massgebend ist
-[KONZEPT-ANMELDUNG](../KONZEPT-ANMELDUNG.md) §3d (Erwachsene) und §3e (Lernende). Status: In Arbeit. Rechtliches ist
-**ZU PRÜFEN** (#544).
+[KONZEPT-ANMELDUNG](../KONZEPT-ANMELDUNG.md) §3d (Erwachsene) und §3e (Lernende). Status: In Arbeit. Die
+rechtlichen Fragen sind beantwortet (#22, #544); die Rechtsgrundlage nennt die Schule.
 
 **Vor dem Start:** Der Leitfaden gilt, sobald das Modul die Pflicht anbietet. Meldet sich die Schule über EduKSX-Ident an, liegt der
 Passkey beim Anmeldedienst. Dort lässt sich die Pflicht erst einschalten, wenn die Erprobung bestanden ist (PM7). Für Lernende gibt
@@ -88,6 +88,6 @@ Die Lernenden erhalten die Information in altersgerechter Sprache (PL12).
 | 3 | Notfallkonten eingerichtet | Betrieb, Verwaltung | Offen |
 | 4 | Mitarbeitende und Eltern informiert, Anleitung je Gerätetyp abgegeben | Verwaltung | Offen |
 | 5 | Erprobung an einem Schulgerät und, für Lernende, an einer Klasse | IT der Schule, Lehrperson | Offen |
-| 6 | Rechtliche Fragen geklärt (Rechtsgrundlage, Kosten, Anbieter der Geräte), ZU PRÜFEN (#544) | Fachperson | Offen |
+| 6 | Rechtsgrundlage der Schule genannt; private Geräte freiwillig, sonst stellt die Schule kostenlos Gerät oder Schlüssel (#544) | Schulleitung | Offen |
 | 7 | Folgenabschätzung nachgeführt (PIN, Zurücksetzen durch die Lehrperson), Vorabkontrolle geklärt. Elternbrief und Einschalten erst nach Punkt 6 | Schulleitung, Fachperson | Offen |
 | 8 | Pflicht eingeschaltet | Admin der Organisation | Offen |

@@ -67,8 +67,8 @@ die Umsetzung.
 | 11 | P1 | vor dem Echtbetrieb | Dienste mit besonders schützenswerten Rechten | ROLLEN MX15 | Im Test |
 | 12 | P1 | vor dem Echtbetrieb | Frische der Anmeldung am Server, Abgleich | ROLLEN SB1, SB4 | Im Test |
 | 13 | P1 | vor dem Echtbetrieb | Verweis im Token, beendete Zuweisungen | IDENT IA14, IA16 | Im Test |
-| 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; ZU PRÜFEN (#544) | Offen |
-| 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; Höchstdauer ZU PRÜFEN (#544) | Offen |
+| 14 | P1 | vor dem Echtbetrieb | Obergrenze 5 Jahre | ANMELDUNG VK4; bestätigt 02.01.2027 (#544), Core baut noch 10 Jahre | Offen |
+| 15 | P1 | vor dem Echtbetrieb | Datum am Konto nur für den Halt | ROLLEN GR11; solange die Aufgabe besteht, jährliche Prüfung (#544) | Offen |
 | 16 | P1 | vor dem Echtbetrieb | Link und Code immer aus zwei Händen | IDENT VS12 (beschlossen 28.12.2026) | Im Test |
 | 17 | P1 | vor dem Echtbetrieb | Gerätesitzung ohne Höchstdauer, KI-Anbieter | ANMELDUNG AN19 (Höchstdauer 12 Monate entschieden am 28.12.2026); PLATTFORM 4.2 (KI-Anbieter offen) | Offen |
 | 18 | P1 | vor dem Echtbetrieb | `time`: Ankunft, Push, Karte | PLATTFORM 4.2 | Im Test |
@@ -266,10 +266,10 @@ die Umsetzung.
 | 210 | P25 | vor dem Merge | Unterlagen an Schulen nennen die interne Prüfung, nicht eine Fachperson | Vorlagen; DATENSCHUTZ-ZH §7 | 🟢 Erledigt |
 | 211 | P25 | vor dem Echtbetrieb | Angaben vor der Einwilligung gesperrt, Löschung bei Nein oder Widerruf, Nachweis | IDENT UT13; EduKSX-Registry #1081 | Offen |
 | 212 | P25 | vor dem Echtbetrieb | Datenort im Vertrag: Sicherungen, Protokolle, Unterauftragnehmer, Fernzugriff | Vorlage Teil A | Im Test |
-| 213 | P25 | vor dem Echtbetrieb | Paragrafen gegen die geltende Fassung des IDG prüfen | PRUEFAUFTRAG §5 T17; #544 | Offen |
+| 213 | P25 | vor dem Echtbetrieb | Paragrafen gegen die geltende Fassung des IDG prüfen | PRUEFAUFTRAG §5 T17; #544 | 🟢 Erledigt |
 | 214 | P25 | Hinweis | Löschen der Angabe zur vereinbarten Person | ROLLEN RO21 d; EduKSX-Registry #1074 | Im Test |
 | 215 | P25 | Hinweis | Schulen in öffentlichen Unterlagen neutral benennen | PRUEFAUFTRAG; UEBERGABE | 🟢 Erledigt |
-| 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | Offen |
+| 216 | P25 | Hinweis | Eigene Dienste der Schule (Microsoft, Google): Auslegung bestätigen | API C9; PRUEFAUFTRAG §5 T13; #544 | 🟢 Erledigt |
 | 217 | P26 | vor dem Merge | Zugang ohne Konto: Ausnahme für die AHV-Nummer ausdrücklich festhalten | IDENT UT9 | 🟢 Erledigt |
 | 218 | P26 | vor dem Merge | Elternzugang: AHV-Nummer auf keinem Weg sichtbar | DATENSCHUTZ-ZH AH4 | 🟢 Erledigt |
 | 219 | P26 | vor dem Merge | Kontrolle der Nummer auch bei digitaler Unterschrift möglich | DATENSCHUTZ-ZH AH8 | 🟢 Erledigt |
