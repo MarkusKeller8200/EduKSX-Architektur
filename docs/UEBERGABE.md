@@ -28,6 +28,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | Nein zu Bildern ohne Brief | KONZEPT-ROLLEN RO21 c (Kachel 02.01.2027) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Ohne Brief: was sofort gilt | RO21 c, weitere Ausnahmen per Kacheln am 02.01.2027 beschlossen; Datenschutzprüfung P22 (Auflagen 188 bis 191) | Bau in EduKSX-Registry #1046 | Im Test |
 | #538 Unterschrift der Rückseite ohne Konto | UT9 n bis q: beides erlaubt (Kachel 02.01.2027, abweichend von der Empfehlung); Datenschutzprüfung P23 (Auflagen 192 bis 197) | Bau in EduKSX-Registry #1044; bis dahin gesperrt, echte Daten erst nach #22 | Im Test |
+| Termine bei geschützten Kontaktangaben | RO21 d: nur wer gebucht oder vereinbart hat, erfährt den Termin (zwei Kacheln 02.01.2027); Datenschutzprüfung P24 (Auflagen 198 bis 200) | Bau in EduKSX-Registry #1074 | Im Test |
 | Druck der Rückseite ohne Konto | KONZEPT-IDENT UT9, Nachtrag; Datenschutzprüfung P21 (Auflagen 180 bis 187) | Entschieden per Kacheln am 02.01.2027; Bau in EduKSX-Core #690 (`triage`) und EduKSX-Registry #1044 | Im Test |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
