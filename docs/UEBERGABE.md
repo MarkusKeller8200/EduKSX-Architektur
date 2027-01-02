@@ -7,7 +7,7 @@ danach wird er geschlossen.
 
 ## Start nächster Chat
 
-1. 0.13.0: #520 und #527 (Nachtrag 81), danach die Anfragen an Dritte (#22, #36, #285, #461).
+1. 0.13.0: #520, #527 und #532 (Nachtrag 81), danach die Anfragen an Dritte (#22, #36, #285, #461).
 2. Statusregel beachten: KONZEPT-QUALITAET, Abschnitt «Statusregel für Konzepte».
 3. Jeder offene Punkt nennt ein Issue oder einen Auslöser. EduKSX-Suite und my-github-blueprint waren nicht lesbar.
 4. Nachträge bis 77 und die Entscheide bis 13.11.2026 stehen in [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md).
@@ -20,6 +20,7 @@ Auftrag von Projektverantwortliche:r am 02.01.2027: alle Issues freigeben und au
 | --- | --- | --- | --- |
 | #520 Papierkorb und Auskunft | Stand von B3, B8, B2b AS1 bis AS6, A7, A9 und PR6 nach EduKSX-Core 0.21.0 nachgeführt | – ; Kachel vom 02.01.2027: Die Frist des Papierkorbs ändert nur der Betrieb | Im Test |
 | #527 Geänderte Namen und Adressen | FA9 in KONZEPT-ANMELDUNG, per Kachel am 02.01.2027 beschlossen («Bei der nächsten Anmeldung»); Datenschutzprüfung P18 «mit Auflagen», eingearbeitet (159 bis 165), nicht erneut geprüft | Umsetzung in EduKSX-Core #686 (`triage`) | Im Test |
+| #532 Liste der Schulgemeinden | IA17 in KONZEPT-IDENT §2, Schema `v2/transition-organizations` mit Beispielen, SP29; Datenschutzprüfung P19 «mit Auflagen», eingearbeitet (169 bis 173), nicht erneut geprüft | Entscheid zu IA17 und zur Wiederherstellung während der Wartefrist (FA9); Umsetzung in EduKSX-Ident #244 und EduKSX-Registry #1045 | Im Test |
 | Auflage 167 | Im DB-Standard AS4 vermerkt | Protokoll des Entscheids über die Herausgabe, mit EduKSX-Core #681 | Offen |
 
 ## Nachtrag 01.01.2027 (80): Release 0.12.0

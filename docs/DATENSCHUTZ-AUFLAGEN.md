@@ -35,6 +35,7 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 | P16 | 01.01.2027 | 0.12.0, Etappe 3 (#523): eingetragene Entscheide | mit Auflagen, nichts blockierend; danach eingearbeitet, nicht erneut geprüft | 146 bis 153 |
 | P17 | 01.01.2027 | 0.12.0, Etappe 4 (#524): Stand von EduKSX-Ident, Auslöser | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 154 bis 158 |
 | P18 | 02.01.2027 | 0.13.0: FA9 (#527), Stand nach EduKSX-Core 0.21.0 (#520) | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 159 bis 168 |
+| P19 | 02.01.2027 | 0.13.0: IA17, Liste der wählbaren Schulgemeinden (#532), Gegenprüfung FA9 | mit Auflagen; danach eingearbeitet, nicht erneut geprüft | 169 bis 173 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
@@ -213,5 +214,10 @@ die Umsetzung.
 | 166 | P18 | vor dem Echtbetrieb | Fehlende Meldung gedeckter Angaben erkennt der Konformitätstest nicht | DB-GUIDELINE AS2, AS6 | 🟢 Erledigt (Dokument, #520) |
 | 167 | P18 | vor dem Echtbetrieb | Protokoll des Entscheids über die Herausgabe fehlt | DB-GUIDELINE AS4 (EduKSX-Core #681) | Offen |
 | 168 | P18 | vor dem Echtbetrieb | Papierkorb: Löschlauf ab Werk aus, Löschregister im Modul, Frist durch den Betrieb | DB-GUIDELINE B3 | 🟢 Erledigt (Dokument, #520) |
+| 169 | P19 | vor dem Echtbetrieb | Zeitpunkt der Übernahme einer Adresse in die abschliessende Liste; Wiederherstellung während der Wartefrist | ANMELDUNG FA9, ROLLEN GR6 | Im Test |
+| 170 | P19 | vor dem Echtbetrieb | Austritt: auch offene Vorschläge, Übergaben und Einlösecodes beenden, `DELETE` wiederholen | IDENT IA17 | Im Test |
+| 171 | P19 | vor dem Echtbetrieb | Bindung in Fall A ohne Liste, Wirkung eines Widerrufs, gesperrte Organisationen | IDENT IA17 | Im Test |
+| 172 | P19 | vor dem Echtbetrieb | Protokoll der Abrufe: Zweck, Frist, abgewiesene Abrufe | IDENT IA17; Frist ZU PRÜFEN (#22) | Im Test |
+| 173 | P19 | Hinweis | Ausfall beim Ändern schwächt die Bindung nicht; Liste nie still kürzen | IDENT IA17 | Im Test |
 
 Schwere: blockierend (vor dem Merge), vor dem Echtbetrieb, Hinweis. Nummern werden nicht neu vergeben.
